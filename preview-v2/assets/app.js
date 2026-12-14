@@ -639,50 +639,65 @@
     var tlBody = document.getElementById('tl-body');
     var tlCol = document.getElementById('tl-collapsed');
     var ttTx = document.getElementById('tt-tx');
+    var animTimer = null;
+    var openTimer = null;
+
     function setOpen(open, instant) {
+      if (animTimer) { clearTimeout(animTimer); animTimer = null; }
+      if (openTimer) { clearTimeout(openTimer); openTimer = null; }
       tlBtn.setAttribute('aria-expanded', String(open));
       ttTx.textContent = '1991—2026 핵심 타임라인 ' + (open ? '접기' : '펼치기');
       tlBtn.querySelector('.tt-glyph').textContent = open ? '−' : '+';
+
       if (open) {
         tlCol.hidden = true;
         tlBody.hidden = false;
         buildAxisOnce();
-        if (instant || REDUCE) { tlBody.style.height = 'auto'; tlBody.style.opacity = ''; return; }
+        if (instant || REDUCE) {
+          tlBody.style.height = 'auto';
+          tlBody.style.opacity = '1';
+          tlBody.classList.remove('is-anim', 'is-opening');
+          return;
+        }
+        tlBody.classList.remove('is-anim');
+        tlBody.style.height = 'auto';
         var h = tlBody.scrollHeight;
         tlBody.style.height = '0px';
         tlBody.style.opacity = '0';
-        tlBody.classList.add('is-anim');
         void tlBody.offsetHeight;
+        tlBody.classList.add('is-anim', 'is-opening');
         tlBody.style.height = h + 'px';
         tlBody.style.opacity = '1';
-        var rows = $$('#tl-index li');
-        rows.forEach(function (li, i) { li.style.animationDelay = Math.min(i * 24, 460) + 'ms'; });
-        tlBody.classList.add('is-opening');
-        window.setTimeout(function () {
+
+        animTimer = window.setTimeout(function () {
           tlBody.style.height = 'auto';
           tlBody.classList.remove('is-anim');
-        }, 680);
-        window.setTimeout(function () {
+        }, 340);
+        openTimer = window.setTimeout(function () {
           tlBody.classList.remove('is-opening');
-          rows.forEach(function (li) { li.style.animationDelay = ''; });
-        }, 1240);
+        }, 600);
       } else {
         if (instant || REDUCE) {
-          tlBody.hidden = true; tlCol.hidden = false;
-          tlBody.style.height = ''; tlBody.style.opacity = '';
+          tlBody.hidden = true;
+          tlCol.hidden = false;
+          tlBody.style.height = '';
+          tlBody.style.opacity = '';
+          tlBody.classList.remove('is-anim', 'is-opening');
           return;
         }
         tlCol.hidden = false;
-        tlBody.style.height = tlBody.scrollHeight + 'px';
+        tlBody.style.height = tlBody.offsetHeight + 'px';
         tlBody.classList.add('is-anim');
         void tlBody.offsetHeight;
         tlBody.style.height = '0px';
         tlBody.style.opacity = '0';
-        window.setTimeout(function () {
+
+        animTimer = window.setTimeout(function () {
           tlBody.hidden = true;
-          tlBody.style.height = ''; tlBody.style.opacity = '';
-          tlBody.classList.remove('is-anim');
-        }, 680);
+          tlBody.style.height = '';
+          tlBody.style.opacity = '';
+          tlBody.classList.remove('is-anim', 'is-opening');
+        }, 340);
       }
     }
     var axisBuilt = false;
