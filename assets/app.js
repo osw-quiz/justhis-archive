@@ -454,7 +454,7 @@
   if (reloadBtn) reloadBtn.addEventListener('click', loadSubs);
 
   /* --------------------------------------------------------------- 시작 */
-  var tsCount = ITEMS.filter(function (i) { return i.ts; }).length;
+  var tsCount = ITEMS.filter(function (i) { return i.ts && i.deepUrl && i.deepUrl !== i.url; }).length;
   var tsStat = $('stat-ts');
   if (tsStat) tsStat.textContent = tsCount;
 
