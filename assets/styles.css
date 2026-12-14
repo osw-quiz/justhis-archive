@@ -416,26 +416,43 @@ body.is-portrait-clicked .portrait-hint {
   animation: none;
 }
 
-/* 시간축 점 힌트 (점들을 눌러보세요!) — PC 전용, 점 클릭 시 사라짐 */
+/* 시간축 상단 안내 바 (범례 + 액션 힌트) */
+.tl-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+  margin: 0 0 16px;
+  padding-bottom: 2px;
+}
+.tl-hints {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-left: auto;
+}
 .dots-hint {
-  display: block;
-  margin: 0 0 10px;
-  text-align: center;
+  display: inline-block;
+  font-family: var(--sans);
   font-size: 11px;
-  font-weight: 400;
-  letter-spacing: .04em;
+  font-weight: 500;
+  letter-spacing: .02em;
   color: var(--dim);
   animation: hintBounceFade 2.2s ease-in-out infinite;
-  transition: opacity .35s ease, transform .35s ease, margin .35s ease, max-height .35s ease;
-  max-height: 24px;
-  overflow: hidden;
+  margin: 0;
+  transition: opacity .35s ease, transform .35s ease;
 }
-body[data-view="mobile"] .dots-hint { display: none !important; }
+.tl-action-hint {
+  font-family: var(--mono);
+  font-size: 9.5px;
+  letter-spacing: .06em;
+  color: var(--dim);
+}
+body[data-view="mobile"] .tl-topbar { display: none !important; }
 body.is-dots-clicked .dots-hint {
   opacity: 0;
   transform: translateY(-6px);
-  max-height: 0;
-  margin: 0;
   pointer-events: none;
   animation: none;
 }
@@ -1227,10 +1244,9 @@ body[data-theme="light"] .tl-axis {
   .tl-stage, .tl-side, .xp-wrap, .xp-img { transition: none; }
 }
 .tl-legend {
-  font-weight: 300;
-  display: flex; gap: 34px; flex-wrap: wrap;
-  margin-top: 26px;
-  font-family: var(--mono); font-size: 7.5px; letter-spacing: .16em;
+  display: flex; gap: 20px; flex-wrap: wrap;
+  align-items: center;
+  font-family: var(--mono); font-size: 9.5px; letter-spacing: .12em;
   color: var(--dim);
 }
 .lg { display: inline-flex; align-items: center; gap: 9px; }
