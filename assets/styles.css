@@ -430,7 +430,7 @@ body.is-portrait-clicked .portrait-hint {
   max-height: 24px;
   overflow: hidden;
 }
-body[data-view="mobile"] .dots-hint { display: none; }
+body[data-view="mobile"] .dots-hint { display: none !important; }
 body.is-dots-clicked .dots-hint {
   opacity: 0;
   transform: translateY(-6px);
