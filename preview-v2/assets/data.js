@@ -1734,7 +1734,7 @@ window.ARCHIVE = {
    "year": 2018,
    "track": "music",
    "rail": "VMC 디스전",
-   "text": "<b>저스디스 vs VMC 디스전</b> — 7INDAYS 프리스타일 · ‘THISISJUSTHIS’",
+   "text": "2017~2018 <b>저스디스 vs VMC 디스전</b> — 7INDAYS 프리스타일 · ‘THISISJUSTHIS’",
    "res": "",
    "id": "E01",
    "date": "2018-04-04"
@@ -1787,20 +1787,20 @@ window.ARCHIVE = {
   {
    "year": 2022,
    "track": "music",
-   "rail": "",
-   "text": "<b>《Show Me The Money 11》</b> 프로듀서 · <b>GROOVL1N</b> 이적",
-   "res": "",
-   "id": "B08",
-   "date": "2022-10-21"
-  },
-  {
-   "year": 2022,
-   "track": "music",
    "rail": "DNG II",
    "text": "EP <b>《Do Not Go Gentle Into That Good Night II》</b> — ‘Red Pill’",
    "res": "",
    "id": "E03",
    "date": "2022-07-22"
+  },
+  {
+   "year": 2022,
+   "track": "music",
+   "rail": "",
+   "text": "<b>《Show Me The Money 11》</b> 프로듀서 · <b>GROOVL1N</b> 이적",
+   "res": "",
+   "id": "B08",
+   "date": "2022-10-21"
   },
   {
    "year": 2023,
