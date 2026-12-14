@@ -797,7 +797,15 @@ body.is-stage-lit .portrait-light-tag i {
   color: var(--ink);
   padding-bottom: 14px;
 }
-.sec-no .sec-idx { color: var(--accent-ink); font-weight: 700; }
+.sec-no .sec-idx {
+  color: var(--accent-ink);
+  font-weight: 700;
+  font-size: 16px;
+  line-height: 1;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-thickness: 1.5px;
+}
 .sec-no::after {
   content: ''; display: block; width: 28px; height: 1px; background: var(--hair-2);
 }
