@@ -764,9 +764,13 @@
       host && host.classList.remove('is-active');
       if (isSide) {
         var stage = document.getElementById('tl-stage');
+        var axis = document.getElementById('tl-axis');
+        var tlMain = stage ? stage.querySelector('.tl-main') : null;
         if (stage) stage.classList.remove('has-panel');
         var clearSide = function () {
           if (!xpOpen && node) node.innerHTML = '';
+          if (!xpOpen && axis) axis.style.minWidth = '';
+          if (!xpOpen && tlMain) tlMain.scrollLeft = 0;
         };
         if (instant || REDUCE) { clearSide(); relayoutAxisCaptions(); }
         else { setTimeout(function () { clearSide(); relayoutAxisCaptions(); }, 360); }
@@ -780,16 +784,28 @@
     function openTray(ev, host, mode) {
       var side = document.getElementById('tl-side');
       var stage = document.getElementById('tl-stage');
+      var axis = document.getElementById('tl-axis');
+      var tlMain = stage ? stage.querySelector('.tl-main') : null;
       if (document.body.dataset.view !== 'mobile' && side && stage) {
         if (xpOpen && xpOpen.host && xpOpen.host !== host) {
           xpOpen.host.setAttribute('aria-expanded', 'false');
           xpOpen.host.classList.remove('is-active');
+        }
+        if (axis && !stage.classList.contains('has-panel')) {
+          axis.style.minWidth = stage.clientWidth + 'px';
         }
         side.innerHTML = trayInner(ev, 'side');
         stage.classList.add('has-panel');
         host.setAttribute('aria-expanded', 'true');
         host.classList.add('is-active');
         xpOpen = { host: host, node: side, side: true };
+        if (tlMain && mode === 'rail') {
+          var targetLeft = Math.max(0, host.offsetLeft - (tlMain.clientWidth * 0.45));
+          setTimeout(function () {
+            if (tlMain.scrollTo) tlMain.scrollTo({ left: targetLeft, behavior: REDUCE ? 'auto' : 'smooth' });
+            else tlMain.scrollLeft = targetLeft;
+          }, REDUCE ? 0 : 80);
+        }
         setTimeout(relayoutAxisCaptions, REDUCE ? 0 : 370);
         return;
       }
