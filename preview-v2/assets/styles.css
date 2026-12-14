@@ -35,7 +35,7 @@
   /* 확장 팔레트 — 오렌지·코발트의 채도와 명도를 낮춘 톤.
      카테고리 배지·트랙 표식처럼 정보 위계를 나누는 자리에만 쓴다. */
   --tone-life: #9D4EDD;   --tint-life: rgba(157,78,221,.14);
-  --tone-music: #80A6D2;  --tint-music: rgba(128,166,210,.14);
+  --tone-music: #0158B9;  --tint-music: rgba(1,88,185,.16);
   --tone-studio: #9AA8B6; --tint-studio: rgba(154,168,182,.11);
   --tone-style: #C68D7F;  --tint-style: rgba(198,141,127,.12);
   --tone-saju: #A5B480;   --tint-saju: rgba(165,180,128,.12);
@@ -67,7 +67,7 @@ body[data-theme="light"] {
 
   /* 라이트 — 순백 도록 위에서 읽히도록 명도를 낮추고 채도를 줄인 톤 */
   --tone-life: #6B2D9E;   --tint-life: rgba(107,45,158,.10);
-  --tone-music: #24507F;  --tint-music: rgba(36,80,127,.08);
+  --tone-music: #0158B9;  --tint-music: rgba(1,88,185,.12);
   --tone-studio: #4C5B6B; --tint-studio: rgba(76,91,107,.07);
   --tone-style: #8C4A3C;  --tint-style: rgba(140,74,60,.08);
   --tone-saju: #566B3F;   --tint-saju: rgba(86,107,63,.09);
@@ -313,7 +313,7 @@ body[data-theme="dark"] .brand-logo { filter: invert(1); }
 .mast-meta { display: none; }
 .hero-foot {
   display: flex; justify-content: center;
-  padding-top: 72px;
+  padding-top: 110px;
 }
 .hero-profile-col {
   width: min(580px, 100%);
