@@ -355,7 +355,7 @@ body[data-view="mobile"] .hero {
 
 .hero-foot {
   display: grid; grid-template-columns: minmax(0, 1fr) 254px 248px;
-  gap: 96px 56px; align-items: start;
+  gap: 96px 56px; align-items: center;
   padding-top: 26px;
 }
 /* 프로필 플레이트 — 도록 한 장처럼 3:4 포트레이트, 1px 헤어라인 프레임 */
@@ -372,10 +372,14 @@ body[data-view="mobile"] .hero {
   color: var(--dim); text-transform: uppercase; white-space: nowrap;
 }
 .lede {
-  font-size: 13.5px; line-height: 1.88; color: var(--ink-2);
-  max-width: 64ch; letter-spacing: -.008em;
+  font-size: clamp(24px, 2.7vw, 36px);
+  line-height: 1.38;
+  color: var(--ink);
+  font-weight: 700;
+  letter-spacing: -.03em;
+  word-break: keep-all;
 }
-.lede b { color: var(--ink); font-weight: 600; }
+.lede b { color: var(--ink); font-weight: 700; }
 .hero-side { display: flex; flex-direction: column; gap: 18px; align-items: flex-end; }
 .hero-meta {
   font-family: var(--mono); font-size: 9px; line-height: 2.1;
@@ -1464,7 +1468,12 @@ body[data-view="mobile"] .hero-foot { grid-template-columns: 1fr; gap: 0; paddin
 body[data-view="mobile"] .hero-portrait { margin-top: 20px; }
 body[data-view="mobile"] .hero-portrait img { aspect-ratio: 4 / 5; object-position: 52% 42%; }
 body[data-view="mobile"] .hero-portrait figcaption { font-size: 6.5px; letter-spacing: .18em; margin-top: 8px; padding-top: 7px; }
-body[data-view="mobile"] .lede { font-size: 12px; line-height: 1.8; }
+body[data-view="mobile"] .lede {
+  font-size: 20px;
+  line-height: 1.4;
+  letter-spacing: -.025em;
+  font-weight: 700;
+}
 body[data-view="mobile"] .hero-side { display: none; }
 
 body[data-view="mobile"] .mstats {
