@@ -2126,31 +2126,6 @@ window.ARCHIVE = {
 "key": "thought",
 "ko": "사상",
 "en": "THOUGHT"
-},
-{
-"key": "saju",
-"ko": "사주",
-"en": "SAJU"
-},
-{
-"key": "sober",
-"ko": "금주",
-"en": "ABSTAIN"
-},
-{
-"key": "health",
-"ko": "건강",
-"en": "BODY"
-},
-{
-"key": "studio",
-"ko": "스튜디오",
-"en": "STUDIO"
-},
-{
-"key": "tattoo",
-"ko": "타투",
-"en": "TATTOO"
 }
 ],
 "counts": {

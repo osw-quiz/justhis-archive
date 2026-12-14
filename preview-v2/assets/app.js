@@ -12,6 +12,45 @@
   var trackMeta = {};
   (D.tracks || []).forEach(function (t) { trackMeta[t.key] = t; });
 
+  /* 시간축은 4개 핵심 트랙(생애·음악·수상·사상)만 — 나머지 기록은 아카이브 카드에 그대로 */
+  var CORE_TL = (D.timeline || []).filter(function (e) { return !!trackMeta[e.track]; });
+  [['tl-scenes', CORE_TL.length], ['tlc-scenes', CORE_TL.length]].forEach(function (p) {
+    var el = document.getElementById(p[0]); if (el) el.textContent = CORE_TL.length;
+  });
+
+  /* ── 모션 — 스크롤 리빌 ─────────────────────────────── */
+  var REDUCE = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  var io = null;
+  if (!REDUCE && 'IntersectionObserver' in window) {
+    io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        io.unobserve(en.target);
+        en.target.classList.add('is-in');
+      });
+    }, { rootMargin: '0px 0px -6% 0px', threshold: 0.05 });
+  }
+
+  function revealWatch(list, step, cap) {
+    if (!io || !list) return;
+    step = step == null ? 40 : step;
+    cap = cap == null ? 320 : cap;
+    list.forEach(function (el, i) {
+      if (!el || el.dataset.rv) return;
+      el.dataset.rv = '1';
+      el.setAttribute('data-reveal', '');
+      el.style.setProperty('--rv-d', Math.min(i * step, cap) + 'ms');
+      el.addEventListener('animationend', function (e) {
+        if (e.target !== el) return;
+        el.removeAttribute('data-reveal');
+        el.classList.remove('is-in');
+        el.style.removeProperty('--rv-d');
+        delete el.dataset.rv;
+      }, { once: true });
+      io.observe(el);
+    });
+  }
+
   /* ── 숫자 채우기 ─────────────────────────────────────── */
   var counts = D.counts || { all: 0 };
   var meta = D.meta || {};
@@ -85,7 +124,8 @@
       if (!evs.length) return;
       var tm = trackMeta[key] || { ko: key, en: key };
       var row = document.createElement('div');
-      row.className = 'tl-row' + (key === 'music' ? ' is-blue' : key === 'award' ? ' is-warm' : '');
+      row.className = 'tl-row' + (key === 'music' ? ' is-blue' : key === 'award' ? ' is-warm' :
+        key === 'life' ? ' is-amber' : key === 'thought' ? ' is-sage' : '');
       row.innerHTML = '<div class="tl-name"><b>' + tm.ko + '</b><span>' + tm.en + '</span></div>';
       var plot = document.createElement('div');
       plot.className = 'tl-plot';
@@ -153,7 +193,7 @@
     var ol = document.getElementById('tl-index');
     if (!ol) return;
     var order = (D.tracks || []).map(function (t) { return t.key; });
-    var evs = (D.timeline || []).slice().sort(function (a, b) {
+    var evs = CORE_TL.slice().sort(function (a, b) {
       return a.year - b.year || order.indexOf(a.track) - order.indexOf(b.track);
     });
     ol.innerHTML = evs.map(function (e) {
@@ -265,7 +305,7 @@
       if (!body && !kind && it.channel) body = it.channel + (it.date ? ' · ' + fmt(it.date) : '');
       var src = [it.channel, fmt(it.date), it.ts].filter(Boolean).join(' · ');
       var href = it.url || '#archive';
-      return '<a class="card" id="card-' + it.id + '" href="' + href + '" target="_blank" rel="noopener">' +
+      return '<a class="card" data-cat="' + (it.cat || '') + '" id="card-' + it.id + '" href="' + href + '" target="_blank" rel="noopener">' +
         '<div class="c-top"><span class="c-n">[' + it.n + ']</span>' +
         '<span class="c-cat">' + (it.catEn || '') + '</span>' +
         (it.ev ? '<span class="c-ev">' + it.ev + '</span>' : '') +
@@ -313,8 +353,7 @@
     var empty = document.getElementById('empty');
     if (empty) empty.hidden = list.length !== 0;
 
-    var res = document.getElementById('result');
-    if (res) {
+    var res = document.getElementById('result');    if (res) {
       var catKo = (CATS.filter(function (c) { return c.key === state.cat; })[0] || {}).ko || '';
       res.innerHTML = (q ? '‘<b>' + esc(state.q.trim()) + '</b>’ 검색 · ' : '') +
         '<b>' + list.length + '</b>건' +
@@ -322,6 +361,8 @@
         ' · ' + (state.sort === 'desc' ? '최신순' : '오래된순');
     }
     syncMobileMeta(list.length);
+    /* 새로 렌더된 카드도 같은 리빌 리듬으로 (50ms 스태거) */
+    revealWatch($$('#grid .card'), 50, 320);
   }
 
   function esc(s) {
@@ -412,13 +453,51 @@
     var tlBody = document.getElementById('tl-body');
     var tlCol = document.getElementById('tl-collapsed');
     var ttTx = document.getElementById('tt-tx');
-    function setOpen(open) {
+    function setOpen(open, instant) {
       tlBtn.setAttribute('aria-expanded', String(open));
-      tlBody.hidden = !open;
-      tlCol.hidden = open;
-      ttTx.textContent = '1991—2026 생애·사상 타임라인 ' + (open ? '접기' : '펼치기');
+      ttTx.textContent = '1991—2026 핵심 타임라인 ' + (open ? '접기' : '펼치기');
       tlBtn.querySelector('.tt-glyph').textContent = open ? '−' : '+';
-      if (open) buildAxisOnce();
+      if (open) {
+        tlCol.hidden = true;
+        tlBody.hidden = false;
+        buildAxisOnce();
+        if (instant || REDUCE) { tlBody.style.height = 'auto'; tlBody.style.opacity = ''; return; }
+        var h = tlBody.scrollHeight;
+        tlBody.style.height = '0px';
+        tlBody.style.opacity = '0';
+        tlBody.classList.add('is-anim');
+        void tlBody.offsetHeight;
+        tlBody.style.height = h + 'px';
+        tlBody.style.opacity = '1';
+        var rows = $$('#tl-index li');
+        rows.forEach(function (li, i) { li.style.animationDelay = Math.min(i * 24, 460) + 'ms'; });
+        tlBody.classList.add('is-opening');
+        window.setTimeout(function () {
+          tlBody.style.height = 'auto';
+          tlBody.classList.remove('is-anim');
+        }, 680);
+        window.setTimeout(function () {
+          tlBody.classList.remove('is-opening');
+          rows.forEach(function (li) { li.style.animationDelay = ''; });
+        }, 1240);
+      } else {
+        if (instant || REDUCE) {
+          tlBody.hidden = true; tlCol.hidden = false;
+          tlBody.style.height = ''; tlBody.style.opacity = '';
+          return;
+        }
+        tlCol.hidden = false;
+        tlBody.style.height = tlBody.scrollHeight + 'px';
+        tlBody.classList.add('is-anim');
+        void tlBody.offsetHeight;
+        tlBody.style.height = '0px';
+        tlBody.style.opacity = '0';
+        window.setTimeout(function () {
+          tlBody.hidden = true;
+          tlBody.style.height = ''; tlBody.style.opacity = '';
+          tlBody.classList.remove('is-anim');
+        }, 680);
+      }
     }
     var axisBuilt = false;
     function buildAxisOnce() { if (!axisBuilt) { buildAxis(); axisBuilt = true; } }
@@ -456,7 +535,7 @@
     });
 
     /* 해시로 들어오면 시간축 펼침 */
-    if (location.hash === '#timeline' && tlBtn) setOpen(true);
+    if (location.hash === '#timeline' && tlBtn) setOpen(true, true);
   }
 
   /* ── 시작 ───────────────────────────────────────────── */
@@ -467,6 +546,15 @@
   render();
   wire();
 
+  /* 첫 화면 코레오그래피 — 타이틀 → 개요 → 소개 → 제보 레저 (80ms 간격) */
+  revealWatch([$('.mast'), $('.spec'), $('.hero-foot'), $('.submit-in')], 80, 400);
+  /* 섹션·목록 진입 리빌 */
+  revealWatch($$('.sec-head'), 0, 0);
+  revealWatch([$('.awards'), $('.foot-in')], 0, 0);
+  revealWatch($$('#src-list li'), 22, 260);
+  revealWatch($$('.bd-list li'), 40, 200);
+  revealWatch($$('#nt-list li'), 40, 200);
+
   var tlBtn = document.getElementById('tl-toggle');
   if (tlBtn) {
     var openByDefault = document.body.dataset.view !== 'mobile';
@@ -474,7 +562,7 @@
     document.getElementById('tl-body').hidden = !openByDefault;
     document.getElementById('tl-collapsed').hidden = openByDefault;
     document.getElementById('tt-tx').textContent =
-      '1991—2026 생애·사상 타임라인 ' + (openByDefault ? '접기' : '펼치기');
+      '1991—2026 핵심 타임라인 ' + (openByDefault ? '접기' : '펼치기');
     tlBtn.querySelector('.tt-glyph').textContent = openByDefault ? '−' : '+';
     if (openByDefault) buildAxis();
   }

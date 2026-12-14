@@ -3,10 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>Welcome to my Home-page — 저스디스 아카이브 / UI v2</title>
+<title>Welcome to my Home page — 저스디스 아카이브 / UI v2</title>
 <meta name="description" content="1991년 출생부터 2026년까지 — 저스디스가 라이브·인터뷰에서 직접 말한 기록을 원문 링크와 타임코드로 정리한 팬 아카이브. 2차 UI 시안 — 라이트(도록) / 다크(흑요석) · 2LP 컬러웨이.">
 <meta name="theme-color" content="#FFFFFF">
-<link rel="stylesheet" href="assets/styles.css?v=2">
+<link rel="stylesheet" href="assets/styles.css?v=3">
 </head>
 <body data-view="pc" data-theme="light">
 <script>
@@ -28,6 +28,10 @@
     if (t === 'light' || t === 'dark') document.body.setAttribute('data-theme', t);
   } catch (e) {}
 })();
+/* 모션을 쓸 수 있을 때만 리빌 초기 상태를 건다 (JS 멈춰도 내용은 보이게) */
+if ('IntersectionObserver' in window && !(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) {
+  document.documentElement.classList.add('js-reveal');
+}
 </script>
 
 <a class="skip" href="#archive">아카이브로 바로 가기</a>
@@ -75,7 +79,17 @@
         <p class="visits">TODAY <b>032</b><i aria-hidden="true">·</i>TOTAL <b>4,180</b><span class="visits-lb">VISITORS</span></p>
       </div>
 
-      <h1 class="mast">Welcome to<br>my Home-page</h1>
+      <h1 class="mast">
+        <span class="m-kick">
+          <span class="m-tx">Welcome to my</span>
+          <i class="m-rule" aria-hidden="true"></i>
+          <span class="m-no">ARCHIVE No. 001</span>
+        </span>
+        <span class="m-core">
+          <span class="m-word">Home</span>
+          <span class="m-tag">page</span>
+        </span>
+      </h1>
 
       <ul class="spec" aria-label="아카이브 개요">
         <li><span>CAT. NO</span><b>JA—001</b></li>
@@ -89,7 +103,7 @@
       <div class="hero-foot">
         <p class="lede"><b>저스디스 만나는 자리 진짜 ㅈㄴ 어색하다면?</b> 인스타그램 라이브 다시보기, 유튜브·지면 인터뷰, 팟캐스트에서 <b>본인이 직접 한 발언</b>만 골라 카드로 세웠습니다. 카드마다 원문 링크와 발언이 나온 <b>타임코드</b>가 붙어 있어, 말이 나온 자리로 바로 갈 수 있습니다. 확인되지 않은 이야기는 넣지 않았습니다.</p>
         <div class="hero-side">
-          <p class="hero-meta">1991 → 2026<br>MUSIC · THOUGHT · SAJU<br>SOBRIETY · BODY · STUDIO · TATTOO</p>
+          <p class="hero-meta">1991 → 2026<br>4 CORE TRACKS<br>LIFE · MUSIC · AWARDS · THOUGHT</p>
           <ul class="cw" aria-label="2LP 컬러웨이">
             <li><i class="cw-o" aria-hidden="true"></i><b>#FF6B13</b><span>LIT ORANGE</span></li>
             <li><i class="cw-b" aria-hidden="true"></i><b>#0158B9</b><span>COBALT</span></li>
@@ -110,25 +124,26 @@
   <section class="submit" id="submit" aria-labelledby="submit-h">
     <div class="wrap">
       <div class="submit-in">
+        <div class="submit-top" aria-hidden="true"><i></i><i></i></div>
         <div class="submit-hd">
-          <p class="submit-en">SUBMIT A RECORD</p>
+          <p class="submit-en"><span class="se-ix">00</span>SUBMIT A RECORD</p>
           <h2 id="submit-h">제보하기</h2>
           <p class="submit-note">빠진 라방·인터뷰 구간이나 잘못 적힌 내용을 알려 주세요. 출처와 타임코드를 함께 적어 주시면 확인 후 반영합니다.</p>
         </div>
         <form class="sform" id="sform" novalidate>
           <label class="fld fld-url">
-            <span class="fld-lb">출처 링크</span>
+            <span class="fld-lb"><i aria-hidden="true">01</i>출처 링크</span>
             <input id="f-url" type="url" inputmode="url" autocomplete="off" placeholder="https://youtube.com/watch?v=…">
           </label>
           <label class="fld fld-ts">
-            <span class="fld-lb">타임코드</span>
+            <span class="fld-lb"><i aria-hidden="true">02</i>타임코드</span>
             <input id="f-ts" type="text" inputmode="numeric" autocomplete="off" placeholder="34:25">
           </label>
           <label class="fld fld-body">
-            <span class="fld-lb">내용 <em aria-hidden="true">*</em></span>
+            <span class="fld-lb"><i aria-hidden="true">03</i>내용 <em aria-hidden="true">*</em></span>
             <input id="f-body" type="text" autocomplete="off" placeholder="어떤 발언이 어디에 있는지, 들은 그대로 적어 주세요">
           </label>
-          <button class="sbtn" type="submit">제보하기 <span aria-hidden="true">→</span></button>
+          <button class="sbtn" type="submit"><span class="sbtn-duo" aria-hidden="true"><i></i><i></i></span>제보하기 <span aria-hidden="true">→</span></button>
           <p class="smsg" id="smsg" role="status" aria-live="polite"></p>
         </form>
       </div>
@@ -140,11 +155,11 @@
     <div class="wrap">
       <div class="sec-head">
         <p class="sec-no">01<span class="slash">/</span>TIMELINE</p>
-        <p class="sec-meta">FILE 01 · 32 SCENES / 18 AWARD ROWS</p>
+        <p class="sec-meta">FILE 01 · 4 TRACKS / <span id="tl-scenes">18</span> SCENES</p>
         <h2 class="sec-title" id="tl-h"><span class="t-num">1991—2026</span> <span class="t-ko">시간축</span></h2>
-        <p class="sec-sub">출생부터 지금까지 — 음악·사상·사주·금주·건강·스튜디오·타투가 어느 해에 움직였는지. 점을 누르면 그때의 기록으로 갑니다.</p>
+        <p class="sec-sub">출생부터 지금까지 — 생애·음악·수상·사상 네 갈래가 어느 해에 움직였는지. 점을 누르면 그때의 기록으로 갑니다.</p>
         <button class="tl-toggle" id="tl-toggle" type="button" aria-expanded="true" aria-controls="tl-body">
-          <span class="tt-tx" id="tt-tx">1991—2026 생애·사상 타임라인 펼치기</span>
+          <span class="tt-tx" id="tt-tx">1991—2026 핵심 타임라인 펼치기</span>
           <span class="tt-glyph" aria-hidden="true">+</span>
         </button>
       </div>
@@ -152,7 +167,7 @@
       <div class="tl-body" id="tl-body">
         <div class="tl-axis" id="tl-axis" aria-hidden="true"></div>
         <ol class="tl-index" id="tl-index"></ol>
-        <p class="tl-legend"><span class="lg"><i class="lg-dot"></i>그 해의 기록</span><span class="lg"><i class="lg-blue"></i>음악 트랙</span><span class="lg"><i class="lg-win"></i>수상</span><span class="lg"><i class="lg-nom"></i>후보</span><span class="lg"><i class="lg-b"></i>문장의 전환점</span></p>
+        <p class="tl-legend"><span class="lg"><i class="lg-t lg-life"></i>생애</span><span class="lg"><i class="lg-t lg-music"></i>음악</span><span class="lg"><i class="lg-t lg-award"></i>수상</span><span class="lg"><i class="lg-t lg-thought"></i>사상</span><span class="lg"><i class="lg-win"></i>수상 기록</span><span class="lg"><i class="lg-nom"></i>후보</span><span class="lg">점을 누르면 그 기록으로</span></p>
 
         <div class="awards" aria-labelledby="aw-h">
           <div class="aw-hd">
@@ -164,11 +179,11 @@
       </div>
 
       <div class="tl-collapsed" id="tl-collapsed" hidden>
-        <p class="tlc-hd">1991 — 2026 · 32 SCENES</p>
-        <div class="tlc-row"><span class="tlc-y">1991</span><span class="tlc-l">출생 · 서울 상계동</span></div>
-        <div class="tlc-row"><span class="tlc-y">2022</span><span class="tlc-l">개인 스튜디오 · 목양체질</span></div>
-        <div class="tlc-row"><span class="tlc-y">2024</span><span class="tlc-l">정화(丁火) · 요가 71일</span></div>
-        <div class="tlc-row"><span class="tlc-y">2026</span><span class="tlc-l">방음공사 30일·30평</span></div>
+        <p class="tlc-hd">1991 — 2026 · 4 TRACKS · <span id="tlc-scenes">18</span> SCENES</p>
+        <div class="tlc-row"><span class="tlc-y">1991</span><span class="tlc-l">출생 · 서울 상계동 — 본명 허승</span></div>
+        <div class="tlc-row"><span class="tlc-y">2014</span><span class="tlc-l">첫 수상 — 《MVLD》 올해의 믹스테입</span></div>
+        <div class="tlc-row"><span class="tlc-y">2016</span><span class="tlc-l">정규 1집 《2 Many Homes 4 1 Kid》</span></div>
+        <div class="tlc-row"><span class="tlc-y">2025</span><span class="tlc-l">《LIT》 발매 · ALL CAPS 독립</span></div>
       </div>
     </div>
   </section>
@@ -277,7 +292,7 @@
 
 <footer class="foot">
   <div class="wrap foot-in">
-    <p class="foot-mark" aria-hidden="true">WELCOME TO MY HOME-PAGE</p>
+    <p class="foot-mark" aria-hidden="true">WELCOME TO MY HOME PAGE</p>
     <div class="foot-cols">
       <p class="foot-note">라이브·인터뷰·팟캐스트 공개 출처를 정리한 팬 아카이브입니다. 원 출처 링크를 함께 표기하며, 수정·삭제 요청은 제보로 받습니다.</p>
       <dl class="foot-dl">
@@ -303,7 +318,7 @@
   <a class="mbar-btn" href="https://osw-quiz.github.io/justhis-lyrics-quiz/"><span class="mb-t">퀴즈</span><span class="mb-s">LYRICS</span></a>
 </nav>
 
-<script src="assets/data.js?v=2"></script>
-<script src="assets/app.js?v=2"></script>
+<script src="assets/data.js?v=3"></script>
+<script src="assets/app.js?v=3"></script>
 </body>
 </html>
