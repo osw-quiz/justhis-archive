@@ -1038,20 +1038,26 @@ body[data-theme="light"] .tl-axis {
 /* 펼침 힌트 — 1px 실 두 개로 만든 ＋, 열리면 세로 실이 사라져 − 가 된다 */
 .tl-plus {
   position: absolute; right: 12px; top: 34px; width: 12px; height: 12px;
-  opacity: .55; transition: opacity .2s ease;
+  opacity: .55; transition: opacity .2s ease, transform .28s cubic-bezier(.22, 1, .36, 1);
 }
 .tl-plus i {
   position: absolute; left: 50%; top: 50%;
   background: var(--dim); border-radius: 1px;
-  transition: background .2s ease, transform .3s cubic-bezier(.16, 1, .3, 1), opacity .3s ease;
+  transition: background .2s ease, transform .28s cubic-bezier(.22, 1, .36, 1), opacity .22s ease;
 }
-.tl-plus i:first-child { width: 11px; height: 1px; transform: translate(-50%, -50%); }
-.tl-plus i:last-child { width: 1px; height: 11px; transform: translate(-50%, -50%); }
+.tl-plus i:first-child { width: 11px; height: 1px; transform: translate(-50%, -50%) rotate(0deg); }
+.tl-plus i:last-child { width: 1px; height: 11px; transform: translate(-50%, -50%) rotate(0deg); }
 .tl-index li.is-link:hover .tl-plus { opacity: 1; }
 .tl-index li.is-link:hover .tl-plus i { background: var(--accent); }
 .tl-index li.is-link[aria-expanded="true"] .tl-plus { opacity: 1; }
-.tl-index li.is-link[aria-expanded="true"] .tl-plus i:first-child { background: var(--accent); }
-.tl-index li.is-link[aria-expanded="true"] .tl-plus i:last-child { transform: translate(-50%, -50%) scaleY(0); opacity: 0; }
+.tl-index li.is-link[aria-expanded="true"] .tl-plus i:first-child {
+  background: var(--accent);
+  transform: translate(-50%, -50%) rotate(180deg);
+}
+.tl-index li.is-link[aria-expanded="true"] .tl-plus i:last-child {
+  transform: translate(-50%, -50%) rotate(90deg) scaleY(0);
+  opacity: 0;
+}
 .tl-index .y {
   display: flex; flex-direction: column; gap: 4px;
   font-family: var(--mono); font-size: 9px; font-weight: 500;
@@ -1080,7 +1086,7 @@ body[data-theme="light"] .tl-axis {
 /* ── 커리어 아코디언 — 누른 항목 바로 밑으로 펼쳐지는 미디어 트레이 ── */
 .xp-wrap {
   display: grid; grid-template-rows: 0fr;
-  transition: grid-template-rows .46s cubic-bezier(.16, 1, .3, 1);
+  transition: grid-template-rows .26s cubic-bezier(.22, 1, .36, 1);
 }
 .xp-wrap.is-open { grid-template-rows: 1fr; }
 .xp-in { overflow: hidden; min-height: 0; }
@@ -2176,9 +2182,21 @@ body[data-view="mobile"] .card.card-mob-acc { padding: 0; }
   overflow: hidden; word-break: keep-all;
 }
 .card-mob-plus { position: relative; right: auto; top: auto; opacity: .65; }
+.tl-index li.is-link,
+.card-mob-btn,
+.tl-ev.is-link {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
 .card-mob-btn[aria-expanded="true"] .card-mob-plus { opacity: 1; }
-.card-mob-btn[aria-expanded="true"] .card-mob-plus i:first-child { background: var(--accent); }
-.card-mob-btn[aria-expanded="true"] .card-mob-plus i:last-child { transform: translate(-50%, -50%) scaleY(0); opacity: 0; }
+.card-mob-btn[aria-expanded="true"] .card-mob-plus i:first-child {
+  background: var(--accent);
+  transform: translate(-50%, -50%) rotate(180deg);
+}
+.card-mob-btn[aria-expanded="true"] .card-mob-plus i:last-child {
+  transform: translate(-50%, -50%) rotate(90deg) scaleY(0);
+  opacity: 0;
+}
 .card-mob-body {
   padding: 12px 0 26px;
   display: flex; flex-direction: column; gap: 16px;

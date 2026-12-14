@@ -1118,7 +1118,7 @@
       }
       node.classList.remove('is-open');
       var kill = function () { if (node.parentNode && !node.classList.contains('is-open')) node.parentNode.removeChild(node); };
-      if (instant || REDUCE) kill(); else setTimeout(kill, 460);
+      if (instant || REDUCE) kill(); else setTimeout(kill, 270);
     }
 
     function openTray(ev, host, mode) {
@@ -1152,7 +1152,7 @@
         setTimeout(relayoutAxisCaptions, REDUCE ? 0 : 370);
         return;
       }
-      closeTray();
+      closeTray(true);
       var wrap = document.createElement(mode === 'rail' ? 'div' : 'li');
       var cls = 'xp-wrap' + (mode === 'rail' ? ' xp-wrap-rail' : ' xp-wrap-row');
       wrap.className = cls;
