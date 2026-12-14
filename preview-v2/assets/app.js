@@ -719,10 +719,12 @@
           '시상식 결과 ↗</a>';
       }
       /* 연대기 행은 바로 위 줄에 제목이 있으니 트레이 머리에서는 되풀이하지 않는다 */
-      var title = mode === 'rail' ? '<h4 class="xp-tt">' + ev.text + '</h4>' : '';
+      var title = (mode === 'rail' || mode === 'side') ? '<h4 class="xp-tt">' + ev.text + '</h4>' : '';
+      var closeBtn = mode === 'side' ? '<button class="xp-close" type="button" aria-label="세부정보 닫기">×</button>' : '';
       var count = items.length ? '<em>' + (items[0].kind === 'yt' ? '영상 ' + items.length : '자료 ' + items.length) + '</em>' : '';
       return '<div class="xp-in"><div class="xp-pad"><div class="xp-hd' + (title ? '' : ' is-compact') + '">' +
         '<p class="xp-k">' + ev.year + '<i>/</i>' + tm.ko + (tm.en ? '<em>' + tm.en + '</em>' : '') + count + '</p>' +
+        closeBtn +
         title +
         (acts ? '<div class="xp-acts">' + acts + '</div>' : '') +
         '</div>' +
@@ -732,16 +734,39 @@
 
     function closeTray(instant) {
       if (!xpOpen) return;
-      var node = xpOpen.node, host = xpOpen.host;
+      var node = xpOpen.node, host = xpOpen.host, isSide = !!xpOpen.side;
       xpOpen = null;
-      node.classList.remove('is-open');
       if (host) host.setAttribute('aria-expanded', 'false');
       host && host.classList.remove('is-active');
+      if (isSide) {
+        var stage = document.getElementById('tl-stage');
+        if (stage) stage.classList.remove('has-panel');
+        var clearSide = function () {
+          if (!xpOpen && node) node.innerHTML = '';
+        };
+        if (instant || REDUCE) clearSide(); else setTimeout(clearSide, 360);
+        return;
+      }
+      node.classList.remove('is-open');
       var kill = function () { if (node.parentNode && !node.classList.contains('is-open')) node.parentNode.removeChild(node); };
       if (instant || REDUCE) kill(); else setTimeout(kill, 460);
     }
 
     function openTray(ev, host, mode) {
+      var side = document.getElementById('tl-side');
+      var stage = document.getElementById('tl-stage');
+      if (document.body.dataset.view !== 'mobile' && side && stage) {
+        if (xpOpen && xpOpen.host && xpOpen.host !== host) {
+          xpOpen.host.setAttribute('aria-expanded', 'false');
+          xpOpen.host.classList.remove('is-active');
+        }
+        side.innerHTML = trayInner(ev, 'side');
+        stage.classList.add('has-panel');
+        host.setAttribute('aria-expanded', 'true');
+        host.classList.add('is-active');
+        xpOpen = { host: host, node: side, side: true };
+        return;
+      }
       closeTray();
       var wrap = document.createElement(mode === 'rail' ? 'div' : 'li');
       var cls = 'xp-wrap' + (mode === 'rail' ? ' xp-wrap-rail' : ' xp-wrap-row');
@@ -867,6 +892,10 @@
 
     document.addEventListener('click', function (e) {
       var t = e.target;
+      if (t.closest && t.closest('.xp-close')) {
+        closeTray();
+        return;
+      }
       var btn = t.closest ? t.closest('.xp-btn') : null;
       if (btn) {
         if (btn.dataset.xpCard) goCard(btn.dataset.xpCard);

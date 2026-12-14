@@ -312,22 +312,17 @@ body[data-theme="dark"] .brand-logo { filter: invert(1); }
 }
 .mast-meta { display: none; }
 .hero-foot {
-  display: grid; grid-template-columns: 1fr 304px 1fr;
-  gap: 56px; align-items: start;
-  padding-top: 32px;
+  display: flex; justify-content: center;
+  padding-top: 40px;
 }
 .hero-profile-col {
-  grid-column: 2;
+  width: min(460px, 100%);
   display: flex; flex-direction: column; gap: 14px;
 }
-.hero-side {
-  grid-column: 3; justify-self: end;
-}
-/* 프로필 플레이트 — 도록 한 장처럼 3:4 포트레이트, 1px 헤어라인 프레임 */
+/* 프로필 플레이트 — PC는 원본 비율 그대로, 1px 헤어라인 프레임 */
 .hero-portrait { margin: 0; }
 .hero-portrait img {
   display: block; width: 100%; height: auto;
-  aspect-ratio: 3 / 4; object-fit: cover; object-position: 52% 50%;
   border: 1px solid var(--hair-2); background: var(--panel);
 }
 
@@ -662,16 +657,17 @@ body[data-theme="light"] .tl-axis {
 }
 .tl-ev {
   position: absolute; top: 50%; transform: translate(-50%, -50%);
-  width: 5px; height: 5px; background: var(--track-c, var(--ink-2));
+  width: 9px; height: 9px; background: var(--track-c, var(--ink-2));
   z-index: 2;
+  transition: transform .16s ease;
 }
-.tl-ev.is-nom { background: transparent; box-shadow: inset 0 0 0 1px var(--ink-2); }
-.tl-ev.is-win { background: var(--accent); width: 9px; height: 9px; box-shadow: 0 0 0 2px var(--bg); }
+.tl-ev.is-nom { background: transparent; box-shadow: inset 0 0 0 1.5px var(--ink-2); }
+.tl-ev.is-win { background: var(--accent); width: 13px; height: 13px; box-shadow: 0 0 0 2px var(--bg); }
 .tl-ev.is-link { cursor: pointer; }
-/* 5px 점은 너무 작아 클릭·탭이 빗나간다 — 보이지 않는 26px(모바일 34px) 타깃 */
+/* 클릭 타깃 확대 */
 .tl-ev.is-link::before {
   content: ''; position: absolute; left: 50%; top: 50%;
-  width: 26px; height: 26px; transform: translate(-50%, -50%);
+  width: 30px; height: 30px; transform: translate(-50%, -50%);
 }
 .tl-ev.is-link { z-index: 3; }
 .tl-ev.is-link:hover { outline: 1px solid var(--accent); outline-offset: 3px; }
@@ -901,9 +897,69 @@ body[data-theme="light"] .tl-axis {
 .xp-pt { font-size: 12px; font-weight: 500; line-height: 1.55; color: var(--ink-2); }
 .tl-ev.is-active { outline: 1px solid var(--accent); outline-offset: 3px; }
 
+/* PC 시간축 2단 스테이지 — 세부정보 열릴 때만 시간축이 왼쪽으로 물러나고 옆 패널이 뜬다 */
+.tl-stage {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 0px;
+  gap: 0px;
+  align-items: start;
+  transition: grid-template-columns .36s cubic-bezier(.16, 1, .3, 1), gap .36s cubic-bezier(.16, 1, .3, 1);
+}
+.tl-main { min-width: 0; }
+.tl-side {
+  min-width: 0;
+  overflow: hidden;
+  opacity: 0;
+  transform: translateX(18px);
+  pointer-events: none;
+  position: sticky;
+  top: 84px;
+  max-height: calc(100vh - 108px);
+  overflow-y: auto;
+  border-top: 2px solid var(--accent);
+  border-left: 1px solid var(--hair-2);
+  border-right: 1px solid var(--hair);
+  border-bottom: 1px solid var(--hair);
+  background: var(--bg);
+  transition: opacity .28s ease, transform .34s cubic-bezier(.16, 1, .3, 1);
+}
+.tl-stage.has-panel {
+  grid-template-columns: minmax(0, 1fr) 390px;
+  gap: 36px;
+}
+.tl-stage.has-panel .tl-side {
+  opacity: 1;
+  transform: translateX(0);
+  pointer-events: auto;
+}
+.tl-stage.has-panel .tl-index {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.tl-side .xp-pad {
+  padding: 20px 22px 24px;
+}
+.tl-side .xp-hd {
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 8px 12px;
+  padding-bottom: 16px;
+}
+.tl-side .xp-k { grid-column: 1; }
+.tl-side .xp-close {
+  grid-column: 2; grid-row: 1; justify-self: end;
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 28px; height: 28px;
+  border: 1px solid var(--hair-2);
+  font-size: 13px; color: var(--ink-2);
+  transition: border-color .18s ease, color .18s ease, background .18s ease;
+}
+.tl-side .xp-close:hover { border-color: var(--ink); color: var(--ink); background: var(--panel); }
+.tl-side .xp-tt { grid-column: 1 / -1; font-size: 13px; line-height: 1.65; }
+.tl-side .xp-acts { grid-column: 1 / -1; grid-row: auto; justify-self: start; margin-top: 6px; }
+.tl-side .xp-media { grid-template-columns: 1fr; gap: 16px; }
+.tl-side .xp-media > :only-child { max-width: none; }
+
 @media (prefers-reduced-motion: reduce) {
-  .xp-wrap { transition: none; }
-  .xp-img { transition: none; }
+  .tl-stage, .tl-side, .xp-wrap, .xp-img { transition: none; }
 }
 .tl-legend {
   font-weight: 300;
@@ -1484,10 +1540,10 @@ body[data-view="mobile"] .spec li:first-child { border-left: 0; padding-left: 0;
 body[data-view="mobile"] .spec span { font-size: 6.5px; letter-spacing: .2em; }
 body[data-view="mobile"] .spec b { font-size: 10.5px; }
 
-body[data-view="mobile"] .hero-foot { grid-template-columns: 1fr; gap: 16px; padding-top: 16px; }
-body[data-view="mobile"] .hero-profile-col { grid-column: 1; gap: 12px; }
+body[data-view="mobile"] .hero-foot { display: grid; grid-template-columns: 1fr; gap: 16px; padding-top: 16px; }
+body[data-view="mobile"] .hero-profile-col { width: 100%; gap: 12px; }
 body[data-view="mobile"] .hero-portrait { margin-top: 0; }
-body[data-view="mobile"] .hero-portrait img { aspect-ratio: 4 / 5; object-position: 52% 42%; }
+body[data-view="mobile"] .hero-portrait img { aspect-ratio: 4 / 5; object-fit: cover; object-position: 52% 42%; }
 
 body[data-view="mobile"] .hero-side { display: none; }
 
@@ -1565,6 +1621,9 @@ body[data-view="mobile"] .tl-toggle {
 }
 
 body[data-view="mobile"] .tl-axis { display: none; }
+body[data-view="mobile"] .tl-stage,
+body[data-view="mobile"] .tl-stage.has-panel { display: block; }
+body[data-view="mobile"] .tl-side { display: none !important; }
 body[data-view="mobile"] .tl-ev.is-link::before { width: 34px; height: 34px; }
 body[data-view="mobile"] .tl-body { margin-top: 28px; }
 /* 커리어 아코디언 — 모바일에서는 한 줄짜리 카드로 */
