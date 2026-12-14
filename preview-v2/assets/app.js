@@ -13,6 +13,13 @@
     if (y <= END) return 10 + ((y - MID) / (END - MID)) * 82;
     return 100;
   };
+  var evPos = function (ev) {
+    if (ev.year >= MID && ev.date && /^\d{4}-\d{2}/.test(ev.date)) {
+      var m = parseInt(ev.date.slice(5, 7), 10) || 1;
+      return ev.year + (m - 1) / 12;
+    }
+    return ev.year;
+  };
   var fmt = function (iso) { return iso ? String(iso).slice(0, 10).replace(/-/g, '.') : ''; };
   var trackMeta = {};
   (D.tracks || []).forEach(function (t) { trackMeta[t.key] = t; });
@@ -144,7 +151,7 @@
         var awardDot = ev.track === 'award';
         dot.className = 'tl-ev' + (ev.res === 'win' ? ' is-win' : ev.res === 'nom' ? ' is-nom' : '') +
           (ev.id || awardDot ? ' is-link' : '');
-        dot.style.left = pct(ev.year) + '%';
+        dot.style.left = pct(evPos(ev)) + '%';
         dot.title = ev.year + ' — ' + ev.text.replace(/<[^>]+>/g, '');
         if (ev.id) dot.dataset.id = ev.id;
         dot.dataset.year = ev.year;
@@ -183,7 +190,7 @@
         cap.style.visibility = 'hidden';
         plot.appendChild(cap);
         var cw = cap.offsetWidth || 0;
-        var cx = (pct(ev.year) / 100) * w;
+        var cx = (pct(evPos(ev)) / 100) * w;
         var left = Math.max(0, Math.min(w - cw, cx - cw / 2));
         var slot = -1;
         if (left > lastRight[0] + 10) slot = 0;

@@ -3384,7 +3384,7 @@ window.ARCHIVE = {
     {
       "year": 2014,
       "track": "music",
-      "rail": "",
+      "rail": "MVLD",
       "text": "믹스테입 <b>《Money Vs. Love: Dream》</b> 공개",
       "res": "",
       "id": "B03",
@@ -3402,7 +3402,7 @@ window.ARCHIVE = {
     {
       "year": 2016,
       "track": "music",
-      "rail": "",
+      "rail": "2MH41K",
       "text": "정규 1집 <b>《2 Many Homes 4 1 Kid》</b> — ‘한 소년에게 너무 많은 집’",
       "res": "",
       "id": "Q01",
@@ -3492,7 +3492,7 @@ window.ARCHIVE = {
     {
       "year": 2022,
       "track": "music",
-      "rail": "",
+      "rail": "쇼미11",
       "text": "<b>《Show Me The Money 11》</b> 프로듀서 · <b>GROOVL1N</b> 이적",
       "res": "",
       "id": "B08",

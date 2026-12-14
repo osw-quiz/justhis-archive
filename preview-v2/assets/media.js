@@ -132,9 +132,12 @@ window.MEDIA = {
       title: 'Do Not Go Gentle Into That Good Night II — JUSTHIS',
       cap: 'EP 《Do Not Go Gentle Into That Good Night II》',
       src: 'Apple Music', href: 'https://music.apple.com/kr/album/do-not-go-gentle-into-that-good-night-ii-ep/1635947285' },
-    { kind: 'yt', vid: 'k-T3YQIzw4s', t: 0, ch: 'THISISJUSTHIS',
-      title: '[ENG SUB] 저스디스(JUSTHIS) - Do Not Go Gentle Into That Good Night (Feat. KWAII, DON MALIK, GongGongGoo009) (Official Audio)',
-      cap: '‘Do Not Go Gentle Into That Good Night’ Official Audio', src: 'THISISJUSTHIS' }
+    { kind: 'yt', vid: 'wTrUy-9kUys', t: 0, ch: 'df 디에프',
+      title: '[ENG] 저스디스(JUSTHIS) - Do Not Go Gentle Into That Good Night II | [DF LIVE] JUSTHIS, 콰이, 던말릭, 공공구',
+      cap: '‘Do Not Go Gentle Into That Good Night II’ 전곡 라이브 (Red Pill · Noble Game · Fax · DNG · 2022 Fr33styl3)', src: 'df 디에프' },
+    { kind: 'yt', vid: 'dTegotJ5iIk', t: 0, ch: 'THISISJUSTHIS',
+      title: '[ENG SUB] 저스디스(JUSTHIS) - Red Pill (Born from the Blue Pt. II) (Prod. CODE KUNST) (Official Audio)',
+      cap: '‘Red Pill (Born from the Blue Pt. II)’ Official Audio', src: 'THISISJUSTHIS' }
   ] },
 
   /* 수상 — 시상식 결과·수상 무대 */
@@ -159,9 +162,9 @@ window.MEDIA = {
       cap: 'KHA 2021 수상곡 ‘VVS (Feat. 저스디스)’ MV', src: 'Mnet TV' }
   ] },
   'aw:2023': { items: [
-    { kind: 'yt', vid: 'k-T3YQIzw4s', t: 0, ch: 'THISISJUSTHIS',
-      title: '[ENG SUB] 저스디스(JUSTHIS) - Do Not Go Gentle Into That Good Night (Official Audio)',
-      cap: 'KHA 2023 후보 — ‘Do Not Go Gentle Into That Good Night’', src: 'THISISJUSTHIS' }
+    { kind: 'yt', vid: 'wTrUy-9kUys', t: 658, ch: 'df 디에프',
+      title: '[DF LIVE] 저스디스 - Do Not Go Gentle Into That Good Night (Feat. KWAII, DON MALIK, GongGongGoo009)',
+      cap: 'KHA 2023 후보 — ‘Do Not Go Gentle Into That Good Night’', src: 'df 디에프' }
   ] },
   'aw:2026': { items: [
     { kind: 'yt', vid: 'iT1GdCKbJzs', t: 0, ch: 'THISISJUSTHIS',
