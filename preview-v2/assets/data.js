@@ -1801,9 +1801,9 @@ window.ARCHIVE = {
    "source_name": "나무위키",
    "evidence_level": "namuwiki",
    "n": "109",
-   "channel": "나무위키",
-   "url": "https://namu.wiki/w/2%20MANY%20HOMES%204%201%20KID",
-   "ev": "나무위키"
+   "channel": "YouTube (James Brown)",
+   "url": "https://www.youtube.com/watch?v=fu8FhdgzaNo",
+   "ev": "원곡 음원"
   },
   {
    "id": "SM06",
@@ -1829,9 +1829,9 @@ window.ARCHIVE = {
    "source_name": "나무위키",
    "evidence_level": "namuwiki",
    "n": "110",
-   "channel": "나무위키",
-   "url": "https://namu.wiki/w/2%20MANY%20HOMES%204%201%20KID",
-   "ev": "나무위키"
+   "channel": "YouTube (Krucifix Kricc)",
+   "url": "https://www.youtube.com/watch?v=h-LNgRShS-E",
+   "ev": "원곡 음원"
   },
   {
    "id": "SM07",
@@ -2165,9 +2165,9 @@ window.ARCHIVE = {
    "source_name": "나무위키",
    "evidence_level": "namuwiki(공식 소개 인용)",
    "n": "122",
-   "channel": "나무위키",
-   "url": "https://namu.wiki/w/4%20the%20Youth",
-   "ev": "샘플 검증"
+   "channel": "하입비스트 (공식 인터뷰)",
+   "url": "https://hypebeast.kr/2018/3/paloalto-justhis-4-the-youth-15-featuring-artists-life-switch",
+   "ev": "본인 인터뷰"
   },
   {
    "id": "SM19",
@@ -2585,9 +2585,9 @@ window.ARCHIVE = {
    "source_name": "나무위키",
    "evidence_level": "namuwiki+community",
    "n": "137",
-   "channel": "나무위키",
-   "url": "https://namu.wiki/w/LIT(JUSTHIS)",
-   "ev": "샘플 검증"
+   "channel": "YouTube (KBS Classic)",
+   "url": "https://www.youtube.com/watch?v=csOK9qOKTcw",
+   "ev": "원작 영상"
   },
   {
    "id": "SM34",
@@ -2669,9 +2669,9 @@ window.ARCHIVE = {
    "source_name": "나무위키",
    "evidence_level": "namuwiki+community",
    "n": "140",
-   "channel": "나무위키",
-   "url": "https://namu.wiki/w/LIT(JUSTHIS)",
-   "ev": "샘플 검증"
+   "channel": "YouTube (Eminem)",
+   "url": "https://www.youtube.com/watch?v=Obim8BYGnOE",
+   "ev": "원곡 음원"
   },
   {
    "id": "SM37",
@@ -3331,9 +3331,9 @@ window.ARCHIVE = {
    "source_name": "나무위키 LIT(JUSTHIS) 2.3 (힙플라디오 출연 서술)",
    "evidence_level": "artist",
    "n": "164",
-   "channel": "나무위키 LIT(JUSTHIS) 2.3 (힙플라디오 출연 서술)",
-   "url": "https://namu.wiki/w/LIT(JUSTHIS)",
-   "ev": "본인 발언"
+   "channel": "YouTube (HIPHOPPLAYA)",
+   "url": "https://www.youtube.com/watch?v=94TlIIVIORg",
+   "ev": "본인 방송"
   },
   {
    "id": "AQ06",
