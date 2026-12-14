@@ -1074,13 +1074,13 @@ body[data-theme="light"] .tl-axis {
    모션 — 스크롤 리빌 · 아코디언 · 마이크로 인터랙션
    모든 이동은 transform / opacity 만 (GPU 60fps)
    ────────────────────────────────────────────────────────── */
-.js-reveal [data-reveal] { opacity: 0; transform: translateY(24px); }
+.js-reveal [data-reveal] { opacity: 0; }
 .js-reveal [data-reveal].is-in {
-  animation: rv-up .8s cubic-bezier(.16, 1, .3, 1) var(--rv-d, 0ms) both;
+  animation: rv-fade .8s cubic-bezier(.16, 1, .3, 1) var(--rv-d, 0ms) both;
 }
-@keyframes rv-up {
-  from { opacity: 0; transform: translateY(24px); }
-  to { opacity: 1; transform: translateY(0); }
+@keyframes rv-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
 }
 /* 시간축 아코디언 */
 .tl-body { overflow: hidden; }
@@ -1091,8 +1091,8 @@ body[data-theme="light"] .tl-axis {
   animation: rv-row .52s cubic-bezier(.16, 1, .3, 1) both;
 }
 @keyframes rv-row {
-  from { opacity: 0; transform: translateY(12px); }
-  to { opacity: 1; transform: translateY(0); }
+  from { opacity: 0; }
+  to { opacity: 1; }
 }
 
 /* 카드·링크 미세 인터랙션 */
@@ -1113,7 +1113,7 @@ body[data-theme="light"] .tl-axis {
 .sbtn span:last-child { display: inline-block; transition: transform .22s cubic-bezier(.16, 1, .3, 1); }
 
 @media (prefers-reduced-motion: reduce) {
-  .js-reveal [data-reveal] { opacity: 1 !important; transform: none !important; animation: none !important; }
+  .js-reveal [data-reveal] { opacity: 1 !important; animation: none !important; }
   .tl-body.is-anim { transition: none !important; }
   .tl-body.is-opening .tl-index li { animation: none !important; }
   *, *::before, *::after {

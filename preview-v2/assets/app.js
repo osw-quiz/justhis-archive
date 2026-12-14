@@ -361,8 +361,8 @@
         ' · ' + (state.sort === 'desc' ? '최신순' : '오래된순');
     }
     syncMobileMeta(list.length);
-    /* 새로 렌더된 카드도 같은 리빌 리듬으로 (50ms 스태거) */
-    revealWatch($$('#grid .card'), 50, 320);
+    /* 새로 렌더된 카드도 같은 페이드 리듬으로 (28ms 스태거) */
+    revealWatch($$('#grid .card'), 28, 200);
   }
 
   function esc(s) {
@@ -551,9 +551,9 @@
   /* 섹션·목록 진입 리빌 */
   revealWatch($$('.sec-head'), 0, 0);
   revealWatch([$('.awards'), $('.foot-in')], 0, 0);
-  revealWatch($$('#src-list li'), 22, 260);
-  revealWatch($$('.bd-list li'), 40, 200);
-  revealWatch($$('#nt-list li'), 40, 200);
+  revealWatch($$('#src-list li'), 22, 180);
+  revealWatch($$('.bd-list li'), 26, 160);
+  revealWatch($$('#nt-list li'), 26, 160);
 
   var tlBtn = document.getElementById('tl-toggle');
   if (tlBtn) {
