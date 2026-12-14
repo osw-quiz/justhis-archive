@@ -1066,6 +1066,17 @@ body[data-theme="light"] .tl-axis {
   font-family: var(--mono); font-size: 7.5px; letter-spacing: .24em;
   color: var(--dim); text-transform: uppercase;
 }
+/* 푸터 맨 아래 — THISISJUSTHIS 워드마크 (라이트: 검정 잉크 / 다크: 반전) */
+.foot-logo {
+  display: flex; justify-content: center;
+  margin-top: 26px;
+  padding: 68px 0 26px;
+}
+.foot-logo img {
+  display: block; width: 100%; height: auto;
+  max-width: clamp(200px, 38vw, 460px);
+}
+body[data-theme="dark"] .foot-logo img { filter: invert(1); }
 
 /* ── 모바일 하단 바 ─────────────────────────────────────── */
 .mbar { display: none; }
@@ -1309,6 +1320,8 @@ body[data-view="mobile"] .foot { padding-bottom: 88px; }
 body[data-view="mobile"] .foot-mark { font-size: 27px; padding-top: 20px; letter-spacing: -.045em; }
 body[data-view="mobile"] .foot-cols { grid-template-columns: 1fr; gap: 24px; padding: 22px 0; }
 body[data-view="mobile"] .foot-end { font-size: 6.5px; letter-spacing: .18em; gap: 8px; }
+body[data-view="mobile"] .foot-logo { margin-top: 18px; padding: 44px 0 16px; }
+body[data-view="mobile"] .foot-logo img { max-width: clamp(190px, 54vw, 290px); }
 body[data-view="mobile"] .mbar {
   display: grid; grid-template-columns: repeat(4, 1fr);
   position: fixed; left: 0; right: 0; bottom: 0; z-index: 50;
@@ -1358,4 +1371,6 @@ body[data-view="mobile"] .mbar-btn:first-child { border-left: 0; }
 
 @media print {
   .bar, .mbar { display: none; }
+  .js-reveal [data-reveal] { opacity: 1 !important; animation: none !important; }
+  .card:hover { transform: none; }
 }
