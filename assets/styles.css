@@ -1773,7 +1773,7 @@ body[data-view="mobile"] .hero .wrap::after { display: none; }
 /* 모바일은 신원 3칸만 — 숫자는 바로 아래 mstats가 맡는다 */
 body[data-view="mobile"] .spec {
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  margin-top: 0;
+  margin-top: 22px;
 }
 body[data-view="mobile"] .spec li {
   padding: 7px 8px;

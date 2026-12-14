@@ -735,6 +735,42 @@
 
     loadSubmissions();
 
+    /* ── 실시간 방문자 수 (KST 기준 TODAY · TOTAL) ── */
+    (function loadVisits() {
+      var vToday = document.getElementById('v-today');
+      var vTotal = document.getElementById('v-total');
+      if (!vToday || !vTotal) return;
+      var kst = new Date(Date.now() + 9 * 3600 * 1000);
+      var m = kst.getUTCMonth() + 1;
+      var d = kst.getUTCDate();
+      var dayKey = 'd-' + kst.getUTCFullYear() + (m < 10 ? '0' : '') + m + (d < 10 ? '0' : '') + d;
+      var sessKey = 'wthp_visited_' + dayKey;
+      var counted = false;
+      try { counted = sessionStorage.getItem(sessKey) === '1'; } catch (e) {}
+      var op = counted ? 'get' : 'hit';
+      var base = 'https://abacus.jasoncameron.dev/' + op + '/osw-quiz-wthp/';
+
+      Promise.all([
+        fetch(base + dayKey).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }),
+        fetch(base + 'total').then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; })
+      ]).then(function (res) {
+        if (!counted && (res[0] || res[1])) {
+          try { sessionStorage.setItem(sessKey, '1'); } catch (e) {}
+        }
+        if (res[0] && typeof res[0].value === 'number') {
+          var tv = String(res[0].value);
+          vToday.textContent = tv.length < 3 ? ('000' + tv).slice(-3) : Number(res[0].value).toLocaleString('en-US');
+        } else {
+          vToday.textContent = '001';
+        }
+        if (res[1] && typeof res[1].value === 'number') {
+          vTotal.textContent = Number(res[1].value).toLocaleString('en-US');
+        } else {
+          vTotal.textContent = '1';
+        }
+      });
+    })();
+
     var form = document.getElementById('sform');
     var fBody = document.getElementById('f-body');
     if (fBody && fBody.tagName === 'TEXTAREA') {
