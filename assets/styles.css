@@ -931,8 +931,8 @@ body[data-theme="light"] .tl-axis {
 }
 .tl-ev {
   position: absolute; top: 50%; transform: translate(-50%, -50%);
-  width: 9px; height: 9px; background: var(--track-c, var(--ink-2));
-  box-shadow: 0 0 0 3px var(--bg);
+  width: 13px; height: 13px; background: var(--track-c, var(--ink-2));
+  box-shadow: 0 0 0 3.5px var(--bg);
   z-index: 20;
   transition: transform .16s ease;
 }
