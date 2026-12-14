@@ -916,7 +916,7 @@ body[data-theme="light"] .tl-axis {
 }
 .c-foot {
   min-width: 0; margin-top: auto; padding-top: 20px;
-  display: flex; align-items: baseline; justify-content: space-between; gap: 14px;
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
   border-top: 1px solid var(--hair);
 }
 .c-src {
@@ -925,9 +925,32 @@ body[data-theme="light"] .tl-axis {
   color: var(--dim); line-height: 1.6;
   overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
 }
+/* 카드 하단 원문 버튼 — 헤어라인 아웃라인 버튼, 호버에서 카테고리 톤으로 채워짐 */
 .c-go {
-  font-weight: 300; font-family: var(--mono); font-size: 7.5px; letter-spacing: .18em; color: var(--ink-2); white-space: nowrap; }
-.card:hover .c-go { color: var(--ink); }
+  flex: 0 0 auto; margin-left: auto;
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 8px 11px 7px;
+  border: 1px solid var(--hair-2);
+  background: transparent;
+  color: var(--ink-2);
+  white-space: nowrap;
+  transition: border-color .22s ease, background .22s ease, color .22s ease;
+}
+.c-go-tx {
+  font-family: var(--sans); font-size: 8.5px; font-weight: 500;
+  letter-spacing: .06em; line-height: 1;
+}
+.c-go-ar {
+  font-style: normal; font-family: var(--mono); font-size: 10px; line-height: 1;
+  color: var(--tone); display: inline-block;
+  transition: transform .3s cubic-bezier(.16, 1, .3, 1), color .2s ease;
+}
+.card:hover .c-go { border-color: var(--tone); background: var(--tint); color: var(--ink); }
+.card:hover .c-go-ar { transform: translate(2px, -2px); }
+.card .c-go:hover {
+  border-color: var(--tone); background: var(--tone); color: var(--bg);
+}
+.card .c-go:hover .c-go-ar { transform: translate(2px, -2px); color: var(--bg); }
 .cfiller {
   border-bottom: 1px solid var(--hair);
   display: flex; align-items: flex-end; justify-content: flex-end;
@@ -1111,8 +1134,6 @@ body[data-theme="dark"] .foot-logo img { filter: invert(1); }
   transition: transform .36s cubic-bezier(.16, 1, .3, 1), border-bottom-color .3s ease;
 }
 .card:hover { transform: translateY(-3px); border-bottom-color: var(--tone); }
-.c-go span { display: inline-block; transition: transform .3s cubic-bezier(.16, 1, .3, 1); }
-.card:hover .c-go span { transform: translate(3px, -3px); }
 .src-t, .foot-nav a, .bar-link, .bd-tx { transition: color .2s ease, border-color .2s ease; }
 .tab { transition: color .2s ease, border-bottom-color .2s ease, transform .2s ease; }
 .sbtn, .more-more, .more-all, .tl-toggle, .viewsw-btn, .theme-btn, .mbar-btn {
@@ -1302,7 +1323,10 @@ body[data-view="mobile"] .card { min-height: 0; padding: 24px 0 26px; }
 body[data-view="mobile"] .c-top { padding-bottom: 14px; }
 body[data-view="mobile"] .card h3 { font-size: 14.5px; line-height: 1.65; margin-bottom: 14px; }
 body[data-view="mobile"] .c-q { font-size: 12px; line-height: 1.9; -webkit-line-clamp: 4; }
-body[data-view="mobile"] .c-foot { padding-top: 16px; }
+body[data-view="mobile"] .c-foot { padding-top: 16px; gap: 10px; }
+body[data-view="mobile"] .c-go { padding: 9px 12px 8px; gap: 8px; }
+body[data-view="mobile"] .c-go-tx { font-size: 9px; }
+body[data-view="mobile"] .c-go-ar { font-size: 10px; }
 body[data-view="mobile"] .cfiller { display: none; }
 body[data-view="mobile"] .more { flex-direction: column; align-items: stretch; gap: 16px; padding: 24px 0; }
 body[data-view="mobile"] .more-btns { display: grid; grid-template-columns: 1fr 1fr; }

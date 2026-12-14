@@ -315,7 +315,8 @@
           ? '<p class="c-kind">' + esc(kind) + '</p>'
           : '<p class="c-q">' + (it.quote ? '“' : '') + esc(body) + (it.quote ? '”' : '') + '</p>') +
         '<div class="c-foot"><span class="c-src">' + esc(src) + '</span>' +
-        '<span class="c-go">원문 <span aria-hidden="true">↗</span></span></div>' +
+        '<span class="c-go"><span class="c-go-tx">원문</span>' +
+        '<i class="c-go-ar" aria-hidden="true">↗</i></span></div>' +
         '</a>';
     }).join('');
 
