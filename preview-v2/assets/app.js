@@ -22,13 +22,13 @@
   var REDUCE = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   var io = null;
   if (!REDUCE && 'IntersectionObserver' in window) {
+    /* 양방향 페이드 — 화면에 들어오면 서서히 나타나고, 벗어나면 다시 사라진다.
+       요소는 계속 관찰해 두어 오르내릴 때마다 반복된다(위치 이동 없이 opacity만). */
     io = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) {
-        if (!en.isIntersecting) return;
-        io.unobserve(en.target);
-        en.target.classList.add('is-in');
+        en.target.classList.toggle('is-in', en.isIntersecting);
       });
-    }, { rootMargin: '0px 0px -6% 0px', threshold: 0.05 });
+    }, { rootMargin: '-4% 0px -6% 0px', threshold: 0.01 });
   }
 
   function revealWatch(list, step, cap) {
@@ -40,13 +40,6 @@
       el.dataset.rv = '1';
       el.setAttribute('data-reveal', '');
       el.style.setProperty('--rv-d', Math.min(i * step, cap) + 'ms');
-      el.addEventListener('animationend', function (e) {
-        if (e.target !== el) return;
-        el.removeAttribute('data-reveal');
-        el.classList.remove('is-in');
-        el.style.removeProperty('--rv-d');
-        delete el.dataset.rv;
-      }, { once: true });
       io.observe(el);
     });
   }
@@ -134,11 +127,21 @@
 
       evs.forEach(function (ev) {
         var dot = document.createElement('i');
+        var awardDot = ev.track === 'award';
         dot.className = 'tl-ev' + (ev.res === 'win' ? ' is-win' : ev.res === 'nom' ? ' is-nom' : '') +
-          (ev.id ? ' is-link' : '');
+          (ev.id || awardDot ? ' is-link' : '');
         dot.style.left = pct(ev.year) + '%';
         dot.title = ev.year + ' — ' + ev.text.replace(/<[^>]+>/g, '');
         if (ev.id) dot.dataset.id = ev.id;
+        dot.dataset.year = ev.year;
+        dot.dataset.track = ev.track;
+        if (ev.id || awardDot) {
+          dot.tabIndex = 0;
+          dot.setAttribute('role', 'button');
+          dot.setAttribute('aria-expanded', 'false');
+          dot.dataset.xpKey = ev.id || ('aw:' + ev.year);
+          dot.setAttribute('aria-label', ev.year + ' ' + ev.text.replace(/<[^>]+>/g, '') + ' — 영상·기록 펼치기');
+        }
         plot.appendChild(dot);
       });
       plots.push({ plot: plot, evs: evs });
@@ -198,7 +201,13 @@
     });
     ol.innerHTML = evs.map(function (e) {
       var tm = trackMeta[e.track] || { en: '' };
-      return '<li' + (e.track === 'award' ? ' class="is-award"' : '') + '>' +
+      var key = e.id || (e.track === 'award' ? 'aw:' + e.year : '');
+      var cls = [];
+      if (e.track === 'award') cls.push('is-award');
+      if (key) cls.push('is-link');
+      return '<li' + (cls.length ? ' class="' + cls.join(' ') + '"' : '') +
+        ' data-year="' + e.year + '" data-track="' + e.track + '"' +
+        (key ? ' data-xp-key="' + key + '" tabindex="0" role="button" aria-expanded="false"' : '') + '>' +
         '<span class="y">[' + e.year + ']<i class="tg">' + tm.en + '</i></span>' +
         '<span class="tx">' + e.text + '</span></li>';
     }).join('');
@@ -272,9 +281,7 @@
       .toLowerCase().indexOf(q) >= 0;
   }
 
-  function render() {
-    var grid = document.getElementById('grid');
-    if (!grid) return;
+  function buildList() {
     var q = state.q.trim().toLowerCase();
     var list = (D.items || []).filter(function (it) {
       if (state.cat !== 'all' && it.cat !== state.cat) return false;
@@ -288,6 +295,42 @@
       }
       return state.sort === 'desc' ? (da < db ? 1 : -1) : (da > db ? 1 : -1);
     });
+    return list;
+  }
+
+
+  /* 카드 하단 버튼 라벨 — 링크가 무엇을 여는지(라방·인터뷰·공연·콘서트·롤아웃·기사·문서)로 구분 */
+  var VID_LABEL = { 'GhgF4BuxsVQ': '인터뷰', 'W7oCawm7LKU': '인터뷰', 'AEDwYSa4oYo': '인터뷰',
+    'h7OjEgNfqK4': '인터뷰', 'LTFu_zq79dk': '인터뷰', 'JGiUWT4g04g': '인터뷰' };
+  function footLabel(it) {
+    var t = it.type || '', ch = it.channel || '', cat = it.cat || '';
+    var title = it.title || '';
+    var txt = title + ' ' + (it.summary || '') + ' ' + (it.quote || '');
+    var url = it.url || '';
+    var isYT = /youtube\.com|youtu\.be/.test(url);
+    var vid = (url.match(/(?:v=|youtu\.be\/|\/live\/|\/embed\/)([A-Za-z0-9_-]{11})/) || [])[1];
+    if (vid && VID_LABEL[vid]) return VID_LABEL[vid];
+    if (t === 'podcast' || /팟캐스트|팟빵|라디오/.test(txt + ch)) return '팟캐스트';
+    if (t === 'interview' || /인터뷰|Interview/.test(txt) ||
+        /GQ KOREA|HIPHOPPLAYA|힙합보부상|보코스|LookSam|IZM|리드머|DAZED/.test(ch)) return '인터뷰';
+    if (t === 'concert' || /콘서트|Live In Seoul|투어|단독 공연/.test(title)) return '콘서트';
+    if (t === 'live_performance' || /킬링벌스|퍼포먼스|Live Performance/.test(title)) return '공연';
+    if (t === 'pictorial' || /화보/.test(title)) return '화보';
+    if (cat === 'works' || cat === 'source') {
+      if (/롤아웃|티저|리스닝 세션|리스닝 파티|발매 ?\d*분 ?전|발매\s*\d+분|아트워크|트랙리스트|언박싱/.test(title)) return '롤아웃';
+    }
+    if (t === 'live' || /JUSTHIS Archive/.test(ch) || /라이브방송|라이브 다시보기/.test(title)) return '라방';
+    if (t === 'documentary') return '영상';
+    if (t === 'playlist') return '재생목록';
+    if (/나무위키|wikipedia/.test(ch + url)) return '문서';
+    if (t === 'article' || /뉴스|노컷|연합|티스토리|매거진|헤럴드|일보/.test(ch)) return '기사';
+    return isYT ? '영상' : '문서';
+  }
+
+  function render() {
+    var grid = document.getElementById('grid');
+    if (!grid) return;
+    var list = buildList();
 
     var sliced = list.slice(0, state.limit);
     grid.innerHTML = sliced.map(function (it) {
@@ -315,7 +358,7 @@
           ? '<p class="c-kind">' + esc(kind) + '</p>'
           : '<p class="c-q">' + (it.quote ? '“' : '') + esc(body) + (it.quote ? '”' : '') + '</p>') +
         '<div class="c-foot"><span class="c-src">' + esc(src) + '</span>' +
-        '<span class="c-go"><span class="c-go-tx">원문</span>' +
+        '<span class="c-go"><span class="c-go-tx">' + footLabel(it) + '</span>' +
         '<i class="c-go-ar" aria-hidden="true">↗</i></span></div>' +
         '</a>';
     }).join('');
@@ -524,15 +567,206 @@
       form.reset();
     });
 
-    /* 시간축 점 → 카드 */
-    document.addEventListener('click', function (e) {
-      var dot = e.target.closest('.tl-ev.is-link');
-      if (!dot) return;
-      var el = document.getElementById('card-' + dot.dataset.id);
+    /* ── 커리어 아코디언 — 점·연대기 행을 누르면 아래로 미디어 트레이 ── */
+    var MEDIA = window.MEDIA || {};
+    var xpOpen = null;   /* { host: 엘리먼트, node: 트레이 노드 } */
+
+    function mediaKey(ev) {
+      if (ev.id) return ev.id;
+      if (ev.track === 'award') return 'aw:' + ev.year;
+      return '';
+    }
+
+    function itemHTML(it) {
+      if (it.kind === 'yt') {
+        var href = 'https://www.youtube.com/watch?v=' + it.vid + (it.t ? '&t=' + it.t + 's' : '');
+        return '<a class="xp-c xp-c-yt" href="' + href + '" target="_blank" rel="noopener">' +
+          '<span class="xp-frame">' +
+            '<img class="xp-img" src="https://i.ytimg.com/vi/' + it.vid + '/hqdefault.jpg"' +
+              ' alt="' + esc(it.title) + ' 썸네일" loading="lazy" width="480" height="270">' +
+            '<span class="xp-veil" aria-hidden="true"></span>' +
+            '<span class="xp-top"><i class="xp-ava" aria-hidden="true">' + esc(String(it.ch || 'Y').slice(0, 1)) + '</i>' +
+              '<span class="xp-ch">' + esc(it.ch) + '</span></span>' +
+            '<span class="xp-vt">' + esc(it.title) + '</span>' +
+            '<span class="xp-play" aria-hidden="true"></span>' +
+          '</span>' +
+          '<span class="xp-cap">' + esc(it.cap) + '</span></a>';
+      }
+      if (it.kind === 'album') {
+        return '<a class="xp-c xp-c-album" href="' + esc(it.href || '#timeline') + '" target="_blank" rel="noopener">' +
+          '<span class="xp-frame">' +
+            '<span class="xp-kick">' + esc(it.kick || 'ALBUM') + '</span>' +
+            '<img class="xp-img xp-img-art" src="' + it.img + '" alt="' + esc(it.title) + ' 커버"' +
+              ' loading="lazy" width="600" height="600">' +
+          '</span>' +
+          '<span class="xp-cap">' + esc(it.cap) + '</span></a>';
+      }
+      var inner = '<span class="xp-frame xp-frame-plate">' +
+        '<span class="xp-kick">' + esc(it.kick || '') + '</span>' +
+        '<b class="xp-mark">' + esc(it.mark || '') + '</b>' +
+        '<span class="xp-pt">' + esc(it.title || '') + '</span>' +
+        '</span><span class="xp-cap">' + esc(it.cap) + '</span>';
+      return it.href
+        ? '<a class="xp-c xp-c-plate" href="' + esc(it.href) + '" target="_blank" rel="noopener">' + inner + '</a>'
+        : '<span class="xp-c xp-c-plate">' + inner + '</span>';
+    }
+
+    function trayInner(ev, mode) {
+      var m = MEDIA[mediaKey(ev)] || {};
+      var items = m.items || [];
+      var tm = trackMeta[ev.track] || { ko: ev.track, en: '' };
+      var hasCard = (D.items || []).some(function (x) { return x.id === ev.id; });
+      var acts = '';
+      if (hasCard) acts += '<button class="xp-btn" type="button" data-xp-card="' + ev.id + '">기록 카드 ↓</button>';
+      if (ev.track === 'award') acts += '<button class="xp-btn" type="button" data-xp-aw="' + ev.year + '">수상 전적 ↓</button>';
+      /* 연대기 행은 바로 위 줄에 제목이 있으니 트레이 머리에서는 되풀이하지 않는다 */
+      var title = mode === 'rail' ? '<h4 class="xp-tt">' + ev.text + '</h4>' : '';
+      var count = items.length ? '<em>' + (items[0].kind === 'yt' ? '영상 ' + items.length : '자료 ' + items.length) + '</em>' : '';
+      return '<div class="xp-in"><div class="xp-pad"><div class="xp-hd' + (title ? '' : ' is-compact') + '">' +
+        '<p class="xp-k">' + ev.year + '<i>/</i>' + tm.ko + (tm.en ? '<em>' + tm.en + '</em>' : '') + count + '</p>' +
+        title +
+        (acts ? '<div class="xp-acts">' + acts + '</div>' : '') +
+        '</div>' +
+        (items.length ? '<div class="xp-media">' + items.map(itemHTML).join('') + '</div>' : '') +
+        '</div></div>';
+    }
+
+    function closeTray(instant) {
+      if (!xpOpen) return;
+      var node = xpOpen.node, host = xpOpen.host;
+      xpOpen = null;
+      node.classList.remove('is-open');
+      if (host) host.setAttribute('aria-expanded', 'false');
+      host && host.classList.remove('is-active');
+      var kill = function () { if (node.parentNode && !node.classList.contains('is-open')) node.parentNode.removeChild(node); };
+      if (instant || REDUCE) kill(); else setTimeout(kill, 460);
+    }
+
+    function openTray(ev, host, mode) {
+      closeTray();
+      var wrap = document.createElement(mode === 'rail' ? 'div' : 'li');
+      var cls = 'xp-wrap' + (mode === 'rail' ? ' xp-wrap-rail' : ' xp-wrap-row');
+      wrap.className = cls;
+      wrap.innerHTML = trayInner(ev, mode);
+      if (mode === 'rail') {
+        var slot = document.getElementById('tl-rail-xp');
+        if (!slot) {
+          slot = document.createElement('div');
+          slot.id = 'tl-rail-xp';
+          slot.className = 'tl-rail-xp';
+          var idx = document.getElementById('tl-index');
+          idx.parentNode.insertBefore(slot, idx);
+        }
+        slot.innerHTML = '';
+        slot.appendChild(wrap);
+      } else {
+        host.parentNode.insertBefore(wrap, host.nextSibling);
+      }
+      host.setAttribute('aria-expanded', 'true');
+      host.classList.add('is-active');
+      void wrap.offsetHeight;
+      requestAnimationFrame(function () { wrap.classList.add('is-open'); });
+      xpOpen = { host: host, node: wrap };
+      /* 트레이가 화면 밖 위로 잘리지 않게 살짝만 보정 */
+      setTimeout(function () {
+        var r = wrap.getBoundingClientRect();
+        if (r.bottom > window.innerHeight) {
+          window.scrollBy({ top: Math.min(r.bottom - window.innerHeight + 24, r.top - 120), behavior: REDUCE ? 'auto' : 'smooth' });
+        }
+      }, 80);
+    }
+
+    function flash(el) {
       if (!el) return;
-      el.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      el.style.outline = '2px solid var(--accent)';
-      setTimeout(function () { el.style.outline = ''; }, 1600);
+      el.classList.add('is-target');
+      setTimeout(function () { el.classList.remove('is-target'); }, 2400);
+    }
+
+    function goCard(id) {
+      var it = (D.items || []).filter(function (x) { return x.id === id; })[0];
+      if (!it) return false;
+      closeTray(true);
+      var el = document.getElementById('card-' + id);
+      if (!el) {
+        /* 필터·검색·더보기 때문에 아직 안 그려진 카드 — 조건을 풀고 필요한 만큼 펼친다 */
+        var grid = document.getElementById('grid');
+        if (!grid) return false;
+        if (state.cat !== 'all' || state.q.trim()) {
+          state.cat = 'all'; state.q = '';
+          var qEl = document.getElementById('q');
+          if (qEl) qEl.value = '';
+          $$('.tab').forEach(function (x) {
+            x.setAttribute('aria-selected', String(x.dataset.cat === 'all'));
+          });
+        }
+        var list = buildList();
+        var idx = -1;
+        list.forEach(function (x, i) { if (x.id === id) idx = i; });
+        if (idx < 0) return false;
+        var need = Math.ceil((idx + 1) / 12) * 12;
+        if (state.limit < need) state.limit = need;
+        render();
+        el = document.getElementById('card-' + id);
+      }
+      if (!el) return false;
+      el.scrollIntoView({ behavior: REDUCE ? 'auto' : 'smooth', block: 'center' });
+      flash(el);
+      return true;
+    }
+
+    function goAwardRow(year) {
+      var hit = null;
+      $$('.aw-row').forEach(function (r) {
+        if (hit) return;
+        var y = r.querySelector('.aw-y');
+        if (y && y.textContent.trim() === String(year)) hit = r;
+      });
+      if (!hit) return false;
+      closeTray(true);
+      hit.scrollIntoView({ behavior: REDUCE ? 'auto' : 'smooth', block: 'center' });
+      flash(hit);
+      return true;
+    }
+
+    function evFrom(el) {
+      var key = el.dataset.xpKey;
+      if (!key) return null;
+      return CORE_TL.filter(function (e) {
+        return (e.id || (e.track === 'award' ? 'aw:' + e.year : '')) === key;
+      })[0] || null;
+    }
+
+    function toggleFrom(el) {
+      var key = el.dataset.xpKey;
+      if (!key) return;
+      var ev = evFrom(el);
+      if (!ev) return;
+      if (xpOpen && xpOpen.host === el) { closeTray(); return; }
+      openTray(ev, el, el.classList.contains('tl-ev') ? 'rail' : 'row');
+    }
+
+    var HIT = '.tl-ev.is-link, .tl-index li.is-link';
+
+    document.addEventListener('click', function (e) {
+      var t = e.target;
+      var btn = t.closest ? t.closest('.xp-btn') : null;
+      if (btn) {
+        if (btn.dataset.xpCard) goCard(btn.dataset.xpCard);
+        else if (btn.dataset.xpAw) goAwardRow(btn.dataset.xpAw);
+        return;
+      }
+      var hit = t.closest ? t.closest(HIT) : null;
+      if (!hit) return;
+      toggleFrom(hit);
+    });
+
+    /* 키보드 — 점·연대기 행은 tabIndex 0인 버튼으로 동작 */
+    document.addEventListener('keydown', function (e) {
+      if (e.key !== 'Enter' && e.key !== ' ' && e.key !== 'Spacebar') return;
+      var t = e.target;
+      if (!t || !t.matches || !t.matches(HIT)) return;
+      e.preventDefault();
+      toggleFrom(t);
     });
 
     /* 해시로 들어오면 시간축 펼침 */

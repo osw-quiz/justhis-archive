@@ -6,7 +6,7 @@
 <title>Welcome to my Home page — 저스디스 아카이브 / UI v2</title>
 <meta name="description" content="1991년 출생부터 2026년까지 — 저스디스가 라이브·인터뷰에서 직접 말한 기록을 원문 링크와 타임코드로 정리한 팬 아카이브. 2차 UI 시안 — 라이트(도록) / 다크(흑요석) · 2LP 컬러웨이.">
 <meta name="theme-color" content="#FFFFFF">
-<link rel="stylesheet" href="assets/styles.css?v=7">
+<link rel="stylesheet" href="assets/styles.css?v=8">
 </head>
 <body data-view="pc" data-theme="light">
 <script>
@@ -101,7 +101,11 @@ if ('IntersectionObserver' in window && !(window.matchMedia && window.matchMedia
       </ul>
 
       <div class="hero-foot">
-        <p class="lede"><b>저스디스 만나는 자리 진짜 ㅈㄴ 어색하다면?</b> 인스타그램 라이브 다시보기, 유튜브·지면 인터뷰, 팟캐스트에서 <b>본인이 직접 한 발언</b>만 골라 카드로 세웠습니다. 카드마다 원문 링크와 발언이 나온 <b>타임코드</b>가 붙어 있어, 말이 나온 자리로 바로 갈 수 있습니다. 확인되지 않은 이야기는 넣지 않았습니다.</p>
+        <p class="lede"><b>니가 처음 저스디스를 듣는 사람이라면.</b> 인스타그램 라이브 다시보기, 유튜브·지면 인터뷰, 팟캐스트에서 <b>본인이 직접 한 발언</b>만 골라 카드로 세웠습니다. 카드마다 원문 링크와 발언이 나온 <b>타임코드</b>가 붙어 있어, 말이 나온 자리로 바로 갈 수 있습니다. 확인되지 않은 이야기는 넣지 않았습니다.</p>
+        <figure class="hero-portrait">
+          <img src="assets/justhis-profile.jpg" alt="저스디스 프로필 — 코발트블루와 오렌지 조명 아래 정면을 바라보는 상반신" width="1200" height="800" decoding="async">
+          <figcaption><span>JUSTHIS</span><span>허승 · 1991—</span></figcaption>
+        </figure>
         <div class="hero-side">
           <p class="hero-meta">1991 → 2026<br>4 CORE TRACKS<br>LIFE · MUSIC · AWARDS · THOUGHT</p>
           <ul class="cw" aria-label="2LP 컬러웨이">
@@ -157,7 +161,7 @@ if ('IntersectionObserver' in window && !(window.matchMedia && window.matchMedia
         <p class="sec-no">01<span class="slash">/</span>TIMELINE</p>
         <p class="sec-meta">FILE 01 · 4 TRACKS / <span id="tl-scenes">18</span> SCENES</p>
         <h2 class="sec-title" id="tl-h"><span class="t-num">1991—2026</span> <span class="t-ko">시간축</span></h2>
-        <p class="sec-sub">출생부터 지금까지 — 생애·음악·수상·사상 네 갈래가 어느 해에 움직였는지. 점을 누르면 그때의 기록으로 갑니다.</p>
+        <p class="sec-sub">출생부터 지금까지 — 생애·음악·수상·사상 네 갈래가 어느 해에 움직였는지. 점이나 연대기를 누르면 그때의 영상이 아래로 펼쳐집니다.</p>
         <button class="tl-toggle" id="tl-toggle" type="button" aria-expanded="true" aria-controls="tl-body">
           <span class="tt-tx" id="tt-tx">1991—2026 핵심 타임라인 펼치기</span>
           <span class="tt-glyph" aria-hidden="true">+</span>
@@ -167,7 +171,7 @@ if ('IntersectionObserver' in window && !(window.matchMedia && window.matchMedia
       <div class="tl-body" id="tl-body">
         <div class="tl-axis" id="tl-axis" aria-hidden="true"></div>
         <ol class="tl-index" id="tl-index"></ol>
-        <p class="tl-legend"><span class="lg"><i class="lg-t lg-life"></i>생애</span><span class="lg"><i class="lg-t lg-music"></i>음악</span><span class="lg"><i class="lg-t lg-award"></i>수상</span><span class="lg"><i class="lg-t lg-thought"></i>사상</span><span class="lg"><i class="lg-win"></i>수상 기록</span><span class="lg"><i class="lg-nom"></i>후보</span><span class="lg">점을 누르면 그 기록으로</span></p>
+        <p class="tl-legend"><span class="lg"><i class="lg-t lg-life"></i>생애</span><span class="lg"><i class="lg-t lg-music"></i>음악</span><span class="lg"><i class="lg-t lg-award"></i>수상</span><span class="lg"><i class="lg-t lg-thought"></i>사상</span><span class="lg"><i class="lg-win"></i>수상 기록</span><span class="lg"><i class="lg-nom"></i>후보</span><span class="lg">눌러서 그때의 영상 보기</span></p>
 
         <div class="awards" aria-labelledby="aw-h">
           <div class="aw-hd">
@@ -321,7 +325,8 @@ if ('IntersectionObserver' in window && !(window.matchMedia && window.matchMedia
   <a class="mbar-btn" href="https://osw-quiz.github.io/justhis-lyrics-quiz/"><span class="mb-t">퀴즈</span><span class="mb-s">LYRICS</span></a>
 </nav>
 
-<script src="assets/data.js?v=7"></script>
-<script src="assets/app.js?v=7"></script>
+<script src="assets/data.js?v=8"></script>
+<script src="assets/media.js?v=8"></script>
+<script src="assets/app.js?v=8"></script>
 </body>
 </html>
