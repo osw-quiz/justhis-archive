@@ -302,6 +302,8 @@ body[data-view="mobile"] .hero {
 .mast {
   --word: 150px;
   margin: 30px 0 0 0;
+  padding-bottom: 24px;
+  border-bottom: 1px solid var(--ink);
   word-break: keep-all;
 }
 .m-kick {
@@ -341,8 +343,8 @@ body[data-view="mobile"] .hero {
 .mast-meta { display: none; }
 .hero-foot {
   display: grid; grid-template-columns: minmax(0, 1fr) 280px 248px;
-  gap: 96px 56px; align-items: start;
-  padding-top: 36px;
+  gap: 56px; align-items: start;
+  padding-top: 32px;
 }
 .hero-profile-col {
   display: flex; flex-direction: column; gap: 14px;
@@ -354,16 +356,6 @@ body[data-view="mobile"] .hero {
   aspect-ratio: 3 / 4; object-fit: cover; object-position: 52% 50%;
   border: 1px solid var(--hair-2); background: var(--panel);
 }
-.hero-portrait figcaption {
-  display: flex; justify-content: space-between; align-items: baseline; gap: 12px;
-  margin-top: 10px; padding-top: 9px; border-top: 1px solid var(--hair-2);
-}
-.hero-portrait .hp-name {
-  font-size: 13.5px; font-weight: 700; letter-spacing: -.01em; color: var(--ink);
-}
-.hero-portrait .hp-span {
-  font-family: var(--mono); font-size: 9.5px; letter-spacing: .14em; color: var(--dim);
-}
 
 /* 프로필 사진 바로 아래 붙는 메타 스펙 */
 .spec {
@@ -374,17 +366,17 @@ body[data-view="mobile"] .hero {
 }
 .spec li {
   display: flex; flex-direction: column; gap: 4px;
-  padding: 8px 10px;
+  padding: 9px 10px;
   border-left: 1px solid var(--hair);
   border-bottom: 1px solid var(--hair);
 }
 .spec li:nth-child(2n+1) { border-left: 0; padding-left: 0; }
 .spec li:nth-last-child(-n+2) { border-bottom: 0; }
 .spec span {
-  font-family: var(--mono); font-size: 6.5px; letter-spacing: .24em;
+  font-family: var(--mono); font-size: 7px; letter-spacing: .22em;
   color: var(--dim);
 }
-.spec b { font-size: 11px; font-weight: 600; letter-spacing: -.01em; }
+.spec b { font-size: 11.5px; font-weight: 700; letter-spacing: -.01em; }
 .spec b.num { font-weight: 500; letter-spacing: .02em; }
 .lede {
   font-size: clamp(19px, 2.1vw, 27px);
@@ -1450,6 +1442,8 @@ body[data-view="mobile"] .visits-lb { display: none; }
 body[data-view="mobile"] .mast {
   --word: 58px;
   margin: 14px 0 0 0;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--ink);
 }
 body[data-view="mobile"] .m-kick { gap: 12px; padding-bottom: 10px; }
 body[data-view="mobile"] .m-tx { font-size: 7px; letter-spacing: .3em; }
@@ -1463,26 +1457,24 @@ body[data-view="mobile"] .hero .wrap::after { display: none; }
 /* 모바일은 신원 3칸만 — 숫자는 바로 아래 mstats가 맡는다 */
 body[data-view="mobile"] .spec {
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  margin-top: 14px;
+  margin-top: 0;
 }
 body[data-view="mobile"] .spec li {
-  padding: 6px 8px;
+  padding: 7px 8px;
   border-left: 1px solid var(--hair);
   border-top: 0;
   border-bottom: 0;
-  gap: 3px;
+  gap: 4px;
 }
 body[data-view="mobile"] .spec li:nth-child(n+4) { display: none; }
 body[data-view="mobile"] .spec li:first-child { border-left: 0; padding-left: 0; }
 body[data-view="mobile"] .spec span { font-size: 6.5px; letter-spacing: .2em; }
-body[data-view="mobile"] .spec b { font-size: 10px; }
+body[data-view="mobile"] .spec b { font-size: 10.5px; }
 
-body[data-view="mobile"] .hero-foot { grid-template-columns: 1fr; gap: 0; padding-top: 12px; }
-body[data-view="mobile"] .hero-portrait { margin-top: 20px; }
+body[data-view="mobile"] .hero-foot { grid-template-columns: 1fr; gap: 16px; padding-top: 16px; }
+body[data-view="mobile"] .hero-profile-col { gap: 12px; }
+body[data-view="mobile"] .hero-portrait { margin-top: 0; }
 body[data-view="mobile"] .hero-portrait img { aspect-ratio: 4 / 5; object-position: 52% 42%; }
-body[data-view="mobile"] .hero-portrait figcaption { margin-top: 10px; padding-top: 9px; }
-body[data-view="mobile"] .hero-portrait .hp-name { font-size: 14px; }
-body[data-view="mobile"] .hero-portrait .hp-span { font-size: 9.5px; }
 body[data-view="mobile"] .lede {
   font-size: 16.5px;
   line-height: 1.45;
