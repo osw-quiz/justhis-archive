@@ -1173,8 +1173,11 @@
       }
       host.setAttribute('aria-expanded', 'true');
       host.classList.add('is-active');
-      void wrap.offsetHeight;
-      requestAnimationFrame(function () { wrap.classList.add('is-open'); });
+      requestAnimationFrame(function () {
+        requestAnimationFrame(function () {
+          wrap.classList.add('is-open');
+        });
+      });
       xpOpen = { host: host, node: wrap };
       /* 트레이가 화면 밖 위로 잘리지 않게 살짝만 보정 */
       setTimeout(function () {

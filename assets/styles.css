@@ -1086,11 +1086,11 @@ body[data-theme="light"] .tl-axis {
 /* ── 커리어 아코디언 — 누른 항목 바로 밑으로 펼쳐지는 미디어 트레이 ── */
 .xp-wrap {
   display: grid; grid-template-rows: 0fr;
-  transition: grid-template-rows .26s cubic-bezier(.22, 1, .36, 1);
+  transition: grid-template-rows .28s cubic-bezier(.22, 1, .36, 1);
+  will-change: grid-template-rows;
 }
 .xp-wrap.is-open { grid-template-rows: 1fr; }
 .xp-in { overflow: hidden; min-height: 0; }
-.xp-wrap.is-open .xp-in { overflow: visible; }
 .xp-pad, .xp-wrap-row .xp-pad, .xp-wrap-rail .xp-pad {
   padding: 24px 0 28px; background: var(--bg-2);
   border-top: 1px solid var(--hair);
