@@ -6,7 +6,7 @@
 <title>Welcome to my Home page — 저스디스 아카이브 / UI v2</title>
 <meta name="description" content="1991년 출생부터 2026년까지 — 저스디스가 라이브·인터뷰에서 직접 말한 기록을 원문 링크와 타임코드로 정리한 팬 아카이브. 2차 UI 시안 — 라이트(도록) / 다크(흑요석) · 2LP 컬러웨이.">
 <meta name="theme-color" content="#FFFFFF">
-<link rel="stylesheet" href="assets/styles.css?v=21">
+<link rel="stylesheet" href="assets/styles.css?v=22">
 </head>
 <body data-view="pc" data-theme="light">
 <script>
@@ -99,9 +99,6 @@ if ('IntersectionObserver' in window && !(window.matchMedia && window.matchMedia
             <li><span>Company</span><b>ALL CAPS</b></li>
             <li><span>SUBJECT</span><b>JUSTHIS / 허승</b></li>
             <li><span>Birth</span><b class="num">1991. 05. 07</b></li>
-            <li><span>RECORDS</span><b class="num" id="m-count">104</b></li>
-            <li><span>SOURCES</span><b class="num" id="m-src">45</b></li>
-            <li><span>TIMECODES</span><b class="num" id="m-ts">51</b></li>
           </ul>
         </div>
         <div class="hero-side">
@@ -112,13 +109,6 @@ if ('IntersectionObserver' in window && !(window.matchMedia && window.matchMedia
           </ul>
         </div>
       </div>
-
-      <ul class="mstats" aria-label="아카이브 개요">
-        <li><b id="a-count">104</b><span>기록</span></li>
-        <li><b id="a-src">45</b><span>출처</span></li>
-        <li><b id="a-ts">51</b><span>타임코드</span></li>
-        <li><b>21</b><span>라이브</span></li>
-      </ul>
     </div>
   </section>
 
@@ -202,10 +192,16 @@ if ('IntersectionObserver' in window && !(window.matchMedia && window.matchMedia
     <div class="wrap">
       <div class="sec-head">
         <p class="sec-no">02<span class="slash">/</span>ARCHIVE</p>
-        <p class="sec-meta">FILE 02 · 104 RECORDS / 45 SOURCES / 51 TIMECODES</p>
+        <p class="sec-meta">FILE 02 · VERIFIED RECORDS</p>
         <h2 class="sec-title" id="ar-h"><span class="t-ko">아카이브</span> <span class="t-num">기록</span></h2>
         <p class="sec-sub">인스타그램 라이브 다시보기, 유튜브·지면 인터뷰, 팟캐스트에서 <b>본인이 직접 한 발언</b>만 골라 카드로 세웠습니다. 카드마다 원문 링크와 발언이 나온 <b>타임코드</b>가 붙어 있어, 말이 나온 자리로 바로 갈 수 있습니다. 확인되지 않은 이야기는 넣지 않았습니다.</p>
       </div>
+
+      <ul class="ar-spec" aria-label="아카이브 수록 규모">
+        <li><span>RECORDS</span><b class="num" id="m-count">165</b></li>
+        <li><span>SOURCES</span><b class="num" id="m-src">45</b></li>
+        <li><span>TIMECODES</span><b class="num" id="m-ts">51</b></li>
+      </ul>
 
       <div class="toolbar">
         <div class="tabs" id="tabs" role="tablist" aria-label="카테고리"></div>
@@ -330,8 +326,8 @@ if ('IntersectionObserver' in window && !(window.matchMedia && window.matchMedia
   <a class="mbar-btn" href="https://osw-quiz.github.io/justhis-lyrics-quiz/"><span class="mb-t">퀴즈</span><span class="mb-s">LYRICS</span></a>
 </nav>
 
-<script src="assets/data.js?v=21"></script>
-<script src="assets/media.js?v=21"></script>
-<script src="assets/app.js?v=21"></script>
+<script src="assets/data.js?v=22"></script>
+<script src="assets/media.js?v=22"></script>
+<script src="assets/app.js?v=22"></script>
 </body>
 </html>
