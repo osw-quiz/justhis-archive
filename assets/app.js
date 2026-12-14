@@ -98,7 +98,19 @@
       syncTimelineToggle();
     }
     if (heroMore) heroMore.setAttribute('aria-expanded', String(!mobile ? false : !!(heroEl && heroEl.classList.contains('hero-open'))));
+    syncHeaderHeight();
     if (opts.render !== false) render();
+  }
+
+  /* sticky 컨트롤이 헤더 바로 아래에 붙도록 실제 헤더 높이를 CSS 변수로 넘긴다 */
+  function syncHeaderHeight() {
+    var hdr = null;
+    try { hdr = document.querySelector('.hdr'); } catch (e) { /* noop */ }
+    if (!hdr || typeof hdr.getBoundingClientRect !== 'function') return;
+    if (!document.documentElement || !document.documentElement.style ||
+        typeof document.documentElement.style.setProperty !== 'function') return;
+    var h = Math.round(hdr.getBoundingClientRect().height);
+    if (h > 0) document.documentElement.style.setProperty('--hdr-h', h + 'px');
   }
 
   viewBtns.forEach(function (b) {
@@ -140,6 +152,16 @@
     if (typeof window.scrollTo !== 'function') return;
     try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (e) { window.scrollTo(0, 0); }
   });
+
+  /* 헤더 높이는 폰트 로딩·회전으로도 바뀐다 → 다시 재고, 창 크기가 변하면 모드를 자동 재판정 */
+  if (typeof window.addEventListener === 'function') {
+    window.addEventListener('resize', function () {
+      syncHeaderHeight();
+      if (!savedView) applyView(detectView(), { render: false });
+    });
+  }
+  setTimeout(syncHeaderHeight, 300);
+  setTimeout(syncHeaderHeight, 1200);
 
   /* 저장된 선택이 없으면 창 크기 변화에 따라 자동 전환 */
   if (window.matchMedia) {
