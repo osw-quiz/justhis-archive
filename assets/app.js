@@ -1269,4 +1269,90 @@
     tlBtn.querySelector('.tt-glyph').textContent = openByDefault ? '−' : '+';
     if (openByDefault) buildAxis();
   }
+
+  /* ── 방문자 행동·인기 클릭 분석 수집 (abacus.jasoncameron.dev) ── */
+  (function initAnalytics() {
+    var NS = 'osw-quiz-wthp';
+    function track(key) {
+      var clean = String(key || '').replace(/[^a-zA-Z0-9_-]/g, '-').slice(0, 64);
+      if (!clean) return;
+      try {
+        fetch('https://abacus.jasoncameron.dev/hit/' + NS + '/' + clean, { keepalive: true }).catch(function () {});
+      } catch (e) {}
+    }
+
+    /* 1. 세션당 1회: 접속 기기 & 유입 경로 */
+    try {
+      if (!sessionStorage.getItem('wthp_env_sent')) {
+        sessionStorage.setItem('wthp_env_sent', '1');
+        var isMob = (window.innerWidth || 1200) <= 820 ||
+          /iPhone|iPod|Android.*Mobile|Windows Phone|IEMobile|Opera Mini/i.test(navigator.userAgent || '');
+        track(isMob ? 'env_mobile' : 'env_pc');
+
+        var ref = (document.referrer || '').toLowerCase();
+        var rk = 'ref_direct';
+        if (ref.indexOf('dcinside') >= 0) rk = 'ref_dc';
+        else if (ref.indexOf('kakao') >= 0) rk = 'ref_kakao';
+        else if (ref.indexOf('t.co') >= 0 || ref.indexOf('twitter') >= 0 || ref.indexOf('x.com') >= 0) rk = 'ref_x';
+        else if (ref.indexOf('instagram') >= 0) rk = 'ref_insta';
+        else if (ref.indexOf('naver') >= 0) rk = 'ref_naver';
+        else if (ref.indexOf('google') >= 0) rk = 'ref_google';
+        else if (ref.indexOf('fmkorea') >= 0 || ref.indexOf('instiz') >= 0 || ref.indexOf('theqoo') >= 0) rk = 'ref_comm';
+        track(rk);
+      }
+    } catch (e) {}
+
+    /* 2. 클릭 이벤트 위임 */
+    document.addEventListener('click', function (e) {
+      var el = e.target && e.target.closest ? e.target.closest(
+        '.tab, [data-xp-key], .tl-ev, .card, .src-list a, #hero-portrait, #tl-toggle, #aw-more, #more-btn, #more-all, #theme-btn, .viewsw-btn, a[href*="justhis-lyrics-quiz"], .sort button'
+      ) : null;
+      if (!el) return;
+
+      if (el.classList.contains('tab')) {
+        track('tab_' + (el.dataset.cat || 'unknown'));
+      } else if (el.classList.contains('card')) {
+        var cid = (el.id || '').replace(/^card-/, '') || 'unknown';
+        track('card_' + cid);
+      } else if (el.hasAttribute('data-xp-key')) {
+        track('tl_' + el.getAttribute('data-xp-key'));
+      } else if (el.classList.contains('tl-ev')) {
+        var y = el.dataset.year || '';
+        var t = el.dataset.track || '';
+        if (y || t) track('tl_' + y + '_' + t);
+      } else if (el.closest('.src-list')) {
+        track('feat_src_link');
+      } else if (el.id === 'hero-portrait') {
+        track('feat_lights');
+      } else if (el.id === 'tl-toggle') {
+        track('feat_tl_toggle');
+      } else if (el.id === 'aw-more') {
+        track('feat_awards_more');
+      } else if (el.id === 'more-btn') {
+        track('feat_more_btn');
+      } else if (el.id === 'more-all') {
+        track('feat_more_all');
+      } else if (el.id === 'theme-btn') {
+        track('feat_theme_toggle');
+      } else if (el.classList.contains('viewsw-btn')) {
+        track('feat_view_' + (el.dataset.setView || 'toggle'));
+      } else if (el.matches('a[href*="justhis-lyrics-quiz"]')) {
+        track('feat_quiz_link');
+      } else if (el.closest('.sort')) {
+        track('feat_sort_' + (el.dataset.sort || 'btn'));
+      }
+    });
+
+    /* 3. 검색 사용 (세션당 최초 1회) */
+    var qEl = document.getElementById('q');
+    if (qEl) {
+      var qTracked = false;
+      qEl.addEventListener('input', function () {
+        if (!qTracked && qEl.value.trim().length >= 2) {
+          qTracked = true;
+          track('feat_search');
+        }
+      });
+    }
+  })();
 })();
