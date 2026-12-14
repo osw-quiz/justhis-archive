@@ -447,6 +447,37 @@
       var src = [it.channel, fmt(it.date), it.ts].filter(Boolean).join(' · ');
       var href = it.url || '#archive';
       var vid = ytVid(href);
+      var isMob = document.body.dataset.view === 'mobile';
+      if (isMob && vid) {
+        return '<article class="card card-mob-acc" data-cat="' + (it.cat || '') + '" id="card-' + it.id + '">' +
+          '<button class="card-mob-btn" type="button" aria-expanded="false">' +
+            '<span class="card-mob-mini">' +
+              '<img src="https://i.ytimg.com/vi/' + vid + '/hqdefault.jpg" alt="" loading="lazy" decoding="async">' +
+            '</span>' +
+            '<span class="card-mob-info">' +
+              '<span class="card-mob-meta"><span class="c-n">[' + it.n + ']</span><span class="c-cat">' + (it.catEn || '') + '</span></span>' +
+              '<span class="card-mob-tt">' + esc(it.title) + '</span>' +
+            '</span>' +
+            '<span class="tl-plus card-mob-plus" aria-hidden="true"><i></i><i></i></span>' +
+          '</button>' +
+          '<div class="xp-wrap card-mob-xp" hidden>' +
+            '<div class="xp-in"><div class="card-mob-body">' +
+              '<h3 class="card-mob-full-tt">' + esc(it.title) + '</h3>' +
+              '<a class="xp-c card-mob-link" href="' + href + '" target="_blank" rel="noopener">' +
+                '<span class="xp-frame">' +
+                  '<img class="xp-img" src="https://i.ytimg.com/vi/' + vid + '/hqdefault.jpg" alt="" loading="lazy" decoding="async">' +
+                  '<span class="xp-veil" aria-hidden="true"></span>' +
+                  '<span class="xp-top"><i class="xp-ava" aria-hidden="true">▶</i><span class="xp-ch">' + esc(it.channel || 'YouTube') + '</span></span>' +
+                '</span>' +
+                '<span class="xp-sub">' + esc(src) + ' · ' + footLabel(it) + ' 열기 ↗</span>' +
+              '</a>' +
+              (isMeta
+                ? '<p class="c-kind">' + esc(kind) + '</p>'
+                : '<p class="c-q">' + (it.quote ? '“' : '') + esc(body) + (it.quote ? '”' : '') + '</p>') +
+            '</div></div>' +
+          '</div>' +
+        '</article>';
+      }
       var thumbHtml = vid
         ? '<div class="c-thumb">' +
             '<img src="https://i.ytimg.com/vi/' + vid + '/hqdefault.jpg" alt="" loading="lazy" decoding="async">' +
@@ -470,6 +501,26 @@
         '<i class="c-go-ar" aria-hidden="true">↗</i></span></div>' +
         '</a>';
     }).join('');
+
+    if (!grid.dataset.mobWired) {
+      grid.dataset.mobWired = '1';
+      grid.addEventListener('click', function (e) {
+        var btn = e.target.closest('.card-mob-btn');
+        if (!btn) return;
+        var card = btn.closest('.card-mob-acc');
+        var wrap = card && card.querySelector('.card-mob-xp');
+        if (!wrap) return;
+        var open = btn.getAttribute('aria-expanded') === 'true';
+        btn.setAttribute('aria-expanded', String(!open));
+        if (!open) {
+          wrap.hidden = false;
+          requestAnimationFrame(function () { wrap.classList.add('is-open'); });
+        } else {
+          wrap.classList.remove('is-open');
+          setTimeout(function () { if (!wrap.classList.contains('is-open')) wrap.hidden = true; }, 320);
+        }
+      });
+    }
 
     /* 마지막 줄 채우기 */
     var cols = document.body.dataset.view === 'mobile' ? 1 : 3;
