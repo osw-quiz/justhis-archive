@@ -806,16 +806,18 @@
           tlBody.classList.remove('is-anim', 'is-opening');
           return;
         }
-        tlCol.hidden = false;
         tlBody.style.height = tlBody.offsetHeight + 'px';
         tlBody.classList.add('is-anim');
         void tlBody.offsetHeight;
         tlBody.style.height = '0px';
+        tlBody.style.marginTop = '0px';
         tlBody.style.opacity = '0';
 
         animTimer = window.setTimeout(function () {
           tlBody.hidden = true;
+          tlCol.hidden = false;
           tlBody.style.height = '';
+          tlBody.style.marginTop = '';
           tlBody.style.opacity = '';
           tlBody.classList.remove('is-anim', 'is-opening');
         }, 340);
@@ -1127,7 +1129,7 @@
       }
       node.classList.remove('is-open');
       var kill = function () { if (node.parentNode && !node.classList.contains('is-open')) node.parentNode.removeChild(node); };
-      if (instant || REDUCE) kill(); else setTimeout(kill, 270);
+      if (instant || REDUCE) kill(); else setTimeout(kill, 310);
     }
 
     function openTray(ev, host, mode) {
@@ -1358,7 +1360,7 @@
   wire();
 
   /* 자동 버전 체크 — 새 버전 배포 시 스크롤 위치 유지하며 자동 새로고침 */
-  var SITE_VER = '127';
+  var SITE_VER = '128';
   (function restoreScrollAfterReload() {
     try {
       var savedY = sessionStorage.getItem('wthp_scroll_y');
