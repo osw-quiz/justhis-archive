@@ -46,9 +46,9 @@ window.MEDIA = {
 
   /* 2017 — 인디고뮤직 합류 */
   'B05': { items: [
-    { kind: 'yt', vid: 'zFmtGXeogEw', t: 0, ch: 'Indigo Music',
-      title: '[Official M/V] 인디고뮤직 (Indigo Music) - IndiGO',
-      cap: '인디고뮤직 합류 — ‘IndiGO’ Official M/V', src: 'Indigo Music' }
+    { kind: 'yt', vid: 'BPUFCT9DJZE', t: 0, ch: 'df 디에프',
+      title: '[DF Live] 스윙스(Swings) - 어차피 (feat.저스디스(JUSTHIS))',
+      cap: '인디고뮤직 영입 발표곡 — ‘어차피’ [DF Live]', src: 'df 디에프' }
   ] },
 
   /* 2018 — 《4 the Youth》 */
@@ -106,6 +106,9 @@ window.MEDIA = {
 
   /* 2018 — VMC 디스전 */
   'E01': { items: [
+    { kind: 'yt', vid: 'ghUEZJA5EUQ', t: 0, ch: '빅쇼트(BigShort)',
+      title: '저스디스 (JUSTHIS) - THISISJUSTHIS (9분 공식 디스곡)',
+      cap: 'VMC 디스전 대표곡 — ‘THISISJUSTHIS’', src: '빅쇼트(BigShort)' },
     { kind: 'yt', vid: 'zAwqizmEstg', t: 0, ch: '올티 Olltii',
       title: '[7INDAYS] E31 : JUSTHIS (with DJ KENDRICKX)',
       cap: 'VMC 디스전 — 7INDAYS E31 프리스타일', src: '올티 Olltii' }
