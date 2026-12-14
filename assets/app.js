@@ -638,6 +638,8 @@
         '<a class="src-t" href="' + it.url + '" target="_blank" rel="noopener">' + esc(it.title) +
         '<em>' + esc(it.channel) + (label ? ' / ' + label : '') + '</em></a></li>';
     }).join('');
+    var srcFloatWrap = document.getElementById('src-float-wrap');
+    if (srcFloatWrap) srcFloatWrap.hidden = !srcState.all || !!sq || matched.length <= baseN;
     var emptyEl = document.getElementById('src-empty');
     if (emptyEl) emptyEl.hidden = matched.length > 0;
     var moreEl = document.getElementById('src-more');
@@ -737,6 +739,13 @@
     if (srcMoreAll) srcMoreAll.addEventListener('click', function () {
       srcState.all = !srcState.all;
       buildSources(true);
+    });
+    var srcFloatFold = document.getElementById('src-float-fold');
+    if (srcFloatFold) srcFloatFold.addEventListener('click', function () {
+      srcState.all = false;
+      buildSources(true);
+      var srcSec = document.getElementById('sources');
+      if (srcSec) srcSec.scrollIntoView({ behavior: 'smooth', block: 'start' });
     });
     $$('.sort button').forEach(function (b) {
       b.addEventListener('click', function () {
@@ -1179,13 +1188,14 @@
         });
       });
       xpOpen = { host: host, node: wrap };
-      /* 트레이가 화면 밖 위로 잘리지 않게 살짝만 보정 */
+      /* 트레이가 화면 밖 위로 잘리지 않게 애니메이션 끝난 뒤 살짝만 보정 */
       setTimeout(function () {
+        if (!wrap.classList.contains('is-open')) return;
         var r = wrap.getBoundingClientRect();
         if (r.bottom > window.innerHeight) {
           window.scrollBy({ top: Math.min(r.bottom - window.innerHeight + 24, r.top - 120), behavior: REDUCE ? 'auto' : 'smooth' });
         }
-      }, 80);
+      }, 300);
     }
 
     function flash(el) {
@@ -1348,7 +1358,7 @@
   wire();
 
   /* 자동 버전 체크 — 새 버전 배포 시 스크롤 위치 유지하며 자동 새로고침 */
-  var SITE_VER = '126';
+  var SITE_VER = '127';
   (function restoreScrollAfterReload() {
     try {
       var savedY = sessionStorage.getItem('wthp_scroll_y');

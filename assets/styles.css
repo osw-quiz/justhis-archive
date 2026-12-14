@@ -1099,7 +1099,8 @@ body[data-theme="light"] .tl-axis {
   will-change: grid-template-rows;
 }
 .xp-wrap.is-open { grid-template-rows: 1fr; }
-.xp-in { overflow: hidden; min-height: 0; }
+.xp-in { overflow: hidden; min-height: 0; opacity: 0; transition: opacity .22s ease; }
+.xp-wrap.is-open .xp-in { opacity: 1; }
 .xp-pad, .xp-wrap-row .xp-pad, .xp-wrap-rail .xp-pad {
   padding: 24px 0 28px; background: var(--bg-2);
   border-top: 1px solid var(--hair);
@@ -2066,6 +2067,9 @@ body[data-view="mobile"] .sec-no { font-size: 8.5px; padding-bottom: 14px; }
 body[data-view="mobile"] .sec-no::after { width: 20px; }
 body[data-view="mobile"] .sec-title { font-size: 28px; gap: 10px; }
 body[data-view="mobile"] .t-num { font-size: 17px; }
+.sub-mb { display: none; }
+body[data-view="mobile"] .sub-pc { display: none; }
+body[data-view="mobile"] .sub-mb { display: inline; }
 body[data-view="mobile"] .sec-sub {
   font-size: 13.5px; line-height: 1.8; margin-top: 14px;
   max-width: none;
@@ -2073,6 +2077,14 @@ body[data-view="mobile"] .sec-sub {
   text-align: justify;
   text-justify: inter-word;
   letter-spacing: -.02em;
+}
+body[data-view="mobile"] #timeline .sec-sub br,
+body[data-view="mobile"] #archive .sec-sub br,
+body[data-view="mobile"] #submit .sec-sub br { display: none; }
+body[data-view="mobile"] #sources .sec-sub,
+body[data-view="mobile"] #notes .sec-sub {
+  text-align: left;
+  letter-spacing: -.01em;
 }
 body[data-view="mobile"] .tl-lede {
   font-size: 15px;
@@ -2117,7 +2129,7 @@ body[data-view="mobile"] .tl-index li {
   border: 0; border-bottom: 1px solid var(--hair); background: transparent;
 }
 body[data-view="mobile"] .tl-index li.is-link { padding-right: 34px; }
-body[data-view="mobile"] .tl-index li.xp-wrap { display: block; padding: 0; border-bottom: 1px solid var(--hair); }
+body[data-view="mobile"] .tl-index li.xp-wrap { display: grid; grid-template-columns: minmax(0, 1fr); padding: 0; border-bottom: 1px solid var(--hair); }
 body[data-view="mobile"] .tl-plus { right: 4px; top: 30px; transform: none; }
 body[data-view="mobile"] .tl-index .tx { font-size: 13px; line-height: 1.75; }
 body[data-view="mobile"] .tl-index .tg { display: none; }
