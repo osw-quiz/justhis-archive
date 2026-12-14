@@ -986,10 +986,10 @@ body[data-theme="light"] .tl-axis {
 .tl-cap.row-up::before { top: 100%; }
 .tl-cap.row-dn::before { bottom: 100%; }
 
-/* 연대기 (연도별 그리드) */
+/* 연대기 (연도별 7×2 그리드) */
 .tl-index {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(112px, 1fr));
+  grid-template-columns: repeat(7, minmax(0, 1fr));
   gap: 10px;
   border-top: 1px solid var(--ink);
   margin-top: 56px; padding-top: 22px;
