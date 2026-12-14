@@ -2086,14 +2086,17 @@ body[data-view="mobile"] .xp-vt { font-size: 12.5px; top: 34px; }
 body[data-view="mobile"] .xp-cap { font-size: 12.5px; padding: 9px 10px 8px; }
 body[data-view="mobile"] .xp-mark { font-size: 32px; }
 body[data-view="mobile"] .tl-index {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 8px;
-  margin-top: 32px;
-  padding-top: 16px;
+  display: block;
+  columns: 1; column-rule: 0; border-top: 1px solid var(--ink);
+  margin-top: 32px; padding-top: 0;
 }
-body[data-view="mobile"] .tl-index li { padding: 11px 10px; }
-body[data-view="mobile"] .tl-index li.is-link { padding-right: 28px; }
-body[data-view="mobile"] .tl-plus { right: 8px; top: 50%; transform: translateY(-50%); }
+body[data-view="mobile"] .tl-index li {
+  display: grid; grid-template-columns: 56px 1fr; padding: 28px 0; gap: 18px;
+  border: 0; border-bottom: 1px solid var(--hair); background: transparent;
+}
+body[data-view="mobile"] .tl-index li.is-link { padding-right: 34px; }
+body[data-view="mobile"] .tl-index li.xp-wrap { display: block; padding: 0; border-bottom: 1px solid var(--hair); }
+body[data-view="mobile"] .tl-plus { right: 4px; top: 30px; transform: none; }
 body[data-view="mobile"] .tl-index .tx { font-size: 13px; line-height: 1.75; }
 body[data-view="mobile"] .tl-index .tg { display: none; }
 body[data-view="mobile"] .tl-legend { font-size: 9px; gap: 10px 14px; margin-top: 26px; }

@@ -223,7 +223,7 @@
     firstPlot.appendChild(nb);
   }
 
-  /* ── 01 / 연대기 인덱스 (연도별) ──────────────────────── */
+  /* ── 01 / 연대기 인덱스 (PC: 연도별 7×2, 모바일: 전체 제목 리스트) ── */
   function buildIndex() {
     var ol = document.getElementById('tl-index');
     if (!ol) return;
@@ -231,6 +231,23 @@
     var sorted = CORE_TL.slice().sort(function (a, b) {
       return a.year - b.year || order.indexOf(a.track) - order.indexOf(b.track);
     });
+    if (document.body.dataset.view === 'mobile') {
+      ol.innerHTML = sorted.map(function (e) {
+        var tm = trackMeta[e.track] || { en: '' };
+        var key = e.id || (e.track === 'award' ? 'aw:' + e.year : '');
+        var cls = [];
+        if (e.track === 'award') cls.push('is-award');
+        if (key) cls.push('is-link');
+        return '<li' + (cls.length ? ' class="' + cls.join(' ') + '"' : '') +
+          ' data-year="' + e.year + '" data-track="' + e.track + '"' +
+          (key ? ' data-xp-key="' + key + '" tabindex="0" role="button" aria-expanded="false"' +
+            ' aria-label="' + esc(e.year + ' ' + e.text.replace(/<[^>]+>/g, '') + ' — 눌러서 펼치기') + '"' : '') + '>' +
+          '<span class="y">[' + e.year + ']<i class="tg">' + tm.en + '</i></span>' +
+          '<span class="tx">' + e.text + '</span>' +
+          (key ? '<span class="tl-plus" aria-hidden="true"><i></i><i></i></span>' : '') + '</li>';
+      }).join('');
+      return;
+    }
     var byYear = {};
     var years = [];
     sorted.forEach(function (e) {
@@ -664,6 +681,7 @@
       try { localStorage.setItem('ja2_view', v); } catch (e) {}
       setSearchPh(v);
       updateVp(v);
+      buildIndex();
       render();
     }
     setSearchPh(document.body.dataset.view);
