@@ -369,11 +369,7 @@ body[data-theme="dark"] .brand-logo { filter: invert(1); }
   color: var(--dim);
 }
 .ar-spec b { font-size: 15px; font-weight: 600; letter-spacing: .01em; color: var(--ink); }
-.lede-band {
-  padding: 92px 0;
-  border-top: 1px solid var(--hair);
-}
-.lede {
+.tl-lede {
   font-size: clamp(20px, 2.3vw, 28px);
   line-height: 1.45;
   color: var(--ink);
@@ -381,9 +377,9 @@ body[data-theme="dark"] .brand-logo { filter: invert(1); }
   letter-spacing: -.03em;
   word-break: keep-all;
   text-align: center;
-  margin: 0 auto;
+  margin: 56px auto 60px;
 }
-.lede b { color: var(--ink); font-weight: 700; }
+.tl-lede b { color: var(--ink); font-weight: 700; }
 .hero-side { display: flex; flex-direction: column; gap: 18px; align-items: flex-end; }
 .hero-meta {
   font-family: var(--mono); font-size: 9px; line-height: 2.1;
@@ -1477,13 +1473,13 @@ body[data-view="mobile"] .hero-foot { grid-template-columns: 1fr; gap: 16px; pad
 body[data-view="mobile"] .hero-profile-col { grid-column: 1; gap: 12px; }
 body[data-view="mobile"] .hero-portrait { margin-top: 0; }
 body[data-view="mobile"] .hero-portrait img { aspect-ratio: 4 / 5; object-position: 52% 42%; }
-body[data-view="mobile"] .lede-band { padding: 56px 0; }
-body[data-view="mobile"] .lede {
+body[data-view="mobile"] .tl-lede {
   font-size: 17px;
   line-height: 1.45;
   letter-spacing: -.025em;
   font-weight: 700;
   text-align: center;
+  margin: 36px auto 40px;
 }
 body[data-view="mobile"] .hero-side { display: none; }
 
