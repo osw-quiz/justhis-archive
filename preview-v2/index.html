@@ -6,7 +6,7 @@
 <title>Welcome to my Home page — 저스디스 아카이브 / UI v2</title>
 <meta name="description" content="1991년 출생부터 2026년까지 — 저스디스가 라이브·인터뷰에서 직접 말한 기록을 원문 링크와 타임코드로 정리한 팬 아카이브. 2차 UI 시안 — 라이트(도록) / 다크(흑요석) · 2LP 컬러웨이.">
 <meta name="theme-color" content="#FFFFFF">
-<link rel="stylesheet" href="assets/styles.css?v=34">
+<link rel="stylesheet" href="assets/styles.css?v=35">
 </head>
 <body data-view="pc" data-theme="light">
 <script>
@@ -103,36 +103,6 @@ if ('IntersectionObserver' in window && !(window.matchMedia && window.matchMedia
     </div>
   </section>
 
-  <!-- ── 00B / 제보 — 첫 화면에서 바로 ─────────────────────── -->
-  <section class="submit" id="submit" aria-labelledby="submit-h">
-    <div class="wrap">
-      <div class="submit-in">
-        <div class="submit-top" aria-hidden="true"><i></i><i></i></div>
-        <div class="submit-hd">
-          <p class="submit-en"><span class="se-ix">00</span>SUBMIT A RECORD</p>
-          <h2 id="submit-h">제보하기</h2>
-          <p class="submit-note">빠진 라방·인터뷰 구간이나 잘못 적힌 내용을 알려 주세요. 출처와 타임코드를 함께 적어 주시면 확인 후 반영합니다.</p>
-        </div>
-        <form class="sform" id="sform" novalidate>
-          <label class="fld fld-url">
-            <span class="fld-lb"><i aria-hidden="true">01</i>출처 링크</span>
-            <input id="f-url" type="url" inputmode="url" autocomplete="off" placeholder="https://youtube.com/watch?v=…">
-          </label>
-          <label class="fld fld-ts">
-            <span class="fld-lb"><i aria-hidden="true">02</i>타임코드</span>
-            <input id="f-ts" type="text" inputmode="numeric" autocomplete="off" placeholder="34:25">
-          </label>
-          <label class="fld fld-body">
-            <span class="fld-lb"><i aria-hidden="true">03</i>내용 <em aria-hidden="true">*</em></span>
-            <input id="f-body" type="text" autocomplete="off" placeholder="어떤 발언이 어디에 있는지, 들은 그대로 적어 주세요">
-          </label>
-          <button class="sbtn" type="submit"><span class="sbtn-duo" aria-hidden="true"><i></i><i></i></span>제보하기 <span aria-hidden="true">→</span></button>
-          <p class="smsg" id="smsg" role="status" aria-live="polite"></p>
-        </form>
-      </div>
-    </div>
-  </section>
-
   <!-- ── 01 / TIMELINE ────────────────────────────────────── -->
   <section class="tl" id="timeline" aria-labelledby="tl-h">
     <div class="wrap">
@@ -215,7 +185,7 @@ if ('IntersectionObserver' in window && !(window.matchMedia && window.matchMedia
       <div class="more" id="more">
         <p class="more-n" id="more-n">—</p>
         <div class="more-btns">
-          <button class="more-more" id="more-btn" type="button">더 보기 <span aria-hidden="true">+12</span></button>
+          <button class="more-more" id="more-btn" type="button">더 보기 <span aria-hidden="true">+5</span></button>
           <button class="more-all" id="more-all" type="button">전체 104건 펼치기</button>
         </div>
       </div>
@@ -231,19 +201,58 @@ if ('IntersectionObserver' in window && !(window.matchMedia && window.matchMedia
         <h2 class="sec-title" id="src-h"><span class="t-ko">원문</span> <span class="t-num">링크</span></h2>
         <p class="sec-sub">라이브 다시보기 21개, 인터뷰·지면·공연. 모든 카드가 여기로 돌아갑니다.</p>
       </div>
+      <div class="src-tools">
+        <label class="search src-search">
+          <span class="s-ico" aria-hidden="true">⌕</span>
+          <input id="src-q" type="search" autocomplete="off" placeholder="원문 검색 — 채널, 제목, 날짜">
+        </label>
+      </div>
       <ol class="src-list" id="src-list"></ol>
+      <p class="empty src-empty" id="src-empty" hidden>찾는 원문이 없습니다. 다른 낱말로 찾아보세요.</p>
+      <div class="more src-more" id="src-more">
+        <p class="more-n" id="src-more-n">—</p>
+        <div class="more-btns">
+          <button class="more-all" id="src-more-all" type="button">모두 보기</button>
+        </div>
+      </div>
     </div>
   </section>
 
   <!-- ── 04 / SUBMISSIONS ─────────────────────────────────── -->
-  <section class="bd" aria-labelledby="bd-h">
+  <section class="bd" id="submit" aria-labelledby="bd-h">
     <div class="wrap">
       <div class="sec-head">
         <p class="sec-no">04<span class="slash">/</span>SUBMISSIONS</p>
         <p class="sec-meta">FILE 04 · 3 ENTRIES</p>
-        <h2 class="sec-title" id="bd-h"><span class="t-ko">최근</span> <span class="t-num">제보</span></h2>
-        <p class="sec-sub">로그인 없이 등록된 제보 기록. <span class="preview-tag">PREVIEW — 예시 데이터</span></p>
+        <h2 class="sec-title" id="bd-h"><span class="t-ko">제보</span> <span class="t-num">기록</span></h2>
+        <p class="sec-sub">로그인 없이 누구나 빠진 라방·인터뷰 구간이나 수정을 제보할 수 있습니다. <span class="preview-tag">PREVIEW — 예시 데이터</span></p>
       </div>
+
+      <div class="submit-in bd-submit">
+        <div class="submit-top" aria-hidden="true"><i></i><i></i></div>
+        <div class="submit-hd">
+          <p class="submit-en"><span class="se-ix">04</span>SUBMIT A RECORD</p>
+          <h3 id="submit-h">제보하기</h3>
+          <p class="submit-note">빠진 라방·인터뷰 구간이나 잘못 적힌 내용을 알려 주세요. 출처와 타임코드를 함께 적어 주시면 확인 후 반영합니다.</p>
+        </div>
+        <form class="sform" id="sform" novalidate>
+          <label class="fld fld-url">
+            <span class="fld-lb"><i aria-hidden="true">01</i>출처 링크</span>
+            <input id="f-url" type="url" inputmode="url" autocomplete="off" placeholder="https://youtube.com/watch?v=…">
+          </label>
+          <label class="fld fld-ts">
+            <span class="fld-lb"><i aria-hidden="true">02</i>타임코드</span>
+            <input id="f-ts" type="text" inputmode="numeric" autocomplete="off" placeholder="34:25">
+          </label>
+          <label class="fld fld-body">
+            <span class="fld-lb"><i aria-hidden="true">03</i>내용 <em aria-hidden="true">*</em></span>
+            <input id="f-body" type="text" autocomplete="off" placeholder="어떤 발언이 어디에 있는지, 들은 그대로 적어 주세요">
+          </label>
+          <button class="sbtn" type="submit"><span class="sbtn-duo" aria-hidden="true"><i></i><i></i></span>제보하기 <span aria-hidden="true">→</span></button>
+          <p class="smsg" id="smsg" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+
       <ol class="bd-list">
         <li class="bd-row">
           <span class="bd-n">001</span><span class="bd-d">2026.12.14</span>
@@ -316,8 +325,8 @@ if ('IntersectionObserver' in window && !(window.matchMedia && window.matchMedia
   <a class="mbar-btn" href="https://osw-quiz.github.io/justhis-lyrics-quiz/"><span class="mb-t">퀴즈</span><span class="mb-s">LYRICS</span></a>
 </nav>
 
-<script src="assets/data.js?v=34"></script>
-<script src="assets/media.js?v=34"></script>
-<script src="assets/app.js?v=34"></script>
+<script src="assets/data.js?v=35"></script>
+<script src="assets/media.js?v=35"></script>
+<script src="assets/app.js?v=35"></script>
 </body>
 </html>

@@ -306,7 +306,9 @@
     { key: 'source', ko: '원문', en: 'SOURCE' }
   ];
 
-  var state = { cat: 'all', q: '', sort: 'desc', limit: 12 };
+  var PAGE = 5;
+  var state = { cat: 'all', q: '', sort: 'desc', limit: PAGE };
+  var srcState = { q: '', all: false };
 
   function tabs() {
     var host = document.getElementById('tabs');
@@ -319,7 +321,7 @@
     host.addEventListener('click', function (e) {
       var b = e.target.closest('.tab'); if (!b) return;
       state.cat = b.dataset.cat;
-      state.limit = 12;
+      state.limit = PAGE;
       $$('.tab', host).forEach(function (x) { x.setAttribute('aria-selected', String(x === b)); });
       render();
     });
@@ -436,7 +438,7 @@
       if (moreN) moreN.innerHTML = '<b>' + sliced.length + '</b> / ' + list.length + '건 표시';
       if (moreBtn) {
         moreBtn.hidden = left <= 0;
-        moreBtn.querySelector('span').textContent = '+' + Math.min(12, left);
+        moreBtn.querySelector('span').textContent = '+' + Math.min(PAGE, left);
       }
       if (moreAll) {
         moreAll.hidden = left <= 0;
@@ -470,16 +472,37 @@
   }
 
   /* ── 03 / 원문 ──────────────────────────────────────── */
-  function buildSources() {
+  function buildSources(instant) {
     var ol = document.getElementById('src-list');
     if (!ol) return;
-    var links = (D.items || []).filter(function (it) { return it.cat === 'source'; });
-    ol.innerHTML = links.map(function (it) {
+    var allLinks = (D.items || []).filter(function (it) { return it.cat === 'source'; });
+    var sq = srcState.q.trim().toLowerCase();
+    var matched = sq
+      ? allLinks.filter(function (it) {
+          return (it.title + ' ' + it.channel + ' ' + fmt(it.date) + ' ' + (it.type || ''))
+            .toLowerCase().indexOf(sq) >= 0;
+        })
+      : allLinks;
+    var shown = (sq || srcState.all) ? matched : matched.slice(0, 3);
+    ol.innerHTML = shown.map(function (it) {
       var label = { live: 'LIVE', interview: 'INTERV', article: 'TEXT', playlist: 'LIST' }[it.type] || '';
-      return '<li><span class="src-d">' + (fmt(it.date) || '—') + '</span>' +
+      return '<li' + (instant ? ' data-reveal class="is-in"' : '') + '><span class="src-d">' + (fmt(it.date) || '—') + '</span>' +
         '<a class="src-t" href="' + it.url + '" target="_blank" rel="noopener">' + esc(it.title) +
         '<em>' + esc(it.channel) + (label ? ' / ' + label : '') + '</em></a></li>';
     }).join('');
+    var emptyEl = document.getElementById('src-empty');
+    if (emptyEl) emptyEl.hidden = matched.length > 0;
+    var moreEl = document.getElementById('src-more');
+    var moreN = document.getElementById('src-more-n');
+    var moreBtn = document.getElementById('src-more-all');
+    if (moreEl) {
+      moreEl.hidden = matched.length === 0 || (!!sq);
+      if (moreN) moreN.innerHTML = '<b>' + shown.length + '</b> / ' + matched.length + '건 표시';
+      if (moreBtn) {
+        moreBtn.hidden = matched.length <= 3;
+        moreBtn.textContent = srcState.all ? '3건만 보기' : ('모두 보기 (' + matched.length + '건)');
+      }
+    }
   }
 
   /* ── 이벤트 ─────────────────────────────────────────── */
@@ -523,15 +546,27 @@
     /* 검색·정렬 */
     var q = document.getElementById('q');
     if (q) q.addEventListener('input', function () {
-      state.q = q.value; state.limit = 12; render();
+      state.q = q.value; state.limit = PAGE; render();
     });
     var moreBtn = document.getElementById('more-btn');
     if (moreBtn) moreBtn.addEventListener('click', function () {
-      state.limit += 12; render();
+      state.limit += PAGE; render();
     });
     var moreAll = document.getElementById('more-all');
     if (moreAll) moreAll.addEventListener('click', function () {
       state.limit = 9999; render();
+    });
+
+    /* 원문 검색·모두 보기 */
+    var srcQ = document.getElementById('src-q');
+    if (srcQ) srcQ.addEventListener('input', function () {
+      srcState.q = srcQ.value;
+      buildSources(true);
+    });
+    var srcMoreAll = document.getElementById('src-more-all');
+    if (srcMoreAll) srcMoreAll.addEventListener('click', function () {
+      srcState.all = !srcState.all;
+      buildSources(true);
     });
     $$('.sort button').forEach(function (b) {
       b.addEventListener('click', function () {
@@ -767,7 +802,7 @@
         var idx = -1;
         list.forEach(function (x, i) { if (x.id === id) idx = i; });
         if (idx < 0) return false;
-        var need = Math.ceil((idx + 1) / 12) * 12;
+        var need = Math.ceil((idx + 1) / PAGE) * PAGE;
         if (state.limit < need) state.limit = need;
         render();
         el = document.getElementById('card-' + id);
@@ -864,11 +899,11 @@
   render();
   wire();
 
-  /* 첫 화면 코레오그래피 — 타이틀 → 개요 → 소개 → 제보 레저 (80ms 간격) */
-  revealWatch([$('.mast'), $('.spec'), $('.hero-foot'), $('.submit-in')], 80, 400);
+  /* 첫 화면 코레오그래피 — 타이틀 → 개요 → 소개 (80ms 간격) */
+  revealWatch([$('.mast'), $('.spec'), $('.hero-foot')], 80, 400);
   /* 섹션·목록 진입 리빌 */
   revealWatch($$('.sec-head'), 0, 0);
-  revealWatch([$('.awards'), $('.foot-in')], 0, 0);
+  revealWatch([$('.awards'), $('.bd-submit'), $('.foot-in')], 0, 0);
   revealWatch($$('#src-list li'), 22, 180);
   revealWatch($$('.bd-list li'), 26, 160);
   revealWatch($$('#nt-list li'), 26, 160);
