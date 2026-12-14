@@ -352,7 +352,7 @@ body[data-theme="dark"] .brand-logo { filter: invert(1); }
   display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
   border-top: 1px solid var(--ink);
   border-bottom: 1px solid var(--hair);
-  margin: 0 0 22px 0;
+  margin: 28px 0 22px 0;
 }
 .ar-spec li {
   display: flex; flex-direction: column; gap: 5px;
@@ -1456,7 +1456,7 @@ body[data-view="mobile"] .spec li {
   border-bottom: 0;
   gap: 4px;
 }
-body[data-view="mobile"] .ar-spec { margin-bottom: 16px; }
+body[data-view="mobile"] .ar-spec { margin-top: 20px; margin-bottom: 16px; }
 body[data-view="mobile"] .ar-spec li { padding: 9px 10px; gap: 3px; }
 body[data-view="mobile"] .ar-spec span { font-size: 6.5px; letter-spacing: .2em; }
 body[data-view="mobile"] .ar-spec b { font-size: 13px; }
