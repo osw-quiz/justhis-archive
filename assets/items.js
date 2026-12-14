@@ -3,15 +3,15 @@
 window.ARCHIVE = {
 "generatedAt": "2026-12-14",
 "counts": {
-"life": 9,
+"life": 10,
 "studio": 14,
 "fashion": 13,
 "saju": 22,
 "quotes": 18,
 "source": 27
 },
-"total": 103,
-"uniqueSources": 44,
+"total": 104,
+"uniqueSources": 45,
 "cats": [
 {
 "key": "life",
@@ -347,6 +347,37 @@ window.ARCHIVE = {
 {
 "title": "위키백과 — 저스디스",
 "url": "https://ko.wikipedia.org/wiki/저스디스"
+}
+]
+},
+{
+"id": "B10",
+"cat": "life",
+"date": "2026-07-27",
+"dateLabel": "공개 2026.07.27",
+"extraLabel": "",
+"sortDate": "2026-07-27",
+"title": "2026년, 범키 'SPEEED' 피처링 — 뮤직비디오에도 출연",
+"quote": "",
+"summary": "2026년 7월 27일 발매된 범키의 선공개 싱글 'SPEEED (feat. JUSTHIS, Justin Park)'에 피처링으로 참여하고 뮤직비디오에도 직접 출연했다. 믹싱은 켄드릭 라마·나스와 작업하고 그래미를 세 번 받은 엔지니어 데이비드 영인 김이 맡았다.",
+"tags": [
+"생애",
+"2026",
+"피처링"
+],
+"kind": "",
+"channel": "연합뉴스",
+"sourceTitle": "[가요소식] 범키, 오늘 신곡 '스피드'…저스디스·저스틴 박 피처링",
+"url": "https://www.yna.co.kr/view/AKR20260727021000005",
+"ts": "",
+"deepUrl": "https://www.yna.co.kr/view/AKR20260727021000005",
+"evidence": "기사",
+"evidenceNote": "매체 기사 본문에서 확인",
+"caution": "",
+"related": [
+{
+"title": "뉴스핌 — 범키, 새 싱글 ‘스피드’ 공개",
+"url": "https://newspim.com/news/view/20260727000470"
 }
 ]
 },
