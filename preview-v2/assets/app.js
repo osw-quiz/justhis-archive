@@ -562,6 +562,8 @@
         moreAll.textContent = '전체 ' + list.length + '건 펼치기';
       }
     }
+    var floatWrap = document.getElementById('ar-float-wrap');
+    if (floatWrap) floatWrap.hidden = sliced.length <= getArchivePage();
     var empty = document.getElementById('empty');
     if (empty) empty.hidden = list.length !== 0;
 
@@ -687,6 +689,13 @@
     var moreAll = document.getElementById('more-all');
     if (moreAll) moreAll.addEventListener('click', function () {
       state.limit = 9999; render();
+    });
+    var floatFold = document.getElementById('ar-float-fold');
+    if (floatFold) floatFold.addEventListener('click', function () {
+      state.limit = getArchivePage();
+      render();
+      var arSec = document.getElementById('archive');
+      if (arSec) arSec.scrollIntoView({ behavior: 'smooth', block: 'start' });
     });
 
     /* 원문 검색·모두 보기 */
