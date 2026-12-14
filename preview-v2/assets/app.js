@@ -223,27 +223,38 @@
     firstPlot.appendChild(nb);
   }
 
-  /* ── 01 / 연대기 인덱스 ─────────────────────────────── */
+  /* ── 01 / 연대기 인덱스 (연도별) ──────────────────────── */
   function buildIndex() {
     var ol = document.getElementById('tl-index');
     if (!ol) return;
     var order = (D.tracks || []).map(function (t) { return t.key; });
-    var evs = CORE_TL.slice().sort(function (a, b) {
+    var sorted = CORE_TL.slice().sort(function (a, b) {
       return a.year - b.year || order.indexOf(a.track) - order.indexOf(b.track);
     });
-    ol.innerHTML = evs.map(function (e) {
-      var tm = trackMeta[e.track] || { en: '' };
-      var key = e.id || (e.track === 'award' ? 'aw:' + e.year : '');
-      var cls = [];
-      if (e.track === 'award') cls.push('is-award');
-      if (key) cls.push('is-link');
-      return '<li' + (cls.length ? ' class="' + cls.join(' ') + '"' : '') +
-        ' data-year="' + e.year + '" data-track="' + e.track + '"' +
-        (key ? ' data-xp-key="' + key + '" tabindex="0" role="button" aria-expanded="false"' +
-          ' aria-label="' + esc(e.year + ' ' + e.text.replace(/<[^>]+>/g, '') + ' — 눌러서 펼치기') + '"' : '') + '>' +
-        '<span class="y">[' + e.year + ']<i class="tg">' + tm.en + '</i></span>' +
-        '<span class="tx">' + e.text + '</span>' +
-        (key ? '<span class="tl-plus" aria-hidden="true"><i></i><i></i></span>' : '') + '</li>';
+    var byYear = {};
+    var years = [];
+    sorted.forEach(function (e) {
+      if (!byYear[e.year]) {
+        byYear[e.year] = [];
+        years.push(e.year);
+      }
+      byYear[e.year].push(e);
+    });
+    ol.innerHTML = years.map(function (yr) {
+      var list = byYear[yr];
+      var keys = list.map(function (e) {
+        return e.id || (e.track === 'award' ? 'aw:' + e.year : '');
+      }).filter(Boolean);
+      var hasAward = list.some(function (e) { return e.track === 'award'; });
+      var cls = ['tl-year-item'];
+      if (hasAward) cls.push('is-award');
+      if (keys.length) cls.push('is-link');
+      return '<li class="' + cls.join(' ') + '"' +
+        ' data-year="' + yr + '"' +
+        (keys.length ? ' data-xp-keys="' + keys.join(',') + '" tabindex="0" role="button" aria-expanded="false"' +
+          ' aria-label="' + yr + '년 기록 ' + list.length + '건 — 눌러서 펼치기"' : '') + '>' +
+        '<span class="y">' + yr + '</span>' +
+        (keys.length ? '<span class="tl-plus" aria-hidden="true"><i></i><i></i></span>' : '') + '</li>';
     }).join('');
   }
 
@@ -1237,6 +1248,21 @@
     }
 
     function eventsFrom(el) {
+      if (el.dataset.xpKeys) {
+        var keys = el.dataset.xpKeys.split(',');
+        var yr = parseInt(el.dataset.year, 10);
+        var out = [];
+        keys.forEach(function (k) {
+          if (k.indexOf('aw:') === 0) {
+            var awEv = CORE_TL.filter(function (x) { return x.year === yr && x.track === 'award'; })[0];
+            if (awEv) out.push(awEv);
+          } else {
+            var found = CORE_TL.filter(function (x) { return x.id === k; })[0];
+            if (found) out.push(found);
+          }
+        });
+        if (out.length) return out;
+      }
       var grp = el.dataset.xpGroup;
       if (grp) {
         var parts = grp.split(':');
@@ -1249,7 +1275,7 @@
     }
 
     function toggleFrom(el) {
-      var key = el.dataset.xpKey;
+      var key = el.dataset.xpKey || el.dataset.xpKeys;
       if (!key) return;
       var evs = eventsFrom(el);
       if (!evs.length) return;
