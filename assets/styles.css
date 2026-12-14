@@ -679,10 +679,12 @@ body.is-stage-lit .portrait-light-tag i {
 }
 .bd-submit { margin-top: 44px; }
 .submit-note {
-  grid-column: 2; grid-row: 1 / span 2;
-  align-self: end;
-  font-size: 11.5px; line-height: 1.95; letter-spacing: -.002em;
-  color: var(--dim); max-width: 46ch;
+  grid-column: 1 / -1; grid-row: 3;
+  align-self: start;
+  margin-top: 12px;
+  font-size: 14.5px; line-height: 1.7; letter-spacing: -.005em;
+  color: var(--ink-2); max-width: none;
+  word-break: keep-all;
 }
 
 .sform {
