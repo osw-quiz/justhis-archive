@@ -3,10 +3,27 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>Welcome to my Home page — 저스디스 아카이브 / UI v2</title>
-<meta name="description" content="1991년 출생부터 2026년까지 — 저스디스가 라이브·인터뷰에서 직접 말한 기록을 원문 링크와 타임코드로 정리한 팬 아카이브. 2차 UI 시안 — 라이트(도록) / 다크(흑요석) · 2LP 컬러웨이.">
-<meta name="theme-color" content="#FFFFFF">
-<link rel="stylesheet" href="assets/styles.css?v=53">
+<title>Welcome to my Home page — 저스디스 아카이브</title>
+<meta name="description" content="1991년 출생부터 2026년까지 — 저스디스 발언·인터뷰·생애 165건(샘플링 61곡 포함)과 연도별 시간축을 원문 링크·타임코드와 함께 정리한 팬 아카이브.">
+<meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0C0A09" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://osw-quiz.github.io/justhis-archive/">
+<link rel="icon" href="assets/thisisjusthis-logo.png">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="THISISJUSTHIS — 저스디스 아카이브">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="Welcome to my Home page — 저스디스 아카이브">
+<meta property="og:description" content="1991년 출생부터 2026년까지 — 저스디스 발언·인터뷰·생애 165건(샘플링 61곡 포함)과 연도별 시간축을 원문 영상 링크·타임코드와 함께 정리한 팬 아카이브.">
+<meta property="og:image" content="https://osw-quiz.github.io/justhis-archive/og-image.png?v=20261214v54">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://osw-quiz.github.io/justhis-archive/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Welcome to my Home page — 저스디스 아카이브">
+<meta name="twitter:description" content="1991년 출생부터 2026년까지 — 저스디스 발언·인터뷰·생애 165건(샘플링 61곡 포함)과 연도별 시간축을 원문 영상 링크·타임코드와 함께 정리한 팬 아카이브.">
+<meta name="twitter:image" content="https://osw-quiz.github.io/justhis-archive/og-image.png?v=20261214v54">
+<link rel="stylesheet" href="assets/styles.css?v=54">
 </head>
 <body data-view="pc" data-theme="light">
 <script>
@@ -70,9 +87,8 @@ if ('IntersectionObserver' in window && !(window.matchMedia && window.matchMedia
     <div class="wrap">
       <div class="hero-top">
         <p class="kicker">
-          <span class="k-duo" aria-hidden="true"><i></i><i></i></span>저스디스 발언·인터뷰 아카이브<span class="k-sep">/</span>FAN ARCHIVE<span class="k-sep">/</span><span id="k-count">104</span>건
+          <span class="k-duo" aria-hidden="true"><i></i><i></i></span>저스디스 발언·인터뷰 아카이브<span class="k-sep">/</span>FAN ARCHIVE<span class="k-sep">/</span><span id="k-count">165</span>건
         </p>
-        <!-- 방문자 수: 시안용 예시 값. 배포 시 Supabase(dcrrtxtwanwfhltxertv) RPC 집계로 교체 -->
         <p class="visits">TODAY <b>032</b><i aria-hidden="true">·</i>TOTAL <b>4,180</b><span class="visits-lb">VISITORS</span></p>
       </div>
 
@@ -232,9 +248,9 @@ if ('IntersectionObserver' in window && !(window.matchMedia && window.matchMedia
     <div class="wrap">
       <div class="sec-head">
         <p class="sec-no">04<span class="slash">/</span>SUBMISSIONS</p>
-        <p class="sec-meta">FILE 04 · 3 ENTRIES</p>
+        <p class="sec-meta">FILE 04 · <span id="bd-meta-count">3 ENTRIES</span></p>
         <h2 class="sec-title" id="bd-h"><span class="t-ko">제보</span> <span class="t-num">기록</span></h2>
-        <p class="sec-sub">로그인 없이 누구나 빠진 라방·인터뷰 구간이나 수정을 제보할 수 있습니다. <span class="preview-tag">PREVIEW — 예시 데이터</span></p>
+        <p class="sec-sub">로그인 없이 누구나 빠진 라방·인터뷰 구간이나 수정을 제보할 수 있습니다.</p>
       </div>
 
       <div class="submit-in bd-submit">
@@ -262,7 +278,7 @@ if ('IntersectionObserver' in window && !(window.matchMedia && window.matchMedia
         </form>
       </div>
 
-      <ol class="bd-list">
+      <ol class="bd-list" id="bd-list">
         <li class="bd-row">
           <span class="bd-n">001</span><span class="bd-d">2026.12.14</span>
           <span class="bd-cat">작업실</span>
@@ -311,8 +327,8 @@ if ('IntersectionObserver' in window && !(window.matchMedia && window.matchMedia
       <p class="foot-note">라이브·인터뷰·팟캐스트 공개 출처를 정리한 팬 아카이브입니다. 원 출처 링크를 함께 표기하며, 수정·삭제 요청은 제보로 받습니다.</p>
       <dl class="foot-dl">
         <div><dt>VERIFIED</dt><dd>2026.12.14</dd></div>
-        <div><dt>RECORDS</dt><dd><span id="f-count">104</span>건 · 출처 <span id="f-src">45</span></dd></div>
-        <div><dt>DESIGN</dt><dd>UI v2 · light / dark</dd></div>
+        <div><dt>RECORDS</dt><dd><span id="f-count">165</span>건 · 출처 <span id="f-src">56</span></dd></div>
+        <div><dt>DESIGN</dt><dd>light / dark</dd></div>
         <div><dt>MADE BY</dt><dd>osw</dd></div>
       </dl>
       <nav class="foot-nav" aria-label="바깥 링크">
@@ -320,7 +336,7 @@ if ('IntersectionObserver' in window && !(window.matchMedia && window.matchMedia
         <a href="#top">맨 위로 ↑</a>
       </nav>
     </div>
-    <p class="foot-end"><span>JUSTHIS ARCHIVE — UI DIRECTION v2</span><span>2026.12.14 · PREVIEW · NOT APPLIED TO ROOT</span></p>
+    <p class="foot-end"><span>THISISJUSTHIS — FAN ARCHIVE</span><span>1991—2026 · VERIFIED RECORDS</span></p>
     <div class="foot-logo">
       <img src="assets/thisisjusthis-logo.png" alt="THISISJUSTHIS" width="800" height="147" loading="lazy" decoding="async">
     </div>

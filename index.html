@@ -3,234 +3,355 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>JUSTHIS 아카이브 — 저스디스 생애·라방·인터뷰 104건</title>
-<meta name="description" content="1991년 출생부터 2026년까지 — 저스디스가 라이브방송·인터뷰·팟캐스트에서 직접 말한 발언 94건과 생애 이정표 10건. 모든 카드에 원문 링크와 타임스탬프·출처가 붙어 있는 팬 아카이브.">
-<meta name="theme-color" content="#F3EFE6" media="(prefers-color-scheme: light)">
+<title>Welcome to my Home page — 저스디스 아카이브</title>
+<meta name="description" content="1991년 출생부터 2026년까지 — 저스디스 발언·인터뷰·생애 165건(샘플링 61곡 포함)과 연도별 시간축을 원문 링크·타임코드와 함께 정리한 팬 아카이브.">
+<meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0C0A09" media="(prefers-color-scheme: dark)">
 <link rel="canonical" href="https://osw-quiz.github.io/justhis-archive/">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2314100C'/%3E%3Ctext x='32' y='45' font-family='sans-serif' font-size='36' font-weight='700' fill='%23F3EFE6' text-anchor='middle'%3EJ%3C/text%3E%3C/svg%3E">
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Do+Hyeon&family=JetBrains+Mono:wght@400;600;700&display=swap">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="icon" href="assets/thisisjusthis-logo.png">
 
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="JUSTHIS 아카이브">
+<meta property="og:site_name" content="THISISJUSTHIS — 저스디스 아카이브">
 <meta property="og:locale" content="ko_KR">
-<meta property="og:title" content="JUSTHIS 아카이브 — 저스디스 생애·라방·인터뷰 104건">
-<meta property="og:description" content="라이브방송·인터뷰·팟캐스트에서 직접 확인한 발언 94건 + 생애 이정표 10건. 사주·스튜디오·패션·금주·가사 배경·음악관을 원문 타임스탬프 링크와 함께 정리했습니다.">
-<meta property="og:image" content="https://osw-quiz.github.io/justhis-archive/og-image.png?v=20261214h">
+<meta property="og:title" content="Welcome to my Home page — 저스디스 아카이브">
+<meta property="og:description" content="1991년 출생부터 2026년까지 — 저스디스 발언·인터뷰·생애 165건(샘플링 61곡 포함)과 연도별 시간축을 원문 영상 링크·타임코드와 함께 정리한 팬 아카이브.">
+<meta property="og:image" content="https://osw-quiz.github.io/justhis-archive/og-image.png?v=20261214v54">
 <meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="1200">
-<meta property="og:image:type" content="image/png">
-<meta property="og:image:alt" content="JUSTHIS 아카이브 — 생애·라방·인터뷰 104건, 원문 타임스탬프 링크">
+<meta property="og:image:height" content="630">
 <meta property="og:url" content="https://osw-quiz.github.io/justhis-archive/">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="JUSTHIS 아카이브 — 저스디스 생애·라방·인터뷰 104건">
-<meta name="twitter:description" content="1991년부터 2026년까지 — 라이브방송·인터뷰·팟캐스트에서 직접 확인한 발언 94건 + 생애 이정표 10건. 원문 타임스탬프 링크 포함.">
-<meta name="twitter:image" content="https://osw-quiz.github.io/justhis-archive/og-image.png?v=20261214h">
-
-<link rel="stylesheet" href="assets/styles.css?v=20261214l">
+<meta name="twitter:title" content="Welcome to my Home page — 저스디스 아카이브">
+<meta name="twitter:description" content="1991년 출생부터 2026년까지 — 저스디스 발언·인터뷰·생애 165건(샘플링 61곡 포함)과 연도별 시간축을 원문 영상 링크·타임코드와 함께 정리한 팬 아카이브.">
+<meta name="twitter:image" content="https://osw-quiz.github.io/justhis-archive/og-image.png?v=20261214v54">
+<link rel="stylesheet" href="assets/styles.css?v=54">
 </head>
-<body>
+<body data-view="pc" data-theme="light">
 <script>
-/* 첫 페인트 전에 화면 모드를 정한다 — 저장된 선택이 있으면 그것, 없으면 접속 기기 폭·UA */
+/* 첫 페인트 전에 화면 모드를 정한다 — 저장된 선택이 있으면 그것, 없으면 접속 기기 폭 */
 (function () {
   var v = 'pc';
   try {
-    var s = localStorage.getItem('jarchive_view');
+    var s = localStorage.getItem('ja2_view');
     if (s === 'mobile' || s === 'pc') { v = s; }
     else {
-      var ua = navigator.userAgent || '';
-      var small = (window.innerWidth || 1024) <= 768 ||
-        /iPhone|iPod|Android.*Mobile|Windows Phone|IEMobile|Opera Mini/i.test(ua);
+      var small = (window.innerWidth || 1200) <= 820 ||
+        /iPhone|iPod|Android.*Mobile|Windows Phone|IEMobile|Opera Mini/i.test(navigator.userAgent || '');
       v = small ? 'mobile' : 'pc';
     }
-  } catch (e) { /* 저장소를 못 쓰면 UA·폭으로 */ }
+  } catch (e) {}
   document.body.setAttribute('data-view', v);
-  document.documentElement.setAttribute('data-view', v);
+  try {
+    var t = localStorage.getItem('ja2_theme');
+    if (t === 'light' || t === 'dark') document.body.setAttribute('data-theme', t);
+  } catch (e) {}
 })();
+/* 모션을 쓸 수 있을 때만 리빌 초기 상태를 건다 (JS 멈춰도 내용은 보이게) */
+if ('IntersectionObserver' in window && !(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) {
+  document.documentElement.classList.add('js-reveal');
+}
 </script>
+
 <a class="skip" href="#archive">아카이브로 바로 가기</a>
 
-<header class="hdr">
-  <div class="hdr-in">
-    <a class="brand" href="./" aria-label="JUSTHIS 아카이브 홈">
-      <span class="brand-mark" aria-hidden="true">J</span>
-      <span class="brand-tx">
-        <b>JUSTHIS 아카이브</b>
-        <small>made by osw</small>
-      </span>
+<header class="bar">
+  <div class="bar-in">
+    <a class="bar-brand" href="#top" aria-label="THISISJUSTHIS — 맨 위로">
+      <img class="brand-logo" src="assets/thisisjusthis-logo.png" alt="THISISJUSTHIS" width="800" height="147">
+      <span class="brand-sp">1991—2026</span>
     </a>
-    <nav class="hdr-nav" aria-label="바로가기">
-      <a class="btn-quiz" href="https://osw-quiz.github.io/justhis-lyrics-quiz/">
-        🎤 <span class="long">가사 퀴즈 풀러 가기</span><span class="short">퀴즈</span> <span aria-hidden="true">↗</span>
-      </a>
-      <div class="view-switch" role="group" aria-label="화면 모드">
-        <button class="view-btn" id="view-mobile" type="button" data-view-btn="mobile" aria-pressed="false" title="모바일 레이아웃으로 보기" aria-label="모바일 레이아웃으로 보기"><span class="vw-ico" aria-hidden="true">📱</span><span class="vw-tx">모바일</span></button>
-        <button class="view-btn" id="view-pc" type="button" data-view-btn="pc" aria-pressed="false" title="PC 레이아웃으로 보기" aria-label="PC 레이아웃으로 보기"><span class="vw-ico" aria-hidden="true">💻</span><span class="vw-tx">PC</span></button>
+    <nav class="bar-nav" aria-label="바로가기">
+      <a class="bar-link" href="#timeline">시간축</a>
+      <a class="bar-link" href="#archive">아카이브</a>
+      <a class="bar-link" href="#submit">제보</a>
+      <a class="bar-quiz" href="https://osw-quiz.github.io/justhis-lyrics-quiz/">가사 퀴즈 <span aria-hidden="true">↗</span></a>
+      <div class="viewsw" role="group" aria-label="화면 모드">
+        <button class="viewsw-btn" type="button" data-set-view="mobile" aria-pressed="false">MOBILE</button>
+        <button class="viewsw-btn" type="button" data-set-view="pc" aria-pressed="true">PC</button>
       </div>
-      <button class="btn-icon" id="theme-btn" type="button" aria-label="라이트·다크 테마 바꾸기" title="테마 바꾸기">◐</button>
+      <button class="theme-btn" id="theme-btn" type="button" aria-label="라이트·다크 전환"><span class="th-tx">DARK</span><span class="th-glyph" aria-hidden="true">◐</span></button>
     </nav>
   </div>
 </header>
 
-<main>
-  <section class="hero wrap">
-    <p class="eyebrow">Fan Archive · 2020 — 2026</p>
-    <h1>저스디스가 <em>직접 말한</em> 것들을<br>출처와 함께 모았습니다</h1>
-    <p class="lede">
-      인스타그램 라이브 다시보기, 유튜브·지면 인터뷰, 팟캐스트에서 <b>본인이 직접 한 발언</b>만 골라
-      카드로 정리했고, 여기에 <b>출생부터 지금까지의 생애 이정표</b>를 더했습니다. 카드마다 원문 링크와 해당 구간 타임스탬프가 붙어 있어, 말이 나온 자리로 바로 갈 수 있습니다.
-      출처가 확인되지 않은 이야기는 넣지 않았습니다.
-    </p>
-    <button class="hero-more" id="hero-more" type="button" aria-expanded="false" aria-controls="stats">소개 더 보기</button>
-    <ul class="stats" id="stats">
-      <li><b>104</b><span>항목</span></li>
-      <li><b>45</b><span>출처</span></li>
-      <li><b id="stat-ts">50</b><span>타임스탬프 링크</span></li>
-      <li><b>21</b><span>라이브 다시보기</span></li>
-    </ul>
-  </section>
+<main id="top">
 
-  <section class="timeline wrap" aria-labelledby="tl-title">
-    <div class="sec-head">
-      <h2 id="tl-title">🕰️ 시간축</h2>
-      <span class="sub">1991년부터 지금까지 — 생애와 주제가 어떻게 바뀌었는지, 점을 누르면 해당 카드로 갑니다</span>
-      <button class="tl-toggle" id="tl-toggle" type="button" aria-expanded="true" aria-controls="tl-list">접기 ▴</button>
+  <!-- ── 00 / HERO ─────────────────────────────────────────── -->
+  <section class="hero">
+    <div class="hero-stage-lights" aria-hidden="true">
+      <div class="light-wall-glow"></div>
+      <div class="light-cone-blue"></div>
+      <div class="light-cone-orange"></div>
+      <div class="light-beam-blue"></div>
+      <div class="light-beam-orange"></div>
     </div>
-    <div class="tl-list" id="tl-list"></div>
+    <div class="wrap">
+      <div class="hero-top">
+        <p class="kicker">
+          <span class="k-duo" aria-hidden="true"><i></i><i></i></span>저스디스 발언·인터뷰 아카이브<span class="k-sep">/</span>FAN ARCHIVE<span class="k-sep">/</span><span id="k-count">165</span>건
+        </p>
+        <p class="visits">TODAY <b>032</b><i aria-hidden="true">·</i>TOTAL <b>4,180</b><span class="visits-lb">VISITORS</span></p>
+      </div>
+
+      <h1 class="mast">
+        <span class="m-kick">
+          <span class="m-tx">Welcome to my</span>
+          <i class="m-rule" aria-hidden="true"></i>
+          <span class="m-no">ARCHIVE No. 001</span>
+        </span>
+        <span class="m-core">
+          <span class="m-word">Home</span>
+          <span class="m-tag">page</span>
+        </span>
+      </h1>
+
+      <div class="hero-foot">
+        <div class="hero-profile-col">
+          <p class="portrait-hint" id="portrait-hint" aria-hidden="true">사진을 눌러보세요!</p>
+          <figure class="hero-portrait" id="hero-portrait" role="button" tabindex="0" aria-pressed="false" aria-label="스튜디오 조명 배경 켜기/끄기">
+            <span class="portrait-aura portrait-aura-blue" aria-hidden="true"></span>
+            <span class="portrait-aura portrait-aura-orange" aria-hidden="true"></span>
+            <img src="assets/justhis-profile.jpg" alt="저스디스 프로필 — 코발트블루와 오렌지 조명 아래 정면을 바라보는 상반신" width="1200" height="800" decoding="async">
+            <span class="portrait-light-tag"><i></i>STAGE LIGHTS</span>
+          </figure>
+          <ul class="spec" aria-label="아카이브 개요">
+            <li><span>Company</span><b>ALL CAPS</b></li>
+            <li><span>SUBJECT</span><b>JUSTHIS / 허승</b></li>
+            <li><span>Birth</span><b class="num">1991. 05. 07</b></li>
+          </ul>
+        </div>
+      </div>
+    </div>
   </section>
 
-  <section class="archive wrap" id="archive">
-    <div class="controls">
-      <div class="tabs" id="tabs" role="tablist" aria-label="카테고리"></div>
-      <div class="tools">
-        <label class="search">
-          <span aria-hidden="true">🔎</span>
-          <input id="q" type="search" autocomplete="off" placeholder="검색 — 정화, 요가, 발렌시아가, 턱, 오렌지 타워…" aria-label="아카이브 검색">
-          <button id="q-clear" type="button" aria-label="검색어 지우기" hidden>✕</button>
+  <!-- ── 01 / TIMELINE ────────────────────────────────────── -->
+  <section class="tl" id="timeline" aria-labelledby="tl-h">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="sec-no">01<span class="slash">/</span>TIMELINE</p>
+        <p class="sec-meta">FILE 01 · 4 TRACKS / <span id="tl-scenes">18</span> SCENES</p>
+        <h2 class="sec-title" id="tl-h"><span class="t-num">1991—2026</span> <span class="t-ko">시간축</span></h2>
+        <p class="sec-sub">출생부터 지금까지 — 생애·음악·수상·사상 네 갈래가 어느 해에 움직였는지. 점이나 오른쪽 ＋ 가 붙은 연대기 행을 누르면 그때의 영상·사진이 아래로 펼쳐집니다.</p>
+        <p class="tl-lede">“<b>니가 처음 저스디스를 듣는 사람이라면.</b>”</p>
+        <button class="tl-toggle" id="tl-toggle" type="button" aria-expanded="true" aria-controls="tl-body">
+          <span class="tt-tx" id="tt-tx">1991—2026 핵심 타임라인 펼치기</span>
+          <span class="tt-glyph" aria-hidden="true">+</span>
+        </button>
+      </div>
+
+      <div class="tl-body" id="tl-body">
+        <div class="tl-stage" id="tl-stage">
+          <div class="tl-main" id="tl-main">
+            <div class="tl-axis" id="tl-axis" aria-hidden="true"></div>
+          </div>
+          <aside class="tl-side" id="tl-side" aria-label="타임라인 세부 정보"></aside>
+        </div>
+        <ol class="tl-index" id="tl-index"></ol>
+        <p class="tl-legend"><span class="lg"><i class="lg-t lg-life"></i>생애</span><span class="lg"><i class="lg-t lg-music"></i>음악</span><span class="lg"><i class="lg-t lg-award"></i>수상</span><span class="lg"><i class="lg-t lg-thought"></i>사상</span><span class="lg"><i class="lg-win"></i>수상 기록</span><span class="lg"><i class="lg-nom"></i>후보</span><span class="lg"><i class="lg-plus" aria-hidden="true"></i>＋ 점이나 행을 누르면 옆에 세부정보 펼침</span></p>
+
+        <div class="awards" aria-labelledby="aw-h">
+          <div class="aw-hd">
+            <h3 id="aw-h">수상 · 후보 전적 <span>AWARDS &amp; NOMINATIONS</span></h3>
+            <div class="aw-hd-side">
+              <p class="aw-tally" id="aw-tally">—</p>
+              <button class="aw-more" id="aw-more" type="button" aria-expanded="false" aria-controls="aw-table">
+                <span class="aw-more-tx" id="aw-more-tx">수상·후보 전적 전체 보기</span>
+                <em class="aw-more-n" id="aw-more-n">(18건)</em>
+                <i class="aw-more-glyph" aria-hidden="true">+</i>
+              </button>
+            </div>
+          </div>
+          <div class="aw-table" id="aw-table" data-collapsed="true" aria-label="수상·후보 전적"></div>
+        </div>
+      </div>
+
+      <div class="tl-collapsed" id="tl-collapsed" hidden>
+        <p class="tlc-hd">1991 — 2026 · 4 TRACKS · <span id="tlc-scenes">18</span> SCENES</p>
+        <div class="tlc-row"><span class="tlc-y">1991</span><span class="tlc-l">출생 · 서울 상계동 — 본명 허승</span></div>
+        <div class="tlc-row"><span class="tlc-y">2014</span><span class="tlc-l">첫 수상 — 《MVLD》 올해의 믹스테입</span></div>
+        <div class="tlc-row"><span class="tlc-y">2016</span><span class="tlc-l">정규 1집 《2 Many Homes 4 1 Kid》</span></div>
+        <div class="tlc-row"><span class="tlc-y">2025</span><span class="tlc-l">《LIT》 발매 · ALL CAPS 독립</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── 02 / ARCHIVE ─────────────────────────────────────── -->
+  <section class="ar" id="archive" aria-labelledby="ar-h">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="sec-no">02<span class="slash">/</span>ARCHIVE</p>
+        <p class="sec-meta">FILE 02 · VERIFIED RECORDS</p>
+        <h2 class="sec-title" id="ar-h"><span class="t-ko">아카이브</span> <span class="t-num">기록</span></h2>
+        <p class="sec-sub">인스타그램 라이브 다시보기, 유튜브·지면 인터뷰, 팟캐스트에서 <b>본인이 직접 한 발언</b>만 골라 카드로 세웠습니다. 카드마다 원문 링크와 발언이 나온 <b>타임코드</b>가 붙어 있어, 말이 나온 자리로 바로 갈 수 있습니다. 확인되지 않은 이야기는 넣지 않았습니다.</p>
+      </div>
+
+      <ul class="ar-spec" aria-label="아카이브 수록 규모">
+        <li><span>RECORDS</span><b class="num" id="m-count">165</b></li>
+        <li><span>SOURCES</span><b class="num" id="m-src">45</b></li>
+        <li><span>TIMECODES</span><b class="num" id="m-ts">51</b></li>
+      </ul>
+
+      <div class="toolbar">
+        <div class="tabs" id="tabs" role="tablist" aria-label="카테고리"></div>
+        <div class="tools">
+          <label class="search">
+            <span class="s-ico" aria-hidden="true">⌕</span>
+            <input id="q" type="search" autocomplete="off" data-ph-pc="검색 — 정화, 요가, 발렌시아가, 턱, 오렌지 타워" data-ph-mb="검색 — 정화, 요가, 턱, 2MH41K" placeholder="검색 — 정화, 요가, 턱, 2MH41K">
+          </label>
+          <div class="sort" role="group" aria-label="정렬">
+            <button type="button" data-sort="desc" aria-pressed="true">최신 ↓</button>
+            <button type="button" data-sort="asc" aria-pressed="false">오래된 ↑</button>
+          </div>
+        </div>
+      </div>
+
+      <p class="result" id="result">—</p>
+      <div class="grid" id="grid"></div>
+      <p class="empty" id="empty" hidden>찾는 기록이 없습니다. 다른 낱말로 찾아보거나 <b>전체</b>로 돌아가 보세요.</p>
+      <div class="more" id="more">
+        <p class="more-n" id="more-n">—</p>
+        <div class="more-btns">
+          <button class="more-more" id="more-btn" type="button">더 보기 <span aria-hidden="true">+5</span></button>
+          <button class="more-all" id="more-all" type="button">전체 104건 펼치기</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── 03 / SOURCES ─────────────────────────────────────── -->
+  <section class="src" id="sources" aria-labelledby="src-h">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="sec-no">03<span class="slash">/</span>SOURCES</p>
+        <p class="sec-meta">FILE 03 · 21 LIVE REPLAYS / 27 LINKS</p>
+        <h2 class="sec-title" id="src-h"><span class="t-ko">원문</span> <span class="t-num">링크</span></h2>
+        <p class="sec-sub">라이브 다시보기 21개, 인터뷰·지면·공연. 모든 카드가 여기로 돌아갑니다.</p>
+      </div>
+      <div class="src-tools">
+        <label class="search src-search">
+          <span class="s-ico" aria-hidden="true">⌕</span>
+          <input id="src-q" type="search" autocomplete="off" placeholder="원문 검색 — 채널, 제목, 날짜">
         </label>
-        <div class="sort" role="group" aria-label="정렬">
-          <button type="button" id="sort-desc" aria-pressed="true">최신순</button>
-          <button type="button" id="sort-asc" aria-pressed="false">오래된순</button>
-        </div>
       </div>
-    </div>
-
-    <p class="result" id="result-line" aria-live="polite"></p>
-    <div class="grid" id="grid"></div>
-    <div class="empty hidden" id="empty">
-      <b>찾는 항목이 없습니다</b>
-      다른 키워드로 검색하거나 ‘전체’ 탭으로 돌아가 보세요.
-    </div>
-    <noscript>
-      <div class="empty" style="margin-top:12px">
-        <b>이 아카이브는 자바스크립트로 카드를 그립니다</b>
-        브라우저에서 자바스크립트를 켜면 104개 항목을 볼 수 있습니다.
-      </div>
-    </noscript>
-  </section>
-
-  <section class="board wrap" id="board">
-    <div class="board-card">
-      <div class="board-head">
-        <h2>✍️ 익명 제보 게시판</h2>
-        <span class="sub" style="font-size:12px;color:var(--muted)">로그인 없이 바로 등록됩니다</span>
-      </div>
-      <p class="board-lead board-lede">
-        빠진 라방·인터뷰 구간이나 잘못 적힌 내용을 알려 주세요. <b>출처 제목과 링크, 타임스탬프</b>를 함께 적어 주시면
-        확인 후 아카이브에 반영합니다. 욕설·개인정보가 담긴 글은 정리될 수 있습니다.
-      </p>
-
-      <form class="sub-form" id="sub-form" novalidate>
-        <div class="frow">
-          <label class="field">
-            <span>닉네임</span>
-            <input id="f-nick" type="text" maxlength="20" placeholder="익명" autocomplete="off">
-          </label>
-          <label class="field">
-            <span>카테고리</span>
-            <select id="f-cat">
-              <option value="작업실·프로덕션">🎙️ 작업실·프로덕션</option>
-              <option value="패션·타투">👕 패션·타투</option>
-              <option value="사주·건강·루틴">🔮 사주·건강·루틴</option>
-              <option value="어록·가사 배경">💬 어록·가사 배경</option>
-              <option value="원문 영상·인터뷰">📺 원문 영상·인터뷰</option>
-              <option value="기타">기타</option>
-            </select>
-          </label>
+      <ol class="src-list" id="src-list"></ol>
+      <p class="empty src-empty" id="src-empty" hidden>찾는 원문이 없습니다. 다른 낱말로 찾아보세요.</p>
+      <div class="more src-more" id="src-more">
+        <p class="more-n" id="src-more-n">—</p>
+        <div class="more-btns">
+          <button class="more-all" id="src-more-all" type="button">모두 보기</button>
         </div>
-        <label class="field">
-          <span>출처 제목 <em class="req">*</em> <small style="font-weight:500">— 라이브·인터뷰 이름</small></span>
-          <input id="f-title" type="text" maxlength="120" placeholder="예: 20241020 저스디스 라이브방송" autocomplete="off">
-        </label>
-        <div class="frow">
-          <label class="field">
-            <span>출처 링크</span>
-            <input id="f-url" type="url" maxlength="400" placeholder="https://www.youtube.com/watch?v=…" autocomplete="off" inputmode="url">
-          </label>
-          <label class="field">
-            <span>타임스탬프 <small style="font-weight:500">(선택)</small></span>
-            <input id="f-ts" type="text" maxlength="20" placeholder="예: 34:25" autocomplete="off" inputmode="numeric">
-          </label>
-        </div>
-        <label class="field">
-          <span>제보 내용 <em class="req">*</em></span>
-          <textarea id="f-content" maxlength="1000" placeholder="어떤 발언이 어디에 있는지 적어 주세요. 가능하면 들은 그대로 적어 주시면 큰 도움이 됩니다."></textarea>
-        </label>
-        <div class="f-actions">
-          <span class="f-msg" id="f-msg" role="status" aria-live="polite"></span>
-          <button class="btn-submit" id="f-submit" type="submit">제보 남기기</button>
-        </div>
-      </form>
-
-      <div class="subs-head">
-        <h3>최근 제보</h3>
-        <span class="cnt" id="sub-count">—</span>
-        <button class="btn-mini" id="sub-reload" type="button">새로고침</button>
-      </div>
-      <div class="subs" id="subs">
-        <div class="sub-empty">제보를 불러오는 중…</div>
       </div>
     </div>
   </section>
 
-  <section class="wrap">
-    <details class="unverified">
-      <summary>확인되지 않아 넣지 않은 것 — 장비 모델명·사주 사이트 풀이·2차 기록</summary>
-      <div class="uv-body" id="uv-body"></div>
-    </details>
+  <!-- ── 04 / SUBMISSIONS ─────────────────────────────────── -->
+  <section class="bd" id="submit" aria-labelledby="bd-h">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="sec-no">04<span class="slash">/</span>SUBMISSIONS</p>
+        <p class="sec-meta">FILE 04 · <span id="bd-meta-count">3 ENTRIES</span></p>
+        <h2 class="sec-title" id="bd-h"><span class="t-ko">제보</span> <span class="t-num">기록</span></h2>
+        <p class="sec-sub">로그인 없이 누구나 빠진 라방·인터뷰 구간이나 수정을 제보할 수 있습니다.</p>
+      </div>
+
+      <div class="submit-in bd-submit">
+        <div class="submit-top" aria-hidden="true"><i></i><i></i></div>
+        <div class="submit-hd">
+          <p class="submit-en"><span class="se-ix">04</span>SUBMIT A RECORD</p>
+          <h3 id="submit-h">제보하기</h3>
+          <p class="submit-note">빠진 라방·인터뷰 구간이나 잘못 적힌 내용을 알려 주세요. 출처와 타임코드를 함께 적어 주시면 확인 후 반영합니다.</p>
+        </div>
+        <form class="sform" id="sform" novalidate>
+          <label class="fld fld-url">
+            <span class="fld-lb"><i aria-hidden="true">01</i>출처 링크</span>
+            <input id="f-url" type="url" inputmode="url" autocomplete="off" placeholder="https://youtube.com/watch?v=…">
+          </label>
+          <label class="fld fld-ts">
+            <span class="fld-lb"><i aria-hidden="true">02</i>타임코드</span>
+            <input id="f-ts" type="text" inputmode="numeric" autocomplete="off" placeholder="34:25">
+          </label>
+          <label class="fld fld-body">
+            <span class="fld-lb"><i aria-hidden="true">03</i>내용 <em aria-hidden="true">*</em></span>
+            <textarea id="f-body" rows="1" autocomplete="off" placeholder="어떤 발언이 어디에 있는지, 들은 그대로 적어 주세요"></textarea>
+          </label>
+          <button class="sbtn" type="submit"><span class="sbtn-duo" aria-hidden="true"><i></i><i></i></span>제보하기 <span aria-hidden="true">→</span></button>
+          <p class="smsg" id="smsg" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+
+      <ol class="bd-list" id="bd-list">
+        <li class="bd-row">
+          <span class="bd-n">001</span><span class="bd-d">2026.12.14</span>
+          <span class="bd-cat">작업실</span>
+          <p class="bd-tx">20250814 라이브 20:12쯤 스튜디오 모니터 얘기 — 보라색 조명 다음에 나옵니다. 링크 타임코드 맞는지 확인 부탁드려요.</p>
+          <span class="bd-nick">익명</span>
+        </li>
+        <li class="bd-row">
+          <span class="bd-n">002</span><span class="bd-d">2026.12.14</span>
+          <span class="bd-cat">어록</span>
+          <p class="bd-tx">‘행복은 퇴근할 때 먹는 아이스크림 하나’ 2024-10-02 라이브 마지막 5분, 카드에 이미 있네요. 표기만 조금 다릅니다.</p>
+          <span class="bd-nick">젓붕이</span>
+        </li>
+        <li class="bd-row">
+          <span class="bd-n">003</span><span class="bd-d">2026.12.13</span>
+          <span class="bd-cat">원문</span>
+          <p class="bd-tx">MVLD 10주년 공연 영상이 공식 채널에 다시 올라왔습니다 — L23 링크 살아 있는지 확인해 주세요.</p>
+          <span class="bd-nick">익명</span>
+        </li>
+      </ol>
+    </div>
   </section>
+
+  <!-- ── 05 / NOTES ───────────────────────────────────────── -->
+  <section class="nt" aria-labelledby="nt-h">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="sec-no">05<span class="slash">/</span>NOTES</p>
+        <p class="sec-meta">FILE 05 · 4 OPEN ITEMS</p>
+        <h2 class="sec-title" id="nt-h"><span class="t-ko">확인되지</span> <span class="t-num">않은 것</span></h2>
+        <p class="sec-sub">빈칸을 추측으로 채우지 않습니다. 공개된 발언이 없는 항목은 그대로 적어 둡니다.</p>
+      </div>
+      <ol class="nt-list" id="nt-list">
+        <li><b>음향장비 모델명</b> — 마이크·인터페이스·DAW·모니터의 구체 모델은 본인 발언에서 확인되지 않았습니다. 다른 아티스트 장비 값을 옮겨 적지 않습니다.</li>
+        <li><b>사주 사이트의 풀이</b> — 본인은 ‘정화(丁火)’ 일주까지만 말했습니다. 제3자의 대운·용신 풀이는 사실로 쓰지 않습니다.</li>
+        <li><b>나무위키 세부 연표</b> — 편집 가능 문서라 단독 근거로 쓰지 않고, 본인 발언·공식 크레딧과 대조한 것만 남겼습니다.</li>
+        <li><b>2차 기록</b> — 팬 요약본·블로그 발췌는 원본 라이브가 확인되지 않아 인용하지 않았습니다.</li>
+      </ol>
+    </div>
+  </section>
+
 </main>
 
-<footer>
-  <div class="foot-in">
-    <p class="foot-note">
-      본 아카이브는 유튜브(JUSTHIS 아카이브 등) 공개 라이브 방송·인터뷰·팟캐스트 출처를 정리한 팬 아카이브입니다.
-      원 출처 링크를 함께 표기하며, 수정·삭제 요청 시 즉시 반영합니다.
-    </p>
-    <div class="foot-row">
-      <span class="foot-mark">made by osw</span>
-      <span>·</span>
-      <a href="https://osw-quiz.github.io/justhis-lyrics-quiz/">🎤 저스디스 가사 퀴즈</a>
-      <span>·</span>
-      <span>자료 검증 2026.12.14</span>
+<footer class="foot">
+  <div class="wrap foot-in">
+    <div class="foot-cols">
+      <p class="foot-note">라이브·인터뷰·팟캐스트 공개 출처를 정리한 팬 아카이브입니다. 원 출처 링크를 함께 표기하며, 수정·삭제 요청은 제보로 받습니다.</p>
+      <dl class="foot-dl">
+        <div><dt>VERIFIED</dt><dd>2026.12.14</dd></div>
+        <div><dt>RECORDS</dt><dd><span id="f-count">165</span>건 · 출처 <span id="f-src">56</span></dd></div>
+        <div><dt>DESIGN</dt><dd>light / dark</dd></div>
+        <div><dt>MADE BY</dt><dd>osw</dd></div>
+      </dl>
+      <nav class="foot-nav" aria-label="바깥 링크">
+        <a href="https://osw-quiz.github.io/justhis-lyrics-quiz/">저스디스 가사 퀴즈 <span aria-hidden="true">↗</span></a>
+        <a href="#top">맨 위로 ↑</a>
+      </nav>
+    </div>
+    <p class="foot-end"><span>THISISJUSTHIS — FAN ARCHIVE</span><span>1991—2026 · VERIFIED RECORDS</span></p>
+    <div class="foot-logo">
+      <img src="assets/thisisjusthis-logo.png" alt="THISISJUSTHIS" width="800" height="147" loading="lazy" decoding="async">
     </div>
   </div>
 </footer>
 
-<nav class="mobile-bar" id="mobile-bar" aria-label="한 손 빠른 이동" aria-hidden="true">
-  <button class="mb-btn" id="mb-search" type="button"><span class="mb-ico" aria-hidden="true">🔎</span><span>검색</span></button>
-  <a class="mb-btn" id="mb-quiz" href="https://osw-quiz.github.io/justhis-lyrics-quiz/"><span class="mb-ico" aria-hidden="true">🎤</span><span>퀴즈</span></a>
-  <button class="mb-btn" id="mb-board" type="button"><span class="mb-ico" aria-hidden="true">✍️</span><span>제보</span></button>
-  <button class="mb-btn" id="mb-top" type="button"><span class="mb-ico" aria-hidden="true">⬆️</span><span>맨 위</span></button>
+<nav class="mbar" aria-label="빠른 이동">
+  <a class="mbar-btn" href="#timeline"><span class="mb-t">시간축</span><span class="mb-s">1991—2026</span></a>
+  <a class="mbar-btn" href="#archive"><span class="mb-t">아카이브</span><span class="mb-s">104건</span></a>
+  <a class="mbar-btn" href="#submit" data-focus="f-body"><span class="mb-t">제보</span><span class="mb-s">SUBMIT</span></a>
+  <a class="mbar-btn" href="https://osw-quiz.github.io/justhis-lyrics-quiz/"><span class="mb-t">퀴즈</span><span class="mb-s">LYRICS</span></a>
 </nav>
 
-<div class="toast" id="toast" role="status" aria-live="polite"></div>
-
-<script src="assets/items.js?v=20261214l"></script>
-<script src="assets/app.js?v=20261214l"></script>
+<script src="assets/data.js?v=53"></script>
+<script src="assets/media.js?v=53"></script>
+<script src="assets/app.js?v=53"></script>
 </body>
 </html>

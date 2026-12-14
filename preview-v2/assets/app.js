@@ -673,7 +673,68 @@
       a.addEventListener('click', function () { setOpen(true); });
     });
 
-    /* 제보 */
+    /* ── 제보 게시판 실시간 연동 (Supabase archive_submissions) ── */
+    var SB_URL = 'https://dcrrtxtwanwfhltxertv.supabase.co';
+    var SB_KEY = 'sb_publishable_n-5KfL3kw81zzWgte3ipOQ_sY-diy_A';
+    var TABLE = 'archive_submissions';
+    var COLS = 'id,nickname,category,source_title,source_url,source_timestamp,content,likes,status,created_at';
+
+    function sbHeaders(extra) {
+      var h = { 'apikey': SB_KEY, 'Authorization': 'Bearer ' + SB_KEY, 'Content-Type': 'application/json' };
+      if (extra) for (var k in extra) h[k] = extra[k];
+      return h;
+    }
+
+    function fmtSubDate(iso) {
+      if (!iso) return '';
+      var d = new Date(iso);
+      if (isNaN(d.getTime())) return String(iso).slice(0, 10).replace(/-/g, '.');
+      var p = function (n) { return (n < 10 ? '0' : '') + n; };
+      return d.getFullYear() + '.' + p(d.getMonth() + 1) + '.' + p(d.getDate());
+    }
+
+    function renderSubRow(s, idx) {
+      var num = String(idx).padStart(3, '0');
+      var dt = fmtSubDate(s.created_at);
+      var cat = esc(s.category || '제보');
+      var nick = esc(s.nickname || '익명');
+      var body = esc(s.content || '');
+      var linkHtml = '';
+      if (s.source_url) {
+        var label = esc(s.source_title || '출처 링크');
+        var tsText = s.source_timestamp ? ' (' + esc(s.source_timestamp) + ')' : '';
+        linkHtml = ' <a href="' + esc(s.source_url) + '" target="_blank" rel="noopener" style="color:var(--tone-music,#0158B9);text-decoration:underline;margin-left:6px;">🔗 ' + label + tsText + '</a>';
+      }
+      return '<li class="bd-row">' +
+        '<span class="bd-n">' + num + '</span>' +
+        '<span class="bd-d">' + dt + '</span>' +
+        '<span class="bd-cat">' + cat + '</span>' +
+        '<p class="bd-tx">' + body + linkHtml + '</p>' +
+        '<span class="bd-nick">' + nick + '</span>' +
+        '</li>';
+    }
+
+    function loadSubmissions() {
+      var bdList = document.getElementById('bd-list');
+      var metaCount = document.getElementById('bd-meta-count');
+      if (!bdList) return;
+      var url = SB_URL + '/rest/v1/' + TABLE + '?select=' + encodeURIComponent(COLS) + '&status=neq.deleted&order=created_at.desc&limit=30';
+      fetch(url, { headers: sbHeaders(), cache: 'no-store' })
+        .then(function (r) {
+          if (!r.ok) return null;
+          return r.json();
+        })
+        .then(function (rows) {
+          if (Array.isArray(rows) && rows.length > 0) {
+            bdList.innerHTML = rows.map(function (r, i) { return renderSubRow(r, rows.length - i); }).join('');
+            if (metaCount) metaCount.textContent = rows.length + ' ENTRIES';
+          }
+        })
+        .catch(function () {});
+    }
+
+    loadSubmissions();
+
     var form = document.getElementById('sform');
     var fBody = document.getElementById('f-body');
     if (fBody && fBody.tagName === 'TEXTAREA') {
@@ -688,14 +749,65 @@
       e.preventDefault();
       var msg = document.getElementById('smsg');
       var body = document.getElementById('f-body');
-      if (!body.value.trim()) {
+      var urlInput = document.getElementById('f-url');
+      var tsInput = document.getElementById('f-ts');
+      var content = (body.value || '').trim();
+      var sUrl = (urlInput ? urlInput.value : '').trim();
+      var sTs = (tsInput ? tsInput.value : '').trim();
+
+      if (!content) {
         msg.textContent = '제보 내용을 적어 주세요 — 어떤 발언이 어디에 있는지.';
+        msg.style.color = 'var(--tone-orange, #FF4800)';
         body.focus();
         return;
       }
-      msg.textContent = '시안 미리보기입니다 — 실제로 전송되지 않습니다. 지금 사이트에서는 제보 게시판에 바로 등록됩니다.';
-      form.reset();
-      if (fBody) fBody.style.height = '';
+      if (sUrl && !/^https?:\/\/[^\s.]+\.[^\s]+$/.test(sUrl)) {
+        msg.textContent = '출처 링크는 https:// 로 시작하는 주소여야 합니다.';
+        msg.style.color = 'var(--tone-orange, #FF4800)';
+        urlInput.focus();
+        return;
+      }
+
+      var sBtn = form.querySelector('.sbtn');
+      if (sBtn) sBtn.disabled = true;
+      msg.textContent = '등록 중…';
+      msg.style.color = 'var(--fg-dim)';
+
+      var payload = {
+        nickname: '익명',
+        category: '제보',
+        source_title: sUrl ? '출처 링크' : null,
+        source_url: sUrl || null,
+        source_timestamp: sTs || null,
+        content: content,
+        likes: 0,
+        status: 'pending',
+        created_at: new Date().toISOString()
+      };
+
+      fetch(SB_URL + '/rest/v1/' + TABLE, {
+        method: 'POST',
+        headers: sbHeaders({ 'Prefer': 'return=representation' }),
+        body: JSON.stringify(payload)
+      })
+      .then(function (r) {
+        if (!r.ok) return r.text().then(function (t) { throw new Error(t); });
+        return r.json();
+      })
+      .then(function () {
+        msg.textContent = '제보가 성공적으로 등록되었습니다. 확인 후 반영할게요 🙏';
+        msg.style.color = '#10B981';
+        form.reset();
+        if (fBody) fBody.style.height = '';
+        loadSubmissions();
+      })
+      .catch(function (err) {
+        msg.textContent = '등록에 실패했습니다 (' + (err.message || '네트워크 오류') + '). 잠시 후 다시 시도해 주세요.';
+        msg.style.color = 'var(--tone-orange, #FF4800)';
+      })
+      .finally(function () {
+        if (sBtn) sBtn.disabled = false;
+      });
     });
 
     /* ── 커리어 아코디언 — 점·연대기 행을 누르면 아래로 미디어 트레이 ── */
