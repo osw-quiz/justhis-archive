@@ -1696,7 +1696,7 @@ body[data-view="mobile"] .ar-float-fold { padding: 13px 20px 12px; font-size: 13
   padding: 30px 0;
 }
 .more-n {
-  font-weight: 300; font-family: var(--mono); font-size: 8.5px; letter-spacing: .16em; color: var(--dim); }
+  font-weight: 500; font-family: var(--mono); font-size: 11px; letter-spacing: .08em; color: var(--dim); }
 .more-n b { color: var(--ink); font-weight: 500; }
 .more-btns { display: flex; align-items: center; gap: 12px; }
 .more-more {
@@ -2346,6 +2346,30 @@ body[data-os="win"] .aw-tally {
 body[data-os="win"] .aw-more {
   font-size: 13px;
 }
+/* 02 / 아카이브 기록 — 본문(.c-q) 제외 나머지 UI·메타·하단 표시 확대 */
+body[data-os="win"] .ar-spec b { font-size: 18px; }
+body[data-os="win"] .tab { font-size: 15px; }
+body[data-os="win"] .tab .cnt { font-size: 12px; }
+body[data-os="win"] #archive .search input { font-size: 14.5px; }
+body[data-os="win"] #archive .sort button { font-size: 13px; }
+body[data-os="win"] #archive .status { font-size: 13px; }
+body[data-os="win"] .c-n,
+body[data-os="win"] .c-cat,
+body[data-os="win"] .c-kind,
+body[data-os="win"] .c-src,
+body[data-os="win"] .c-ev {
+  font-size: 13.5px;
+  font-weight: 600;
+}
+body[data-os="win"] .card h3 { font-size: 17.5px; }
+body[data-os="win"] .more-n {
+  font-size: 14.5px;
+  font-weight: 600;
+  letter-spacing: .04em;
+}
+body[data-os="win"] .more-more { font-size: 14px; }
+body[data-os="win"] .more-more span { font-size: 12px; }
+body[data-os="win"] .more-all { font-size: 13.5px; font-weight: 500; }
 body[data-os="win"] .sec-sub,
 body[data-os="win"] .submit-note,
 body[data-os="win"] .c-q,
