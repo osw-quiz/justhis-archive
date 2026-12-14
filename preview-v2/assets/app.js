@@ -297,6 +297,7 @@
   /* ── 02 / 아카이브 ──────────────────────────────────── */
   var CATS = [
     { key: 'all', ko: '전체', en: 'ALL' },
+    { key: 'sampling', ko: '샘플링', en: 'SAMPLE' },
     { key: 'life', ko: '생애', en: 'LIFE' },
     { key: 'studio', ko: '작업실', en: 'STUDIO' },
     { key: 'style', ko: '패션·타투', en: 'STYLE' },
