@@ -829,8 +829,8 @@ body.is-stage-lit .portrait-light-tag i {
 .sec-sub {
   grid-area: sub;
   font-size: 14px; line-height: 1.85; color: var(--ink-2);
-  margin-top: 22px; max-width: 58ch; letter-spacing: -.01em;
-  word-break: keep-all; text-wrap: pretty;
+  margin-top: 22px; max-width: 58ch; letter-spacing: -.015em;
+  word-break: keep-all; text-align: justify; text-justify: inter-word;
 }
 .preview-tag {
   font-weight: 300;
@@ -2066,11 +2066,12 @@ body[data-view="mobile"] .sec-no::after { width: 20px; }
 body[data-view="mobile"] .sec-title { font-size: 28px; gap: 10px; }
 body[data-view="mobile"] .t-num { font-size: 17px; }
 body[data-view="mobile"] .sec-sub {
-  font-size: 13.5px; line-height: 1.75; margin-top: 14px;
+  font-size: 13.5px; line-height: 1.8; margin-top: 14px;
   max-width: none;
-  word-break: normal;
-  overflow-wrap: break-word;
-  text-wrap: wrap;
+  word-break: keep-all;
+  text-align: justify;
+  text-justify: inter-word;
+  letter-spacing: -.02em;
 }
 body[data-view="mobile"] .tl-lede {
   font-size: 15px;
