@@ -322,15 +322,14 @@ body[data-view="mobile"] .hero {
   color: var(--dim); white-space: nowrap;
 }
 .m-core {
-  display: flex; align-items: flex-end; gap: 18px;
+  display: flex; align-items: baseline; gap: 18px;
   padding-top: 4px;
 }
 .m-word {
   font-family: var(--sans);
   font-size: var(--word); font-weight: 250;
-  line-height: .78;
+  line-height: .84;
   letter-spacing: -.058em;
-  padding-bottom: 6px;
 }
 .m-tag {
   font-family: var(--mono); font-weight: 300;
@@ -338,7 +337,6 @@ body[data-view="mobile"] .hero {
   line-height: 1;
   letter-spacing: .06em;
   color: var(--dim);
-  padding-bottom: 9px;
 }
 .mast-meta { display: none; }
 .hero-foot {
@@ -1449,8 +1447,8 @@ body[data-view="mobile"] .m-kick { gap: 12px; padding-bottom: 10px; }
 body[data-view="mobile"] .m-tx { font-size: 7px; letter-spacing: .3em; }
 body[data-view="mobile"] .m-no { font-size: 6.5px; letter-spacing: .18em; }
 body[data-view="mobile"] .m-core { gap: 12px; }
-body[data-view="mobile"] .m-word { padding-bottom: 5px; }
-body[data-view="mobile"] .m-tag { padding-bottom: 7px; }
+body[data-view="mobile"] .m-word { padding-bottom: 0; }
+body[data-view="mobile"] .m-tag { padding-bottom: 0; }
 body[data-view="mobile"] .hero .wrap::before,
 body[data-view="mobile"] .hero .wrap::after { display: none; }
 
