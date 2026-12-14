@@ -448,14 +448,28 @@
       var href = it.url || '#archive';
       var vid = ytVid(href);
       var isMob = document.body.dataset.view === 'mobile';
-      if (isMob && vid) {
-        return '<article class="card card-mob-acc" data-cat="' + (it.cat || '') + '" id="card-' + it.id + '">' +
+      if (isMob) {
+        var mediaHtml = vid
+          ? '<a class="xp-c card-mob-link" href="' + href + '" target="_blank" rel="noopener">' +
+              '<span class="xp-frame">' +
+                '<img class="xp-img" src="https://i.ytimg.com/vi/' + vid + '/hqdefault.jpg" alt="" loading="lazy" decoding="async">' +
+                '<span class="xp-veil" aria-hidden="true"></span>' +
+                '<span class="xp-top"><i class="xp-ava" aria-hidden="true">▶</i><span class="xp-ch">' + esc(it.channel || 'YouTube') + '</span></span>' +
+              '</span>' +
+              '<span class="xp-sub">' + esc(src) + ' · ' + footLabel(it) + ' 열기 ↗</span>' +
+            '</a>'
+          : '<a class="card-mob-ext" href="' + href + '" target="_blank" rel="noopener">' +
+              '<span>' + esc(src) + '</span>' +
+              '<span class="c-go"><span class="c-go-tx">' + footLabel(it) + '</span><i class="c-go-ar" aria-hidden="true">↗</i></span>' +
+            '</a>';
+        var thumbMini = vid
+          ? '<span class="card-mob-mini"><img src="https://i.ytimg.com/vi/' + vid + '/hqdefault.jpg" alt="" loading="lazy" decoding="async"></span>'
+          : '';
+        return '<article class="card card-mob-acc' + (vid ? ' has-mini' : ' no-mini') + '" data-cat="' + (it.cat || '') + '" id="card-' + it.id + '">' +
           '<button class="card-mob-btn" type="button" aria-expanded="false">' +
-            '<span class="card-mob-mini">' +
-              '<img src="https://i.ytimg.com/vi/' + vid + '/hqdefault.jpg" alt="" loading="lazy" decoding="async">' +
-            '</span>' +
+            thumbMini +
             '<span class="card-mob-info">' +
-              '<span class="card-mob-meta"><span class="c-n">[' + it.n + ']</span><span class="c-cat">' + (it.catEn || '') + '</span></span>' +
+              '<span class="card-mob-meta"><span class="c-n">[' + it.n + ']</span><span class="c-cat">' + (it.catEn || '') + '</span>' + (it.ev ? '<span class="c-ev">' + it.ev + '</span>' : '') + '</span>' +
               '<span class="card-mob-tt">' + esc(it.title) + '</span>' +
             '</span>' +
             '<span class="tl-plus card-mob-plus" aria-hidden="true"><i></i><i></i></span>' +
@@ -463,17 +477,11 @@
           '<div class="xp-wrap card-mob-xp" hidden>' +
             '<div class="xp-in"><div class="card-mob-body">' +
               '<h3 class="card-mob-full-tt">' + esc(it.title) + '</h3>' +
-              '<a class="xp-c card-mob-link" href="' + href + '" target="_blank" rel="noopener">' +
-                '<span class="xp-frame">' +
-                  '<img class="xp-img" src="https://i.ytimg.com/vi/' + vid + '/hqdefault.jpg" alt="" loading="lazy" decoding="async">' +
-                  '<span class="xp-veil" aria-hidden="true"></span>' +
-                  '<span class="xp-top"><i class="xp-ava" aria-hidden="true">▶</i><span class="xp-ch">' + esc(it.channel || 'YouTube') + '</span></span>' +
-                '</span>' +
-                '<span class="xp-sub">' + esc(src) + ' · ' + footLabel(it) + ' 열기 ↗</span>' +
-              '</a>' +
+              (vid ? mediaHtml : '') +
               (isMeta
                 ? '<p class="c-kind">' + esc(kind) + '</p>'
                 : '<p class="c-q">' + (it.quote ? '“' : '') + esc(body) + (it.quote ? '”' : '') + '</p>') +
+              (!vid ? mediaHtml : '') +
             '</div></div>' +
           '</div>' +
         '</article>';
@@ -595,53 +603,11 @@
     var baseN = getSrcPage();
     var shown = (sq || srcState.all) ? matched : matched.slice(0, baseN);
     ol.innerHTML = shown.map(function (it) {
-      var label = { live: 'LIVE', interview: 'INTERV', article: 'TEXT', playlist: 'LIST' }[it.type] || 'LINK';
-      var vid = ytVid(it.url);
-      var mediaHtml = vid
-        ? '<a class="xp-c" href="' + it.url + '" target="_blank" rel="noopener">' +
-            '<span class="xp-frame">' +
-              '<img class="xp-img" src="https://i.ytimg.com/vi/' + vid + '/hqdefault.jpg" alt="" loading="lazy" decoding="async">' +
-              '<span class="xp-veil" aria-hidden="true"></span>' +
-              '<span class="xp-top"><i class="xp-ava" aria-hidden="true">▶</i><span class="xp-ch">' + esc(it.channel || 'YouTube') + '</span></span>' +
-            '</span>' +
-            '<span class="xp-cap">' + esc(it.title) + '</span>' +
-            '<span class="xp-sub">원문 영상 열기 ↗</span>' +
-          '</a>'
-        : '<a class="xp-c" href="' + it.url + '" target="_blank" rel="noopener">' +
-            '<span class="xp-cap">' + esc(it.title) + '</span>' +
-            '<span class="xp-sub">' + esc(it.channel || '원문') + ' 열기 ↗</span>' +
-          '</a>';
-
-      return '<li class="src-item' + (instant ? ' is-in' : '') + '"' + (instant ? ' data-reveal' : '') + '>' +
-        '<button class="src-row-btn" type="button" aria-expanded="false">' +
-          '<span class="src-d">' + (fmt(it.date) || '—') + '</span>' +
-          '<span class="src-t">' + esc(it.title) + '<em>' + esc(it.channel) + (label ? ' / ' + label : '') + '</em></span>' +
-          '<span class="tl-plus src-plus" aria-hidden="true"><i></i><i></i></span>' +
-        '</button>' +
-        '<div class="xp-wrap src-xp" hidden>' +
-          '<div class="xp-in"><div class="xp-pad src-xp-pad">' + mediaHtml + '</div></div>' +
-        '</div>' +
-      '</li>';
+      var label = { live: 'LIVE', interview: 'INTERV', article: 'TEXT', playlist: 'LIST' }[it.type] || '';
+      return '<li' + (instant ? ' data-reveal class="is-in"' : '') + '><span class="src-d">' + (fmt(it.date) || '—') + '</span>' +
+        '<a class="src-t" href="' + it.url + '" target="_blank" rel="noopener">' + esc(it.title) +
+        '<em>' + esc(it.channel) + (label ? ' / ' + label : '') + '</em></a></li>';
     }).join('');
-    if (!ol.dataset.wired) {
-      ol.dataset.wired = '1';
-      ol.addEventListener('click', function (e) {
-        var btn = e.target.closest('.src-row-btn');
-        if (!btn) return;
-        var li = btn.closest('.src-item');
-        var wrap = li && li.querySelector('.src-xp');
-        if (!wrap) return;
-        var open = btn.getAttribute('aria-expanded') === 'true';
-        btn.setAttribute('aria-expanded', String(!open));
-        if (!open) {
-          wrap.hidden = false;
-          requestAnimationFrame(function () { wrap.classList.add('is-open'); });
-        } else {
-          wrap.classList.remove('is-open');
-          setTimeout(function () { if (!wrap.classList.contains('is-open')) wrap.hidden = true; }, 320);
-        }
-      });
-    }
     var emptyEl = document.getElementById('src-empty');
     if (emptyEl) emptyEl.hidden = matched.length > 0;
     var moreEl = document.getElementById('src-more');
