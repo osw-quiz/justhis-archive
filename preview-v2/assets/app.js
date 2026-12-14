@@ -62,7 +62,7 @@
   var aTs = document.getElementById('a-ts'); if (aTs) aTs.textContent = meta.tsCount || '';
   ['m-count'].forEach(function (id) { var e = document.getElementById(id); if (e) e.textContent = counts.all; });
   ['m-src'].forEach(function (id) { var e = document.getElementById(id); if (e) e.textContent = meta.sourceCount || ''; });
-  ['m-ts'].forEach(function (id) { var e = document.getElementById(id); if (e) e.textContent = meta.tsCount || ''; });
+  ['m-cats'].forEach(function (id) { var e = document.getElementById(id); if (e) e.textContent = Object.keys(counts).filter(function (k) { return k !== 'all'; }).length; });
   var mbCount = $('.mbar-btn[href="#archive"] .mb-s');
   if (mbCount) mbCount.textContent = counts.all + '건';
 
