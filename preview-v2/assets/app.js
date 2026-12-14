@@ -62,7 +62,7 @@
   var aTs = document.getElementById('a-ts'); if (aTs) aTs.textContent = meta.tsCount || '';
   ['m-count'].forEach(function (id) { var e = document.getElementById(id); if (e) e.textContent = counts.all; });
   ['m-src'].forEach(function (id) { var e = document.getElementById(id); if (e) e.textContent = meta.sourceCount || ''; });
-  ['m-cats'].forEach(function (id) { var e = document.getElementById(id); if (e) e.textContent = CATS.length - 1; });
+  ['m-cats'].forEach(function (id) { var e = document.getElementById(id); if (e) e.textContent = 8; });
   var mbCount = $('.mbar-btn[href="#archive"] .mb-s');
   if (mbCount) mbCount.textContent = counts.all + '건';
 
@@ -1349,7 +1349,7 @@
   wire();
 
   /* 자동 버전 체크 — 새 버전 배포 시 구버전 캐시에서 1회 자동 새로고침 */
-  var SITE_VER = '107';
+  var SITE_VER = '108';
   function checkSiteVersion() {
     try {
       fetch('version.json?t=' + Date.now(), { cache: 'no-store' })
