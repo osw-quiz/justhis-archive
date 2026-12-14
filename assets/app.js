@@ -1347,6 +1347,30 @@
   render();
   wire();
 
+  /* 자동 버전 체크 — 새 버전 배포 시 구버전 캐시에서 1회 자동 새로고침 */
+  var SITE_VER = '104';
+  function checkSiteVersion() {
+    try {
+      fetch('version.json?t=' + Date.now(), { cache: 'no-store' })
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (d) {
+          if (!d || !d.v || String(d.v) === SITE_VER) return;
+          try {
+            if (sessionStorage.getItem('ja_reloaded_v') === String(d.v)) return;
+            sessionStorage.setItem('ja_reloaded_v', String(d.v));
+          } catch (e) {}
+          var u = new URL(location.href);
+          u.searchParams.set('v', String(d.v));
+          location.replace(u.toString());
+        })
+        .catch(function () {});
+    } catch (e) {}
+  }
+  checkSiteVersion();
+  document.addEventListener('visibilitychange', function () {
+    if (document.visibilityState === 'visible') checkSiteVersion();
+  });
+
   /* 뷰포트 전환 대응 — PC ↔ 모바일 전환 시 초기 노출 개수 동기화 */
   var lastIsPC = isPC();
   window.addEventListener('resize', function () {
