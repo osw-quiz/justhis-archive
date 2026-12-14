@@ -34,7 +34,7 @@
 
   /* 확장 팔레트 — 오렌지·코발트의 채도와 명도를 낮춘 톤.
      카테고리 배지·트랙 표식처럼 정보 위계를 나누는 자리에만 쓴다. */
-  --tone-life: #C9A374;   --tint-life: rgba(201,163,116,.13);
+  --tone-life: #9D4EDD;   --tint-life: rgba(157,78,221,.14);
   --tone-music: #80A6D2;  --tint-music: rgba(128,166,210,.14);
   --tone-studio: #9AA8B6; --tint-studio: rgba(154,168,182,.11);
   --tone-style: #C68D7F;  --tint-style: rgba(198,141,127,.12);
@@ -66,7 +66,7 @@ body[data-theme="light"] {
   --blue-ink: #0158B9;
 
   /* 라이트 — 순백 도록 위에서 읽히도록 명도를 낮추고 채도를 줄인 톤 */
-  --tone-life: #8A5A1E;   --tint-life: rgba(170,116,44,.10);
+  --tone-life: #6B2D9E;   --tint-life: rgba(107,45,158,.10);
   --tone-music: #24507F;  --tint-music: rgba(36,80,127,.08);
   --tone-studio: #4C5B6B; --tint-studio: rgba(76,91,107,.07);
   --tone-style: #8C4A3C;  --tint-style: rgba(140,74,60,.08);
@@ -616,6 +616,15 @@ body[data-theme="light"] .tl-axis {
 .tl-gridline { position: absolute; top: 0; bottom: 0; width: 1px; background: var(--hair); }
 .tl-gridline.edge { background: var(--hair-2); }
 .tl-gridline.at-end { left: auto !important; right: 0; }
+.tl-yr-gap {
+  position: absolute; bottom: 0; transform: translateX(-50%);
+  font-family: var(--mono); font-size: 8px; letter-spacing: .2em;
+  color: var(--hair-2); padding-bottom: 9px;
+}
+.tl-yr-cont {
+  font-size: 11px; padding-bottom: 6px; font-weight: 500;
+  color: var(--dim);
+}
 .tl-row {
   position: relative;
   display: grid; grid-template-columns: 126px minmax(0, 1fr);
@@ -624,14 +633,14 @@ body[data-theme="light"] .tl-axis {
 }
 .tl-row:first-child { border-top: 0; }
 .tl-nodata {
-  position: absolute; top: calc(50% - 5px); height: 10px;
+  position: absolute; top: calc(50% - 3px); height: 6px;
   background: var(--bg); border-top: 1px dashed var(--hair-2);
   z-index: 1;
 }
 .tl-nodata span {
-  position: absolute; left: 50%; top: 15px; transform: translateX(-50%);
-  font-family: var(--mono); font-size: 7.5px; letter-spacing: .18em;
-  color: var(--dim); white-space: nowrap;
+  position: absolute; left: 50%; top: 12px; transform: translateX(-50%);
+  font-family: var(--mono); font-size: 7px; letter-spacing: .2em;
+  color: var(--hair-2); white-space: nowrap;
 }
 .tl-name {
   display: flex; flex-direction: column; justify-content: center; gap: 6px;
@@ -647,9 +656,9 @@ body[data-theme="light"] .tl-axis {
   font-family: var(--mono); font-size: 7px; letter-spacing: .24em;
   color: var(--dim);
 }
+.tl-row.is-purple { --track-c: var(--tone-life); }
 .tl-row.is-blue { --track-c: var(--tone-music); }
 .tl-row.is-warm { --track-c: var(--accent); }
-.tl-row.is-amber { --track-c: var(--tone-life); }
 .tl-row.is-sage { --track-c: var(--tone-saju); }
 .tl-plot { position: relative; }
 .tl-plot::before {
