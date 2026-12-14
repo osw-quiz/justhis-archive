@@ -79,7 +79,7 @@ window.ARCHIVE = {
    "url": "https://namu.wiki/w/JUSTHIS",
    "type": "",
    "ev": "문서 대조",
-   "n": "011"
+   "n": "005"
   },
   {
    "id": "B06",
@@ -95,7 +95,7 @@ window.ARCHIVE = {
    "url": "https://ko.wikipedia.org/wiki/Show_Me_The_Money_9",
    "type": "",
    "ev": "문서 대조",
-   "n": "014"
+   "n": "006"
   },
   {
    "id": "B07",
@@ -111,7 +111,7 @@ window.ARCHIVE = {
    "url": "https://namu.wiki/w/JUSTHIS",
    "type": "",
    "ev": "문서 대조",
-   "n": "023"
+   "n": "007"
   },
   {
    "id": "B08",
@@ -127,7 +127,7 @@ window.ARCHIVE = {
    "url": "https://ko.wikipedia.org/wiki/Show_Me_The_Money_11",
    "type": "",
    "ev": "문서 대조",
-   "n": "030"
+   "n": "008"
   },
   {
    "id": "B09",
@@ -143,7 +143,7 @@ window.ARCHIVE = {
    "url": "https://namu.wiki/w/JUSTHIS",
    "type": "",
    "ev": "문서 대조",
-   "n": "089"
+   "n": "009"
   },
   {
    "id": "B10",
@@ -159,7 +159,7 @@ window.ARCHIVE = {
    "url": "https://www.yna.co.kr/view/AKR20260727021000005",
    "type": "",
    "ev": "기사",
-   "n": "103"
+   "n": "010"
   },
   {
    "id": "G01",
@@ -175,7 +175,7 @@ window.ARCHIVE = {
    "url": "https://www.youtube.com/watch?v=_yyUjmfhskw",
    "type": "",
    "ev": "자막 확인",
-   "n": "027"
+   "n": "011"
   },
   {
    "id": "G02",
@@ -191,7 +191,7 @@ window.ARCHIVE = {
    "url": "https://www.youtube.com/watch?v=B3uxx6cu-ug",
    "type": "",
    "ev": "자막 확인",
-   "n": "043"
+   "n": "012"
   },
   {
    "id": "G03",
@@ -207,7 +207,7 @@ window.ARCHIVE = {
    "url": "https://www.youtube.com/watch?v=B3uxx6cu-ug",
    "type": "",
    "ev": "자막 확인",
-   "n": "044"
+   "n": "013"
   },
   {
    "id": "G04",
@@ -223,7 +223,7 @@ window.ARCHIVE = {
    "url": "https://www.youtube.com/watch?v=kjyEUOCyPRs",
    "type": "",
    "ev": "자막 확인",
-   "n": "063"
+   "n": "014"
   },
   {
    "id": "G05",
@@ -239,7 +239,7 @@ window.ARCHIVE = {
    "url": "https://raah.tistory.com/571",
    "type": "",
    "ev": "기사",
-   "n": "102"
+   "n": "015"
   },
   {
    "id": "G06",
@@ -255,7 +255,7 @@ window.ARCHIVE = {
    "url": "https://www.youtube.com/watch?v=h7OjEgNfqK4",
    "type": "",
    "ev": "자막 확인",
-   "n": "075"
+   "n": "016"
   },
   {
    "id": "G07",
@@ -271,7 +271,7 @@ window.ARCHIVE = {
    "url": "https://www.youtube.com/watch?v=B3uxx6cu-ug",
    "type": "",
    "ev": "자막 확인",
-   "n": "045"
+   "n": "017"
   },
   {
    "id": "G08",
@@ -287,7 +287,7 @@ window.ARCHIVE = {
    "url": "https://www.youtube.com/watch?v=W7oCawm7LKU",
    "type": "",
    "ev": "자막 확인",
-   "n": "090"
+   "n": "018"
   },
   {
    "id": "G09",
@@ -303,7 +303,7 @@ window.ARCHIVE = {
    "url": "https://www.youtube.com/watch?v=W7oCawm7LKU",
    "type": "",
    "ev": "자막 확인",
-   "n": "091"
+   "n": "019"
   },
   {
    "id": "G10",
@@ -319,7 +319,7 @@ window.ARCHIVE = {
    "url": "https://www.youtube.com/watch?v=W7oCawm7LKU",
    "type": "",
    "ev": "자막 확인",
-   "n": "092"
+   "n": "020"
   },
   {
    "id": "G11",
@@ -335,7 +335,7 @@ window.ARCHIVE = {
    "url": "https://www.youtube.com/watch?v=_tFa57j1rJQ",
    "type": "",
    "ev": "요약 기반",
-   "n": "066"
+   "n": "021"
   },
   {
    "id": "G12",
@@ -351,7 +351,7 @@ window.ARCHIVE = {
    "url": "https://www.youtube.com/watch?v=_tFa57j1rJQ",
    "type": "",
    "ev": "자막 확인",
-   "n": "067"
+   "n": "022"
   },
   {
    "id": "G13",
@@ -367,7 +367,7 @@ window.ARCHIVE = {
    "url": "https://www.youtube.com/watch?v=wHX9Kl8mDDY",
    "type": "",
    "ev": "자막 확인",
-   "n": "038"
+   "n": "023"
   },
   {
    "id": "G14",
@@ -383,7 +383,7 @@ window.ARCHIVE = {
    "url": "https://www.youtube.com/watch?v=GhgF4BuxsVQ",
    "type": "",
    "ev": "자막 확인",
-   "n": "095"
+   "n": "024"
   },
   {
    "id": "F01",
@@ -399,7 +399,7 @@ window.ARCHIVE = {
    "url": "https://www.youtube.com/watch?v=3IHdxIS68FI",
    "type": "",
    "ev": "자막 확인",
-   "n": "053"
+   "n": "025"
   },
   {
    "id": "F02",
@@ -415,7 +415,7 @@ window.ARCHIVE = {
    "url": "https://www.youtube.com/watch?v=sqbjpQt-dLc",
    "type": "",
    "ev": "자막 확인",
-   "n": "057"
+   "n": "026"
   },
   {
    "id": "F03",
@@ -431,7 +431,7 @@ window.ARCHIVE = {
    "url": "https://www.youtube.com/watch?v=zMlF7JUCOVc",
    "type": "",
    "ev": "자막 확인",
-   "n": "079"
+   "n": "027"
   },
   {
    "id": "F04",
@@ -447,7 +447,7 @@ window.ARCHIVE = {
    "url": "https://www.youtube.com/watch?v=JGiUWT4g04g",
    "type": "",
    "ev": "자막 확인",
-   "n": "017"
+   "n": "028"
   },
   {
    "id": "F05",
@@ -463,7 +463,7 @@ window.ARCHIVE = {
    "url": "https://www.youtube.com/watch?v=_tFa57j1rJQ",
    "type": "",
    "ev": "자막 확인",
-   "n": "065"
+   "n": "029"
   },
   {
    "id": "F06",
@@ -479,7 +479,7 @@ window.ARCHIVE = {
    "url": "https://www.youtube.com/watch?v=wHX9Kl8mDDY",
    "type": "",
    "ev": "요약 기반",
-   "n": "037"
+   "n": "030"
   },
   {
    "id": "F07",
@@ -495,7 +495,7 @@ window.ARCHIVE = {
    "url": "https://www.youtube.com/watch?v=9AfUIxT2ZCw",
    "type": "",
    "ev": "자막 확인",
-   "n": "055"
+   "n": "031"
   },
   {
    "id": "F08",
@@ -511,7 +511,7 @@ window.ARCHIVE = {
    "url": "https://www.youtube.com/watch?v=_yyUjmfhskw",
    "type": "",
    "ev": "자막 확인",
-   "n": "024"
+   "n": "032"
   },
   {
    "id": "F09",
@@ -527,7 +527,7 @@ window.ARCHIVE = {
    "url": "https://www.youtube.com/watch?v=_yyUjmfhskw",
    "type": "",
    "ev": "자막 확인",
-   "n": "025"
+   "n": "033"
   },
   {
    "id": "F10",
@@ -543,7 +543,7 @@ window.ARCHIVE = {
    "url": "https://www.youtube.com/watch?v=B3uxx6cu-ug",
    "type": "",
    "ev": "자막 확인",
-   "n": "042"
+   "n": "034"
   },
   {
    "id": "F11",
@@ -559,7 +559,7 @@ window.ARCHIVE = {
    "url": "https://www.youtube.com/watch?v=_yyUjmfhskw",
    "type": "",
    "ev": "자막 확인",
-   "n": "026"
+   "n": "035"
   },
   {
    "id": "F12",
@@ -575,7 +575,7 @@ window.ARCHIVE = {
    "url": "https://www.youtube.com/watch?v=bfyCKYV1QZ0",
    "type": "",
    "ev": "자막 확인",
-   "n": "072"
+   "n": "036"
   },
   {
    "id": "F13",
@@ -591,7 +591,7 @@ window.ARCHIVE = {
    "url": "https://www.youtube.com/watch?v=RdOPX6EoLFA",
    "type": "",
    "ev": "자막 확인",
-   "n": "031"
+   "n": "037"
   },
   {
    "id": "S01",
@@ -607,7 +607,7 @@ window.ARCHIVE = {
    "url": "https://www.youtube.com/watch?v=sqbjpQt-dLc",
    "type": "",
    "ev": "자막 확인",
-   "n": "060"
+   "n": "038"
   },
   {
    "id": "S02",
@@ -623,7 +623,7 @@ window.ARCHIVE = {
    "url": "https://www.youtube.com/watch?v=sqbjpQt-dLc",
    "type": "",
    "ev": "자막 확인",
-   "n": "061"
+   "n": "039"
   },
   {
    "id": "S03",
@@ -639,7 +639,7 @@ window.ARCHIVE = {
    "url": "https://www.youtube.com/watch?v=_yyUjmfhskw",
    "type": "",
    "ev": "자막 확인",
-   "n": "029"
+   "n": "040"
   },
   {
    "id": "S04",
@@ -655,7 +655,7 @@ window.ARCHIVE = {
    "url": "https://www.youtube.com/watch?v=zMlF7JUCOVc",
    "type": "",
    "ev": "자막 확인",
-   "n": "082"
+   "n": "041"
   },
   {
    "id": "S05",
@@ -671,7 +671,7 @@ window.ARCHIVE = {
    "url": "https://www.osen.co.kr/article/G1112071433",
    "type": "",
    "ev": "기사",
-   "n": "034"
+   "n": "042"
   },
   {
    "id": "S06",
@@ -687,7 +687,7 @@ window.ARCHIVE = {
    "url": "https://www.youtube.com/watch?v=wHX9Kl8mDDY",
    "type": "",
    "ev": "자막 확인",
-   "n": "039"
+   "n": "043"
   },
   {
    "id": "S07",
@@ -703,7 +703,7 @@ window.ARCHIVE = {
    "url": "https://www.youtube.com/watch?v=woRawQGtmXE",
    "type": "",
    "ev": "자막 확인",
-   "n": "036"
+   "n": "044"
   },
   {
    "id": "S08",
@@ -719,7 +719,7 @@ window.ARCHIVE = {
    "url": "https://www.youtube.com/watch?v=bfyCKYV1QZ0",
    "type": "",
    "ev": "요약 기반",
-   "n": "074"
+   "n": "045"
   },
   {
    "id": "S09",
@@ -735,7 +735,7 @@ window.ARCHIVE = {
    "url": "https://www.youtube.com/watch?v=B3uxx6cu-ug",
    "type": "",
    "ev": "자막 확인",
-   "n": "047"
+   "n": "046"
   },
   {
    "id": "S10",
@@ -751,7 +751,7 @@ window.ARCHIVE = {
    "url": "https://www.youtube.com/watch?v=zMlF7JUCOVc",
    "type": "",
    "ev": "자막 확인",
-   "n": "083"
+   "n": "047"
   },
   {
    "id": "S11",
@@ -783,7 +783,7 @@ window.ARCHIVE = {
    "url": "https://www.youtube.com/watch?v=_tFa57j1rJQ",
    "type": "",
    "ev": "자막 확인",
-   "n": "069"
+   "n": "049"
   },
   {
    "id": "S13",
@@ -799,7 +799,7 @@ window.ARCHIVE = {
    "url": "https://www.youtube.com/watch?v=zMlF7JUCOVc",
    "type": "",
    "ev": "자막 확인",
-   "n": "084"
+   "n": "050"
   },
   {
    "id": "S14",
@@ -815,7 +815,7 @@ window.ARCHIVE = {
    "url": "https://v.daum.net/v/20250417200300171",
    "type": "",
    "ev": "기사",
-   "n": "078"
+   "n": "051"
   },
   {
    "id": "S15",
@@ -831,7 +831,7 @@ window.ARCHIVE = {
    "url": "https://www.youtube.com/watch?v=sqbjpQt-dLc",
    "type": "",
    "ev": "자막 확인",
-   "n": "062"
+   "n": "052"
   },
   {
    "id": "S16",
@@ -847,7 +847,7 @@ window.ARCHIVE = {
    "url": "https://www.youtube.com/watch?v=AEDwYSa4oYo",
    "type": "",
    "ev": "자막 확인",
-   "n": "088"
+   "n": "053"
   },
   {
    "id": "S17",
@@ -863,7 +863,7 @@ window.ARCHIVE = {
    "url": "https://www.youtube.com/watch?v=_tFa57j1rJQ",
    "type": "",
    "ev": "자막 확인",
-   "n": "070"
+   "n": "054"
   },
   {
    "id": "S18",
@@ -879,7 +879,7 @@ window.ARCHIVE = {
    "url": "https://www.youtube.com/watch?v=kjyEUOCyPRs",
    "type": "",
    "ev": "자막 확인",
-   "n": "064"
+   "n": "055"
   },
   {
    "id": "S19",
@@ -895,7 +895,7 @@ window.ARCHIVE = {
    "url": "https://www.youtube.com/watch?v=nLnH3XJ2mGg",
    "type": "",
    "ev": "자막 확인",
-   "n": "071"
+   "n": "056"
   },
   {
    "id": "S20",
@@ -911,7 +911,7 @@ window.ARCHIVE = {
    "url": "https://www.youtube.com/watch?v=VYrCg15wwX4",
    "type": "",
    "ev": "자막 확인",
-   "n": "052"
+   "n": "057"
   },
   {
    "id": "S21",
@@ -927,7 +927,7 @@ window.ARCHIVE = {
    "url": "https://www.youtube.com/watch?v=6ZgWIxSTMXE",
    "type": "",
    "ev": "자막 확인",
-   "n": "041"
+   "n": "058"
   },
   {
    "id": "S22",
@@ -943,7 +943,7 @@ window.ARCHIVE = {
    "url": "https://www.youtube.com/watch?v=ZGumDSVzQ8g",
    "type": "",
    "ev": "요약 기반",
-   "n": "032"
+   "n": "059"
   },
   {
    "id": "Q01",
@@ -959,7 +959,7 @@ window.ARCHIVE = {
    "url": "https://hiphople.com/news_kr/6559252",
    "type": "",
    "ev": "기사",
-   "n": "005"
+   "n": "060"
   },
   {
    "id": "Q02",
@@ -975,7 +975,7 @@ window.ARCHIVE = {
    "url": "https://www.nocutnews.co.kr/news/4707172",
    "type": "",
    "ev": "기사",
-   "n": "010"
+   "n": "061"
   },
   {
    "id": "Q03",
@@ -991,7 +991,7 @@ window.ARCHIVE = {
    "url": "http://m.rhythmer.net/src/magazine/interview/view.php?n=17139",
    "type": "",
    "ev": "기사",
-   "n": "007"
+   "n": "062"
   },
   {
    "id": "Q04",
@@ -1007,7 +1007,7 @@ window.ARCHIVE = {
    "url": "http://m.rhythmer.net/src/magazine/interview/view.php?n=17139",
    "type": "",
    "ev": "기사",
-   "n": "008"
+   "n": "063"
   },
   {
    "id": "Q05",
@@ -1023,7 +1023,7 @@ window.ARCHIVE = {
    "url": "http://m.rhythmer.net/src/magazine/interview/view.php?n=17139",
    "type": "",
    "ev": "기사",
-   "n": "009"
+   "n": "064"
   },
   {
    "id": "Q06",
@@ -1039,7 +1039,7 @@ window.ARCHIVE = {
    "url": "https://hypebeast.kr/2018/3/paloalto-justhis-interview-4-the-youth",
    "type": "",
    "ev": "기사",
-   "n": "012"
+   "n": "065"
   },
   {
    "id": "Q07",
@@ -1055,7 +1055,7 @@ window.ARCHIVE = {
    "url": "https://music.bugs.co.kr/album/4078049",
    "type": "",
    "ev": "공식 자료",
-   "n": "021"
+   "n": "066"
   },
   {
    "id": "Q08",
@@ -1071,7 +1071,7 @@ window.ARCHIVE = {
    "url": "https://www.youtube.com/watch?v=JGiUWT4g04g",
    "type": "",
    "ev": "자막 확인",
-   "n": "019"
+   "n": "067"
   },
   {
    "id": "Q09",
@@ -1087,7 +1087,7 @@ window.ARCHIVE = {
    "url": "https://www.youtube.com/watch?v=GhgF4BuxsVQ",
    "type": "",
    "ev": "자막 확인",
-   "n": "097"
+   "n": "068"
   },
   {
    "id": "Q10",
@@ -1103,7 +1103,7 @@ window.ARCHIVE = {
    "url": "https://www.youtube.com/watch?v=GhgF4BuxsVQ",
    "type": "",
    "ev": "자막 확인",
-   "n": "098"
+   "n": "069"
   },
   {
    "id": "Q11",
@@ -1119,7 +1119,7 @@ window.ARCHIVE = {
    "url": "https://www.youtube.com/watch?v=h7OjEgNfqK4",
    "type": "",
    "ev": "자막 확인",
-   "n": "077"
+   "n": "070"
   },
   {
    "id": "Q12",
@@ -1135,7 +1135,7 @@ window.ARCHIVE = {
    "url": "https://www.youtube.com/watch?v=zMlF7JUCOVc",
    "type": "",
    "ev": "자막 확인",
-   "n": "081"
+   "n": "071"
   },
   {
    "id": "Q13",
@@ -1151,7 +1151,7 @@ window.ARCHIVE = {
    "url": "https://www.youtube.com/watch?v=sqbjpQt-dLc",
    "type": "",
    "ev": "자막 확인",
-   "n": "059"
+   "n": "072"
   },
   {
    "id": "Q14",
@@ -1167,7 +1167,7 @@ window.ARCHIVE = {
    "url": "https://www.youtube.com/watch?v=W7oCawm7LKU",
    "type": "",
    "ev": "자막 확인",
-   "n": "094"
+   "n": "073"
   },
   {
    "id": "Q15",
@@ -1183,7 +1183,7 @@ window.ARCHIVE = {
    "url": "https://www.youtube.com/watch?v=5hb-idAL0-c",
    "type": "",
    "ev": "요약 기반",
-   "n": "100"
+   "n": "074"
   },
   {
    "id": "Q16",
@@ -1199,7 +1199,7 @@ window.ARCHIVE = {
    "url": "https://www.izm.co.kr/posts?id=33716",
    "type": "",
    "ev": "공식 자료",
-   "n": "101"
+   "n": "075"
   },
   {
    "id": "Q17",
@@ -1215,7 +1215,7 @@ window.ARCHIVE = {
    "url": "https://www.youtube.com/watch?v=VYrCg15wwX4",
    "type": "",
    "ev": "자막 확인",
-   "n": "051"
+   "n": "076"
   },
   {
    "id": "Q18",
@@ -1231,7 +1231,7 @@ window.ARCHIVE = {
    "url": "https://www.youtube.com/watch?v=6ZgWIxSTMXE",
    "type": "",
    "ev": "요약 기반",
-   "n": "040"
+   "n": "077"
   },
   {
    "id": "L01",
@@ -1247,7 +1247,7 @@ window.ARCHIVE = {
    "url": "https://www.youtube.com/playlist?list=PLMIUbpQJXoafKjK2zWLFLeal9yIc25g4N",
    "type": "playlist",
    "ev": "",
-   "n": "015"
+   "n": "078"
   },
   {
    "id": "L02",
@@ -1263,7 +1263,7 @@ window.ARCHIVE = {
    "url": "https://www.youtube.com/watch?v=5hb-idAL0-c",
    "type": "live",
    "ev": "",
-   "n": "099"
+   "n": "079"
   },
   {
    "id": "L03",
@@ -1295,7 +1295,7 @@ window.ARCHIVE = {
    "url": "https://www.youtube.com/watch?v=bfyCKYV1QZ0",
    "type": "live",
    "ev": "",
-   "n": "073"
+   "n": "081"
   },
   {
    "id": "L05",
@@ -1311,7 +1311,7 @@ window.ARCHIVE = {
    "url": "https://www.youtube.com/watch?v=_tFa57j1rJQ",
    "type": "live",
    "ev": "",
-   "n": "068"
+   "n": "082"
   },
   {
    "id": "L06",
@@ -1327,7 +1327,7 @@ window.ARCHIVE = {
    "url": "https://www.youtube.com/watch?v=sqbjpQt-dLc",
    "type": "live",
    "ev": "",
-   "n": "058"
+   "n": "083"
   },
   {
    "id": "L07",
@@ -1343,7 +1343,7 @@ window.ARCHIVE = {
    "url": "https://www.youtube.com/watch?v=9AfUIxT2ZCw",
    "type": "live",
    "ev": "",
-   "n": "056"
+   "n": "084"
   },
   {
    "id": "L08",
@@ -1359,7 +1359,7 @@ window.ARCHIVE = {
    "url": "https://www.youtube.com/watch?v=3IHdxIS68FI",
    "type": "live",
    "ev": "",
-   "n": "054"
+   "n": "085"
   },
   {
    "id": "L09",
@@ -1375,7 +1375,7 @@ window.ARCHIVE = {
    "url": "https://www.youtube.com/watch?v=VYrCg15wwX4",
    "type": "live",
    "ev": "",
-   "n": "050"
+   "n": "086"
   },
   {
    "id": "L10",
@@ -1391,7 +1391,7 @@ window.ARCHIVE = {
    "url": "https://www.youtube.com/watch?v=SqkwnrGfliY",
    "type": "live",
    "ev": "",
-   "n": "049"
+   "n": "087"
   },
   {
    "id": "L11",
@@ -1407,7 +1407,7 @@ window.ARCHIVE = {
    "url": "https://www.youtube.com/watch?v=B3uxx6cu-ug",
    "type": "live",
    "ev": "",
-   "n": "046"
+   "n": "088"
   },
   {
    "id": "L12",
@@ -1423,7 +1423,7 @@ window.ARCHIVE = {
    "url": "https://www.youtube.com/watch?v=woRawQGtmXE",
    "type": "live",
    "ev": "",
-   "n": "035"
+   "n": "089"
   },
   {
    "id": "L13",
@@ -1439,7 +1439,7 @@ window.ARCHIVE = {
    "url": "https://www.youtube.com/watch?v=_yyUjmfhskw",
    "type": "live",
    "ev": "",
-   "n": "028"
+   "n": "090"
   },
   {
    "id": "L14",
@@ -1455,7 +1455,7 @@ window.ARCHIVE = {
    "url": "https://www.youtube.com/watch?v=G8eq6UquUIE",
    "type": "live",
    "ev": "",
-   "n": "016"
+   "n": "091"
   },
   {
    "id": "L15",
@@ -1471,7 +1471,7 @@ window.ARCHIVE = {
    "url": "https://www.youtube.com/watch?v=GhgF4BuxsVQ",
    "type": "interview",
    "ev": "",
-   "n": "096"
+   "n": "092"
   },
   {
    "id": "L16",
@@ -1487,7 +1487,7 @@ window.ARCHIVE = {
    "url": "https://www.youtube.com/watch?v=3BV_mFnDR7k",
    "type": "documentary",
    "ev": "",
-   "n": "085"
+   "n": "093"
   },
   {
    "id": "L17",
@@ -1503,7 +1503,7 @@ window.ARCHIVE = {
    "url": "https://www.youtube.com/watch?v=AEDwYSa4oYo",
    "type": "interview",
    "ev": "",
-   "n": "087"
+   "n": "094"
   },
   {
    "id": "L18",
@@ -1519,7 +1519,7 @@ window.ARCHIVE = {
    "url": "https://www.youtube.com/watch?v=W7oCawm7LKU",
    "type": "interview",
    "ev": "",
-   "n": "093"
+   "n": "095"
   },
   {
    "id": "L19",
@@ -1535,7 +1535,7 @@ window.ARCHIVE = {
    "url": "https://www.youtube.com/watch?v=h7OjEgNfqK4",
    "type": "interview",
    "ev": "",
-   "n": "076"
+   "n": "096"
   },
   {
    "id": "L20",
@@ -1551,7 +1551,7 @@ window.ARCHIVE = {
    "url": "https://www.youtube.com/watch?v=LTFu_zq79dk",
    "type": "interview",
    "ev": "",
-   "n": "086"
+   "n": "097"
   },
   {
    "id": "L21",
@@ -1567,7 +1567,7 @@ window.ARCHIVE = {
    "url": "https://www.youtube.com/watch?v=JGiUWT4g04g",
    "type": "interview",
    "ev": "",
-   "n": "018"
+   "n": "098"
   },
   {
    "id": "L22",
@@ -1583,7 +1583,7 @@ window.ARCHIVE = {
    "url": "https://www.youtube.com/watch?v=iMTblJbmam4",
    "type": "live_performance",
    "ev": "",
-   "n": "013"
+   "n": "099"
   },
   {
    "id": "L23",
@@ -1599,7 +1599,7 @@ window.ARCHIVE = {
    "url": "https://www.youtube.com/watch?v=58bcuPun9mM",
    "type": "concert",
    "ev": "",
-   "n": "104"
+   "n": "100"
   },
   {
    "id": "L24",
@@ -1615,7 +1615,7 @@ window.ARCHIVE = {
    "url": "http://m.rhythmer.net/src/magazine/interview/view.php?n=17139",
    "type": "article",
    "ev": "",
-   "n": "006"
+   "n": "101"
   },
   {
    "id": "L25",
@@ -1631,7 +1631,7 @@ window.ARCHIVE = {
    "url": "https://dazedkorea.com/2021/01/29/저스디스는-자신의-이름이-시대적-개념이-되길-원한다/",
    "type": "article",
    "ev": "",
-   "n": "020"
+   "n": "102"
   },
   {
    "id": "L26",
@@ -1647,7 +1647,7 @@ window.ARCHIVE = {
    "url": "https://ynoblesse.com/justhis-in-supraverse/",
    "type": "pictorial",
    "ev": "",
-   "n": "033"
+   "n": "103"
   },
   {
    "id": "L27",
@@ -1663,7 +1663,7 @@ window.ARCHIVE = {
    "url": "https://www.podbbang.com/channels/1785012/episodes/24419087",
    "type": "podcast",
    "ev": "",
-   "n": "022"
+   "n": "104"
   },
   {
    "id": "SM01",
@@ -1687,7 +1687,11 @@ window.ARCHIVE = {
     "url": "https://www.whosampled.com/sample/632424/JUSTHIS-Motherfucker-Eddie-Kendricks-Intimate-Friends/"
    },
    "source_name": "WhoSampled",
-   "evidence_level": "whosampled+namuwiki+community"
+   "evidence_level": "whosampled+namuwiki+community",
+   "n": "105",
+   "channel": "WhoSampled",
+   "url": "https://www.whosampled.com/sample/632424/JUSTHIS-Motherfucker-Eddie-Kendricks-Intimate-Friends/",
+   "ev": "교차 검증"
   },
   {
    "id": "SM02",
@@ -1711,7 +1715,11 @@ window.ARCHIVE = {
     "url": "https://www.whosampled.com/sample/632426/JUSTHIS-Sungwoo-Jung-A-No-One-Yusef-Lateef-Jeremiah/"
    },
    "source_name": "WhoSampled",
-   "evidence_level": "whosampled+namuwiki"
+   "evidence_level": "whosampled+namuwiki",
+   "n": "106",
+   "channel": "WhoSampled",
+   "url": "https://www.whosampled.com/sample/632426/JUSTHIS-Sungwoo-Jung-A-No-One-Yusef-Lateef-Jeremiah/",
+   "ev": "샘플 검증"
   },
   {
    "id": "SM03",
@@ -1735,7 +1743,11 @@ window.ARCHIVE = {
     "url": "https://www.whosampled.com/JUSTHIS/No-One/"
    },
    "source_name": "WhoSampled",
-   "evidence_level": "whosampled"
+   "evidence_level": "whosampled",
+   "n": "107",
+   "channel": "WhoSampled",
+   "url": "https://www.whosampled.com/JUSTHIS/No-One/",
+   "ev": "WhoSampled"
   },
   {
    "id": "SM04",
@@ -1759,7 +1771,11 @@ window.ARCHIVE = {
     "url": "https://www.whosampled.com/JUSTHIS/HOME.-3/"
    },
    "source_name": "WhoSampled",
-   "evidence_level": "whosampled+namuwiki"
+   "evidence_level": "whosampled+namuwiki",
+   "n": "108",
+   "channel": "WhoSampled",
+   "url": "https://www.whosampled.com/JUSTHIS/HOME.-3/",
+   "ev": "샘플 검증"
   },
   {
    "id": "SM05",
@@ -1783,7 +1799,11 @@ window.ARCHIVE = {
     "url": "https://namu.wiki/w/2%20MANY%20HOMES%204%201%20KID"
    },
    "source_name": "나무위키",
-   "evidence_level": "namuwiki"
+   "evidence_level": "namuwiki",
+   "n": "109",
+   "channel": "나무위키",
+   "url": "https://namu.wiki/w/2%20MANY%20HOMES%204%201%20KID",
+   "ev": "나무위키"
   },
   {
    "id": "SM06",
@@ -1807,7 +1827,11 @@ window.ARCHIVE = {
     "url": "https://namu.wiki/w/2%20MANY%20HOMES%204%201%20KID"
    },
    "source_name": "나무위키",
-   "evidence_level": "namuwiki"
+   "evidence_level": "namuwiki",
+   "n": "110",
+   "channel": "나무위키",
+   "url": "https://namu.wiki/w/2%20MANY%20HOMES%204%201%20KID",
+   "ev": "나무위키"
   },
   {
    "id": "SM07",
@@ -1831,7 +1855,11 @@ window.ARCHIVE = {
     "url": "https://www.whosampled.com/sample/1232865/JUSTHIS-Sell-the-Soul-Paul-Kantner-Grace-Slick-David-Freiberg-Flowers-of-the-Night/"
    },
    "source_name": "WhoSampled",
-   "evidence_level": "whosampled"
+   "evidence_level": "whosampled",
+   "n": "111",
+   "channel": "WhoSampled",
+   "url": "https://www.whosampled.com/sample/1232865/JUSTHIS-Sell-the-Soul-Paul-Kantner-Grace-Slick-David-Freiberg-Flowers-of-the-Night/",
+   "ev": "WhoSampled"
   },
   {
    "id": "SM08",
@@ -1855,7 +1883,11 @@ window.ARCHIVE = {
     "url": "https://www.whosampled.com/sample/1140962/JUSTHIS-Sell-the-Soul-Kendrick-Lamar-Jay-Rock-Money-Trees/"
    },
    "source_name": "WhoSampled",
-   "evidence_level": "whosampled"
+   "evidence_level": "whosampled",
+   "n": "112",
+   "channel": "WhoSampled",
+   "url": "https://www.whosampled.com/sample/1140962/JUSTHIS-Sell-the-Soul-Kendrick-Lamar-Jay-Rock-Money-Trees/",
+   "ev": "WhoSampled"
   },
   {
    "id": "SM09",
@@ -1879,7 +1911,11 @@ window.ARCHIVE = {
     "url": "https://www.whosampled.com/sample/633128/JUSTHIS-Sell-the-Soul-E-SENS-10.18.14/"
    },
    "source_name": "WhoSampled",
-   "evidence_level": "whosampled+community"
+   "evidence_level": "whosampled+community",
+   "n": "113",
+   "channel": "WhoSampled",
+   "url": "https://www.whosampled.com/sample/633128/JUSTHIS-Sell-the-Soul-E-SENS-10.18.14/",
+   "ev": "샘플 검증"
   },
   {
    "id": "SM10",
@@ -1903,7 +1939,11 @@ window.ARCHIVE = {
     "url": "https://www.whosampled.com/sample/632419/JUSTHIS-DJ-Djanga-I-Ain%27t-Got-None-Azar-Lawrence-People-Moving/"
    },
    "source_name": "WhoSampled",
-   "evidence_level": "whosampled+namuwiki"
+   "evidence_level": "whosampled+namuwiki",
+   "n": "114",
+   "channel": "WhoSampled",
+   "url": "https://www.whosampled.com/sample/632419/JUSTHIS-DJ-Djanga-I-Ain%27t-Got-None-Azar-Lawrence-People-Moving/",
+   "ev": "샘플 검증"
   },
   {
    "id": "SM11",
@@ -1927,7 +1967,11 @@ window.ARCHIVE = {
     "url": "https://www.whosampled.com/sample/632423/JUSTHIS-DJ-Djanga-I-Ain%27t-Got-None-Jay-Z-99-Problems/"
    },
    "source_name": "WhoSampled",
-   "evidence_level": "whosampled+namuwiki"
+   "evidence_level": "whosampled+namuwiki",
+   "n": "115",
+   "channel": "WhoSampled",
+   "url": "https://www.whosampled.com/sample/632423/JUSTHIS-DJ-Djanga-I-Ain%27t-Got-None-Jay-Z-99-Problems/",
+   "ev": "샘플 검증"
   },
   {
    "id": "SM12",
@@ -1951,7 +1995,11 @@ window.ARCHIVE = {
     "url": "https://www.whosampled.com/sample/1124766/JUSTHIS-Paloalto-Okasian-Veni,-Vidi,-Bitch-Francis-Lai-Plus-Fort-Que-Nous/"
    },
    "source_name": "WhoSampled",
-   "evidence_level": "whosampled"
+   "evidence_level": "whosampled",
+   "n": "116",
+   "channel": "WhoSampled",
+   "url": "https://www.whosampled.com/sample/1124766/JUSTHIS-Paloalto-Okasian-Veni,-Vidi,-Bitch-Francis-Lai-Plus-Fort-Que-Nous/",
+   "ev": "WhoSampled"
   },
   {
    "id": "SM13",
@@ -1975,7 +2023,11 @@ window.ARCHIVE = {
     "url": "https://www.whosampled.com/sample/632422/JUSTHIS-Motherfucker-Pt.-2-Esther-Phillips-Out-of-the-Blue/"
    },
    "source_name": "WhoSampled",
-   "evidence_level": "whosampled"
+   "evidence_level": "whosampled",
+   "n": "117",
+   "channel": "WhoSampled",
+   "url": "https://www.whosampled.com/sample/632422/JUSTHIS-Motherfucker-Pt.-2-Esther-Phillips-Out-of-the-Blue/",
+   "ev": "WhoSampled"
   },
   {
    "id": "SM14",
@@ -1999,7 +2051,11 @@ window.ARCHIVE = {
     "url": "https://www.whosampled.com/sample/1040710/JUSTHIS-Doppelg%C3%A4nger-Freda-Payne-Lost-in-Love/"
    },
    "source_name": "WhoSampled",
-   "evidence_level": "whosampled"
+   "evidence_level": "whosampled",
+   "n": "118",
+   "channel": "WhoSampled",
+   "url": "https://www.whosampled.com/sample/1040710/JUSTHIS-Doppelg%C3%A4nger-Freda-Payne-Lost-in-Love/",
+   "ev": "WhoSampled"
   },
   {
    "id": "SM15",
@@ -2023,7 +2079,11 @@ window.ARCHIVE = {
     "url": "https://www.whosampled.com/JUSTHIS/Welcome-to-My-HOME/"
    },
    "source_name": "WhoSampled",
-   "evidence_level": "whosampled"
+   "evidence_level": "whosampled",
+   "n": "119",
+   "channel": "WhoSampled",
+   "url": "https://www.whosampled.com/JUSTHIS/Welcome-to-My-HOME/",
+   "ev": "WhoSampled"
   },
   {
    "id": "SM16",
@@ -2047,7 +2107,11 @@ window.ARCHIVE = {
     "url": "https://www.whosampled.com/JUSTHIS/JUSTHIS/"
    },
    "source_name": "WhoSampled",
-   "evidence_level": "whosampled+namuwiki+artist"
+   "evidence_level": "whosampled+namuwiki+artist",
+   "n": "120",
+   "channel": "WhoSampled",
+   "url": "https://www.whosampled.com/JUSTHIS/JUSTHIS/",
+   "ev": "샘플 검증"
   },
   {
    "id": "SM17",
@@ -2071,7 +2135,11 @@ window.ARCHIVE = {
     "url": "https://www.whosampled.com/sample/633154/JUSTHIS-Atelier-%EC%95%84%EB%9C%B0%EB%A6%AC%EC%97%90-Kanye-West-Jesus-Walks/"
    },
    "source_name": "WhoSampled",
-   "evidence_level": "whosampled"
+   "evidence_level": "whosampled",
+   "n": "121",
+   "channel": "WhoSampled",
+   "url": "https://www.whosampled.com/sample/633154/JUSTHIS-Atelier-%EC%95%84%EB%9C%B0%EB%A6%AC%EC%97%90-Kanye-West-Jesus-Walks/",
+   "ev": "WhoSampled"
   },
   {
    "id": "SM18",
@@ -2095,7 +2163,11 @@ window.ARCHIVE = {
     "url": "https://namu.wiki/w/4%20the%20Youth"
    },
    "source_name": "나무위키",
-   "evidence_level": "namuwiki(공식 소개 인용)"
+   "evidence_level": "namuwiki(공식 소개 인용)",
+   "n": "122",
+   "channel": "나무위키",
+   "url": "https://namu.wiki/w/4%20the%20Youth",
+   "ev": "샘플 검증"
   },
   {
    "id": "SM19",
@@ -2119,7 +2191,11 @@ window.ARCHIVE = {
     "url": "https://www.whosampled.com/sample/1233949/JUSTHIS-Paloalto-%EC%9C%A4%EB%B9%84-(YunB)-My-Life-So-Bright-Kit-Andr%C3%A9e-Feelings/"
    },
    "source_name": "WhoSampled",
-   "evidence_level": "whosampled"
+   "evidence_level": "whosampled",
+   "n": "123",
+   "channel": "WhoSampled",
+   "url": "https://www.whosampled.com/sample/1233949/JUSTHIS-Paloalto-%EC%9C%A4%EB%B9%84-(YunB)-My-Life-So-Bright-Kit-Andr%C3%A9e-Feelings/",
+   "ev": "WhoSampled"
   },
   {
    "id": "SM20",
@@ -2143,7 +2219,11 @@ window.ARCHIVE = {
     "url": "https://www.whosampled.com/sample/633130/JUSTHIS-Paloalto-Ugly-Duck-Love-%26-Drunk-Kendrick-Lamar-Swimming-Pools-(Drank)/"
    },
    "source_name": "WhoSampled",
-   "evidence_level": "whosampled"
+   "evidence_level": "whosampled",
+   "n": "124",
+   "channel": "WhoSampled",
+   "url": "https://www.whosampled.com/sample/633130/JUSTHIS-Paloalto-Ugly-Duck-Love-%26-Drunk-Kendrick-Lamar-Swimming-Pools-(Drank)/",
+   "ev": "WhoSampled"
   },
   {
    "id": "SM21",
@@ -2167,7 +2247,11 @@ window.ARCHIVE = {
     "url": "https://www.whosampled.com/sample/1179576/JUSTHIS-Paloalto-Sensitive-(Interlude)-Elena-Herdieckerhoff-The-Gentle-Power-of-Highly-Sensitive-People/"
    },
    "source_name": "WhoSampled",
-   "evidence_level": "whosampled"
+   "evidence_level": "whosampled",
+   "n": "125",
+   "channel": "WhoSampled",
+   "url": "https://www.whosampled.com/sample/1179576/JUSTHIS-Paloalto-Sensitive-(Interlude)-Elena-Herdieckerhoff-The-Gentle-Power-of-Highly-Sensitive-People/",
+   "ev": "WhoSampled"
   },
   {
    "id": "SM22",
@@ -2191,7 +2275,11 @@ window.ARCHIVE = {
     "url": "https://www.whosampled.com/sample/1236837/JUSTHIS-%EC%84%9C%EC%9A%B8-(SsEeOoUuLl)-Samiyam-My-Buddy/"
    },
    "source_name": "WhoSampled",
-   "evidence_level": "whosampled"
+   "evidence_level": "whosampled",
+   "n": "126",
+   "channel": "WhoSampled",
+   "url": "https://www.whosampled.com/sample/1236837/JUSTHIS-%EC%84%9C%EC%9A%B8-(SsEeOoUuLl)-Samiyam-My-Buddy/",
+   "ev": "WhoSampled"
   },
   {
    "id": "SM23",
@@ -2215,7 +2303,11 @@ window.ARCHIVE = {
     "url": "https://www.whosampled.com/sample/1236835/JUSTHIS-Julie-(2)-Intro-for-the-Motherfuckers-FLYamSAM-Don%27t-Like-the-Tree-Screw/"
    },
    "source_name": "WhoSampled",
-   "evidence_level": "whosampled"
+   "evidence_level": "whosampled",
+   "n": "127",
+   "channel": "WhoSampled",
+   "url": "https://www.whosampled.com/sample/1236835/JUSTHIS-Julie-(2)-Intro-for-the-Motherfuckers-FLYamSAM-Don%27t-Like-the-Tree-Screw/",
+   "ev": "WhoSampled"
   },
   {
    "id": "SM24",
@@ -2239,7 +2331,11 @@ window.ARCHIVE = {
     "url": "https://www.whosampled.com/sample/1236839/JUSTHIS-G%E2%82%ACT-MON%E2%82%AC%C2%A5-Samiyam-Lifesized-Stuffed-Animal/"
    },
    "source_name": "WhoSampled",
-   "evidence_level": "whosampled"
+   "evidence_level": "whosampled",
+   "n": "128",
+   "channel": "WhoSampled",
+   "url": "https://www.whosampled.com/sample/1236839/JUSTHIS-G%E2%82%ACT-MON%E2%82%AC%C2%A5-Samiyam-Lifesized-Stuffed-Animal/",
+   "ev": "WhoSampled"
   },
   {
    "id": "SM25",
@@ -2263,7 +2359,11 @@ window.ARCHIVE = {
     "url": "https://www.whosampled.com/sample/1218191/JUSTHIS-Fuck-It-ScHoolboy-Q-There-He-Go/"
    },
    "source_name": "WhoSampled",
-   "evidence_level": "whosampled"
+   "evidence_level": "whosampled",
+   "n": "129",
+   "channel": "WhoSampled",
+   "url": "https://www.whosampled.com/sample/1218191/JUSTHIS-Fuck-It-ScHoolboy-Q-There-He-Go/",
+   "ev": "WhoSampled"
   },
   {
    "id": "SM26",
@@ -2287,7 +2387,11 @@ window.ARCHIVE = {
     "url": "https://www.whosampled.com/sample/1236830/JUSTHIS-SelFish-(Fuck-%27Em)-Samiyam-200$/"
    },
    "source_name": "WhoSampled",
-   "evidence_level": "whosampled"
+   "evidence_level": "whosampled",
+   "n": "130",
+   "channel": "WhoSampled",
+   "url": "https://www.whosampled.com/sample/1236830/JUSTHIS-SelFish-(Fuck-%27Em)-Samiyam-200$/",
+   "ev": "WhoSampled"
   },
   {
    "id": "SM27",
@@ -2311,7 +2415,11 @@ window.ARCHIVE = {
     "url": "https://www.whosampled.com/sample/1073429/JUSTHIS-Catch-a-Freestyle-Minnie-Riperton-Inside-My-Love/"
    },
    "source_name": "WhoSampled",
-   "evidence_level": "whosampled"
+   "evidence_level": "whosampled",
+   "n": "131",
+   "channel": "WhoSampled",
+   "url": "https://www.whosampled.com/sample/1073429/JUSTHIS-Catch-a-Freestyle-Minnie-Riperton-Inside-My-Love/",
+   "ev": "WhoSampled"
   },
   {
    "id": "SM28",
@@ -2335,7 +2443,11 @@ window.ARCHIVE = {
     "url": "https://www.whosampled.com/sample/1143109/JUSTHIS-Minos-youngFOREVER-Samiyam-Moon-Shoes/"
    },
    "source_name": "WhoSampled",
-   "evidence_level": "whosampled"
+   "evidence_level": "whosampled",
+   "n": "132",
+   "channel": "WhoSampled",
+   "url": "https://www.whosampled.com/sample/1143109/JUSTHIS-Minos-youngFOREVER-Samiyam-Moon-Shoes/",
+   "ev": "WhoSampled"
   },
   {
    "id": "SM29",
@@ -2359,7 +2471,11 @@ window.ARCHIVE = {
     "url": "https://www.whosampled.com/sample/974449/JUSTHIS-Fax-Verbal-Jint-Tight%EC%9D%B4%EB%9E%80-%EB%82%B1%EB%A7%90%EC%9D%98-%EC%A1%B4%EC%9E%AC%EC%9D%B4%EC%9C%A0/"
    },
    "source_name": "WhoSampled",
-   "evidence_level": "whosampled"
+   "evidence_level": "whosampled",
+   "n": "133",
+   "channel": "WhoSampled",
+   "url": "https://www.whosampled.com/sample/974449/JUSTHIS-Fax-Verbal-Jint-Tight%EC%9D%B4%EB%9E%80-%EB%82%B1%EB%A7%90%EC%9D%98-%EC%A1%B4%EC%9E%AC%EC%9D%B4%EC%9C%A0/",
+   "ev": "WhoSampled"
   },
   {
    "id": "SM30",
@@ -2383,7 +2499,11 @@ window.ARCHIVE = {
     "url": "https://www.whosampled.com/sample/974450/JUSTHIS-2022-Fr33styl3-Swings-The-Quiett-Kid-Milli-GIRIBOY-Shit-Is-Real/"
    },
    "source_name": "WhoSampled",
-   "evidence_level": "whosampled"
+   "evidence_level": "whosampled",
+   "n": "134",
+   "channel": "WhoSampled",
+   "url": "https://www.whosampled.com/sample/974450/JUSTHIS-2022-Fr33styl3-Swings-The-Quiett-Kid-Milli-GIRIBOY-Shit-Is-Real/",
+   "ev": "WhoSampled"
   },
   {
    "id": "SM31",
@@ -2407,7 +2527,11 @@ window.ARCHIVE = {
     "url": "https://www.whosampled.com/sample/1380369/JUSTHIS-LIT-BlueWater-Remember/"
    },
    "source_name": "WhoSampled",
-   "evidence_level": "whosampled+credit"
+   "evidence_level": "whosampled+credit",
+   "n": "135",
+   "channel": "WhoSampled",
+   "url": "https://www.whosampled.com/sample/1380369/JUSTHIS-LIT-BlueWater-Remember/",
+   "ev": "샘플 검증"
   },
   {
    "id": "SM32",
@@ -2431,7 +2555,11 @@ window.ARCHIVE = {
     "url": "https://www.whosampled.com/sample/1554948/JUSTHIS-LIT-Jay-Z-Swizz-Beatz-On-to-the-Next-One/"
    },
    "source_name": "WhoSampled",
-   "evidence_level": "whosampled"
+   "evidence_level": "whosampled",
+   "n": "136",
+   "channel": "WhoSampled",
+   "url": "https://www.whosampled.com/sample/1554948/JUSTHIS-LIT-Jay-Z-Swizz-Beatz-On-to-the-Next-One/",
+   "ev": "WhoSampled"
   },
   {
    "id": "SM33",
@@ -2455,7 +2583,11 @@ window.ARCHIVE = {
     "url": "https://namu.wiki/w/LIT(JUSTHIS)"
    },
    "source_name": "나무위키",
-   "evidence_level": "namuwiki+community"
+   "evidence_level": "namuwiki+community",
+   "n": "137",
+   "channel": "나무위키",
+   "url": "https://namu.wiki/w/LIT(JUSTHIS)",
+   "ev": "샘플 검증"
   },
   {
    "id": "SM34",
@@ -2479,7 +2611,11 @@ window.ARCHIVE = {
     "url": "https://www.whosampled.com/sample/1465702/JUSTHIS-Wrap-It-Up-Ahmed-Malek-Omar-Gatlato/"
    },
    "source_name": "WhoSampled",
-   "evidence_level": "whosampled+namuwiki+credit"
+   "evidence_level": "whosampled+namuwiki+credit",
+   "n": "138",
+   "channel": "WhoSampled",
+   "url": "https://www.whosampled.com/sample/1465702/JUSTHIS-Wrap-It-Up-Ahmed-Malek-Omar-Gatlato/",
+   "ev": "샘플 검증"
   },
   {
    "id": "SM35",
@@ -2503,7 +2639,11 @@ window.ARCHIVE = {
     "url": "https://www.whosampled.com/sample/1465701/JUSTHIS-Illinit-Can%27t-Quit-THIS-Shit-Elias-Rahbani-Dance-of-Maria/"
    },
    "source_name": "WhoSampled",
-   "evidence_level": "whosampled"
+   "evidence_level": "whosampled",
+   "n": "139",
+   "channel": "WhoSampled",
+   "url": "https://www.whosampled.com/sample/1465701/JUSTHIS-Illinit-Can%27t-Quit-THIS-Shit-Elias-Rahbani-Dance-of-Maria/",
+   "ev": "WhoSampled"
   },
   {
    "id": "SM36",
@@ -2527,7 +2667,11 @@ window.ARCHIVE = {
     "url": "https://namu.wiki/w/LIT(JUSTHIS)"
    },
    "source_name": "나무위키",
-   "evidence_level": "namuwiki+community"
+   "evidence_level": "namuwiki+community",
+   "n": "140",
+   "channel": "나무위키",
+   "url": "https://namu.wiki/w/LIT(JUSTHIS)",
+   "ev": "샘플 검증"
   },
   {
    "id": "SM37",
@@ -2551,7 +2695,11 @@ window.ARCHIVE = {
     "url": "https://www.whosampled.com/sample/1099659/JUSTHIS-THISISJUSTHIS-Pt.-II-Drake-Jay-Z-Pound-CakeParis-Morton-Music-2/"
    },
    "source_name": "WhoSampled",
-   "evidence_level": "whosampled"
+   "evidence_level": "whosampled",
+   "n": "141",
+   "channel": "WhoSampled",
+   "url": "https://www.whosampled.com/sample/1099659/JUSTHIS-THISISJUSTHIS-Pt.-II-Drake-Jay-Z-Pound-CakeParis-Morton-Music-2/",
+   "ev": "WhoSampled"
   },
   {
    "id": "SM38",
@@ -2575,7 +2723,11 @@ window.ARCHIVE = {
     "url": "https://www.whosampled.com/sample/965276/JUSTHIS-The-Quiett-Quarantine-Freestyle-%EC%94%A8%EC%9E%BC-(C-Jamm)-Mic-Swagger-II-Ep.19/"
    },
    "source_name": "WhoSampled",
-   "evidence_level": "whosampled"
+   "evidence_level": "whosampled",
+   "n": "142",
+   "channel": "WhoSampled",
+   "url": "https://www.whosampled.com/sample/965276/JUSTHIS-The-Quiett-Quarantine-Freestyle-%EC%94%A8%EC%9E%BC-(C-Jamm)-Mic-Swagger-II-Ep.19/",
+   "ev": "WhoSampled"
   },
   {
    "id": "SM39",
@@ -2599,7 +2751,11 @@ window.ARCHIVE = {
     "url": "https://www.whosampled.com/sample/1046614/JUSTHIS-Don-Malik-Doppelgangem-Freestyle-Lupe-Fiasco-Kick,-Push/"
    },
    "source_name": "WhoSampled",
-   "evidence_level": "whosampled"
+   "evidence_level": "whosampled",
+   "n": "143",
+   "channel": "WhoSampled",
+   "url": "https://www.whosampled.com/sample/1046614/JUSTHIS-Don-Malik-Doppelgangem-Freestyle-Lupe-Fiasco-Kick,-Push/",
+   "ev": "WhoSampled"
   },
   {
    "id": "SM40",
@@ -2623,7 +2779,11 @@ window.ARCHIVE = {
     "url": "https://www.whosampled.com/sample/905197/JUSTHIS-P-Type-Doppelgangem-Freestyle-2-Garion-%EA%B0%80%EB%A6%AC%EC%98%A8/"
    },
    "source_name": "WhoSampled",
-   "evidence_level": "whosampled"
+   "evidence_level": "whosampled",
+   "n": "144",
+   "channel": "WhoSampled",
+   "url": "https://www.whosampled.com/sample/905197/JUSTHIS-P-Type-Doppelgangem-Freestyle-2-Garion-%EA%B0%80%EB%A6%AC%EC%98%A8/",
+   "ev": "WhoSampled"
   },
   {
    "id": "SM41",
@@ -2647,7 +2807,11 @@ window.ARCHIVE = {
     "url": "https://www.whosampled.com/sample/1084711/JUSTHIS-%EB%AC%B4%EC%9D%98%EB%AF%B8-%EA%B0%80%EB%A6%AC%EC%98%A8-(Garion)-%EC%98%81%EC%88%9C%EC%9C%84/"
    },
    "source_name": "WhoSampled",
-   "evidence_level": "whosampled+community"
+   "evidence_level": "whosampled+community",
+   "n": "145",
+   "channel": "WhoSampled",
+   "url": "https://www.whosampled.com/sample/1084711/JUSTHIS-%EB%AC%B4%EC%9D%98%EB%AF%B8-%EA%B0%80%EB%A6%AC%EC%98%A8-(Garion)-%EC%98%81%EC%88%9C%EC%9C%84/",
+   "ev": "샘플 검증"
   },
   {
    "id": "SM42",
@@ -2671,7 +2835,11 @@ window.ARCHIVE = {
     "url": "https://www.whosampled.com/sample/824336/JUSTHIS-G%2BJus-Freestyle-Illionaire-Records-Beenzino-The-Quiett-Dok2-Illionaire-Gang-2/"
    },
    "source_name": "WhoSampled",
-   "evidence_level": "whosampled"
+   "evidence_level": "whosampled",
+   "n": "146",
+   "channel": "WhoSampled",
+   "url": "https://www.whosampled.com/sample/824336/JUSTHIS-G%2BJus-Freestyle-Illionaire-Records-Beenzino-The-Quiett-Dok2-Illionaire-Gang-2/",
+   "ev": "WhoSampled"
   },
   {
    "id": "SM43",
@@ -2695,7 +2863,11 @@ window.ARCHIVE = {
     "url": "https://www.whosampled.com/sample/1228390/JUSTHIS-Illinit-Tru-Rich-%22Caught-Me-Slippin!%22-Dave-Chappelle-UNCENSORED-at-the-Laugh-Factory-Dave-Chappelle-Is-Talking-About-a-Serial-Rapist-in-Houston/"
    },
    "source_name": "WhoSampled",
-   "evidence_level": "whosampled"
+   "evidence_level": "whosampled",
+   "n": "147",
+   "channel": "WhoSampled",
+   "url": "https://www.whosampled.com/sample/1228390/JUSTHIS-Illinit-Tru-Rich-%22Caught-Me-Slippin!%22-Dave-Chappelle-UNCENSORED-at-the-Laugh-Factory-Dave-Chappelle-Is-Talking-About-a-Serial-Rapist-in-Houston/",
+   "ev": "WhoSampled"
   },
   {
    "id": "SM44",
@@ -2719,7 +2891,11 @@ window.ARCHIVE = {
     "url": "https://www.whosampled.com/sample/1057969/JUSTHIS-Bassagong-Swings-Kid-Milli-UV-Cypher-Ep.3-The-Fatback-Band-Let-the-Drums-Speak/"
    },
    "source_name": "WhoSampled",
-   "evidence_level": "whosampled"
+   "evidence_level": "whosampled",
+   "n": "148",
+   "channel": "WhoSampled",
+   "url": "https://www.whosampled.com/sample/1057969/JUSTHIS-Bassagong-Swings-Kid-Milli-UV-Cypher-Ep.3-The-Fatback-Band-Let-the-Drums-Speak/",
+   "ev": "WhoSampled"
   },
   {
    "id": "SM45",
@@ -2743,7 +2919,11 @@ window.ARCHIVE = {
     "url": "https://www.whosampled.com/sample/985475/YUMDDA-Northfacegawd-JUSTHIS-Layone-(Korean-Rapper)-%EC%A1%B4%EC%8B%9C%EB%82%98-(John-Cena)-Infinity-Ink-Infinity/"
    },
    "source_name": "WhoSampled",
-   "evidence_level": "whosampled"
+   "evidence_level": "whosampled",
+   "n": "149",
+   "channel": "WhoSampled",
+   "url": "https://www.whosampled.com/sample/985475/YUMDDA-Northfacegawd-JUSTHIS-Layone-(Korean-Rapper)-%EC%A1%B4%EC%8B%9C%EB%82%98-(John-Cena)-Infinity-Ink-Infinity/",
+   "ev": "WhoSampled"
   },
   {
    "id": "SM46",
@@ -2767,7 +2947,11 @@ window.ARCHIVE = {
     "url": "https://www.whosampled.com/sample/824350/The-Quiett-Okasian-JUSTHIS-Dope-Eramus-Hall-Will-You-Love-Me-Tomorrow/"
    },
    "source_name": "WhoSampled",
-   "evidence_level": "whosampled"
+   "evidence_level": "whosampled",
+   "n": "150",
+   "channel": "WhoSampled",
+   "url": "https://www.whosampled.com/sample/824350/The-Quiett-Okasian-JUSTHIS-Dope-Eramus-Hall-Will-You-Love-Me-Tomorrow/",
+   "ev": "WhoSampled"
   },
   {
    "id": "SM47",
@@ -2791,7 +2975,11 @@ window.ARCHIVE = {
     "url": "https://www.whosampled.com/sample/824321/Paloalto-G2-JUSTHIS-Battle-Scars-(Remix)-Madvillain-Accordion/"
    },
    "source_name": "WhoSampled",
-   "evidence_level": "whosampled"
+   "evidence_level": "whosampled",
+   "n": "151",
+   "channel": "WhoSampled",
+   "url": "https://www.whosampled.com/sample/824321/Paloalto-G2-JUSTHIS-Battle-Scars-(Remix)-Madvillain-Accordion/",
+   "ev": "WhoSampled"
   },
   {
    "id": "SM48",
@@ -2815,7 +3003,11 @@ window.ARCHIVE = {
     "url": "https://www.whosampled.com/sample/649586/P-Type-Minos-JUSTHIS-Neanderthal-Fugees-Ready-or-Not/"
    },
    "source_name": "WhoSampled",
-   "evidence_level": "whosampled"
+   "evidence_level": "whosampled",
+   "n": "152",
+   "channel": "WhoSampled",
+   "url": "https://www.whosampled.com/sample/649586/P-Type-Minos-JUSTHIS-Neanderthal-Fugees-Ready-or-Not/",
+   "ev": "WhoSampled"
   },
   {
    "id": "SM49",
@@ -2839,7 +3031,11 @@ window.ARCHIVE = {
     "url": "https://www.whosampled.com/sample/1143532/NO%3AEL-JUSTHIS-Kid-Milli-Swings-1,-2,-3,-and-4-Dr.-Dre-Snoop-Dogg-Nuthin%27-but-a-%27G%27-Thang/"
    },
    "source_name": "WhoSampled",
-   "evidence_level": "whosampled"
+   "evidence_level": "whosampled",
+   "n": "153",
+   "channel": "WhoSampled",
+   "url": "https://www.whosampled.com/sample/1143532/NO%3AEL-JUSTHIS-Kid-Milli-Swings-1,-2,-3,-and-4-Dr.-Dre-Snoop-Dogg-Nuthin%27-but-a-%27G%27-Thang/",
+   "ev": "WhoSampled"
   },
   {
    "id": "SM50",
@@ -2863,7 +3059,11 @@ window.ARCHIVE = {
     "url": "https://www.whosampled.com/sample/1179585/NOAH1LUV-P-Type-JUSTHIS-Don-Malik-Jambino-Never-Better-Epik-High-Map-the-Soul/"
    },
    "source_name": "WhoSampled",
-   "evidence_level": "whosampled"
+   "evidence_level": "whosampled",
+   "n": "154",
+   "channel": "WhoSampled",
+   "url": "https://www.whosampled.com/sample/1179585/NOAH1LUV-P-Type-JUSTHIS-Don-Malik-Jambino-Never-Better-Epik-High-Map-the-Soul/",
+   "ev": "WhoSampled"
   },
   {
    "id": "SM51",
@@ -2887,7 +3087,11 @@ window.ARCHIVE = {
     "url": "https://www.whosampled.com/sample/1047611/Jinbo-Swings-Khundi-Panda-HORIM-Symba-J-Gem-(Korean-Rapper)-JUSTHIS-COOLEST-FIRE-EVER-Verbal-Jint-Tight%EC%9D%B4%EB%9E%80-%EB%82%B1%EB%A7%90%EC%9D%98-%EC%A1%B4%EC%9E%AC%EC%9D%B4%EC%9C%A0/"
    },
    "source_name": "WhoSampled",
-   "evidence_level": "whosampled"
+   "evidence_level": "whosampled",
+   "n": "155",
+   "channel": "WhoSampled",
+   "url": "https://www.whosampled.com/sample/1047611/Jinbo-Swings-Khundi-Panda-HORIM-Symba-J-Gem-(Korean-Rapper)-JUSTHIS-COOLEST-FIRE-EVER-Verbal-Jint-Tight%EC%9D%B4%EB%9E%80-%EB%82%B1%EB%A7%90%EC%9D%98-%EC%A1%B4%EC%9E%AC%EC%9D%B4%EC%9C%A0/",
+   "ev": "WhoSampled"
   },
   {
    "id": "SM52",
@@ -2911,7 +3115,11 @@ window.ARCHIVE = {
     "url": "https://www.whosampled.com/sample/1139293/Cloudy-Beats-JUSTHIS-House-Keepin%27-Pudgee-The-Notorious-B.I.G.-Lord-Tariq-Think-Big/"
    },
    "source_name": "WhoSampled",
-   "evidence_level": "whosampled"
+   "evidence_level": "whosampled",
+   "n": "156",
+   "channel": "WhoSampled",
+   "url": "https://www.whosampled.com/sample/1139293/Cloudy-Beats-JUSTHIS-House-Keepin%27-Pudgee-The-Notorious-B.I.G.-Lord-Tariq-Think-Big/",
+   "ev": "WhoSampled"
   },
   {
    "id": "SM53",
@@ -2935,7 +3143,11 @@ window.ARCHIVE = {
     "url": "https://www.whosampled.com/sample/1095592/Olltii-JUSTHIS-Smoke-U-Deepflow-Bring-Rap-Justice/"
    },
    "source_name": "WhoSampled",
-   "evidence_level": "whosampled"
+   "evidence_level": "whosampled",
+   "n": "157",
+   "channel": "WhoSampled",
+   "url": "https://www.whosampled.com/sample/1095592/Olltii-JUSTHIS-Smoke-U-Deepflow-Bring-Rap-Justice/",
+   "ev": "WhoSampled"
   },
   {
    "id": "SM54",
@@ -2959,7 +3171,11 @@ window.ARCHIVE = {
     "url": "https://www.whosampled.com/sample/1095658/Kid-Milli-Ron-Interlude.-JUSTHIS-Motherfucker/"
    },
    "source_name": "WhoSampled",
-   "evidence_level": "whosampled"
+   "evidence_level": "whosampled",
+   "n": "158",
+   "channel": "WhoSampled",
+   "url": "https://www.whosampled.com/sample/1095658/Kid-Milli-Ron-Interlude.-JUSTHIS-Motherfucker/",
+   "ev": "WhoSampled"
   },
   {
    "id": "SM55",
@@ -2983,7 +3199,11 @@ window.ARCHIVE = {
     "url": "https://www.whosampled.com/sample/974824/Don-Malik-%23DONMALIKSMTM11-lilBOI-(%EB%A6%B4%EB%B3%B4%EC%9D%B4)-TakeOne-(%ED%85%8C%EC%9D%B4%ED%81%AC%EC%9B%90)-Don-Malik-JUSTHIS-Bad-News-Cypher-Vol.1-Vv2-Remix/"
    },
    "source_name": "WhoSampled",
-   "evidence_level": "whosampled"
+   "evidence_level": "whosampled",
+   "n": "159",
+   "channel": "WhoSampled",
+   "url": "https://www.whosampled.com/sample/974824/Don-Malik-%23DONMALIKSMTM11-lilBOI-(%EB%A6%B4%EB%B3%B4%EC%9D%B4)-TakeOne-(%ED%85%8C%EC%9D%B4%ED%81%AC%EC%9B%90)-Don-Malik-JUSTHIS-Bad-News-Cypher-Vol.1-Vv2-Remix/",
+   "ev": "WhoSampled"
   },
   {
    "id": "AQ01",
@@ -3005,7 +3225,11 @@ window.ARCHIVE = {
     "url": "http://m.rhythmer.net/src/magazine/interview/view.php?n=17139&p=3"
    },
    "source_name": "리드머",
-   "evidence_level": "artist"
+   "evidence_level": "artist",
+   "n": "160",
+   "channel": "리드머",
+   "url": "http://m.rhythmer.net/src/magazine/interview/view.php?n=17139&p=3",
+   "ev": "본인 발언"
   },
   {
    "id": "AQ02",
@@ -3027,7 +3251,11 @@ window.ARCHIVE = {
     "url": "http://m.rhythmer.net/src/magazine/interview/view.php?n=17139&p=3"
    },
    "source_name": "리드머",
-   "evidence_level": "artist"
+   "evidence_level": "artist",
+   "n": "161",
+   "channel": "리드머",
+   "url": "http://m.rhythmer.net/src/magazine/interview/view.php?n=17139&p=3",
+   "ev": "본인 발언"
   },
   {
    "id": "AQ03",
@@ -3049,7 +3277,11 @@ window.ARCHIVE = {
     "url": "http://m.rhythmer.net/src/magazine/interview/view.php?n=17139&p=3"
    },
    "source_name": "리드머",
-   "evidence_level": "artist"
+   "evidence_level": "artist",
+   "n": "162",
+   "channel": "리드머",
+   "url": "http://m.rhythmer.net/src/magazine/interview/view.php?n=17139&p=3",
+   "ev": "본인 발언"
   },
   {
    "id": "AQ04",
@@ -3071,7 +3303,11 @@ window.ARCHIVE = {
     "url": "http://m.rhythmer.net/src/magazine/interview/view.php?n=17139"
    },
    "source_name": "리드머",
-   "evidence_level": "artist"
+   "evidence_level": "artist",
+   "n": "163",
+   "channel": "리드머",
+   "url": "http://m.rhythmer.net/src/magazine/interview/view.php?n=17139",
+   "ev": "본인 발언"
   },
   {
    "id": "AQ05",
@@ -3093,7 +3329,11 @@ window.ARCHIVE = {
     "url": "https://namu.wiki/w/LIT(JUSTHIS)"
    },
    "source_name": "나무위키 LIT(JUSTHIS) 2.3 (힙플라디오 출연 서술)",
-   "evidence_level": "artist"
+   "evidence_level": "artist",
+   "n": "164",
+   "channel": "나무위키 LIT(JUSTHIS) 2.3 (힙플라디오 출연 서술)",
+   "url": "https://namu.wiki/w/LIT(JUSTHIS)",
+   "ev": "본인 발언"
   },
   {
    "id": "AQ06",
@@ -3115,7 +3355,11 @@ window.ARCHIVE = {
     "url": "https://www.youtube.com/watch?v=iT1GdCKbJzs"
    },
    "source_name": "THISISJUSTHIS (공식 유튜브) — LIT 인터뷰",
-   "evidence_level": "artist"
+   "evidence_level": "artist",
+   "n": "165",
+   "channel": "THISISJUSTHIS (공식 유튜브) — LIT 인터뷰",
+   "url": "https://www.youtube.com/watch?v=iT1GdCKbJzs",
+   "ev": "본인 발언"
   }
  ],
  "timeline": [
