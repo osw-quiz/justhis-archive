@@ -790,13 +790,14 @@ body.is-stage-lit .portrait-light-tag i {
   text-align: right;
 }
 .sec-no {
-  font-weight: 600;
+  font-weight: 400;
   grid-area: no;
   display: flex; align-items: center; gap: 10px;
   font-family: var(--mono); font-size: 9.5px; letter-spacing: .3em;
-  color: var(--accent-ink);
+  color: var(--ink);
   padding-bottom: 14px;
 }
+.sec-no .sec-idx { color: var(--accent-ink); font-weight: 700; }
 .sec-no::after {
   content: ''; display: block; width: 28px; height: 1px; background: var(--hair-2);
 }
