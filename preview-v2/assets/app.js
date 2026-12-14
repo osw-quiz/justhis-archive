@@ -207,43 +207,91 @@
       if (key) cls.push('is-link');
       return '<li' + (cls.length ? ' class="' + cls.join(' ') + '"' : '') +
         ' data-year="' + e.year + '" data-track="' + e.track + '"' +
-        (key ? ' data-xp-key="' + key + '" tabindex="0" role="button" aria-expanded="false"' : '') + '>' +
+        (key ? ' data-xp-key="' + key + '" tabindex="0" role="button" aria-expanded="false"' +
+          ' aria-label="' + esc(e.year + ' ' + e.text.replace(/<[^>]+>/g, '') + ' — 눌러서 펼치기') + '"' : '') + '>' +
         '<span class="y">[' + e.year + ']<i class="tg">' + tm.en + '</i></span>' +
-        '<span class="tx">' + e.text + '</span></li>';
+        '<span class="tx">' + e.text + '</span>' +
+        (key ? '<span class="tl-plus" aria-hidden="true"><i></i><i></i></span>' : '') + '</li>';
     }).join('');
   }
 
   /* ── 01 / 수상·후보 전적 ────────────────────────────── */
+  /* 각 행이 그해 시상식의 실제 결과·후보 페이지로 — 새 탭 */
+  var KHA = 'https://koreanhiphopawards.com/';
+  function awardUrl(a) {
+    var y = a.year, win = a.result === 'win';
+    if (a.show.indexOf('힙합 어워즈') >= 0) {
+      if (y === 2017) return KHA + '2017/' + (win ? 'winners' : 'nominees') + '.html';
+      if (y === 2019) return KHA + '2019/' + (win ? '2019winners' : 'nominees') + '.html';
+      if (y === 2020) return KHA + '2020/nominees.html';
+      if (y === 2021) return KHA + '2021/' + (win ? '2021winners' : 'nominees') + '.html';
+      if (y === 2023) return KHA + '2023/nominees.html';
+      if (y === 2026) return KHA + 'nominees.html';
+      return KHA;
+    }
+    if (a.show.indexOf('한국대중음악상') >= 0) {
+      if (y === 2017) return 'https://koreanmusicawards.com/project/%EC%A0%80%EC%8A%A4%EB%94%94%EC%8A%A4justhis-2-many-homes-4-1-kid/';
+      if (y === 2019) return /노래/.test(a.category)
+        ? 'https://koreanmusicawards.com/project/justhispaloalto-switch/'
+        : 'https://koreanmusicawards.com/project/justhispaloalto-4-the-youth/';
+    }
+    if (a.show.indexOf('힙합플레이야') >= 0) {
+      return 'https://hiphopkr.com/news/2014-hiphopplaya-award-winners-announced/';
+    }
+    return '';
+  }
+
+  /* 수상 아코디언 트레이에서 쓸 연도별 시상식 결과 페이지 */
+  var AWARD_LINKS = {
+    2014: 'https://hiphopkr.com/news/2014-hiphopplaya-award-winners-announced/',
+    2017: KHA + '2017/winners.html',
+    2019: KHA + '2019/2019winners.html',
+    2021: KHA + '2021/2021winners.html',
+    2023: KHA + '2023/nominees.html',
+    2026: KHA + 'nominees.html'
+  };
+
   function buildAwards() {
     var host = document.getElementById('aw-table');
     if (!host) return;
     var rows = (D.awards || []).slice().sort(function (a, b) {
       return a.year - b.year || (a.result === b.result ? 0 : a.result === 'win' ? -1 : 1);
     });
-    var html = ['<div class="aw-row head" role="row">' +
-      '<span role="columnheader">연도</span>' +
-      '<span role="columnheader">시상식</span>' +
-      '<span role="columnheader">부문</span>' +
-      '<span role="columnheader">작품</span>' +
-      '<span class="aw-res" role="columnheader">결과</span></div>'];
+    var html = ['<div class="aw-row head">' +
+      '<span>연도</span>' +
+      '<span>시상식</span>' +
+      '<span>부문</span>' +
+      '<span>작품</span>' +
+      '<span class="aw-res">결과</span>' +
+      '<span class="aw-go" aria-hidden="true"></span></div>'];
     var prevYear = null;
     rows.forEach(function (a) {
       var win = a.result === 'win';
-      html.push('<div class="aw-row' + (win ? ' win' : '') + (a.year === prevYear ? '' : ' y-start') + '" role="row">' +
-        '<span class="aw-y' + (a.year === prevYear ? ' y-dup' : '') + '" role="cell">' + a.year + '</span>' +
-        '<span class="aw-show" role="cell">' + a.show + '</span>' +
-        '<span class="aw-cat" role="cell">' + a.category + '</span>' +
-        '<span class="aw-work" role="cell">' + a.work + '</span>' +
-        '<span class="aw-res" role="cell">' + (win ? '■ 수상' : '□ 후보') + '</span>' +
-        (a.note ? '<span class="aw-note">' + a.note + '</span>' : '') +
-        '</div>');
+      var url = awardUrl(a);
+      var cls = 'aw-row' + (win ? ' win' : ' is-nom') + (a.year === prevYear ? '' : ' y-start');
+      var inner =
+        '<span class="aw-y' + (a.year === prevYear ? ' y-dup' : '') + '">' + a.year + '</span>' +
+        '<span class="aw-show">' + a.show + '</span>' +
+        '<span class="aw-cat">' + a.category + '</span>' +
+        '<span class="aw-work">' + a.work + '</span>' +
+        '<span class="aw-res">' + (win ? '■ 수상' : '□ 후보') + '</span>' +
+        '<span class="aw-go' + (url ? '' : ' is-off') + '" aria-hidden="true">↗</span>' +
+        (a.note ? '<span class="aw-note">' + a.note + '</span>' : '');
+      html.push(url
+        ? '<a class="' + cls + '" href="' + url + '" target="_blank" rel="noopener"' +
+          ' aria-label="' + a.year + ' ' + a.show + ' ' + a.category + ' — ' +
+          (win ? '수상' : '후보') + '. 시상식 결과 페이지 새 탭에서 열기">' + inner + '</a>'
+        : '<div class="' + cls + '">' + inner + '</div>');
       prevYear = a.year;
     });
     host.innerHTML = html.join('');
+    host.dataset.collapsed = 'true';
     var tally = document.getElementById('aw-tally');
     if (tally && D.awardStats) {
       tally.innerHTML = '수상 <b>' + D.awardStats.win + '</b> · 후보 <b>' + D.awardStats.nom + '</b>';
     }
+    var n = document.getElementById('aw-more-n');
+    if (n) n.textContent = '(' + rows.length + '건)';
   }
 
   /* ── 02 / 아카이브 ──────────────────────────────────── */
@@ -601,6 +649,16 @@
           '</span>' +
           '<span class="xp-cap">' + esc(it.cap) + '</span></a>';
       }
+      if (it.kind === 'photo') {
+        var ph = '<span class="xp-frame">' +
+          '<span class="xp-kick">' + esc(it.kick || 'PHOTO') + '</span>' +
+          '<img class="xp-img" src="' + esc(it.img) + '" alt="' + esc(it.alt || it.title || '') + '"' +
+            ' loading="lazy" width="1200" height="800">' +
+          '</span><span class="xp-cap">' + esc(it.cap) + '</span>';
+        return it.href
+          ? '<a class="xp-c xp-c-photo" href="' + esc(it.href) + '" target="_blank" rel="noopener">' + ph + '</a>'
+          : '<span class="xp-c xp-c-photo">' + ph + '</span>';
+      }
       var inner = '<span class="xp-frame xp-frame-plate">' +
         '<span class="xp-kick">' + esc(it.kick || '') + '</span>' +
         '<span class="xp-wm" aria-hidden="true">' + esc(it.mark || '') + '</span>' +
@@ -620,6 +678,10 @@
       var acts = '';
       if (hasCard) acts += '<button class="xp-btn" type="button" data-xp-card="' + ev.id + '">기록 카드 ↓</button>';
       if (ev.track === 'award') acts += '<button class="xp-btn" type="button" data-xp-aw="' + ev.year + '">수상 전적 ↓</button>';
+      if (ev.track === 'award' && AWARD_LINKS[ev.year]) {
+        acts += '<a class="xp-btn xp-btn-go" href="' + AWARD_LINKS[ev.year] + '" target="_blank" rel="noopener">' +
+          '시상식 결과 ↗</a>';
+      }
       /* 연대기 행은 바로 위 줄에 제목이 있으니 트레이 머리에서는 되풀이하지 않는다 */
       var title = mode === 'rail' ? '<h4 class="xp-tt">' + ev.text + '</h4>' : '';
       var count = items.length ? '<em>' + (items[0].kind === 'yt' ? '영상 ' + items.length : '자료 ' + items.length) + '</em>' : '';
@@ -715,6 +777,24 @@
       return true;
     }
 
+    /* 수상 전적 접기/펼치기 — 기본은 수상 5건만, 후보 13건은 접어 둔다 */
+    var awMore = document.getElementById('aw-more');
+    var awTable = document.getElementById('aw-table');
+    function setAwardsOpen(open) {
+      if (!awTable) return;
+      awTable.dataset.collapsed = open ? 'false' : 'true';
+      if (!awMore) return;
+      awMore.setAttribute('aria-expanded', String(open));
+      var tx = document.getElementById('aw-more-tx');
+      if (tx) tx.textContent = open ? '수상 5건만 보기' : '수상·후보 전적 전체 보기';
+      var gl = awMore.querySelector('.aw-more-glyph');
+      if (gl) gl.textContent = open ? '−' : '+';
+    }
+    if (awMore) awMore.addEventListener('click', function () {
+      setAwardsOpen(awMore.getAttribute('aria-expanded') !== 'true');
+    });
+    setAwardsOpen(false);
+
     function goAwardRow(year) {
       var hit = null;
       $$('.aw-row').forEach(function (r) {
@@ -723,6 +803,7 @@
         if (y && y.textContent.trim() === String(year)) hit = r;
       });
       if (!hit) return false;
+      if (hit.offsetParent === null) setAwardsOpen(true);
       closeTray(true);
       hit.scrollIntoView({ behavior: REDUCE ? 'auto' : 'smooth', block: 'center' });
       flash(hit);

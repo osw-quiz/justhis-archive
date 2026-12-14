@@ -1,19 +1,22 @@
 /* 커리어 타임라인 미디어 맵 — 유튜브 영상 · 앨범 커버 · 수상 엠블럼
    키: 기록 id가 있으면 그 id, 없으면 'aw:연도'
-   kind: yt(유튜브 영상) · album(음반 커버) · plate(대체 엠블럼)
+   kind: yt(유튜브 영상) · album(음반 커버) · photo(실사 사진) · plate(글자만 있는 비상용)
    유튜브 제목·채널은 oEmbed로 확인한 실제 값, 썸네일은 i.ytimg.com/vi/{id}/hqdefault.jpg
-   앨범 커버는 Apple Music(mzstatic) 아트워크, plate는 링크 없이 글자로만 세운 대체 비주얼. */
+   앨범 커버는 Apple Music(mzstatic) 아트워크. 트레이가 열리는 모든 항목에 실제 이미지 1개 이상. */
 window.MEDIA = {
   /* 1991 — 출생 */
   'B01': { items: [
-    { kind: 'plate', mark: '1991', kick: 'BORN · SEOUL', title: '서울 노원구 상계동 출생 — 본명 허승',
-      cap: '출생 — 서울 노원구 상계동', src: '나무위키', href: 'https://namu.wiki/w/JUSTHIS' }
+    { kind: 'photo', kick: 'PORTRAIT · 1991', img: 'assets/justhis-profile.jpg',
+      alt: '저스디스 프로필 — 코발트블루와 오렌지 조명 아래 정면을 바라보는 상반신',
+      title: '서울 노원구 상계동 출생 — 본명 허승',
+      cap: '서울 노원구 상계동 출생 — 본명 허승', src: '프로필 사진', href: 'https://namu.wiki/w/JUSTHIS' }
   ] },
 
   /* 2010 — 첫 피처링 */
   'B02': { items: [
-    { kind: 'plate', mark: '2010', kick: 'FIRST FEATURE', title: '랩네임 TiMe₩iNe — 시로스카이 ‘Peacemaker’',
-      cap: '첫 피처링 — 시로스카이 ‘Peacemaker’', src: '나무위키', href: 'https://namu.wiki/w/JUSTHIS' }
+    { kind: 'yt', vid: '9LLMW_L3SUM', t: 0, ch: '시로스카이',
+      title: '시로스카이(Shirosky) - The Orbit (2010, Official Audio)',
+      cap: '첫 피처링 — 시로스카이 《The Orbit》 ‘Peacemaker’', src: '시로스카이' }
   ] },
 
   /* 2014 — MVLD */
@@ -43,8 +46,9 @@ window.MEDIA = {
 
   /* 2017 — 인디고뮤직 합류 */
   'B05': { items: [
-    { kind: 'plate', mark: '2017', kick: 'INDIGO MUSIC', title: '인디고뮤직 세 번째 아티스트로 합류',
-      cap: '인디고뮤직 합류 — 세 번째 아티스트', src: '나무위키', href: 'https://namu.wiki/w/JUSTHIS' }
+    { kind: 'yt', vid: 'zFmtGXeogEw', t: 0, ch: 'Indigo Music',
+      title: '[Official M/V] 인디고뮤직 (Indigo Music) - IndiGO',
+      cap: '인디고뮤직 합류 — ‘IndiGO’ Official M/V', src: 'Indigo Music' }
   ] },
 
   /* 2018 — 《4 the Youth》 */
@@ -100,29 +104,65 @@ window.MEDIA = {
       src: 'Apple Music', href: 'https://namu.wiki/w/JUSTHIS' }
   ] },
 
-  /* 수상 — 시상식 엠블럼 */
+  /* 2018 — VMC 디스전 */
+  'E01': { items: [
+    { kind: 'yt', vid: 'zAwqizmEstg', t: 0, ch: '올티 Olltii',
+      title: '[7INDAYS] E31 : JUSTHIS (with DJ KENDRICKX)',
+      cap: 'VMC 디스전 — 7INDAYS E31 프리스타일', src: '올티 Olltii' }
+  ] },
+
+  /* 2018 — 더블 싱글 《Re: Tired.》 */
+  'E02': { items: [
+    { kind: 'album', kick: 'SINGLE · 2018',
+      img: 'https://is1-ssl.mzstatic.com/image/thumb/Music118/v4/a4/b8/00/a4b80071-aaa8-aef1-23f1-3a7f57156cf3/cover-_JUSTHIS_DS_NEW.jpg/600x600bb.jpg',
+      title: 'Re: Tired. — JUSTHIS', cap: '더블 싱글 《Re: Tired.》 — ‘Gone’ · ‘Omen’',
+      src: 'Apple Music', href: 'https://music.apple.com/kr/album/re-tired-single/1446253703' },
+    { kind: 'yt', vid: '2B7GHO7sws4', t: 0, ch: '1theK (원더케이)',
+      title: '[MV] JUSTHIS(저스디스) _ Gone',
+      cap: '‘Gone’ Official M/V — 2018.12.10', src: '1theK' }
+  ] },
+
+  /* 2022 — 《Do Not Go Gentle Into That Good Night II》 */
+  'E03': { items: [
+    { kind: 'album', kick: 'EP · 2022',
+      img: 'https://is1-ssl.mzstatic.com/image/thumb/Music122/v4/ac/59/6d/ac596d81-6392-fbba-a1ca-d3a1b74de8cd/cover_KM0015864_1.jpg/600x600bb.jpg',
+      title: 'Do Not Go Gentle Into That Good Night II — JUSTHIS',
+      cap: 'EP 《Do Not Go Gentle Into That Good Night II》',
+      src: 'Apple Music', href: 'https://music.apple.com/kr/album/do-not-go-gentle-into-that-good-night-ii-ep/1635947285' },
+    { kind: 'yt', vid: 'k-T3YQIzw4s', t: 0, ch: 'THISISJUSTHIS',
+      title: '[ENG SUB] 저스디스(JUSTHIS) - Do Not Go Gentle Into That Good Night (Feat. KWAII, DON MALIK, GongGongGoo009) (Official Audio)',
+      cap: '‘Do Not Go Gentle Into That Good Night’ Official Audio', src: 'THISISJUSTHIS' }
+  ] },
+
+  /* 수상 — 시상식 결과·수상 무대 */
   'aw:2014': { items: [
-    { kind: 'plate', mark: '2014', kick: 'HIPHOPPLAYA AWARDS', title: '올해의 믹스테입 — 《MVLD》',
-      cap: '힙합플레이야 어워즈 — 올해의 믹스테입', src: '수상 전적' }
+    { kind: 'yt', vid: '7plMlnN9D1k', t: 0, ch: 'THISISJUSTHIS',
+      title: 'JUSTHIS(저스디스) - LOVE',
+      cap: '힙합플레이야 어워즈 올해의 믹스테입 《MVLD》 — ‘LOVE’', src: 'THISISJUSTHIS' }
   ] },
   'aw:2017': { items: [
-    { kind: 'plate', mark: '2017', kick: 'KOREAN HIP-HOP AWARDS', title: '제1회 올해의 신인 아티스트',
-      cap: '한국 힙합 어워즈 — 올해의 신인', src: '수상 전적' }
+    { kind: 'yt', vid: 'sywft3BVVM0', t: 0, ch: '엘이맥 / LEmag',
+      title: '2017 KHA - ROOKIE OF THE YEAR : [ JUSTHIS ]',
+      cap: '제1회 KHA 올해의 신인 아티스트 — 수상 영상', src: '엘이맥 / LEmag' }
   ] },
   'aw:2019': { items: [
-    { kind: 'plate', mark: '2019', kick: 'KOREAN HIP-HOP AWARDS', title: '올해의 힙합 트랙 · 콜라보레이션 — ‘IndiGO’',
-      cap: '한국 힙합 어워즈 — IndiGO 2관왕', src: '수상 전적' }
+    { kind: 'yt', vid: 'jd2DxTR0znU', t: 0, ch: '1theK (원더케이)',
+      title: '[MV] JUSTHIS(저스디스), Kid Milli, NO:EL, Young B(영비) _ IndiGO',
+      cap: 'KHA 2019 수상곡 ‘IndiGO’ Official M/V', src: '1theK' }
   ] },
   'aw:2021': { items: [
-    { kind: 'plate', mark: '2021', kick: 'KOREAN HIP-HOP AWARDS', title: '올해의 힙합 트랙 — ‘VVS (Feat. 저스디스)’',
-      cap: '한국 힙합 어워즈 — 올해의 힙합 트랙', src: '수상 전적' }
+    { kind: 'yt', vid: 'mZInUHwmzN8', t: 0, ch: 'Mnet TV',
+      title: "[ENG] [SMTM9] 'VVS' (Feat. JUSTHIS) (Prod. GroovyRoom) MV - 머쉬베놈, 미란이, 쿤디판다, 먼치맨 EP.6 201120",
+      cap: 'KHA 2021 수상곡 ‘VVS (Feat. 저스디스)’ MV', src: 'Mnet TV' }
   ] },
   'aw:2023': { items: [
-    { kind: 'plate', mark: '2023', kick: 'KOREAN HIP-HOP AWARDS', title: '올해의 아티스트 · 콜라보레이션 후보',
-      cap: '한국 힙합 어워즈 — 후보 2부문', src: '수상 전적' }
+    { kind: 'yt', vid: 'k-T3YQIzw4s', t: 0, ch: 'THISISJUSTHIS',
+      title: '[ENG SUB] 저스디스(JUSTHIS) - Do Not Go Gentle Into That Good Night (Official Audio)',
+      cap: 'KHA 2023 후보 — ‘Do Not Go Gentle Into That Good Night’', src: 'THISISJUSTHIS' }
   ] },
   'aw:2026': { items: [
-    { kind: 'plate', mark: '2026', kick: 'KOREAN HIP-HOP AWARDS', title: '올해의 아티스트 · 올해의 힙합 앨범 후보 — 《LIT》',
-      cap: '한국 힙합 어워즈 — 《LIT》 후보', src: '수상 전적' }
+    { kind: 'yt', vid: 'iT1GdCKbJzs', t: 0, ch: 'THISISJUSTHIS',
+      title: 'LIT',
+      cap: 'KHA 2026 후보 《LIT》 — ‘LIT’ Official Video', src: 'THISISJUSTHIS' }
   ] }
 };
