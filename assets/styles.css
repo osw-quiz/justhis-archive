@@ -578,7 +578,7 @@ body[data-view="mobile"] .tl-node {
   min-height: 40px; padding: 7px 0 7px 20px; overflow-wrap: anywhere;
 }
 body[data-view="mobile"] .tl-node::before { left: 3px; top: 13px; }
-body[data-view="mobile"] .tl-node::after { left: 6px; top: 23px; bottom: -9px; right: auto; width: 1px; height: auto; }
+body[data-view="mobile"] .tl-node::after { left: 6px; top: 23px; bottom: -13px; right: auto; width: 1px; height: auto; }
 body[data-view="mobile"] .tl-node .y { display: inline-block; margin-right: 7px; font-size: 10px; vertical-align: 1px; }
 body[data-view="mobile"] .tl-node .t { display: inline; font-size: 12.2px; line-height: 1.45; margin-top: 0; }
 
