@@ -343,9 +343,9 @@ body[data-theme="light"] .light-wall-glow {
 /* 마스트헤드 — 전시 도록 포스터 록업
    작은 모노 킥커 + 헤어라인 / 큰 'Home' + 작은 'page' 의 스케일 대비 */
 .mast {
-  --word: 96px;
-  margin: 16px 0 0 0;
-  padding-bottom: 16px;
+  --word: 150px;
+  margin: 30px 0 0 0;
+  padding-bottom: 24px;
   border-bottom: 1px solid var(--ink);
   word-break: keep-all;
 }
@@ -385,11 +385,26 @@ body[data-theme="light"] .light-wall-glow {
 .mast-meta { display: none; }
 .hero-foot {
   display: flex; justify-content: center;
-  padding-top: 38px;
+  padding-top: 110px;
 }
 .hero-profile-col {
-  width: min(640px, 100%);
+  width: min(720px, 100%);
   display: flex; flex-direction: column; gap: 14px;
+}
+.f11-hint {
+  margin: 14px 0 0;
+  text-align: right;
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: .04em;
+  color: var(--dim);
+  animation: hintBounceFade 2.2s ease-in-out infinite;
+  transition: opacity .35s ease, transform .35s ease;
+}
+body.is-fullscreen .f11-hint {
+  opacity: 0;
+  pointer-events: none;
+  animation: none;
 }
 .portrait-hint {
   margin: 0 0 2px;
@@ -1858,6 +1873,7 @@ body[data-view="mobile"] .light-beam-orange { width: 85vw; height: 70vh; right: 
 body[data-view="mobile"] .light-cone-blue { width: 80vw; height: 80vh; left: -24%; filter: blur(28px); }
 body[data-view="mobile"] .light-cone-orange { width: 80vw; height: 80vh; right: -24%; filter: blur(28px); }
 body[data-view="mobile"] .portrait-hint { font-size: 10.5px; }
+body[data-view="mobile"] .f11-hint { display: none !important; }
 body[data-view="mobile"] .hero-profile-col { width: 100%; gap: 12px; }
 body[data-view="mobile"] .hero-portrait { width: 86%; margin: 4px auto 0; }
 body[data-view="mobile"] .hero-portrait img { aspect-ratio: 4 / 5; object-fit: cover; object-position: 52% 42%; }

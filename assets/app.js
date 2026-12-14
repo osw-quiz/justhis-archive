@@ -1258,6 +1258,18 @@
     });
   }
 
+  /* F11 전체화면 진입 시 안내 문구 숨김 */
+  (function initF11Hint() {
+    function syncFs() {
+      var isFs = Boolean(document.fullscreenElement) ||
+        (window.screen && window.innerHeight >= window.screen.height - 20);
+      document.body.classList.toggle('is-fullscreen', isFs);
+    }
+    syncFs();
+    window.addEventListener('resize', syncFs);
+    document.addEventListener('fullscreenchange', syncFs);
+  })();
+
   var tlBtn = document.getElementById('tl-toggle');
   if (tlBtn) {
     var openByDefault = document.body.dataset.view !== 'mobile';
