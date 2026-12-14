@@ -798,12 +798,18 @@
           tlBody.classList.remove('is-opening');
         }, 600);
       } else {
-        if (instant || REDUCE) {
+        if (instant || REDUCE || document.body.dataset.view === 'mobile') {
           tlBody.hidden = true;
           tlCol.hidden = false;
           tlBody.style.height = '';
+          tlBody.style.marginTop = '';
           tlBody.style.opacity = '';
           tlBody.classList.remove('is-anim', 'is-opening');
+          if (!instant && !REDUCE) {
+            tlCol.style.opacity = '0';
+            tlCol.style.transition = 'opacity .22s ease';
+            requestAnimationFrame(function () { tlCol.style.opacity = '1'; });
+          }
           return;
         }
         tlBody.style.height = tlBody.offsetHeight + 'px';
@@ -908,7 +914,17 @@
       var dayKey = 'd-' + kst.getUTCFullYear() + (m < 10 ? '0' : '') + m + (d < 10 ? '0' : '') + d;
       var sessKey = 'wthp_visited_' + dayKey;
       var counted = false;
-      try { counted = sessionStorage.getItem(sessKey) === '1'; } catch (e) {}
+      var cachedToday = null;
+      var cachedTotal = null;
+      try {
+        counted = localStorage.getItem(sessKey) === '1' || sessionStorage.getItem(sessKey) === '1';
+        if (localStorage.getItem('wthp_cache_day') === dayKey) {
+          cachedToday = localStorage.getItem('wthp_cache_today');
+        }
+        cachedTotal = localStorage.getItem('wthp_cache_total');
+      } catch (e) {}
+      if (cachedToday) vToday.textContent = cachedToday;
+      if (cachedTotal) vTotal.textContent = cachedTotal;
       var op = counted ? 'get' : 'hit';
       var base = 'https://abacus.jasoncameron.dev/' + op + '/osw-quiz-wthp/';
 
@@ -917,18 +933,28 @@
         fetch(base + 'total').then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; })
       ]).then(function (res) {
         if (!counted && (res[0] || res[1])) {
-          try { sessionStorage.setItem(sessKey, '1'); } catch (e) {}
+          try {
+            localStorage.setItem(sessKey, '1');
+            sessionStorage.setItem(sessKey, '1');
+          } catch (e) {}
         }
         if (res[0] && typeof res[0].value === 'number') {
           var tv = String(res[0].value);
-          vToday.textContent = tv.length < 3 ? ('000' + tv).slice(-3) : Number(res[0].value).toLocaleString('en-US');
-        } else {
-          vToday.textContent = '001';
+          var fmtToday = tv.length < 3 ? ('000' + tv).slice(-3) : Number(res[0].value).toLocaleString('en-US');
+          vToday.textContent = fmtToday;
+          try {
+            localStorage.setItem('wthp_cache_day', dayKey);
+            localStorage.setItem('wthp_cache_today', fmtToday);
+          } catch (e) {}
+        } else if (!cachedToday) {
+          vToday.textContent = '—';
         }
         if (res[1] && typeof res[1].value === 'number') {
-          vTotal.textContent = Number(res[1].value).toLocaleString('en-US');
-        } else {
-          vTotal.textContent = '1';
+          var fmtTotal = Number(res[1].value).toLocaleString('en-US');
+          vTotal.textContent = fmtTotal;
+          try { localStorage.setItem('wthp_cache_total', fmtTotal); } catch (e) {}
+        } else if (!cachedTotal) {
+          vTotal.textContent = '—';
         }
       });
     })();
@@ -1360,7 +1386,7 @@
   wire();
 
   /* 자동 버전 체크 — 새 버전 배포 시 스크롤 위치 유지하며 자동 새로고침 */
-  var SITE_VER = '128';
+  var SITE_VER = '129';
   (function restoreScrollAfterReload() {
     try {
       var savedY = sessionStorage.getItem('wthp_scroll_y');
