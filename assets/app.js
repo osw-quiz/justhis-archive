@@ -367,6 +367,12 @@
       .toLowerCase().indexOf(q) >= 0;
   }
 
+  function dateKey(d, desc) {
+    var m = String(d || '').match(/(\d{4})(?:-(\d{2}))?(?:-(\d{2}))?/);
+    if (!m) return desc ? '0000-00-00' : '9999-99-99';
+    return m[1] + '-' + (m[2] || '00') + '-' + (m[3] || '00');
+  }
+
   function buildList() {
     var q = state.q.trim().toLowerCase();
     var list = (D.items || []).filter(function (it) {
@@ -374,12 +380,13 @@
       return q ? has(it, q) : true;
     });
     list.sort(function (a, b) {
-      var da = a.date || '9999-99-99', db = b.date || '9999-99-99';
+      var desc = state.sort === 'desc';
+      var da = dateKey(a.date, desc), db = dateKey(b.date, desc);
       if (da === db) {
         var na = parseInt(a.n, 10) || 0, nb = parseInt(b.n, 10) || 0;
-        return state.sort === 'desc' ? nb - na : na - nb;
+        return desc ? nb - na : na - nb;
       }
-      return state.sort === 'desc' ? (da < db ? 1 : -1) : (da > db ? 1 : -1);
+      return desc ? (da < db ? 1 : -1) : (da > db ? 1 : -1);
     });
     return list;
   }
