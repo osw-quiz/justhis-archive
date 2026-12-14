@@ -1719,7 +1719,17 @@ body[data-view="mobile"] { --gut: 26px; --bar: 50px; }
 body[data-view="mobile"] main,
 body[data-view="mobile"] .bar-in,
 body[data-view="mobile"] .wrap,
-body[data-view="mobile"] .tape-in { max-width: 430px; }
+body[data-view="mobile"] .tape-in,
+body[data-view="mobile"] .foot-in {
+  max-width: 430px;
+  margin-left: auto !important;
+  margin-right: auto !important;
+}
+body[data-view="mobile"] .bar,
+body[data-view="mobile"] .tape,
+body[data-view="mobile"] .foot {
+  width: 100%;
+}
 
 body[data-view="mobile"] .bar-nav { gap: 14px; }
 body[data-view="mobile"] .bar-link { display: none; }
