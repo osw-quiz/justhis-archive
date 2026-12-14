@@ -388,7 +388,7 @@ body[data-theme="light"] .light-wall-glow {
   padding-top: 110px;
 }
 .hero-profile-col {
-  width: min(580px, 100%);
+  width: min(720px, 100%);
   display: flex; flex-direction: column; gap: 14px;
 }
 .portrait-hint {
