@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" id="viewport-meta">
 <title>Welcome to my homepage</title>
 <meta name="description" content="1991년 출생부터 2026년까지 — 저스디스 발언·인터뷰·생애 165건(샘플링 61곡 포함)과 연도별 시간축을 원문 링크·타임코드와 함께 정리한 팬 아카이브.">
 <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
@@ -44,6 +44,12 @@
     var t = localStorage.getItem('ja2_theme');
     if (t === 'light' || t === 'dark') document.body.setAttribute('data-theme', t);
   } catch (e) {}
+  var isPhone = (window.screen && window.screen.width <= 820) ||
+    /iPhone|iPod|Android.*Mobile|Windows Phone|IEMobile|Opera Mini/i.test(navigator.userAgent || '');
+  var vp = document.getElementById('viewport-meta');
+  if (vp && isPhone && v === 'pc') {
+    vp.setAttribute('content', 'width=1140, user-scalable=yes');
+  }
 })();
 /* 모션을 쓸 수 있을 때만 리빌 초기 상태를 건다 (JS 멈춰도 내용은 보이게) */
 if ('IntersectionObserver' in window && !(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) {

@@ -1985,37 +1985,21 @@ body[data-view="mobile"] .mbar-btn:first-child { border-left: 0; }
 .mb-t { font-size: 11px; font-weight: 700; letter-spacing: -.03em; }
 .mb-s { font-family: var(--mono); font-size: 6.5px; letter-spacing: .16em; color: var(--dim); }
 
-/* 좁은 실제 화면에서도 무너지지 않게 */
-@media (max-width: 900px) {
-  body[data-view="pc"] { --gut: 28px; }
-  body[data-view="pc"] .mast { --word: 108px; }
-  body[data-view="pc"] .spec { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  body[data-view="pc"] .hero { --grid-n: 3; }
-  body[data-view="pc"] .spec li:nth-child(4) { border-left: 0; padding-left: 0; }
-  body[data-view="pc"] .spec li:nth-child(-n+3) { border-top: 1px solid var(--hair); }
-  body[data-view="pc"] .hero-foot { grid-template-columns: 1fr; gap: 20px; }
-  body[data-view="pc"] .hero-side { align-items: flex-start; }
-  body[data-view="pc"] .hero-meta { text-align: left; border-right: 0; padding-right: 0; border-left: 1px solid var(--hair-2); padding-left: 14px; }
-  body[data-view="pc"] .cw { align-items: flex-start; }
-  body[data-view="pc"] .submit-in { grid-template-columns: 1fr; gap: 20px; }
-  body[data-view="pc"] .sform { grid-template-columns: 1fr 100px; }
-  body[data-view="pc"] .fld-body { grid-column: 1 / -1; }
-  body[data-view="pc"] .sbtn { grid-column: 1 / -1; justify-content: center; }
-  body[data-view="pc"] .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  body[data-view="pc"] .tl-axis { display: none; }
-  /* PC 모드로 좁은 화면을 볼 때 헤더가 넘치지 않게 */
-  body[data-view="pc"] .bar-in { gap: 12px; }
-  body[data-view="pc"] .bar-brand { gap: 10px; }
-  body[data-view="pc"] .brand-sp { display: none; }
-  body[data-view="pc"] .bar-nav { gap: 12px; }
-  body[data-view="pc"] .bar-link { font-size: 7.5px; letter-spacing: .1em; }
-  body[data-view="pc"] .bar-quiz { display: none; }
-  body[data-view="pc"] .viewsw-btn { padding: 4px 6px; font-size: 7px; }
-  body[data-view="pc"] .theme-btn { font-size: 7px; letter-spacing: .1em; gap: 4px; }
-}
-
-@media (max-width: 760px) {
-  body[data-view="pc"] .bar-link { display: none; }
+/* 모바일 기기에서 💻 PC 버전을 눌렀을 때 — 찌그러지지 않고 온전한 데스크톱(1140px) 캔버스 유지 */
+@media (max-width: 1140px) {
+  html:has(body[data-view="pc"]),
+  body[data-view="pc"] {
+    overflow-x: auto !important;
+    min-width: 1140px !important;
+  }
+  body[data-view="pc"] .bar,
+  body[data-view="pc"] .bar-in,
+  body[data-view="pc"] main,
+  body[data-view="pc"] .wrap,
+  body[data-view="pc"] .foot,
+  body[data-view="pc"] .foot-in {
+    min-width: 1140px !important;
+  }
 }
 
 @media print {

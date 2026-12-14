@@ -552,14 +552,28 @@
       var ph = v === 'mobile' ? qEl.dataset.phMb : qEl.dataset.phPc;
       if (ph) qEl.setAttribute('placeholder', ph);
     }
+    function updateVp(v) {
+      var vp = document.getElementById('viewport-meta');
+      if (!vp) return;
+      var isPhone = (window.screen && window.screen.width <= 820) ||
+        /iPhone|iPod|Android.*Mobile|Windows Phone|IEMobile|Opera Mini/i.test(navigator.userAgent || '');
+      if (isPhone && v === 'pc') {
+        vp.setAttribute('content', 'width=1140, user-scalable=yes');
+      } else {
+        vp.setAttribute('content', 'width=device-width, initial-scale=1.0, viewport-fit=cover');
+      }
+    }
+
     function setView(v) {
       document.body.setAttribute('data-view', v);
       btns.forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.setView === v)); });
       try { localStorage.setItem('ja2_view', v); } catch (e) {}
       setSearchPh(v);
+      updateVp(v);
       render();
     }
     setSearchPh(document.body.dataset.view);
+    updateVp(document.body.dataset.view);
     btns.forEach(function (b) {
       b.setAttribute('aria-pressed', String(b.dataset.setView === document.body.dataset.view));
       b.addEventListener('click', function () { setView(b.dataset.setView); });
