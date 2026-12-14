@@ -363,6 +363,7 @@
     { key: 'style', ko: '패션·타투', en: 'STYLE' },
     { key: 'saju', ko: '사주·건강', en: 'SAJU' },
     { key: 'works', ko: '어록·가사', en: 'WORKS' },
+    { key: 'offair', ko: '비공식·여담', en: 'OFF-AIR' },
     { key: 'source', ko: '원문', en: 'SOURCE' }
   ];
 
@@ -1348,7 +1349,7 @@
   wire();
 
   /* 자동 버전 체크 — 새 버전 배포 시 구버전 캐시에서 1회 자동 새로고침 */
-  var SITE_VER = '106';
+  var SITE_VER = '107';
   function checkSiteVersion() {
     try {
       fetch('version.json?t=' + Date.now(), { cache: 'no-store' })
