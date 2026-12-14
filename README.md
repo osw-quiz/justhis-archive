@@ -5,6 +5,7 @@
 
 - 라이브: <https://osw-quiz.github.io/justhis-archive/>
 - 가사 퀴즈: <https://osw-quiz.github.io/justhis-lyrics-quiz/>
+- UI v2 시안 미리보기: <https://osw-quiz.github.io/justhis-archive/preview-v2/> — 루트는 그대로, `preview-v2/` 폴더에만 배포(디자인 검토용, 제보·방문자 수는 예시 값)
 
 ## 구성
 
@@ -15,6 +16,7 @@
 | `assets/items.js` | 아카이브 104개 항목 데이터 — `work/archive/sources.json`에서 자동 생성 |
 | `assets/app.js` | 탭·검색·정렬·시간축·제보 게시판(Supabase)·화면 모드 전환 |
 | `og-image.png` | 공유 썸네일 (THISISJUSTHIS 로고, 1200×1200 정사각형 흰 배경 중앙 배치 — 정사각형 썸네일과 1200×630 크롭 모두 글자 안 잘림) |
+| `preview-v2/` | UI v2 디자인 시안 (자체 `assets/`·`fonts/` 포함, 루트와 독립 동작). 원본은 `work/archive/redesign-preview-v2/` |
 
 ## 데이터
 

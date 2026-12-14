@@ -1184,6 +1184,19 @@ body[data-view="mobile"] .mbar-btn:first-child { border-left: 0; }
   body[data-view="pc"] .sbtn { grid-column: 1 / -1; justify-content: center; }
   body[data-view="pc"] .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   body[data-view="pc"] .tl-axis { display: none; }
+  /* PC 모드로 좁은 화면을 볼 때 헤더가 넘치지 않게 */
+  body[data-view="pc"] .bar-in { gap: 12px; }
+  body[data-view="pc"] .bar-brand { gap: 10px; }
+  body[data-view="pc"] .brand-sp { display: none; }
+  body[data-view="pc"] .bar-nav { gap: 12px; }
+  body[data-view="pc"] .bar-link { font-size: 7.5px; letter-spacing: .1em; }
+  body[data-view="pc"] .bar-quiz { font-size: 8px; letter-spacing: .12em; }
+  body[data-view="pc"] .viewsw-btn { padding: 4px 6px; font-size: 7px; }
+  body[data-view="pc"] .theme-btn { font-size: 7px; letter-spacing: .1em; gap: 4px; }
+}
+
+@media (max-width: 760px) {
+  body[data-view="pc"] .bar-link { display: none; }
 }
 
 @media print {
