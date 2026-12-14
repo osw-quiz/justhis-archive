@@ -829,8 +829,8 @@ body.is-stage-lit .portrait-light-tag i {
 .sec-sub {
   grid-area: sub;
   font-size: 14px; line-height: 1.85; color: var(--ink-2);
-  margin-top: 22px; max-width: 58ch; letter-spacing: -.015em;
-  word-break: keep-all; text-align: justify; text-justify: inter-word;
+  margin-top: 22px; max-width: 68ch; letter-spacing: -.01em;
+  word-break: keep-all; text-align: left;
 }
 .preview-tag {
   font-weight: 300;
@@ -1485,7 +1485,8 @@ a.aw-row:not(.head):focus-visible { outline: 1px solid var(--accent); outline-of
 .search input::placeholder { color: var(--dim); opacity: .9; }
 .search input:focus { outline: none; }
 .search:focus-within { border-bottom-color: var(--ink); }
-#archive .search .s-ico { color: var(--accent); font-size: 14px; font-weight: 700; }
+#archive .search .s-ico,
+.src-search .s-ico { color: var(--accent); font-size: 14px; font-weight: 700; }
 .sort { display: flex; gap: 8px; }
 .sort button {
   font-weight: 500;
