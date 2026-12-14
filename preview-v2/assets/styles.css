@@ -231,9 +231,83 @@ body[data-theme="dark"] .brand-logo { filter: invert(1); }
 
 /* ── 히어로 ─────────────────────────────────────────────── */
 .hero {
+  position: relative;
   padding-top: 22px;
   padding-bottom: 54px;
   overflow: clip;   /* 거터 밖 1px 헤어라인이 1280px에서 만드는 6px 가로 스크롤 방지 */
+}
+.hero .wrap { position: relative; z-index: 1; }
+/* 진짜 스튜디오 조명(Stage Lights) — 좌 코발트 / 우 오렌지 핀조명이 벽면에 투사됨 */
+.hero-stage-lights {
+  position: absolute;
+  inset: -80px -100px -60px -100px;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity .75s cubic-bezier(.16, 1, .3, 1);
+  z-index: 0;
+  overflow: hidden;
+}
+body.is-stage-lit .hero-stage-lights {
+  opacity: 1;
+}
+.light-beam-blue {
+  position: absolute;
+  left: -12%;
+  top: 10%;
+  width: 75vw;
+  height: 95vh;
+  background: radial-gradient(ellipse 60% 45% at 20% 45%, rgba(1, 88, 185, 0.82) 0%, rgba(1, 88, 185, 0.45) 35%, rgba(1, 88, 185, 0.12) 65%, transparent 80%);
+  filter: blur(55px);
+  transform: rotate(-10deg);
+  mix-blend-mode: screen;
+}
+.light-beam-orange {
+  position: absolute;
+  right: -12%;
+  top: 10%;
+  width: 75vw;
+  height: 95vh;
+  background: radial-gradient(ellipse 60% 45% at 80% 45%, rgba(255, 107, 19, 0.76) 0%, rgba(255, 107, 19, 0.42) 35%, rgba(255, 107, 19, 0.10) 65%, transparent 80%);
+  filter: blur(55px);
+  transform: rotate(10deg);
+  mix-blend-mode: screen;
+}
+.light-cone-blue {
+  position: absolute;
+  left: -20%;
+  top: -15%;
+  width: 70vw;
+  height: 110vh;
+  background: conic-gradient(from 120deg at 0% 25%, transparent 0deg, rgba(1, 88, 185, 0.52) 20deg, rgba(13, 110, 253, 0.22) 36deg, transparent 52deg);
+  filter: blur(35px);
+  opacity: .85;
+  mix-blend-mode: screen;
+}
+.light-cone-orange {
+  position: absolute;
+  right: -20%;
+  top: -15%;
+  width: 70vw;
+  height: 110vh;
+  background: conic-gradient(from 185deg at 100% 25%, transparent 0deg, rgba(255, 107, 19, 0.50) 20deg, rgba(255, 138, 76, 0.20) 36deg, transparent 52deg);
+  filter: blur(35px);
+  opacity: .85;
+  mix-blend-mode: screen;
+}
+.light-wall-glow {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(1, 88, 185, 0.22) 0%, rgba(0,0,0,0) 45%, rgba(0,0,0,0) 55%, rgba(255, 107, 19, 0.20) 100%);
+  filter: blur(40px);
+  mix-blend-mode: screen;
+}
+body[data-theme="light"] .light-beam-blue,
+body[data-theme="light"] .light-beam-orange,
+body[data-theme="light"] .light-cone-blue,
+body[data-theme="light"] .light-cone-orange,
+body[data-theme="light"] .light-wall-glow {
+  mix-blend-mode: multiply;
+  opacity: .55;
 }
 .hero-top {
   display: flex; align-items: baseline; justify-content: space-between;
@@ -319,11 +393,95 @@ body[data-theme="dark"] .brand-logo { filter: invert(1); }
   width: min(580px, 100%);
   display: flex; flex-direction: column; gap: 14px;
 }
-/* 프로필 플레이트 — PC는 원본 비율 그대로, 1px 헤어라인 프레임 */
-.hero-portrait { margin: 0; }
+.portrait-hint {
+  margin: 0 0 2px;
+  text-align: center;
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: .04em;
+  color: var(--dim);
+  animation: hintBounceFade 2.2s ease-in-out infinite;
+  transition: opacity .35s ease, transform .35s ease, margin .35s ease, max-height .35s ease;
+  max-height: 24px;
+  overflow: hidden;
+}
+@keyframes hintBounceFade {
+  0%, 100% { transform: translateY(0); opacity: .35; }
+  50% { transform: translateY(-4px); opacity: .9; }
+}
+body.is-portrait-clicked .portrait-hint {
+  opacity: 0;
+  transform: translateY(-6px);
+  max-height: 0;
+  margin: 0;
+  pointer-events: none;
+  animation: none;
+}
+
+/* 프로필 플레이트 — 클릭하면 진짜 스튜디오 조명이 켜짐 */
+.hero-portrait {
+  margin: 0;
+  position: relative;
+  cursor: pointer;
+  user-select: none;
+  outline: none;
+  transition: transform .32s cubic-bezier(.16, 1, .3, 1);
+}
+.hero-portrait:hover { transform: translateY(-2px); }
+.hero-portrait:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
 .hero-portrait img {
   display: block; width: 100%; height: auto;
   border: 1px solid var(--hair-2); background: var(--panel);
+  transition: border-color .4s ease, box-shadow .6s cubic-bezier(.16, 1, .3, 1);
+}
+body.is-stage-lit .hero-portrait img {
+  border-color: rgba(255, 255, 255, 0.12);
+  box-shadow:
+    -35px 0 85px -8px rgba(1, 88, 185, 0.70),
+    35px 0 85px -8px rgba(255, 107, 19, 0.62),
+    0 20px 70px rgba(0, 0, 0, 0.85);
+}
+body[data-theme="light"].is-stage-lit .hero-portrait img {
+  border-color: rgba(0, 0, 0, 0.15);
+  box-shadow:
+    -30px 0 70px -10px rgba(1, 88, 185, 0.38),
+    30px 0 70px -10px rgba(255, 107, 19, 0.34),
+    0 12px 45px rgba(0, 0, 0, 0.14);
+}
+.portrait-light-tag {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 9px 4px;
+  background: rgba(5, 5, 5, 0.78);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  font-family: var(--mono);
+  font-size: 7.5px;
+  font-weight: 500;
+  letter-spacing: .18em;
+  color: #E6E6E6;
+  pointer-events: none;
+  transition: all .25s ease;
+}
+.portrait-light-tag i {
+  display: block; width: 5px; height: 5px; border-radius: 50%;
+  background: var(--dim);
+  transition: background .25s ease, box-shadow .25s ease;
+}
+.hero-portrait:hover .portrait-light-tag { border-color: var(--accent); color: #FFFFFF; }
+body.is-stage-lit .portrait-light-tag {
+  background: rgba(10, 10, 10, 0.88);
+  border-color: var(--accent);
+  color: #FFFFFF;
+}
+body.is-stage-lit .portrait-light-tag i {
+  background: var(--accent);
+  box-shadow: 0 0 8px var(--accent);
 }
 
 /* 프로필 사진 바로 아래 붙는 메타 스펙 (3칸 1줄) — PC는 시원하게 확대 */
@@ -630,6 +788,7 @@ body[data-theme="light"] .tl-axis {
   display: grid; grid-template-columns: 126px minmax(0, 1fr);
   height: 112px;
   border-top: 1px solid var(--hair);
+  z-index: 2;
 }
 .tl-row:first-child { border-top: 0; }
 .tl-nodata {
@@ -660,7 +819,7 @@ body[data-theme="light"] .tl-axis {
 .tl-row.is-blue { --track-c: var(--tone-music); }
 .tl-row.is-warm { --track-c: var(--accent); }
 .tl-row.is-sage { --track-c: var(--tone-saju); }
-.tl-plot { position: relative; }
+.tl-plot { position: relative; z-index: 2; }
 .tl-plot::before {
   content: ''; position: absolute; left: 0; right: 0; top: 50%;
   height: 1px; background: var(--hair); z-index: 0;
@@ -668,21 +827,34 @@ body[data-theme="light"] .tl-axis {
 .tl-ev {
   position: absolute; top: 50%; transform: translate(-50%, -50%);
   width: 9px; height: 9px; background: var(--track-c, var(--ink-2));
-  box-shadow: 0 0 0 1.5px var(--bg);
-  z-index: 4;
+  box-shadow: 0 0 0 3px var(--bg);
+  z-index: 20;
   transition: transform .16s ease;
 }
-.tl-ev.is-nom { background: var(--bg); box-shadow: inset 0 0 0 1.5px var(--ink-2), 0 0 0 1.5px var(--bg); }
-.tl-ev.is-win { background: var(--accent); width: 13px; height: 13px; box-shadow: 0 0 0 2px var(--bg); }
-.tl-ev.is-link { cursor: pointer; }
+.tl-ev.is-nom {
+  background: var(--bg) !important;
+  box-shadow: inset 0 0 0 1.5px var(--ink-2), 0 0 0 3px var(--bg) !important;
+  z-index: 20;
+}
+.tl-ev.is-win {
+  background: var(--accent); width: 13px; height: 13px;
+  box-shadow: 0 0 0 3.5px var(--bg);
+  z-index: 21;
+}
+.tl-ev.is-link { cursor: pointer; z-index: 25; }
 /* 클릭 타깃 확대 */
 .tl-ev.is-link::before {
   content: ''; position: absolute; left: 50%; top: 50%;
   width: 30px; height: 30px; transform: translate(-50%, -50%);
+  z-index: 24;
 }
-.tl-ev.is-link { z-index: 5; }
-.tl-ev.is-link:hover { outline: 1px solid var(--accent); outline-offset: 3px; }
-.tl-ev.is-link:focus-visible { outline: 1px solid var(--accent); outline-offset: 3px; }
+.tl-ev.is-active,
+.tl-ev.is-link:hover,
+.tl-ev.is-link:focus-visible {
+  outline: 1.5px solid var(--accent);
+  outline-offset: 3px;
+  z-index: 30;
+}
 
 .tl-cap {
   position: absolute;
@@ -690,7 +862,7 @@ body[data-theme="light"] .tl-axis {
   padding: 0 4px;
   white-space: nowrap; letter-spacing: -.01em;
   color: var(--ink-2);
-  z-index: 6;
+  z-index: 3;
   pointer-events: none;   /* 라벨이 점 클릭을 가로채지 않게 */
 }
 .tl-cap .cy {
@@ -702,6 +874,7 @@ body[data-theme="light"] .tl-axis {
 .tl-cap::before {
   content: ''; position: absolute; left: var(--stem, 50%); width: 1px; height: 11px;
   background: var(--hair-2);
+  z-index: 1;
 }
 .tl-cap.row-up::before { top: 100%; }
 .tl-cap.row-dn::before { bottom: 100%; }
@@ -952,14 +1125,19 @@ body[data-theme="light"] .tl-axis {
   pointer-events: auto;
 }
 .tl-side .xp-pad {
-  padding: 20px 22px 24px;
+  padding: 44px 28px 28px;
 }
 .tl-side .xp-hd {
   grid-template-columns: minmax(0, 1fr) auto;
-  gap: 8px 12px;
-  padding-bottom: 16px;
+  gap: 14px 16px;
+  padding-bottom: 20px;
 }
-.tl-side .xp-k { grid-column: 1; }
+.tl-side .xp-k {
+  grid-column: 1;
+  font-size: 9px;
+  letter-spacing: .22em;
+  padding-top: 2px;
+}
 .tl-side .xp-close {
   grid-column: 2; grid-row: 1; justify-self: end;
   display: inline-flex; align-items: center; justify-content: center;
@@ -1557,6 +1735,12 @@ body[data-view="mobile"] .spec span { font-size: 6.5px; letter-spacing: .2em; }
 body[data-view="mobile"] .spec b { font-size: 10.5px; }
 
 body[data-view="mobile"] .hero-foot { display: grid; grid-template-columns: 1fr; gap: 16px; padding-top: 16px; }
+body[data-view="mobile"] .hero-stage-lights { inset: -40px -24px -30px -24px; }
+body[data-view="mobile"] .light-beam-blue { width: 85vw; height: 70vh; left: -18%; top: 18%; filter: blur(42px); }
+body[data-view="mobile"] .light-beam-orange { width: 85vw; height: 70vh; right: -18%; top: 18%; filter: blur(42px); }
+body[data-view="mobile"] .light-cone-blue { width: 80vw; height: 80vh; left: -24%; filter: blur(28px); }
+body[data-view="mobile"] .light-cone-orange { width: 80vw; height: 80vh; right: -24%; filter: blur(28px); }
+body[data-view="mobile"] .portrait-hint { font-size: 10.5px; }
 body[data-view="mobile"] .hero-profile-col { width: 100%; gap: 12px; }
 body[data-view="mobile"] .hero-portrait { margin-top: 0; }
 body[data-view="mobile"] .hero-portrait img { aspect-ratio: 4 / 5; object-fit: cover; object-position: 52% 42%; }

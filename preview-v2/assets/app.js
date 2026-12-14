@@ -999,6 +999,22 @@
   revealWatch($$('.bd-list li'), 26, 160);
   revealWatch($$('#nt-list li'), 26, 160);
 
+  var portrait = document.getElementById('hero-portrait');
+  if (portrait) {
+    var toggleLights = function () {
+      var lit = document.body.classList.toggle('is-stage-lit');
+      document.body.classList.add('is-portrait-clicked');
+      portrait.setAttribute('aria-pressed', String(lit));
+    };
+    portrait.addEventListener('click', toggleLights);
+    portrait.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        toggleLights();
+      }
+    });
+  }
+
   var tlBtn = document.getElementById('tl-toggle');
   if (tlBtn) {
     var openByDefault = document.body.dataset.view !== 'mobile';

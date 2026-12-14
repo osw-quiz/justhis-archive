@@ -6,7 +6,7 @@
 <title>Welcome to my Home page — 저스디스 아카이브 / UI v2</title>
 <meta name="description" content="1991년 출생부터 2026년까지 — 저스디스가 라이브·인터뷰에서 직접 말한 기록을 원문 링크와 타임코드로 정리한 팬 아카이브. 2차 UI 시안 — 라이트(도록) / 다크(흑요석) · 2LP 컬러웨이.">
 <meta name="theme-color" content="#FFFFFF">
-<link rel="stylesheet" href="assets/styles.css?v=45">
+<link rel="stylesheet" href="assets/styles.css?v=46">
 </head>
 <body data-view="pc" data-theme="light">
 <script>
@@ -60,6 +60,13 @@ if ('IntersectionObserver' in window && !(window.matchMedia && window.matchMedia
 
   <!-- ── 00 / HERO ─────────────────────────────────────────── -->
   <section class="hero">
+    <div class="hero-stage-lights" aria-hidden="true">
+      <div class="light-wall-glow"></div>
+      <div class="light-cone-blue"></div>
+      <div class="light-cone-orange"></div>
+      <div class="light-beam-blue"></div>
+      <div class="light-beam-orange"></div>
+    </div>
     <div class="wrap">
       <div class="hero-top">
         <p class="kicker">
@@ -83,8 +90,10 @@ if ('IntersectionObserver' in window && !(window.matchMedia && window.matchMedia
 
       <div class="hero-foot">
         <div class="hero-profile-col">
-          <figure class="hero-portrait">
+          <p class="portrait-hint" id="portrait-hint" aria-hidden="true">사진을 눌러보세요!</p>
+          <figure class="hero-portrait" id="hero-portrait" role="button" tabindex="0" aria-pressed="false" aria-label="스튜디오 조명 배경 켜기/끄기">
             <img src="assets/justhis-profile.jpg" alt="저스디스 프로필 — 코발트블루와 오렌지 조명 아래 정면을 바라보는 상반신" width="1200" height="800" decoding="async">
+            <span class="portrait-light-tag"><i></i>STAGE LIGHTS</span>
           </figure>
           <ul class="spec" aria-label="아카이브 개요">
             <li><span>Company</span><b>ALL CAPS</b></li>
@@ -323,8 +332,8 @@ if ('IntersectionObserver' in window && !(window.matchMedia && window.matchMedia
   <a class="mbar-btn" href="https://osw-quiz.github.io/justhis-lyrics-quiz/"><span class="mb-t">퀴즈</span><span class="mb-s">LYRICS</span></a>
 </nav>
 
-<script src="assets/data.js?v=45"></script>
-<script src="assets/media.js?v=45"></script>
-<script src="assets/app.js?v=45"></script>
+<script src="assets/data.js?v=46"></script>
+<script src="assets/media.js?v=46"></script>
+<script src="assets/app.js?v=46"></script>
 </body>
 </html>
