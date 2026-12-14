@@ -858,6 +858,11 @@ body[data-theme="light"] .tl-axis {
   display: flex; flex-direction: column; justify-content: flex-end; gap: 6px;
   padding: 16px 16px 18px; background: var(--panel);
 }
+.xp-wm {
+  position: absolute; right: 10px; top: 4px;
+  font-family: var(--mono); font-size: 84px; font-weight: 500; line-height: 1;
+  letter-spacing: -.05em; color: var(--ink); opacity: .055; pointer-events: none;
+}
 .xp-mark {
   font-family: var(--mono); font-size: 40px; font-weight: 500; line-height: 1;
   letter-spacing: -.02em; color: var(--ink);

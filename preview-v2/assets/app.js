@@ -603,6 +603,7 @@
       }
       var inner = '<span class="xp-frame xp-frame-plate">' +
         '<span class="xp-kick">' + esc(it.kick || '') + '</span>' +
+        '<span class="xp-wm" aria-hidden="true">' + esc(it.mark || '') + '</span>' +
         '<b class="xp-mark">' + esc(it.mark || '') + '</b>' +
         '<span class="xp-pt">' + esc(it.title || '') + '</span>' +
         '</span><span class="xp-cap">' + esc(it.cap) + '</span>';
