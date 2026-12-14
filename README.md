@@ -14,7 +14,7 @@
 | `assets/styles.css` | 에디토리얼 페이퍼 테마(라이트/다크) + 모바일/PC 레이아웃 |
 | `assets/items.js` | 아카이브 94개 항목 데이터 — `work/archive/sources.json`에서 자동 생성 |
 | `assets/app.js` | 탭·검색·정렬·시간축·제보 게시판(Supabase)·화면 모드 전환 |
-| `og-image.png` | 공유 썸네일 (THISISJUSTHIS 로고, 1200×630 흰 배경 중앙 배치) |
+| `og-image.png` | 공유 썸네일 (THISISJUSTHIS 로고, 1200×1200 정사각형 흰 배경 중앙 배치 — 정사각형 썸네일과 1200×630 크롭 모두 글자 안 잘림) |
 
 ## 데이터
 
