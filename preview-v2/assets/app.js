@@ -699,8 +699,8 @@
       if (thTx) thTx.textContent = t === 'dark' ? 'LIGHT' : 'DARK';
       try { localStorage.setItem('ja2_theme', t); } catch (e) {}
     }
-    var savedTheme = 'light';
-    try { savedTheme = localStorage.getItem('ja2_theme') || 'light'; } catch (e) {}
+    var savedTheme = 'dark';
+    try { savedTheme = localStorage.getItem('ja2_theme') || 'dark'; } catch (e) {}
     applyTheme(savedTheme);
     if (themeBtn) themeBtn.addEventListener('click', function () {
       applyTheme(document.body.dataset.theme === 'dark' ? 'light' : 'dark');
@@ -1348,7 +1348,7 @@
   wire();
 
   /* 자동 버전 체크 — 새 버전 배포 시 스크롤 위치 유지하며 자동 새로고침 */
-  var SITE_VER = '121';
+  var SITE_VER = '122';
   (function restoreScrollAfterReload() {
     try {
       var savedY = sessionStorage.getItem('wthp_scroll_y');
