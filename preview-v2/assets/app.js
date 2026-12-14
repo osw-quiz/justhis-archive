@@ -1347,8 +1347,23 @@
   render();
   wire();
 
-  /* 자동 버전 체크 — 새 버전 배포 시 구버전 캐시에서 1회 자동 새로고침 */
-  var SITE_VER = '116';
+  /* 자동 버전 체크 — 새 버전 배포 시 스크롤 위치 유지하며 자동 새로고침 */
+  var SITE_VER = '117';
+  (function restoreScrollAfterReload() {
+    try {
+      var savedY = sessionStorage.getItem('wthp_scroll_y');
+      if (savedY !== null) {
+        sessionStorage.removeItem('wthp_scroll_y');
+        var y = parseInt(savedY, 10);
+        if (!isNaN(y) && y > 0) {
+          window.scrollTo(0, y);
+          setTimeout(function () { window.scrollTo(0, y); }, 50);
+          setTimeout(function () { window.scrollTo(0, y); }, 200);
+        }
+      }
+    } catch (e) {}
+  })();
+
   function checkSiteVersion() {
     try {
       fetch('version.json?t=' + Date.now(), { cache: 'no-store' })
@@ -1358,6 +1373,7 @@
           try {
             if (sessionStorage.getItem('ja_reloaded_v') === String(d.v)) return;
             sessionStorage.setItem('ja_reloaded_v', String(d.v));
+            sessionStorage.setItem('wthp_scroll_y', String(window.scrollY || window.pageYOffset || 0));
           } catch (e) {}
           var u = new URL(location.href);
           u.searchParams.set('v', String(d.v));
