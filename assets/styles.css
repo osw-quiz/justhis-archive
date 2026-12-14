@@ -790,11 +790,11 @@ body.is-stage-lit .portrait-light-tag i {
   text-align: right;
 }
 .sec-no {
-  font-weight: 300;
+  font-weight: 600;
   grid-area: no;
   display: flex; align-items: center; gap: 10px;
   font-family: var(--mono); font-size: 9.5px; letter-spacing: .3em;
-  color: var(--ink);
+  color: var(--accent-ink);
   padding-bottom: 14px;
 }
 .sec-no::after {
