@@ -742,6 +742,9 @@
           if (Array.isArray(rows) && rows.length > 0) {
             bdList.innerHTML = rows.map(function (r, i) { return renderSubRow(r, rows.length - i); }).join('');
             if (metaCount) metaCount.textContent = rows.length + ' ENTRIES';
+          } else {
+            bdList.innerHTML = '<li class="bd-row bd-row-empty" style="grid-column:1/-1;padding:24px 12px;text-align:center;color:var(--dim);font-size:12px;list-style:none;display:block;">아직 등록된 제보가 없습니다. 첫 제보를 남겨 주세요.</li>';
+            if (metaCount) metaCount.textContent = '0 ENTRIES';
           }
         })
         .catch(function () {});
