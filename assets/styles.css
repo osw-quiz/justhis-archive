@@ -1365,7 +1365,7 @@ body[data-theme="light"] .tl-axis {
   gap: 24px; align-items: baseline;
   padding: 17px 0 17px 16px;
   border-bottom: 1px solid var(--hair);
-  border-left: 2px solid transparent;
+  border-left: 4px solid transparent;
   color: inherit; text-decoration: none; position: relative;
 }
 a.aw-row:not(.head) { transition: background .2s ease, border-left-color .2s ease; }
@@ -2311,6 +2311,40 @@ body[data-os="win"] .src-d {
 body[data-os="win"] .smsg {
   font-weight: 600;
   font-size: 14.5px;
+}
+body[data-os="win"] .aw-row {
+  grid-template-columns: 64px 250px minmax(0, 1fr) minmax(0, 1.15fr) 92px 18px;
+}
+body[data-os="win"] .aw-hd h3 {
+  font-size: 14px;
+}
+body[data-os="win"] .aw-row.head > span {
+  font-size: 12.5px;
+  font-weight: 600;
+}
+body[data-os="win"] .aw-y,
+body[data-os="win"] .aw-res {
+  font-size: 14px;
+  font-weight: 600;
+}
+body[data-os="win"] .aw-row.win .aw-res {
+  font-weight: 700;
+}
+body[data-os="win"] .aw-note {
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--ink-2);
+}
+body[data-os="win"] .aw-show,
+body[data-os="win"] .aw-cat,
+body[data-os="win"] .aw-work {
+  font-size: 15.5px;
+}
+body[data-os="win"] .aw-tally {
+  font-size: 14px;
+}
+body[data-os="win"] .aw-more {
+  font-size: 13px;
 }
 body[data-os="win"] .sec-sub,
 body[data-os="win"] .submit-note,
