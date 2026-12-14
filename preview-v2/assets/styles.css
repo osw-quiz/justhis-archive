@@ -2143,7 +2143,7 @@ body[data-view="mobile"] .card.card-mob-acc { padding: 0; }
   width: 100%;
   display: grid; grid-template-columns: 96px minmax(0, 1fr) 16px;
   gap: 14px; align-items: center; text-align: left;
-  padding: 14px 0;
+  padding: 20px 0;
   cursor: pointer;
 }
 .card-mob-mini {
@@ -2166,8 +2166,8 @@ body[data-view="mobile"] .card.card-mob-acc { padding: 0; }
 .card-mob-btn[aria-expanded="true"] .card-mob-plus i:first-child { background: var(--accent); }
 .card-mob-btn[aria-expanded="true"] .card-mob-plus i:last-child { transform: translate(-50%, -50%) scaleY(0); opacity: 0; }
 .card-mob-body {
-  padding: 6px 0 22px;
-  display: flex; flex-direction: column; gap: 14px;
+  padding: 12px 0 26px;
+  display: flex; flex-direction: column; gap: 16px;
   border-top: 1px dashed var(--hair);
 }
 .card-mob-full-tt { font-size: 15px; font-weight: 600; line-height: 1.5; color: var(--ink); margin: 8px 0 0 !important; word-break: keep-all; }
