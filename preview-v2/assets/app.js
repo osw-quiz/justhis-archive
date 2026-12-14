@@ -13,13 +13,6 @@
     if (y <= END) return 10 + ((y - MID) / (END - MID)) * 82;
     return 100;
   };
-  var evPos = function (ev) {
-    if (ev.year >= MID && ev.date && /^\d{4}-\d{2}/.test(ev.date)) {
-      var m = parseInt(ev.date.slice(5, 7), 10) || 1;
-      return ev.year + (m - 1) / 12;
-    }
-    return ev.year;
-  };
   var fmt = function (iso) { return iso ? String(iso).slice(0, 10).replace(/-/g, '.') : ''; };
   var trackMeta = {};
   (D.tracks || []).forEach(function (t) { trackMeta[t.key] = t; });
@@ -146,28 +139,35 @@
       row.appendChild(plot);
       rows.appendChild(row);
 
-      var prevX = -999;
+      var byYear = {};
+      var yearList = [];
       evs.forEach(function (ev) {
-        var xPct = pct(evPos(ev));
-        if (xPct - prevX < 1.9) xPct = Math.min(98, prevX + 1.9);
-        prevX = xPct;
-        ev._xPct = xPct;
+        if (!byYear[ev.year]) { byYear[ev.year] = []; yearList.push(ev.year); }
+        byYear[ev.year].push(ev);
+      });
 
+      yearList.forEach(function (yr) {
+        var group = byYear[yr];
+        var lead = group[0];
         var dot = document.createElement('i');
-        var awardDot = ev.track === 'award';
-        dot.className = 'tl-ev' + (ev.res === 'win' ? ' is-win' : ev.res === 'nom' ? ' is-nom' : '') +
-          (ev.id || awardDot ? ' is-link' : '');
-        dot.style.left = xPct + '%';
-        dot.title = ev.year + ' — ' + ev.text.replace(/<[^>]+>/g, '');
-        if (ev.id) dot.dataset.id = ev.id;
-        dot.dataset.year = ev.year;
-        dot.dataset.track = ev.track;
-        if (ev.id || awardDot) {
+        var awardDot = lead.track === 'award';
+        var hasWin = group.some(function (e) { return e.res === 'win'; });
+        var hasNom = group.some(function (e) { return e.res === 'nom'; });
+        var hasLink = group.some(function (e) { return !!(e.id || e.track === 'award'); });
+        dot.className = 'tl-ev' + (hasWin ? ' is-win' : hasNom ? ' is-nom' : '') +
+          (hasLink ? ' is-link' : '');
+        dot.style.left = pct(yr) + '%';
+        dot.title = yr + ' — ' + group.map(function (e) { return e.text.replace(/<[^>]+>/g, ''); }).join(' / ');
+        if (lead.id) dot.dataset.id = lead.id;
+        dot.dataset.year = yr;
+        dot.dataset.track = lead.track;
+        if (hasLink) {
           dot.tabIndex = 0;
           dot.setAttribute('role', 'button');
           dot.setAttribute('aria-expanded', 'false');
-          dot.dataset.xpKey = ev.id || ('aw:' + ev.year);
-          dot.setAttribute('aria-label', ev.year + ' ' + ev.text.replace(/<[^>]+>/g, '') + ' — 영상·기록 펼치기');
+          dot.dataset.xpKey = lead.id || ('aw:' + yr);
+          dot.dataset.xpGroup = lead.track + ':' + yr;
+          dot.setAttribute('aria-label', dot.title + ' — 영상·기록 펼치기');
         }
         plot.appendChild(dot);
       });
@@ -196,7 +196,7 @@
         cap.style.visibility = 'hidden';
         plot.appendChild(cap);
         var cw = cap.offsetWidth || 0;
-        var cx = ((ev._xPct != null ? ev._xPct : pct(evPos(ev))) / 100) * w;
+        var cx = (pct(ev.year) / 100) * w;
         var left = Math.max(0, Math.min(w - cw, cx - cw / 2));
         var slot = -1;
         if (left > lastRight[0] + 10) slot = 0;
@@ -753,30 +753,33 @@
         : '<span class="xp-c xp-c-plate">' + inner + '</span>';
     }
 
-    function trayInner(ev, mode) {
-      var m = MEDIA[mediaKey(ev)] || {};
-      var items = m.items || [];
-      var tm = trackMeta[ev.track] || { ko: ev.track, en: '' };
-      var hasCard = (D.items || []).some(function (x) { return x.id === ev.id; });
-      var acts = '';
-      if (hasCard) acts += '<button class="xp-btn" type="button" data-xp-card="' + ev.id + '">기록 카드 ↓</button>';
-      if (ev.track === 'award') acts += '<button class="xp-btn" type="button" data-xp-aw="' + ev.year + '">수상 전적 ↓</button>';
-      if (ev.track === 'award' && AWARD_LINKS[ev.year]) {
-        acts += '<a class="xp-btn xp-btn-go" href="' + AWARD_LINKS[ev.year] + '" target="_blank" rel="noopener">' +
-          '시상식 결과 ↗</a>';
-      }
-      /* 연대기 행은 바로 위 줄에 제목이 있으니 트레이 머리에서는 되풀이하지 않는다 */
-      var title = (mode === 'rail' || mode === 'side') ? '<h4 class="xp-tt">' + ev.text + '</h4>' : '';
-      var closeBtn = mode === 'side' ? '<button class="xp-close" type="button" aria-label="세부정보 닫기">×</button>' : '';
-      var count = items.length ? '<em>' + (items[0].kind === 'yt' ? '영상 ' + items.length : '자료 ' + items.length) + '</em>' : '';
-      return '<div class="xp-in"><div class="xp-pad"><div class="xp-hd' + (title ? '' : ' is-compact') + '">' +
-        '<p class="xp-k">' + ev.year + '<i>/</i>' + tm.ko + (tm.en ? '<em>' + tm.en + '</em>' : '') + count + '</p>' +
-        closeBtn +
-        title +
-        (acts ? '<div class="xp-acts">' + acts + '</div>' : '') +
-        '</div>' +
-        (items.length ? '<div class="xp-media">' + items.map(itemHTML).join('') + '</div>' : '') +
-        '</div></div>';
+    function trayInner(evOrList, mode) {
+      var list = Array.isArray(evOrList) ? evOrList : [evOrList];
+      return '<div class="xp-in">' + list.map(function (ev, idx) {
+        var m = MEDIA[mediaKey(ev)] || {};
+        var items = m.items || [];
+        var tm = trackMeta[ev.track] || { ko: ev.track, en: '' };
+        var hasCard = (D.items || []).some(function (x) { return x.id === ev.id; });
+        var acts = '';
+        if (hasCard) acts += '<button class="xp-btn" type="button" data-xp-card="' + ev.id + '">기록 카드 ↓</button>';
+        if (ev.track === 'award') acts += '<button class="xp-btn" type="button" data-xp-aw="' + ev.year + '">수상 전적 ↓</button>';
+        if (ev.track === 'award' && AWARD_LINKS[ev.year]) {
+          acts += '<a class="xp-btn xp-btn-go" href="' + AWARD_LINKS[ev.year] + '" target="_blank" rel="noopener">' +
+            '시상식 결과 ↗</a>';
+        }
+        var title = (mode === 'rail' || mode === 'side') ? '<h4 class="xp-tt">' + ev.text + '</h4>' : '';
+        var closeBtn = (mode === 'side' && idx === 0) ? '<button class="xp-close" type="button" aria-label="세부정보 닫기">×</button>' : '';
+        var count = items.length ? '<em>' + (items[0].kind === 'yt' ? '영상 ' + items.length : '자료 ' + items.length) + '</em>' : '';
+        var sepStyle = idx > 0 ? ' style="border-top:1px solid var(--hair); padding-top:18px;"' : '';
+        return '<div class="xp-pad"' + sepStyle + '><div class="xp-hd' + (title ? '' : ' is-compact') + '">' +
+          '<p class="xp-k">' + ev.year + '<i>/</i>' + tm.ko + (tm.en ? '<em>' + tm.en + '</em>' : '') + count + '</p>' +
+          closeBtn +
+          title +
+          (acts ? '<div class="xp-acts">' + acts + '</div>' : '') +
+          '</div>' +
+          (items.length ? '<div class="xp-media">' + items.map(itemHTML).join('') + '</div>' : '') +
+          '</div>';
+      }).join('') + '</div>';
     }
 
     function closeTray(instant) {
@@ -948,13 +951,25 @@
       })[0] || null;
     }
 
+    function eventsFrom(el) {
+      var grp = el.dataset.xpGroup;
+      if (grp) {
+        var parts = grp.split(':');
+        var tr = parts[0], yr = parseInt(parts[1], 10);
+        var list = CORE_TL.filter(function (e) { return e.track === tr && e.year === yr; });
+        if (list.length) return list;
+      }
+      var ev = evFrom(el);
+      return ev ? [ev] : [];
+    }
+
     function toggleFrom(el) {
       var key = el.dataset.xpKey;
       if (!key) return;
-      var ev = evFrom(el);
-      if (!ev) return;
+      var evs = eventsFrom(el);
+      if (!evs.length) return;
       if (xpOpen && xpOpen.host === el) { closeTray(); return; }
-      openTray(ev, el, el.classList.contains('tl-ev') ? 'rail' : 'row');
+      openTray(evs, el, el.classList.contains('tl-ev') ? 'rail' : 'row');
     }
 
     var HIT = '.tl-ev.is-link, .tl-index li.is-link';
