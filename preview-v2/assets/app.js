@@ -1153,6 +1153,9 @@
 
     document.addEventListener('click', function (e) {
       var t = e.target;
+      if (t && t.closest && (t.closest('.tl-ev') || t.closest('.tl-index li'))) {
+        document.body.classList.add('is-dots-clicked');
+      }
       if (t.closest && t.closest('.xp-close')) {
         closeTray();
         return;

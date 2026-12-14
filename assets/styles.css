@@ -416,6 +416,30 @@ body.is-portrait-clicked .portrait-hint {
   animation: none;
 }
 
+/* 시간축 점 힌트 (점들을 눌러보세요!) — PC 전용, 점 클릭 시 사라짐 */
+.dots-hint {
+  display: block;
+  margin: 0 0 10px;
+  text-align: center;
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: .04em;
+  color: var(--dim);
+  animation: hintBounceFade 2.2s ease-in-out infinite;
+  transition: opacity .35s ease, transform .35s ease, margin .35s ease, max-height .35s ease;
+  max-height: 24px;
+  overflow: hidden;
+}
+body[data-view="mobile"] .dots-hint { display: none; }
+body.is-dots-clicked .dots-hint {
+  opacity: 0;
+  transform: translateY(-6px);
+  max-height: 0;
+  margin: 0;
+  pointer-events: none;
+  animation: none;
+}
+
 /* 프로필 플레이트 — 클릭하면 진짜 스튜디오 조명이 켜짐 */
 .hero-portrait {
   margin: 0;
