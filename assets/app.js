@@ -335,8 +335,7 @@
         '<span class="aw-cat">' + a.category + '</span>' +
         '<span class="aw-work">' + a.work + '</span>' +
         '<span class="aw-res">' + (win ? '■ 수상' : '□ 후보') + '</span>' +
-        '<span class="aw-go' + (url ? '' : ' is-off') + '" aria-hidden="true">↗</span>' +
-        (a.note ? '<span class="aw-note">' + a.note + '</span>' : '');
+        '<span class="aw-go' + (url ? '' : ' is-off') + '" aria-hidden="true">↗</span>';
       html.push(url
         ? '<a class="' + cls + '" href="' + url + '" target="_blank" rel="noopener"' +
           ' aria-label="' + a.year + ' ' + a.show + ' ' + a.category + ' — ' +
@@ -1349,7 +1348,7 @@
   wire();
 
   /* 자동 버전 체크 — 새 버전 배포 시 구버전 캐시에서 1회 자동 새로고침 */
-  var SITE_VER = '112';
+  var SITE_VER = '113';
   function checkSiteVersion() {
     try {
       fetch('version.json?t=' + Date.now(), { cache: 'no-store' })
