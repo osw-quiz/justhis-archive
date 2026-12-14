@@ -2176,10 +2176,11 @@ body[data-os="win"][data-theme="light"] {
   --dim: #333333;
 }
 body[data-os="win"] .m-word { font-weight: 350; }
-body[data-os="win"] .m-tag,
+body[data-os="win"] .m-tag { font-weight: 400; }
 body[data-os="win"] .m-tx,
 body[data-os="win"] .m-no,
 body[data-os="win"] .bar-link,
+body[data-os="win"] .bar-quiz,
 body[data-os="win"] .viewsw-btn,
 body[data-os="win"] .theme-btn,
 body[data-os="win"] .kicker,
@@ -2193,13 +2194,16 @@ body[data-os="win"] .tl-yr,
 body[data-os="win"] .tl-name span,
 body[data-os="win"] .tl-cap,
 body[data-os="win"] .tl-action-hint,
+body[data-os="win"] .c-n,
+body[data-os="win"] .c-cat,
 body[data-os="win"] .c-src,
 body[data-os="win"] .c-kind,
 body[data-os="win"] .c-ev,
 body[data-os="win"] .src-d,
-body[data-os="win"] .src-t em {
+body[data-os="win"] .src-t em,
+body[data-os="win"] .foot-end {
   font-weight: 500;
-  font-size: 11.5px;
+  font-size: 12.5px;
 }
 body[data-os="win"] .sec-sub,
 body[data-os="win"] .submit-note,
