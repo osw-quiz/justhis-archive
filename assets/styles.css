@@ -516,8 +516,11 @@ body[data-view="mobile"] .btn-icon { width: 44px; height: 44px; border-radius: 1
 body[data-view="mobile"] .view-switch { padding: 2px; }
 body[data-view="mobile"] .view-btn { min-height: 44px; padding: 0 8px; font-size: 11.5px; gap: 4px; }
 body[data-view="mobile"] .vw-ico { font-size: 15px; }
-body[data-view="mobile"] .btn-quiz .long { display: none; }
-body[data-view="mobile"] .btn-quiz .short { display: inline; }
+/* 모바일 모드 헤더는 브랜드 + 모드 전환 + 테마만 (퀴즈는 하단 바에) */
+body[data-view="mobile"] .hdr-nav .btn-quiz { display: none; }
+body[data-view="mobile"] .brand-tx { min-width: 0; }
+body[data-view="mobile"] .brand-tx b { overflow: hidden; text-overflow: ellipsis; }
+body[data-view="mobile"] .brand-tx small { display: none; }
 
 /* 히어로 — 접힌 상태가 기본 */
 body[data-view="mobile"] .hero { padding: 14px 15px 4px; }
@@ -647,9 +650,6 @@ body[data-view="pc"] .hero-more, body[data-view="pc"] .tl-toggle { display: none
   body[data-view="pc"] main,
   body[data-view="pc"] footer { min-width: 1060px; }
   body[data-view="pc"] .mobile-bar { display: none; }
-  /* 좁은 화면의 모바일 모드 — 헤더는 브랜드 + 모드 + 테마만 (퀴즈는 하단 바에) */
-  body[data-view="mobile"] .hdr-nav .btn-quiz { display: none; }
-  body[data-view="mobile"] .brand-tx small { display: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {
