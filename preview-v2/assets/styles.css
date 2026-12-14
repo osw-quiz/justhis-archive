@@ -239,6 +239,7 @@ body[data-theme="dark"] .brand-logo { filter: invert(1); }
 /* ── 히어로 ─────────────────────────────────────────────── */
 .hero {
   padding-top: 22px;
+  padding-bottom: 54px;
   overflow: clip;   /* 거터 밖 1px 헤어라인이 1280px에서 만드는 6px 가로 스크롤 방지 */
   /* 칸 수 = 스펙 표의 칸 수(PC 6 · 모바일 3) */
   --grid-cw: calc(min(100vw, var(--maxw)) - var(--gut) * 2);
@@ -1447,7 +1448,10 @@ body[data-view="mobile"] .tape-in { font-size: 6.5px; letter-spacing: .2em; padd
 body[data-view="mobile"] .tape-in span:nth-of-type(n+4),
 body[data-view="mobile"] .tape-in i:nth-of-type(n+3) { display: none; }
 
-body[data-view="mobile"] .hero { padding-top: 10px; }
+body[data-view="mobile"] .hero {
+  padding-top: 10px;
+  padding-bottom: 34px;
+}
 body[data-view="mobile"] .hero-top { padding-bottom: 10px; gap: 10px; }
 body[data-view="mobile"] .kicker { font-size: 7.5px; letter-spacing: .14em; gap: 7px; }
 body[data-view="mobile"] .k-sep { color: var(--hair-2); }
