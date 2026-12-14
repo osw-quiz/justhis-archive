@@ -146,12 +146,18 @@
       row.appendChild(plot);
       rows.appendChild(row);
 
+      var prevX = -999;
       evs.forEach(function (ev) {
+        var xPct = pct(evPos(ev));
+        if (xPct - prevX < 1.9) xPct = Math.min(98, prevX + 1.9);
+        prevX = xPct;
+        ev._xPct = xPct;
+
         var dot = document.createElement('i');
         var awardDot = ev.track === 'award';
         dot.className = 'tl-ev' + (ev.res === 'win' ? ' is-win' : ev.res === 'nom' ? ' is-nom' : '') +
           (ev.id || awardDot ? ' is-link' : '');
-        dot.style.left = pct(evPos(ev)) + '%';
+        dot.style.left = xPct + '%';
         dot.title = ev.year + ' — ' + ev.text.replace(/<[^>]+>/g, '');
         if (ev.id) dot.dataset.id = ev.id;
         dot.dataset.year = ev.year;
@@ -190,7 +196,7 @@
         cap.style.visibility = 'hidden';
         plot.appendChild(cap);
         var cw = cap.offsetWidth || 0;
-        var cx = (pct(evPos(ev)) / 100) * w;
+        var cx = ((ev._xPct != null ? ev._xPct : pct(evPos(ev))) / 100) * w;
         var left = Math.max(0, Math.min(w - cw, cx - cw / 2));
         var slot = -1;
         if (left > lastRight[0] + 10) slot = 0;
