@@ -392,6 +392,11 @@
   }
 
 
+  function ytVid(url) {
+    var m = String(url || '').match(/(?:v=|youtu\.be\/|\/live\/|\/embed\/)([A-Za-z0-9_-]{11})/);
+    return m ? m[1] : '';
+  }
+
   /* 카드 하단 버튼 라벨 — 링크가 무엇을 여는지(라방·인터뷰·공연·콘서트·롤아웃·기사·문서)로 구분 */
   var VID_LABEL = { 'GhgF4BuxsVQ': '인터뷰', 'W7oCawm7LKU': '인터뷰', 'AEDwYSa4oYo': '인터뷰',
     'h7OjEgNfqK4': '인터뷰', 'LTFu_zq79dk': '인터뷰', 'JGiUWT4g04g': '인터뷰' };
@@ -441,12 +446,22 @@
       if (!body && !kind && it.channel) body = it.channel + (it.date ? ' · ' + fmt(it.date) : '');
       var src = [it.channel, fmt(it.date), it.ts].filter(Boolean).join(' · ');
       var href = it.url || '#archive';
+      var vid = ytVid(href);
+      var thumbHtml = vid
+        ? '<div class="c-thumb">' +
+            '<img src="https://i.ytimg.com/vi/' + vid + '/hqdefault.jpg" alt="" loading="lazy" decoding="async">' +
+            '<span class="c-thumb-veil" aria-hidden="true"></span>' +
+            '<span class="c-thumb-play" aria-hidden="true">▶</span>' +
+            (it.ts ? '<span class="c-thumb-ts">' + esc(it.ts) + '</span>' : '') +
+          '</div>'
+        : '';
       return '<a class="card" data-cat="' + (it.cat || '') + '" id="card-' + it.id + '" href="' + href + '" target="_blank" rel="noopener">' +
         '<div class="c-top"><span class="c-n">[' + it.n + ']</span>' +
         '<span class="c-cat">' + (it.catEn || '') + '</span>' +
         (it.ev ? '<span class="c-ev">' + it.ev + '</span>' : '') +
         '</div>' +
         '<h3>' + esc(it.title) + '</h3>' +
+        thumbHtml +
         (isMeta
           ? '<p class="c-kind">' + esc(kind) + '</p>'
           : '<p class="c-q">' + (it.quote ? '“' : '') + esc(body) + (it.quote ? '”' : '') + '</p>') +
@@ -529,11 +544,53 @@
     var baseN = getSrcPage();
     var shown = (sq || srcState.all) ? matched : matched.slice(0, baseN);
     ol.innerHTML = shown.map(function (it) {
-      var label = { live: 'LIVE', interview: 'INTERV', article: 'TEXT', playlist: 'LIST' }[it.type] || '';
-      return '<li' + (instant ? ' data-reveal class="is-in"' : '') + '><span class="src-d">' + (fmt(it.date) || '—') + '</span>' +
-        '<a class="src-t" href="' + it.url + '" target="_blank" rel="noopener">' + esc(it.title) +
-        '<em>' + esc(it.channel) + (label ? ' / ' + label : '') + '</em></a></li>';
+      var label = { live: 'LIVE', interview: 'INTERV', article: 'TEXT', playlist: 'LIST' }[it.type] || 'LINK';
+      var vid = ytVid(it.url);
+      var mediaHtml = vid
+        ? '<a class="xp-c" href="' + it.url + '" target="_blank" rel="noopener">' +
+            '<span class="xp-frame">' +
+              '<img class="xp-img" src="https://i.ytimg.com/vi/' + vid + '/hqdefault.jpg" alt="" loading="lazy" decoding="async">' +
+              '<span class="xp-veil" aria-hidden="true"></span>' +
+              '<span class="xp-top"><i class="xp-ava" aria-hidden="true">▶</i><span class="xp-ch">' + esc(it.channel || 'YouTube') + '</span></span>' +
+            '</span>' +
+            '<span class="xp-cap">' + esc(it.title) + '</span>' +
+            '<span class="xp-sub">원문 영상 열기 ↗</span>' +
+          '</a>'
+        : '<a class="xp-c" href="' + it.url + '" target="_blank" rel="noopener">' +
+            '<span class="xp-cap">' + esc(it.title) + '</span>' +
+            '<span class="xp-sub">' + esc(it.channel || '원문') + ' 열기 ↗</span>' +
+          '</a>';
+
+      return '<li class="src-item' + (instant ? ' is-in' : '') + '"' + (instant ? ' data-reveal' : '') + '>' +
+        '<button class="src-row-btn" type="button" aria-expanded="false">' +
+          '<span class="src-d">' + (fmt(it.date) || '—') + '</span>' +
+          '<span class="src-t">' + esc(it.title) + '<em>' + esc(it.channel) + (label ? ' / ' + label : '') + '</em></span>' +
+          '<span class="tl-plus src-plus" aria-hidden="true"><i></i><i></i></span>' +
+        '</button>' +
+        '<div class="xp-wrap src-xp" hidden>' +
+          '<div class="xp-in"><div class="xp-pad src-xp-pad">' + mediaHtml + '</div></div>' +
+        '</div>' +
+      '</li>';
     }).join('');
+    if (!ol.dataset.wired) {
+      ol.dataset.wired = '1';
+      ol.addEventListener('click', function (e) {
+        var btn = e.target.closest('.src-row-btn');
+        if (!btn) return;
+        var li = btn.closest('.src-item');
+        var wrap = li && li.querySelector('.src-xp');
+        if (!wrap) return;
+        var open = btn.getAttribute('aria-expanded') === 'true';
+        btn.setAttribute('aria-expanded', String(!open));
+        if (!open) {
+          wrap.hidden = false;
+          requestAnimationFrame(function () { wrap.classList.add('is-open'); });
+        } else {
+          wrap.classList.remove('is-open');
+          setTimeout(function () { if (!wrap.classList.contains('is-open')) wrap.hidden = true; }, 320);
+        }
+      });
+    }
     var emptyEl = document.getElementById('src-empty');
     if (emptyEl) emptyEl.hidden = matched.length > 0;
     var moreEl = document.getElementById('src-more');
