@@ -1470,6 +1470,20 @@ a.aw-row:not(.head):focus-visible { outline: 1px solid var(--accent); outline-of
 .search input::placeholder { color: var(--dim); opacity: .9; }
 .search input:focus { outline: none; }
 .search:focus-within { border-bottom-color: var(--ink); }
+#archive .search {
+  padding: 2px 14px;
+  background: var(--panel);
+  border: 1.5px solid var(--hair-2);
+  transition: border-color .18s ease, box-shadow .18s ease;
+}
+#archive .search .s-ico { color: var(--accent); font-size: 14px; font-weight: 700; }
+#archive .search input { padding: 9px 0; font-size: 13px; }
+#archive .search:focus-within {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(242, 100, 48, .12);
+}
+body[data-view="mobile"] #archive .search { padding: 2px 12px; }
+body[data-view="mobile"] #archive .search input { padding: 8px 0; font-size: 12.5px; }
 .sort { display: flex; gap: 8px; }
 .sort button {
   font-weight: 500;
