@@ -23,7 +23,7 @@
 <meta name="twitter:title" content="Welcome to My HOME.page">
 <meta name="twitter:description" content="1991년 출생부터 2026년까지 — 저스디스 발언·인터뷰·생애 165건(샘플링 61곡 포함)과 연도별 시간축을 원문 영상 링크·타임코드와 함께 정리한 팬 아카이브.">
 <meta name="twitter:image" content="https://osw-quiz.github.io/welcometomyhomepage/og-image.png?v=20261214v58">
-<link rel="stylesheet" href="assets/styles.css?v=79">
+<link rel="stylesheet" href="assets/styles.css?v=80">
 </head>
 <body data-view="pc" data-theme="light">
 <script>
@@ -43,6 +43,11 @@
   try {
     var t = localStorage.getItem('ja2_theme');
     if (t === 'light' || t === 'dark') document.body.setAttribute('data-theme', t);
+  } catch (e) {}
+  try {
+    var ua = (navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || navigator.userAgent || '';
+    var os = /Mac|iPhone|iPad|iPod/i.test(ua) ? 'mac' : (/Win/i.test(ua) ? 'win' : 'other');
+    document.body.setAttribute('data-os', os);
   } catch (e) {}
   var isPhone = (window.screen && window.screen.width <= 820) ||
     /iPhone|iPod|Android.*Mobile|Windows Phone|IEMobile|Opera Mini/i.test(navigator.userAgent || '');
@@ -354,6 +359,6 @@ if ('IntersectionObserver' in window && !(window.matchMedia && window.matchMedia
 
 <script src="assets/data.js?v=67"></script>
 <script src="assets/media.js?v=53"></script>
-<script src="assets/app.js?v=79"></script>
+<script src="assets/app.js?v=80"></script>
 </body>
 </html>

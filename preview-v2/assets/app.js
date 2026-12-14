@@ -1315,8 +1315,12 @@
     });
   }
 
-  /* F11 전체화면 진입 시 안내 문구 숨김 */
+  /* F11 전체화면 진입 시 안내 문구 숨김 + 맥 단축키 안내 */
   (function initF11Hint() {
+    var f11El = document.getElementById('f11-hint');
+    if (f11El && document.body.getAttribute('data-os') === 'mac') {
+      f11El.textContent = '⌃ + ⌘ + F 전체화면으로 보시는 걸 추천해요!';
+    }
     function syncFs() {
       var isFs = Boolean(document.fullscreenElement) ||
         (window.screen && window.innerHeight >= window.screen.height - 20);
