@@ -506,7 +506,7 @@ body[data-view="mobile"] {
 }
 
 /* 헤더 */
-body[data-view="mobile"] .hdr-in { padding: 8px 12px; gap: 8px; }
+body[data-view="mobile"] .hdr-in { padding: 6px 14px; gap: 8px; }
 body[data-view="mobile"] .brand { gap: 7px; }
 body[data-view="mobile"] .brand-mark { width: 30px; height: 30px; border-radius: 8px; font-size: 16px; }
 body[data-view="mobile"] .brand-tx b { font-size: 15px; }
@@ -520,7 +520,7 @@ body[data-view="mobile"] .btn-quiz .long { display: none; }
 body[data-view="mobile"] .btn-quiz .short { display: inline; }
 
 /* 히어로 — 접힌 상태가 기본 */
-body[data-view="mobile"] .hero { padding: 14px 0 4px; }
+body[data-view="mobile"] .hero { padding: 14px 15px 4px; }
 body[data-view="mobile"] .eyebrow { font-size: 9.5px; letter-spacing: .14em; margin-bottom: 7px; }
 body[data-view="mobile"] .hero h1 { font-size: 22px; line-height: 1.26; margin-bottom: 7px; }
 body[data-view="mobile"] .hero .lede { display: none; font-size: 13px; line-height: 1.6; }
@@ -541,7 +541,7 @@ body[data-view="mobile"] .stats b { font-size: 12px; }
 body[data-view="mobile"] .stats span { font-size: 10.5px; }
 
 /* 시간축 — 아코디언 */
-body[data-view="mobile"] .timeline { padding: 10px 0 2px; }
+body[data-view="mobile"] .timeline { padding: 10px 15px 2px; }
 body[data-view="mobile"] .timeline .sec-head { margin-bottom: 8px; align-items: center; gap: 8px; }
 body[data-view="mobile"] .timeline .sec-head h2 { font-size: 16px; }
 body[data-view="mobile"] .timeline .sec-head .sub { display: none; }
@@ -560,8 +560,8 @@ body[data-view="mobile"] .tl-node { min-width: 108px; min-height: 44px; }
 body[data-view="mobile"] .tl-node .t { font-size: 11.5px; }
 
 /* 컨트롤 · 카드 */
-body[data-view="mobile"] .archive { padding: 10px 0 8px; }
-body[data-view="mobile"] .controls { top: var(--hdr-h, 61px); padding: 8px 0 6px; }
+body[data-view="mobile"] .archive { padding: 10px 15px 8px; }
+body[data-view="mobile"] .controls { top: var(--hdr-h, 57px); padding: 8px 0 6px; }
 body[data-view="mobile"] .tabs { gap: 6px; padding-bottom: 2px; }
 body[data-view="mobile"] .tab { min-height: 44px; padding: 0 14px; font-size: 14px; }
 body[data-view="mobile"] .tools { gap: 6px; margin-top: 6px; }
@@ -584,7 +584,7 @@ body[data-view="mobile"] .btn-src { min-height: 40px; padding: 8px 12px; font-si
 body[data-view="mobile"] .empty { padding: 32px 14px; }
 
 /* 제보 게시판 */
-body[data-view="mobile"] .board { padding: 20px 0 8px; }
+body[data-view="mobile"] .board { padding: 20px 15px 8px; }
 body[data-view="mobile"] .board-card { padding: 14px; border-radius: 14px; }
 body[data-view="mobile"] .board-head h2 { font-size: 19px; }
 body[data-view="mobile"] .board-lede { font-size: 12.5px; }
