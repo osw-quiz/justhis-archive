@@ -593,7 +593,7 @@ body[data-theme="light"] .tl-axis {
 }
 .tl-head-row { display: grid; grid-template-columns: 126px minmax(0, 1fr); height: 64px; }
 .tl-name-sp { display: block; }
-.tl-grid { position: absolute; left: 126px; right: 0; top: 0; bottom: 0; }
+.tl-grid { position: absolute; left: 126px; right: 0; top: 0; bottom: 0; z-index: 0; pointer-events: none; }
 .tl-years { position: relative; height: 64px; }
 .tl-yr {
   font-weight: 300;
@@ -663,15 +663,16 @@ body[data-theme="light"] .tl-axis {
 .tl-plot { position: relative; }
 .tl-plot::before {
   content: ''; position: absolute; left: 0; right: 0; top: 50%;
-  height: 1px; background: var(--hair);
+  height: 1px; background: var(--hair); z-index: 0;
 }
 .tl-ev {
   position: absolute; top: 50%; transform: translate(-50%, -50%);
   width: 9px; height: 9px; background: var(--track-c, var(--ink-2));
-  z-index: 2;
+  box-shadow: 0 0 0 1.5px var(--bg);
+  z-index: 4;
   transition: transform .16s ease;
 }
-.tl-ev.is-nom { background: transparent; box-shadow: inset 0 0 0 1.5px var(--ink-2); }
+.tl-ev.is-nom { background: var(--bg); box-shadow: inset 0 0 0 1.5px var(--ink-2), 0 0 0 1.5px var(--bg); }
 .tl-ev.is-win { background: var(--accent); width: 13px; height: 13px; box-shadow: 0 0 0 2px var(--bg); }
 .tl-ev.is-link { cursor: pointer; }
 /* 클릭 타깃 확대 */
@@ -679,7 +680,7 @@ body[data-theme="light"] .tl-axis {
   content: ''; position: absolute; left: 50%; top: 50%;
   width: 30px; height: 30px; transform: translate(-50%, -50%);
 }
-.tl-ev.is-link { z-index: 3; }
+.tl-ev.is-link { z-index: 5; }
 .tl-ev.is-link:hover { outline: 1px solid var(--accent); outline-offset: 3px; }
 .tl-ev.is-link:focus-visible { outline: 1px solid var(--accent); outline-offset: 3px; }
 
@@ -689,7 +690,7 @@ body[data-theme="light"] .tl-axis {
   padding: 0 4px;
   white-space: nowrap; letter-spacing: -.01em;
   color: var(--ink-2);
-  z-index: 3;
+  z-index: 6;
   pointer-events: none;   /* 라벨이 점 클릭을 가로채지 않게 */
 }
 .tl-cap .cy {
