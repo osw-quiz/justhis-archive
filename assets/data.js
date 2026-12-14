@@ -1673,7 +1673,7 @@ window.ARCHIVE = {
       "title": "Motherfucker — Eddie Kendricks 'Intimate Friends'",
       "date": "2016-06-14",
       "dateLabel": "2MH41K · 2016.06.14",
-      "summary": "**원곡**: Eddie Kendricks — Intimate Friends (1977)\n\n1집의 오프닝 트랙. 도입부터 곡 전체에 Eddie Kendricks의 1977년 곡 'Intimate Friends'가 깔린다. WhoSampled는 연주와 보컬 여러 요소를 함께 쓰는 'Multiple Elements' 직접 샘플로 분류한다. 이 원곡은 에리카 바두 'Fall in Love (Your Funeral)' 등 후대 힙합·R&B 곡에도 쓰인 유명 샘플이다.",
+      "summary": "원곡 · Eddie Kendricks — Intimate Friends (1977)\n\n1집의 오프닝 트랙. 도입부터 곡 전체에 Eddie Kendricks의 1977년 곡 'Intimate Friends'가 깔린다. WhoSampled는 연주와 보컬 여러 요소를 함께 쓰는 'Multiple Elements' 직접 샘플로 분류한다. 이 원곡은 에리카 바두 'Fall in Love (Your Funeral)' 등 후대 힙합·R&B 곡에도 쓰인 유명 샘플이다.",
       "quote": "Eddie Kendricks의 \"Intimate Friends\"를 샘플로 사용했다. (나무위키 2 MANY HOMES 4 1 KID 5.1)",
       "tags": [
         "샘플링",
@@ -1701,7 +1701,7 @@ window.ARCHIVE = {
       "title": "노원 (No One) — Yusef Lateef 'Jeremiah'",
       "date": "2016-06-14",
       "dateLabel": "2MH41K · 2016.06.14",
-      "summary": "**원곡**: Yusef Lateef — Jeremiah (1979)\n\n데뷔 싱글이자 1집 5번 트랙. 저스디스가 직접 프로듀싱한 곡으로, 재즈 연주자 Yusef Lateef의 'Jeremiah'를 샘플로 썼다. 나무위키는 곡 전체가 B마이너와 C마이너 사이의 미분음계로 되어 있다고 덧붙인다.",
+      "summary": "원곡 · Yusef Lateef — Jeremiah (1979)\n\n데뷔 싱글이자 1집 5번 트랙. 저스디스가 직접 프로듀싱한 곡으로, 재즈 연주자 Yusef Lateef의 'Jeremiah'를 샘플로 썼다. 나무위키는 곡 전체가 B마이너와 C마이너 사이의 미분음계로 되어 있다고 덧붙인다.",
       "quote": "Yusef Lateef의 'Jeremiah'를 샘플로 사용했다. 곡 전체가 미분음계이다. B마이너와 C마이너의 중간 음계. (나무위키 5.5)",
       "tags": [
         "샘플링",
@@ -1729,7 +1729,7 @@ window.ARCHIVE = {
       "title": "노원 (No One) — Kanye West 'Jesus Walks / Dark Fantasy'",
       "date": "2016-06-14",
       "dateLabel": "2MH41K · 2016.06.14",
-      "summary": "**원곡**: Kanye West — Jesus Walks / Dark Fantasy (2004)\n\n'God show me the way / Because the devil try to break me down' 후렴은 칸예 웨스트 'Jesus Walks'(2004)에서 가져왔고, 'Fantasized 'bout this back in 노원' 라인은 'Dark Fantasy'(2010)의 'I fantasized about this back in Chicago'를 비튼 것이다. WhoSampled는 두 곡 모두 'Vocals/Lyrics' 차용으로 등재한다.",
+      "summary": "원곡 · Kanye West — Jesus Walks / Dark Fantasy (2004)\n\n'God show me the way / Because the devil try to break me down' 후렴은 칸예 웨스트 'Jesus Walks'(2004)에서 가져왔고, 'Fantasized 'bout this back in 노원' 라인은 'Dark Fantasy'(2010)의 'I fantasized about this back in Chicago'를 비튼 것이다. WhoSampled는 두 곡 모두 'Vocals/Lyrics' 차용으로 등재한다.",
       "quote": "",
       "tags": [
         "샘플링",
@@ -1757,7 +1757,7 @@ window.ARCHIVE = {
       "title": "HOME. 3 — Otis Redding & Carla Thomas 'Tramp 외 6곡(인트로 몽타주)'",
       "date": "2016-06-14",
       "dateLabel": "2MH41K · 2016.06.14",
-      "summary": "**원곡**: Otis Redding & Carla Thomas — Tramp 외 6곡(인트로 몽타주) (1967)\n\n곡 도입부는 7곡을 각각 샘플링해 이어 붙인 몽타주로만 이루어져 있다. 오티스 레딩 & 칼라 토머스 'Tramp', MC 섄 'The Bridge', 모스 데프 'Fake Bonanza', 커먼 'The 6th Sense', 루페 피아스코 'Hip-Hop Saved My Life', 릴 웨인 'Dr. Carter', 키드 커디 'King Wizard'가 순서대로 나온다. WhoSampled는 이 트랙에 13개의 연결을 등재한다.",
+      "summary": "원곡 · Otis Redding & Carla Thomas — Tramp 외 6곡(인트로 몽타주) (1967)\n\n곡 도입부는 7곡을 각각 샘플링해 이어 붙인 몽타주로만 이루어져 있다. 오티스 레딩 & 칼라 토머스 'Tramp', MC 섄 'The Bridge', 모스 데프 'Fake Bonanza', 커먼 'The 6th Sense', 루페 피아스코 'Hip-Hop Saved My Life', 릴 웨인 'Dr. Carter', 키드 커디 'King Wizard'가 순서대로 나온다. WhoSampled는 이 트랙에 13개의 연결을 등재한다.",
       "quote": "도입부는 오티스 레딩과 칼라 토머스의 Tramp, MC 섄의 The Bridge, 모스 데프의 Fake Bonanza, 커먼의 6th Sense, 루페 피아스코의 Hip-Hop Saved My Life, 릴 웨인의 Dr. Carter, 키드 커디의 King Wizard를 각각 샘플링해서 이를 이어 붙인 것이다. (나무위키 각주 10)",
       "tags": [
         "샘플링",
@@ -1785,7 +1785,7 @@ window.ARCHIVE = {
       "title": "HOME. 3 — James Brown 'My Thang'",
       "date": "2016-06-14",
       "dateLabel": "2MH41K · 2016.06.14",
-      "summary": "**원곡**: James Brown — My Thang (1974)\n\n도입부 몽타주에 겹쳐 나지막히 들리는 'Yeah~' 소리는 제임스 브라운 'My Thang'에서 가져온 것이다. 나무위키 각주 11이 이 부분만 따로 짚는다.",
+      "summary": "원곡 · James Brown — My Thang (1974)\n\n도입부 몽타주에 겹쳐 나지막히 들리는 'Yeah~' 소리는 제임스 브라운 'My Thang'에서 가져온 것이다. 나무위키 각주 11이 이 부분만 따로 짚는다.",
       "quote": "해당 부분에 나지막히 \"Yeah~\"라고 들리는 소리는 제임스 브라운의 노래인 My Thang을 샘플링한 것이다. (나무위키 각주 11)",
       "tags": [
         "샘플링",
@@ -1813,7 +1813,7 @@ window.ARCHIVE = {
       "title": "HOME. 3 — Krucifix Kricc 'Unspoken Love'",
       "date": "2016-06-14",
       "dateLabel": "2MH41K · 2016.06.14",
-      "summary": "**원곡**: Krucifix Kricc — Unspoken Love (None)\n\n같은 트랙 중간에 짧게 스치는 노래는 크루시픽스 크릭의 'Unspoken Love'를 샘플링한 것이다. 나무위키 각주 14가 지목한다.",
+      "summary": "원곡 · Krucifix Kricc — Unspoken Love\n\n같은 트랙 중간에 짧게 스치는 노래는 크루시픽스 크릭의 'Unspoken Love'를 샘플링한 것이다. 나무위키 각주 14가 지목한다.",
       "quote": "해당 부분에 짧게 들리는 노래는 크루시픽스 크릭의 Unspoken Love를 샘플링 한 것이다. (나무위키 각주 14)",
       "tags": [
         "샘플링",
@@ -1841,7 +1841,7 @@ window.ARCHIVE = {
       "title": "Sell the Soul — Paul Kantner, Grace Slick & David Freiberg 'Flowers of the Night'",
       "date": "2016-06-14",
       "dateLabel": "2MH41K · 2016.06.14",
-      "summary": "**원곡**: Paul Kantner, Grace Slick & David Freiberg — Flowers of the Night (1973)\n\n앨범의 타이틀곡. WhoSampled는 폴 칸트너·그레이스 슬릭·데이비드 프라이버그의 1973년 곡 'Flowers of the Night'에서 드럼을 직접 샘플했다고 등재한다(유형: Drums). 보컬·가사가 아니라 리듬 트랙만 가져온 사례다.",
+      "summary": "원곡 · Paul Kantner, Grace Slick & David Freiberg — Flowers of the Night (1973)\n\n앨범의 타이틀곡. WhoSampled는 폴 칸트너·그레이스 슬릭·데이비드 프라이버그의 1973년 곡 'Flowers of the Night'에서 드럼을 직접 샘플했다고 등재한다(유형: Drums). 보컬·가사가 아니라 리듬 트랙만 가져온 사례다.",
       "quote": "",
       "tags": [
         "샘플링",
@@ -1869,7 +1869,7 @@ window.ARCHIVE = {
       "title": "Sell the Soul — Kendrick Lamar feat. Jay Rock 'Money Trees'",
       "date": "2016-06-14",
       "dateLabel": "2MH41K · 2016.06.14",
-      "summary": "**원곡**: Kendrick Lamar feat. Jay Rock — Money Trees (2012)\n\n후렴의 'Ya bish'는 켄드릭 라마 'Money Trees'(2012)의 후렴을 그대로 가져온 것이다. WhoSampled는 'Vocals/Lyrics' 차용으로 등재한다.",
+      "summary": "원곡 · Kendrick Lamar feat. Jay Rock — Money Trees (2012)\n\n후렴의 'Ya bish'는 켄드릭 라마 'Money Trees'(2012)의 후렴을 그대로 가져온 것이다. WhoSampled는 'Vocals/Lyrics' 차용으로 등재한다.",
       "quote": "",
       "tags": [
         "샘플링",
@@ -1897,7 +1897,7 @@ window.ARCHIVE = {
       "title": "Sell the Soul — E SENS '10.18.14'",
       "date": "2016-06-14",
       "dateLabel": "2MH41K · 2016.06.14",
-      "summary": "**원곡**: E SENS — 10.18.14 (2015)\n\n'멜론 몇 위 했다고? Good job, 한 세 번만 더하길' 라인은 이센스 '10.18.14'(2015)의 '멜론 1위 했던데? 어 Good job'을 비튼 것이다. WhoSampled는 'Vocals/Lyrics'로 등재한다.",
+      "summary": "원곡 · E SENS — 10.18.14 (2015)\n\n'멜론 몇 위 했다고? Good job, 한 세 번만 더하길' 라인은 이센스 '10.18.14'(2015)의 '멜론 1위 했던데? 어 Good job'을 비튼 것이다. WhoSampled는 'Vocals/Lyrics'로 등재한다.",
       "quote": "",
       "tags": [
         "샘플링",
@@ -1925,7 +1925,7 @@ window.ARCHIVE = {
       "title": "I Ain't Got None — Azar Lawrence 'People Moving'",
       "date": "2016-06-14",
       "dateLabel": "2MH41K · 2016.06.14",
-      "summary": "**원곡**: Azar Lawrence — People Moving (1976)\n\n재즈 색소포니스트 아자르 로런스의 1976년 'People Moving'을 샘플로 썼다. WhoSampled는 'Multiple Elements' 직접 샘플로, 나무위키와 팬 리뷰도 같은 원곡을 지목한다.",
+      "summary": "원곡 · Azar Lawrence — People Moving (1976)\n\n재즈 색소포니스트 아자르 로런스의 1976년 'People Moving'을 샘플로 썼다. WhoSampled는 'Multiple Elements' 직접 샘플로, 나무위키와 팬 리뷰도 같은 원곡을 지목한다.",
       "quote": "Azar Lawrence의 'People Moving', JAY-Z의 99 Problems를 샘플로 사용했다. (나무위키 5.7)",
       "tags": [
         "샘플링",
@@ -1953,7 +1953,7 @@ window.ARCHIVE = {
       "title": "I Ain't Got None — JAY-Z '99 Problems'",
       "date": "2016-06-14",
       "dateLabel": "2MH41K · 2016.06.14",
-      "summary": "**원곡**: JAY-Z — 99 Problems (2003)\n\n후렴 '99 problems 그래 fear but I ain't got none'은 JAY-Z '99 Problems'(2003)의 'I got 99 problems but a bitch ain't one'을 바꾼 것이다. WhoSampled는 'Vocals/Lyrics'로 등재한다.",
+      "summary": "원곡 · JAY-Z — 99 Problems (2003)\n\n후렴 '99 problems 그래 fear but I ain't got none'은 JAY-Z '99 Problems'(2003)의 'I got 99 problems but a bitch ain't one'을 바꾼 것이다. WhoSampled는 'Vocals/Lyrics'로 등재한다.",
       "quote": "",
       "tags": [
         "샘플링",
@@ -1981,7 +1981,7 @@ window.ARCHIVE = {
       "title": "Veni, Vidi, Bitch — Francis Lai 'Plus Fort Que Nous'",
       "date": "2016-06-14",
       "dateLabel": "2MH41K · 2016.06.14",
-      "summary": "**원곡**: Francis Lai — Plus Fort Que Nous (1966)\n\n2번째 선공개 싱글. WhoSampled는 프랑시스 레의 1966년 곡 'Plus Fort Que Nous'를 'Multiple Elements' 직접 샘플로 등재한다. 나무위키는 이 곡의 비트가 'Deepfry가 준비한 올드 샘플·올드 드럼'을 바탕으로 IAN KA$H가 트랩 사운드를 입힌 것이라고 설명한다.",
+      "summary": "원곡 · Francis Lai — Plus Fort Que Nous (1966)\n\n2번째 선공개 싱글. WhoSampled는 프랑시스 레의 1966년 곡 'Plus Fort Que Nous'를 'Multiple Elements' 직접 샘플로 등재한다. 나무위키는 이 곡의 비트가 'Deepfry가 준비한 올드 샘플·올드 드럼'을 바탕으로 IAN KA$H가 트랩 사운드를 입힌 것이라고 설명한다.",
       "quote": "Deepfry가 준비한 올드 샘플, 올드 드럼 등을 기본으로 두고 IAN KA$H가 트렌디한 트랩 사운드를 구현했다고 한다. (나무위키 5.8)",
       "tags": [
         "샘플링",
@@ -2009,7 +2009,7 @@ window.ARCHIVE = {
       "title": "씹새끼 (Motherfucker Pt. 2) — Esther Phillips 'Out of the Blue'",
       "date": "2016-06-14",
       "dateLabel": "2MH41K · 2016.06.14",
-      "summary": "**원곡**: Esther Phillips — Out of the Blue (1965)\n\n1집에서 가장 논란이 된 3번 트랙. WhoSampled는 에스더 필립스의 1965년 'Out of the Blue'를 'Multiple Elements' 직접 샘플로 등재한다. 나무위키는 앞선 최면 스킷(HOME. 1·HOME. 2)과 이 곡이 이어진다고 설명한다.",
+      "summary": "원곡 · Esther Phillips — Out of the Blue (1965)\n\n1집에서 가장 논란이 된 3번 트랙. WhoSampled는 에스더 필립스의 1965년 'Out of the Blue'를 'Multiple Elements' 직접 샘플로 등재한다. 나무위키는 앞선 최면 스킷(HOME. 1·HOME. 2)과 이 곡이 이어진다고 설명한다.",
       "quote": "",
       "tags": [
         "샘플링",
@@ -2037,7 +2037,7 @@ window.ARCHIVE = {
       "title": "Doppelgänger — Freda Payne 'Lost in Love'",
       "date": "2016-06-14",
       "dateLabel": "2MH41K · 2016.06.14",
-      "summary": "**원곡**: Freda Payne — Lost in Love (1975)\n\n아웃트로의 'People say I'm in lost in love'는 프레다 페인의 1975년 곡 'Lost in Love' 후렴을 그대로 가져온 것이다. WhoSampled는 'Multiple Elements' 직접 샘플로 등재하고, 나무위키 가사에도 같은 구절이 남아 있다.",
+      "summary": "원곡 · Freda Payne — Lost in Love (1975)\n\n아웃트로의 'People say I'm in lost in love'는 프레다 페인의 1975년 곡 'Lost in Love' 후렴을 그대로 가져온 것이다. WhoSampled는 'Multiple Elements' 직접 샘플로 등재하고, 나무위키 가사에도 같은 구절이 남아 있다.",
       "quote": "",
       "tags": [
         "샘플링",
@@ -2065,7 +2065,7 @@ window.ARCHIVE = {
       "title": "Welcome to My HOME — Astrud Gilberto 외 'Photograph / Jesus Walks / Terrorists'",
       "date": "2016-06-14",
       "dateLabel": "2MH41K · 2016.06.14",
-      "summary": "**원곡**: Astrud Gilberto 외 — Photograph / Jesus Walks / Terrorists (1965)\n\nWhoSampled는 세 개의 연결을 등재한다. 아스트루드 지우베르투 'Photograph'(1965, Multiple Elements), 칸예 웨스트 'Jesus Walks'(2004, Vocals/Lyrics), 코미디언 루이 C.K. 'Terrorists'(2004, Multiple Elements)다. 후렴의 'God show me the way...'는 'Jesus Walks' 차용이다.",
+      "summary": "원곡 · Astrud Gilberto 외 — Photograph / Jesus Walks / Terrorists (1965)\n\nWhoSampled는 세 개의 연결을 등재한다. 아스트루드 지우베르투 'Photograph'(1965, Multiple Elements), 칸예 웨스트 'Jesus Walks'(2004, Vocals/Lyrics), 코미디언 루이 C.K. 'Terrorists'(2004, Multiple Elements)다. 후렴의 'God show me the way...'는 'Jesus Walks' 차용이다.",
       "quote": "God show me the way Because the devil trying to break me down (곡 도입·후렴)",
       "tags": [
         "샘플링",
@@ -2093,7 +2093,7 @@ window.ARCHIVE = {
       "title": "JUSTHIS (14번 트랙) — Kendrick Lamar 외 'Untitled 05 09.21.2014. / Photograph / Terrorists'",
       "date": "2016-06-14",
       "dateLabel": "2MH41K · 2016.06.14",
-      "summary": "**원곡**: Kendrick Lamar 외 — Untitled 05 09.21.2014. / Photograph / Terrorists (2016)\n\n앨범의 마지막 트랙. 저스디스 본인이 리드머 인터뷰에서 마지막 곡에 루이 C.K.의 2008년 소극장 쇼를 샘플링했고, 곡 끝의 'JUSTHIS ain't free!'는 켄드릭 라마의 샘플이라고 직접 밝혔다. WhoSampled는 켄드릭 라마 'untitled 05 | 09.21.2014.'(2016, Vocals/Lyrics), 아스트루드 지우베르투 'Photograph'(1965, Multiple Elements), 루이 C.K. 'Terrorists'(2004, Vocals/Lyrics)를 등재한다.",
+      "summary": "원곡 · Kendrick Lamar 외 — Untitled 05 09.21.2014. / Photograph / Terrorists (2016)\n\n앨범의 마지막 트랙. 저스디스 본인이 리드머 인터뷰에서 마지막 곡에 루이 C.K.의 2008년 소극장 쇼를 샘플링했고, 곡 끝의 'JUSTHIS ain't free!'는 켄드릭 라마의 샘플이라고 직접 밝혔다. WhoSampled는 켄드릭 라마 'untitled 05 | 09.21.2014.'(2016, Vocals/Lyrics), 아스트루드 지우베르투 'Photograph'(1965, Multiple Elements), 루이 C.K. 'Terrorists'(2004, Vocals/Lyrics)를 등재한다.",
       "quote": "마지막에 \"JUSTHIS ain't free\"라는 부분은 사실 켄드릭 라마의 샘플이에요. (리드머 인터뷰 2016-07-22) / 스탠드업 코미디 파트가 끝나고 나면 \"JUSTHIS ain't free!\" 라는 구절이 나오는데, 이는 켄드릭 라마의 'untitled 05 | 09.21.2014.'에 나오는 \"Justice ain't free!\"라는 구절을 따 톤을 낮추고 발음을 뭉갠 것이다. (나무위키 5.9)",
       "tags": [
         "샘플링",
@@ -2121,7 +2121,7 @@ window.ARCHIVE = {
       "title": "아뜰리에 (Atelier) — Kanye West 'Jesus Walks'",
       "date": "2016-06-14",
       "dateLabel": "2MH41K · 2016.06.14",
-      "summary": "**원곡**: Kanye West — Jesus Walks (2004)\n\n곡의 아웃트로는 'God show me the way / Because the devil trying to break me down'을 반복한다. 칸예 웨스트 'Jesus Walks'(2004)의 후렴 차용이며, WhoSampled는 'Vocals/Lyrics'로 등재한다.",
+      "summary": "원곡 · Kanye West — Jesus Walks (2004)\n\n곡의 아웃트로는 'God show me the way / Because the devil trying to break me down'을 반복한다. 칸예 웨스트 'Jesus Walks'(2004)의 후렴 차용이며, WhoSampled는 'Vocals/Lyrics'로 등재한다.",
       "quote": "",
       "tags": [
         "샘플링",
@@ -2149,7 +2149,7 @@ window.ARCHIVE = {
       "title": "Seoul Romance — 유시민 '목소리 (연설·인터뷰 음성)'",
       "date": "2018-03-07",
       "dateLabel": "4 the Youth · 2018.03.07",
-      "summary": "**원곡**: 유시민 — 목소리 (연설·인터뷰 음성) (None)\n\n앨범 공식 소개는 이 곡에 '청년들의 멘토이자 현시대에 위로를 전하는 작가 유시민의 목소리'가 담겼다고 밝힌다. 나무위키도 같은 문장을 인용한다. WhoSampled는 별도로 보컬 샘플팩(Loopmasters 'DD_Vox_125_G_Lp6_Oohaah.wav') 연결을 등재한다.",
+      "summary": "원곡 · 유시민 — 목소리 (연설·인터뷰 음성)\n\n앨범 공식 소개는 이 곡에 '청년들의 멘토이자 현시대에 위로를 전하는 작가 유시민의 목소리'가 담겼다고 밝힌다. 나무위키도 같은 문장을 인용한다. WhoSampled는 별도로 보컬 샘플팩(Loopmasters 'DD_Vox_125_G_Lp6_Oohaah.wav') 연결을 등재한다.",
       "quote": "청년들의 멘토이자 현시대에 위로를 전하는 작가 유시민의 목소리가 담긴 'Seoul Romance' (앨범 공식 소개, 나무위키 2장 인용)",
       "tags": [
         "샘플링",
@@ -2177,7 +2177,7 @@ window.ARCHIVE = {
       "title": "My Life So Bright — Kit Andrée / Eric B. & Rakim 'Feelings / Paid in Full (Coldcut Remix)'",
       "date": "2018-03-07",
       "dateLabel": "4 the Youth · 2018.03.07",
-      "summary": "**원곡**: Kit Andrée / Eric B. & Rakim — Feelings / Paid in Full (Coldcut Remix) (1976)\n\nWhoSampled는 두 개의 원곡을 등재한다. 키트 안드레의 1976년 'Feelings'와 에릭 B. & 라킴 'Paid in Full'의 콜드컷 리믹스(1988)다. 팔로알토는 이 곡에서 90년대 붐뱁 스타일을 '뉴욕 쉿'으로 표현하려 했다고 인터뷰에서 말했다.",
+      "summary": "원곡 · Kit Andrée / Eric B. & Rakim — Feelings / Paid in Full (Coldcut Remix) (1976)\n\nWhoSampled는 두 개의 원곡을 등재한다. 키트 안드레의 1976년 'Feelings'와 에릭 B. & 라킴 'Paid in Full'의 콜드컷 리믹스(1988)다. 팔로알토는 이 곡에서 90년대 붐뱁 스타일을 '뉴욕 쉿'으로 표현하려 했다고 인터뷰에서 말했다.",
       "quote": "",
       "tags": [
         "샘플링",
@@ -2205,7 +2205,7 @@ window.ARCHIVE = {
       "title": "Love & Drunk — Kendrick Lamar 'Swimming Pools (Drank)'",
       "date": "2018-03-07",
       "dateLabel": "4 the Youth · 2018.03.07",
-      "summary": "**원곡**: Kendrick Lamar — Swimming Pools (Drank) (2012)\n\nWhoSampled는 켄드릭 라마 'Swimming Pools (Drank)'(2012)와의 연결을 등재한다. 저스디스·팔로알토·어글리덕이 함께한 18번 트랙이다.",
+      "summary": "원곡 · Kendrick Lamar — Swimming Pools (Drank) (2012)\n\nWhoSampled는 켄드릭 라마 'Swimming Pools (Drank)'(2012)와의 연결을 등재한다. 저스디스·팔로알토·어글리덕이 함께한 18번 트랙이다.",
       "quote": "",
       "tags": [
         "샘플링",
@@ -2233,7 +2233,7 @@ window.ARCHIVE = {
       "title": "Sensitive (Interlude) — Elena Herdieckerhoff 'The Gentle Power of Highly Sensitive People (TED 강연)'",
       "date": "2018-03-07",
       "dateLabel": "4 the Youth · 2018.03.07",
-      "summary": "**원곡**: Elena Herdieckerhoff — The Gentle Power of Highly Sensitive People (TED 강연) (2016)\n\n인터루드 트랙. WhoSampled는 엘레나 허디케르호프의 TED 강연 'The Gentle Power of Highly Sensitive People'(2016)의 음성을 샘플로 등재한다. 음악이 아닌 강연 음성을 곡에 얹은 사례다.",
+      "summary": "원곡 · Elena Herdieckerhoff — The Gentle Power of Highly Sensitive People (TED 강연) (2016)\n\n인터루드 트랙. WhoSampled는 엘레나 허디케르호프의 TED 강연 'The Gentle Power of Highly Sensitive People'(2016)의 음성을 샘플로 등재한다. 음악이 아닌 강연 음성을 곡에 얹은 사례다.",
       "quote": "",
       "tags": [
         "샘플링",
@@ -2261,7 +2261,7 @@ window.ARCHIVE = {
       "title": "서울 (SsEeOoUuLl) — Samiyam 'My Buddy'",
       "date": "2014-05-07",
       "dateLabel": "MVLD · 2014.05.07",
-      "summary": "**원곡**: Samiyam — My Buddy (2011)\n\n믹스테입 《MVLD》의 수록곡. WhoSampled는 샘 밈(Samiyam)의 2011년 'My Buddy'를 원곡으로 등재한다. MVLD에는 샘 밈·FLYamSAM(플라잉 로터스+샘 밈)의 비트가 여러 곡에 걸쳐 등장한다.",
+      "summary": "원곡 · Samiyam — My Buddy (2011)\n\n믹스테입 《MVLD》의 수록곡. WhoSampled는 샘 밈(Samiyam)의 2011년 'My Buddy'를 원곡으로 등재한다. MVLD에는 샘 밈·FLYamSAM(플라잉 로터스+샘 밈)의 비트가 여러 곡에 걸쳐 등장한다.",
       "quote": "",
       "tags": [
         "샘플링",
@@ -2289,7 +2289,7 @@ window.ARCHIVE = {
       "title": "Intro for the Motherfuckers — FLYamSAM 'Don't Like the Tree Screw'",
       "date": "2014-05-07",
       "dateLabel": "MVLD · 2014.05.07",
-      "summary": "**원곡**: FLYamSAM — Don't Like the Tree Screw (2009)\n\n줄리(Julie)가 참여한 인트로. WhoSampled는 FLYamSAM(플라잉 로터스와 샘 밈의 듀오)의 2009년 'Don't Like the Tree Screw'를 원곡으로 등재한다.",
+      "summary": "원곡 · FLYamSAM — Don't Like the Tree Screw (2009)\n\n줄리(Julie)가 참여한 인트로. WhoSampled는 FLYamSAM(플라잉 로터스와 샘 밈의 듀오)의 2009년 'Don't Like the Tree Screw'를 원곡으로 등재한다.",
       "quote": "",
       "tags": [
         "샘플링",
@@ -2317,7 +2317,7 @@ window.ARCHIVE = {
       "title": "G€T MON€¥ — Samiyam 'Lifesized Stuffed Animal'",
       "date": "2014-05-07",
       "dateLabel": "MVLD · 2014.05.07",
-      "summary": "**원곡**: Samiyam — Lifesized Stuffed Animal (2011)\n\nWhoSampled는 샘 밈의 2011년 'Lifesized Stuffed Animal'을 원곡으로 등재한다.",
+      "summary": "원곡 · Samiyam — Lifesized Stuffed Animal (2011)\n\nWhoSampled는 샘 밈의 2011년 'Lifesized Stuffed Animal'을 원곡으로 등재한다.",
       "quote": "",
       "tags": [
         "샘플링",
@@ -2345,7 +2345,7 @@ window.ARCHIVE = {
       "title": "Fuck It — ScHoolboy Q 'There He Go'",
       "date": "2014-05-07",
       "dateLabel": "MVLD · 2014.05.07",
-      "summary": "**원곡**: ScHoolboy Q — There He Go (2012)\n\nWhoSampled는 스쿨보이 Q의 2012년 'There He Go'를 원곡으로 등재한다.",
+      "summary": "원곡 · ScHoolboy Q — There He Go (2012)\n\nWhoSampled는 스쿨보이 Q의 2012년 'There He Go'를 원곡으로 등재한다.",
       "quote": "",
       "tags": [
         "샘플링",
@@ -2373,7 +2373,7 @@ window.ARCHIVE = {
       "title": "SelFish (Fuck 'Em) — Samiyam '200$'",
       "date": "2014-05-07",
       "dateLabel": "MVLD · 2014.05.07",
-      "summary": "**원곡**: Samiyam — 200$ (2009)\n\nWhoSampled는 샘 밈의 2009년 '200$'를 원곡으로 등재한다.",
+      "summary": "원곡 · Samiyam — 200$ (2009)\n\nWhoSampled는 샘 밈의 2009년 '200$'를 원곡으로 등재한다.",
       "quote": "",
       "tags": [
         "샘플링",
@@ -2401,7 +2401,7 @@ window.ARCHIVE = {
       "title": "Catch a Freestyle — Minnie Riperton / Rick James / Bunny Sigler 'Inside My Love / Mary Jane (Live) / Shake Your Booty'",
       "date": "2014-05-07",
       "dateLabel": "MVLD · 2014.05.07",
-      "summary": "**원곡**: Minnie Riperton / Rick James / Bunny Sigler — Inside My Love / Mary Jane (Live) / Shake Your Booty (1975)\n\nWhoSampled는 세 개의 원곡을 등재한다. 미니 리퍼턴 'Inside My Love'(1975), 릭 제임스 'Mary Jane'(1981 라이브), 버니 시글러 'Shake Your Booty'(1974)다. 한 트랙에 세 겹의 원곡이 얹힌 사례다.",
+      "summary": "원곡 · Minnie Riperton / Rick James / Bunny Sigler — Inside My Love / Mary Jane (Live) / Shake Your Booty (1975)\n\nWhoSampled는 세 개의 원곡을 등재한다. 미니 리퍼턴 'Inside My Love'(1975), 릭 제임스 'Mary Jane'(1981 라이브), 버니 시글러 'Shake Your Booty'(1974)다. 한 트랙에 세 겹의 원곡이 얹힌 사례다.",
       "quote": "",
       "tags": [
         "샘플링",
@@ -2429,7 +2429,7 @@ window.ARCHIVE = {
       "title": "youngFOREVER — Samiyam / Kendrick Lamar 'Moon Shoes / Michael Jordan'",
       "date": "2014-05-07",
       "dateLabel": "MVLD · 2014.05.07",
-      "summary": "**원곡**: Samiyam / Kendrick Lamar — Moon Shoes / Michael Jordan (2008)\n\n미노스와 함께한 곡. WhoSampled는 샘 밈 'Moon Shoes'(2008)와 켄드릭 라마 'Michael Jordan'(2010)을 원곡으로 등재한다.",
+      "summary": "원곡 · Samiyam / Kendrick Lamar — Moon Shoes / Michael Jordan (2008)\n\n미노스와 함께한 곡. WhoSampled는 샘 밈 'Moon Shoes'(2008)와 켄드릭 라마 'Michael Jordan'(2010)을 원곡으로 등재한다.",
       "quote": "",
       "tags": [
         "샘플링",
@@ -2457,7 +2457,7 @@ window.ARCHIVE = {
       "title": "Fax — Verbal Jint / C Jamm / Kanye West 'Tight이란 낱말의 존재이유 / Mic Swagger II Ep.19 / Touch the Sky'",
       "date": "2022-07-22",
       "dateLabel": "DNG II · 2022.07.22",
-      "summary": "**원곡**: Verbal Jint / C Jamm / Kanye West — Tight이란 낱말의 존재이유 / Mic Swagger II Ep.19 / Touch the Sky (2008)\n\nEP 4번 트랙. WhoSampled는 세 개의 연결을 등재한다. 버벌진트 'Tight이란 낱말의 존재이유'(2008), 씨잼의 'Mic Swagger II Ep.19'(2016), 칸예 웨스트 'Touch the Sky'(2005)다. 다만 각 연결의 세부 유형(직접 샘플/보컬 차용)은 원문에 표기돼 있지 않다.",
+      "summary": "원곡 · Verbal Jint / C Jamm / Kanye West — Tight이란 낱말의 존재이유 / Mic Swagger II Ep.19 / Touch the Sky (2008)\n\nEP 4번 트랙. WhoSampled는 세 개의 연결을 등재한다. 버벌진트 'Tight이란 낱말의 존재이유'(2008), 씨잼의 'Mic Swagger II Ep.19'(2016), 칸예 웨스트 'Touch the Sky'(2005)다. 다만 각 연결의 세부 유형(직접 샘플/보컬 차용)은 원문에 표기돼 있지 않다.",
       "quote": "",
       "tags": [
         "샘플링",
@@ -2485,7 +2485,7 @@ window.ARCHIVE = {
       "title": "2022 Fr33styl3 — Swings 외 'Shit Is Real / SBS 2012 가요대전 Cypher / Bulldozer'",
       "date": "2022-07-22",
       "dateLabel": "DNG II · 2022.07.22",
-      "summary": "**원곡**: Swings 외 — Shit Is Real / SBS 2012 가요대전 Cypher / Bulldozer (None)\n\nEP 5번 트랙. WhoSampled는 스윙스·더콰이엇·키드밀리·기리보이 'Shit Is Real', 사이먼 도미닉·에픽하이·다이나믹 듀오의 'SBS 2012 가요대전 Cypher', 스윙스 'Bulldozer'를 연결로 등재한다. 프리스타일 곡이다.",
+      "summary": "원곡 · Swings 외 — Shit Is Real / SBS 2012 가요대전 Cypher / Bulldozer\n\nEP 5번 트랙. WhoSampled는 스윙스·더콰이엇·키드밀리·기리보이 'Shit Is Real', 사이먼 도미닉·에픽하이·다이나믹 듀오의 'SBS 2012 가요대전 Cypher', 스윙스 'Bulldozer'를 연결로 등재한다. 프리스타일 곡이다.",
       "quote": "",
       "tags": [
         "샘플링",
@@ -2513,7 +2513,7 @@ window.ARCHIVE = {
       "title": "LIT — BlueWater 'Remember'",
       "date": "2025-11-20",
       "dateLabel": "LIT · 2025.11.20",
-      "summary": "**원곡**: BlueWater — Remember (1977)\n\n정규 2집의 타이틀곡. WhoSampled는 BlueWater의 1977년 곡 'Remember'를 'Multiple Elements' 직접 샘플로 등재한다. 벅스·나무위키의 작곡 크레딧에도 Glenn Medeiros, Jeff Tyzik, Halwill Music, Macaroni, Poleski 등 원곡 저작자로 보이는 이름이 함께 올라 샘플 클리어가 반영된 것을 뒷받침한다.",
+      "summary": "원곡 · BlueWater — Remember (1977)\n\n정규 2집의 타이틀곡. WhoSampled는 BlueWater의 1977년 곡 'Remember'를 'Multiple Elements' 직접 샘플로 등재한다. 벅스·나무위키의 작곡 크레딧에도 Glenn Medeiros, Jeff Tyzik, Halwill Music, Macaroni, Poleski 등 원곡 저작자로 보이는 이름이 함께 올라 샘플 클리어가 반영된 것을 뒷받침한다.",
       "quote": "",
       "tags": [
         "샘플링",
@@ -2541,7 +2541,7 @@ window.ARCHIVE = {
       "title": "LIT — JAY-Z 'On to the Next One / Public Service Announcement'",
       "date": "2025-11-20",
       "dateLabel": "LIT · 2025.11.20",
-      "summary": "**원곡**: JAY-Z — On to the Next One / Public Service Announcement (2009)\n\nWhoSampled는 제이지 'On to the Next One'(2009)과 'Public Service Announcement (Interlude)'(2003)을 'Vocals/Lyrics' 차용으로 등재한다. 두 연결 모두 'Vocals/Lyrics' 유형, 즉 랩 보컬·가사 요소를 가져온 경우다.",
+      "summary": "원곡 · JAY-Z — On to the Next One / Public Service Announcement (2009)\n\nWhoSampled는 제이지 'On to the Next One'(2009)과 'Public Service Announcement (Interlude)'(2003)을 'Vocals/Lyrics' 차용으로 등재한다. 두 연결 모두 'Vocals/Lyrics' 유형, 즉 랩 보컬·가사 요소를 가져온 경우다.",
       "quote": "",
       "tags": [
         "샘플링",
@@ -2569,7 +2569,7 @@ window.ARCHIVE = {
       "title": "LIT — KBS 드라마 《가을동화》 '원빈 명대사 앞 장면'",
       "date": "2025-11-20",
       "dateLabel": "LIT · 2025.11.20",
-      "summary": "**원곡**: KBS 드라마 《가을동화》 — 원빈 명대사 앞 장면 (2000)\n\n곡 인트로에 드라마 《가을동화》 원빈의 명대사 '얼마면 돼' 직전 장면 사운드가 피치다운되어 삽입된다. 나무위키 LIT 문서가 이 사실을 명시하고, 곡 중간 인터루드에도 같은 장면의 '사랑? 웃기지 마 / 이젠 돈으로 사겠어'가 나온다.",
+      "summary": "원곡 · KBS 드라마 《가을동화》 — 원빈 명대사 앞 장면 (2000)\n\n곡 인트로에 드라마 《가을동화》 원빈의 명대사 '얼마면 돼' 직전 장면 사운드가 피치다운되어 삽입된다. 나무위키 LIT 문서가 이 사실을 명시하고, 곡 중간 인터루드에도 같은 장면의 '사랑? 웃기지 마 / 이젠 돈으로 사겠어'가 나온다.",
       "quote": "인트로에 원빈의 가을동화 속 명대사인 얼마면 돼 앞 장면을 피치다운한 사운드가 삽입되었다. (나무위키 LIT 3.1)",
       "tags": [
         "샘플링",
@@ -2597,7 +2597,7 @@ window.ARCHIVE = {
       "title": "Wrap It Up — Ahmed Malek 'Omar Gatlato'",
       "date": "2025-11-20",
       "dateLabel": "LIT · 2025.11.20",
-      "summary": "**원곡**: Ahmed Malek — Omar Gatlato (2016)\n\n타이틀곡 중 하나. 비트는 알제리 음악가 아흐메드 말레크의 'Omar Gatlato'를 샘플링했다. 나무위키와 WhoSampled가 일치하며, WhoSampled는 'Multiple Elements'로 분류한다. 편곡에는 미국 프로듀서 Hit-Boy가 참여했고, 크레딧에 Ahmed Malek과 Jabibi Publishing이 올라 있다.",
+      "summary": "원곡 · Ahmed Malek — Omar Gatlato (2016)\n\n타이틀곡 중 하나. 비트는 알제리 음악가 아흐메드 말레크의 'Omar Gatlato'를 샘플링했다. 나무위키와 WhoSampled가 일치하며, WhoSampled는 'Multiple Elements'로 분류한다. 편곡에는 미국 프로듀서 Hit-Boy가 참여했고, 크레딧에 Ahmed Malek과 Jabibi Publishing이 올라 있다.",
       "quote": "포티몽키가 훅으로 참여하였다. 비트는 Ahmed Malek의 Omar Gatlato를 샘플링하였다. (나무위키 LIT 3.13)",
       "tags": [
         "샘플링",
@@ -2625,7 +2625,7 @@ window.ARCHIVE = {
       "title": "Can't Quit THIS Shit — Elias Rahbani / The Notorious B.I.G. / Mos Def 'Dance of Maria / Hypnotize / Auditorium'",
       "date": "2025-11-20",
       "dateLabel": "LIT · 2025.11.20",
-      "summary": "**원곡**: Elias Rahbani / The Notorious B.I.G. / Mos Def — Dance of Maria / Hypnotize / Auditorium (1974)\n\n일리닛이 참여한 14번 트랙. WhoSampled는 레바논 작곡가 엘리아스 라흐바니 'Dance of Maria'(1974), 노토리어스 B.I.G. 'Hypnotize'(1997), 모스 데프 'Auditorium'(2009)을 연결로 등재한다.",
+      "summary": "원곡 · Elias Rahbani / The Notorious B.I.G. / Mos Def — Dance of Maria / Hypnotize / Auditorium (1974)\n\n일리닛이 참여한 14번 트랙. WhoSampled는 레바논 작곡가 엘리아스 라흐바니 'Dance of Maria'(1974), 노토리어스 B.I.G. 'Hypnotize'(1997), 모스 데프 'Auditorium'(2009)을 연결로 등재한다.",
       "quote": "",
       "tags": [
         "샘플링",
@@ -2653,7 +2653,7 @@ window.ARCHIVE = {
       "title": "THISISJUSTHIS Pt. III — Eminem feat. Nate Dogg 'Till I Collapse 인터루드'",
       "date": "2025-11-20",
       "dateLabel": "LIT · 2025.11.20",
-      "summary": "**원곡**: Eminem feat. Nate Dogg — Till I Collapse 인터루드 (2002)\n\n곡 중간에 에미넴·네이트 독 'Till I Collapse'의 한 소절이 그대로 삽입된다. 나무위키 LIT 문서가 가사란에 'Interlude Sample by Till I Collapse - Eminem, Nate Dogg'라고 표기한다.",
+      "summary": "원곡 · Eminem feat. Nate Dogg — Till I Collapse 인터루드 (2002)\n\n곡 중간에 에미넴·네이트 독 'Till I Collapse'의 한 소절이 그대로 삽입된다. 나무위키 LIT 문서가 가사란에 'Interlude Sample by Till I Collapse - Eminem, Nate Dogg'라고 표기한다.",
       "quote": "Interlude Sample by Till I Collapse - Eminem, Nate Dogg / 'Til my legs give out, can't shut my mouth / 'Til the smoke clears out, am I high? (나무위키 LIT 3.15)",
       "tags": [
         "샘플링",
@@ -2681,7 +2681,7 @@ window.ARCHIVE = {
       "title": "THISISJUSTHIS Pt. II — Drake feat. Jay-Z / The Roots 'Pound Cake / Paris Morton Music 2, Double Trouble'",
       "date": "2020-01-01",
       "dateLabel": "2020",
-      "summary": "**원곡**: Drake feat. Jay-Z / The Roots — Pound Cake / Paris Morton Music 2, Double Trouble (2013)\n\n시리즈 2편. WhoSampled는 드레이크 'Pound Cake/Paris Morton Music 2'(2013)와 더 루츠 'Double Trouble'(1999)을 연결로 등재한다. 자기 정의를 내리는 곡이다.",
+      "summary": "원곡 · Drake feat. Jay-Z / The Roots — Pound Cake / Paris Morton Music 2, Double Trouble (2013)\n\n시리즈 2편. WhoSampled는 드레이크 'Pound Cake/Paris Morton Music 2'(2013)와 더 루츠 'Double Trouble'(1999)을 연결로 등재한다. 자기 정의를 내리는 곡이다.",
       "quote": "",
       "tags": [
         "샘플링",
@@ -2709,7 +2709,7 @@ window.ARCHIVE = {
       "title": "Quarantine Freestyle — C Jamm 'Mic Swagger II Ep.19'",
       "date": "2021-01-01",
       "dateLabel": "2021",
-      "summary": "**원곡**: C Jamm — Mic Swagger II Ep.19 (2016)\n\n더콰이엇이 참여한 프리스타일. WhoSampled는 씨잼 'Mic Swagger II Ep.19'(2016)를 원곡으로 등재한다. 같은 원곡이 'Fax'에도 등재되어 있다.",
+      "summary": "원곡 · C Jamm — Mic Swagger II Ep.19 (2016)\n\n더콰이엇이 참여한 프리스타일. WhoSampled는 씨잼 'Mic Swagger II Ep.19'(2016)를 원곡으로 등재한다. 같은 원곡이 'Fax'에도 등재되어 있다.",
       "quote": "",
       "tags": [
         "샘플링",
@@ -2737,7 +2737,7 @@ window.ARCHIVE = {
       "title": "Doppelgangem Freestyle — Lupe Fiasco / Verbal Jint 'Kick, Push / Tight이란 낱말의 존재이유'",
       "date": "2019-01-01",
       "dateLabel": "2019",
-      "summary": "**원곡**: Lupe Fiasco / Verbal Jint — Kick, Push / Tight이란 낱말의 존재이유 (2006)\n\n돈말릭과의 합작 프리스타일. WhoSampled는 루페 피아스코 'Kick, Push'(2006)와 버벌진트 'Tight이란 낱말의 존재이유'(2008)를 연결로 등재한다.",
+      "summary": "원곡 · Lupe Fiasco / Verbal Jint — Kick, Push / Tight이란 낱말의 존재이유 (2006)\n\n돈말릭과의 합작 프리스타일. WhoSampled는 루페 피아스코 'Kick, Push'(2006)와 버벌진트 'Tight이란 낱말의 존재이유'(2008)를 연결로 등재한다.",
       "quote": "",
       "tags": [
         "샘플링",
@@ -2765,7 +2765,7 @@ window.ARCHIVE = {
       "title": "Doppelgangem Freestyle 2 — Garion, P-Type, JUSTHIS '가리온 / Old Story / 독종 / No One'",
       "date": "2019-01-01",
       "dateLabel": "2019",
-      "summary": "**원곡**: Garion, P-Type, JUSTHIS — 가리온 / Old Story / 독종 / No One (2004)\n\nP-Type과의 합작 프리스타일. WhoSampled는 가리온 '가리온'(2004), 가리온 'Old Story'(2004), P-Type '독종'(2004)을 등재하고, 저스디스 자신의 '노원 (No One)'도 원곡으로 등재한다. 자기 곡을 다시 쓰는 자기 참조 사례다.",
+      "summary": "원곡 · Garion, P-Type, JUSTHIS — 가리온 / Old Story / 독종 / No One (2004)\n\nP-Type과의 합작 프리스타일. WhoSampled는 가리온 '가리온'(2004), 가리온 'Old Story'(2004), P-Type '독종'(2004)을 등재하고, 저스디스 자신의 '노원 (No One)'도 원곡으로 등재한다. 자기 곡을 다시 쓰는 자기 참조 사례다.",
       "quote": "",
       "tags": [
         "샘플링",
@@ -2793,7 +2793,7 @@ window.ARCHIVE = {
       "title": "무의미 — 가리온 (Garion) '영순위'",
       "date": "2014-01-01",
       "dateLabel": "2014",
-      "summary": "**원곡**: 가리온 (Garion) — 영순위 (2010)\n\n불한당 크루 프로젝트 앨범 수록곡으로 저스디스의 대표곡 중 하나. 도입부 '형제란 말은 듣지만 형 동생은 무시만 / 굳이 말하자면 이 씬의 혼을 훔친 자'는 가리온 '영순위'(2010) MC 메타 벌스를 그대로 가져온 것이다. WhoSampled도 이 연결을 등재한다.",
+      "summary": "원곡 · 가리온 (Garion) — 영순위 (2010)\n\n불한당 크루 프로젝트 앨범 수록곡으로 저스디스의 대표곡 중 하나. 도입부 '형제란 말은 듣지만 형 동생은 무시만 / 굳이 말하자면 이 씬의 혼을 훔친 자'는 가리온 '영순위'(2010) MC 메타 벌스를 그대로 가져온 것이다. WhoSampled도 이 연결을 등재한다.",
       "quote": "형제란 말은 듣지만 형 동생은 무시만 / 굳이 말하자면 이 씬의 혼을 훔친 자 (가리온 '영순위' MC 메타 벌스)",
       "tags": [
         "샘플링",
@@ -2821,7 +2821,7 @@ window.ARCHIVE = {
       "title": "G+Jus Freestyle — Illionaire Records / Stetsasonic 'Illionaire Gang 2 / Go Stetsa I'",
       "date": "2020-01-01",
       "dateLabel": "SMTM9 · 2020",
-      "summary": "**원곡**: Illionaire Records / Stetsasonic — Illionaire Gang 2 / Go Stetsa I (None)\n\n쇼미더머니9 특별 싱글의 프리스타일. WhoSampled는 일리네어 레코즈 'Illionaire Gang 2'와 스테츠어소닉 'Go Stetsa I'를 연결로 등재한다. 이 곡에서 저스디스는 빈지노의 라인을 인용해 자신의 커리어를 만든 1집을 언급하기도 했다.",
+      "summary": "원곡 · Illionaire Records / Stetsasonic — Illionaire Gang 2 / Go Stetsa I\n\n쇼미더머니9 특별 싱글의 프리스타일. WhoSampled는 일리네어 레코즈 'Illionaire Gang 2'와 스테츠어소닉 'Go Stetsa I'를 연결로 등재한다. 이 곡에서 저스디스는 빈지노의 라인을 인용해 자신의 커리어를 만든 1집을 언급하기도 했다.",
       "quote": "",
       "tags": [
         "샘플링",
@@ -2849,7 +2849,7 @@ window.ARCHIVE = {
       "title": "Tru Rich — Dave Chappelle '스탠드업 (Laugh Factory, 2006)'",
       "date": "2017-10-28",
       "dateLabel": "2017.10.28",
-      "summary": "**원곡**: Dave Chappelle — 스탠드업 (Laugh Factory, 2006) (2006)\n\n언사인드 프로젝트 싱글. WhoSampled는 데이브 셔펠의 Laugh Factory 스탠드업(2006) 중 '휴스턴의 연쇄 강간범' 이야기 클립을 샘플로 등재한다. 음악이 아닌 코미디 대사를 곡에 얹은 사례다.",
+      "summary": "원곡 · Dave Chappelle — 스탠드업 (Laugh Factory, 2006) (2006)\n\n언사인드 프로젝트 싱글. WhoSampled는 데이브 셔펠의 Laugh Factory 스탠드업(2006) 중 '휴스턴의 연쇄 강간범' 이야기 클립을 샘플로 등재한다. 음악이 아닌 코미디 대사를 곡에 얹은 사례다.",
       "quote": "",
       "tags": [
         "샘플링",
@@ -2877,7 +2877,7 @@ window.ARCHIVE = {
       "title": "UV Cypher Ep.3 — The Fatback Band / J. Cole 'Let the Drums Speak / False Prophets'",
       "date": "2017-01-01",
       "dateLabel": "2017",
-      "summary": "**원곡**: The Fatback Band / J. Cole — Let the Drums Speak / False Prophets (1975)\n\n저스디스·뱃사공·스윙스·키드밀리가 함께한 사이퍼. WhoSampled는 팻백 밴드 'Let the Drums Speak'(1975)와 J. 콜 'False Prophets'(2016)를 연결로 등재한다.",
+      "summary": "원곡 · The Fatback Band / J. Cole — Let the Drums Speak / False Prophets (1975)\n\n저스디스·뱃사공·스윙스·키드밀리가 함께한 사이퍼. WhoSampled는 팻백 밴드 'Let the Drums Speak'(1975)와 J. 콜 'False Prophets'(2016)를 연결로 등재한다.",
       "quote": "",
       "tags": [
         "샘플링",
@@ -2905,7 +2905,7 @@ window.ARCHIVE = {
       "title": "존시나 (John Cena) — Infinity Ink 'Infinity'",
       "date": "2020-01-01",
       "dateLabel": "2020 · 피처링",
-      "summary": "**원곡**: Infinity Ink — Infinity (2012)\n\n염따 곡에 노스페이스갓·레이원과 함께 피처링. WhoSampled는 하우스 듀오 인피니티 잉크의 'Infinity'(2012)를 원곡으로 등재한다. 저스디스는 이 곡에 랩으로 참여했다.",
+      "summary": "원곡 · Infinity Ink — Infinity (2012)\n\n염따 곡에 노스페이스갓·레이원과 함께 피처링. WhoSampled는 하우스 듀오 인피니티 잉크의 'Infinity'(2012)를 원곡으로 등재한다. 저스디스는 이 곡에 랩으로 참여했다.",
       "quote": "",
       "tags": [
         "샘플링",
@@ -2933,7 +2933,7 @@ window.ARCHIVE = {
       "title": "Dope — Eramus Hall 'Will You Love Me Tomorrow'",
       "date": "2016-01-01",
       "dateLabel": "2016 · 피처링",
-      "summary": "**원곡**: Eramus Hall — Will You Love Me Tomorrow (1980)\n\n더콰이엇 곡에 오케이션과 함께 피처링. WhoSampled는 에라무스 홀의 1980년 'Will You Love Me Tomorrow'를 원곡으로 등재한다.",
+      "summary": "원곡 · Eramus Hall — Will You Love Me Tomorrow (1980)\n\n더콰이엇 곡에 오케이션과 함께 피처링. WhoSampled는 에라무스 홀의 1980년 'Will You Love Me Tomorrow'를 원곡으로 등재한다.",
       "quote": "",
       "tags": [
         "샘플링",
@@ -2961,7 +2961,7 @@ window.ARCHIVE = {
       "title": "Battle Scars (Remix) — Madvillain 'Accordion'",
       "date": "2020-01-01",
       "dateLabel": "2020 · 피처링",
-      "summary": "**원곡**: Madvillain — Accordion (2004)\n\n팔로알토 곡에 G2와 함께 피처링. WhoSampled는 매드빌레인(MF DOOM+매드립) 'Accordion'(2004)을 원곡으로 등재한다. 저스디스가 MF DOOM 마스크 타투를 새긴 아티스트의 곡이 원곡이라는 점이 눈에 띈다.",
+      "summary": "원곡 · Madvillain — Accordion (2004)\n\n팔로알토 곡에 G2와 함께 피처링. WhoSampled는 매드빌레인(MF DOOM+매드립) 'Accordion'(2004)을 원곡으로 등재한다. 저스디스가 MF DOOM 마스크 타투를 새긴 아티스트의 곡이 원곡이라는 점이 눈에 띈다.",
       "quote": "",
       "tags": [
         "샘플링",
@@ -2989,7 +2989,7 @@ window.ARCHIVE = {
       "title": "Neanderthal — Fugees / Richie Havens 'Ready or Not / Inside of Him'",
       "date": "2015-01-01",
       "dateLabel": "2015 · 피처링",
-      "summary": "**원곡**: Fugees / Richie Havens — Ready or Not / Inside of Him (1996)\n\nP-Type 곡에 마이노스와 함께 피처링. WhoSampled는 푸지스 'Ready or Not'(1996)과 리치 헤이븐스 'Inside of Him'(1968)을 등재한다.",
+      "summary": "원곡 · Fugees / Richie Havens — Ready or Not / Inside of Him (1996)\n\nP-Type 곡에 마이노스와 함께 피처링. WhoSampled는 푸지스 'Ready or Not'(1996)과 리치 헤이븐스 'Inside of Him'(1968)을 등재한다.",
       "quote": "",
       "tags": [
         "샘플링",
@@ -3017,7 +3017,7 @@ window.ARCHIVE = {
       "title": "1, 2, 3, and 4 — Dr. Dre feat. Snoop Dogg 'Nuthin' but a 'G' Thang'",
       "date": "2018-01-01",
       "dateLabel": "2018 · 피처링",
-      "summary": "**원곡**: Dr. Dre feat. Snoop Dogg — Nuthin' but a 'G' Thang (1992)\n\n노엘 곡에 키드밀리·스윙스와 함께 피처링. WhoSampled는 닥터 드레 'Nuthin' but a 'G' Thang'(1992)을 원곡으로 등재한다.",
+      "summary": "원곡 · Dr. Dre feat. Snoop Dogg — Nuthin' but a 'G' Thang (1992)\n\n노엘 곡에 키드밀리·스윙스와 함께 피처링. WhoSampled는 닥터 드레 'Nuthin' but a 'G' Thang'(1992)을 원곡으로 등재한다.",
       "quote": "",
       "tags": [
         "샘플링",
@@ -3045,7 +3045,7 @@ window.ARCHIVE = {
       "title": "Never Better — Epik High / Deepflow 'Map the Soul / Bring Rap Justice'",
       "date": "2020-01-01",
       "dateLabel": "2020 · 피처링",
-      "summary": "**원곡**: Epik High / Deepflow — Map the Soul / Bring Rap Justice (2009)\n\n노아원럽 곡에 P-Type·돈말릭·잼비노와 피처링. WhoSampled는 에픽하이 'Map the Soul'(2009)과 딥플로우 'Bring Rap Justice'(2007)를 등재한다.",
+      "summary": "원곡 · Epik High / Deepflow — Map the Soul / Bring Rap Justice (2009)\n\n노아원럽 곡에 P-Type·돈말릭·잼비노와 피처링. WhoSampled는 에픽하이 'Map the Soul'(2009)과 딥플로우 'Bring Rap Justice'(2007)를 등재한다.",
       "quote": "",
       "tags": [
         "샘플링",
@@ -3073,7 +3073,7 @@ window.ARCHIVE = {
       "title": "COOLEST FIRE EVER — Verbal Jint 'Tight이란 낱말의 존재이유'",
       "date": "2019-01-01",
       "dateLabel": "2019 · 피처링",
-      "summary": "**원곡**: Verbal Jint — Tight이란 낱말의 존재이유 (2008)\n\n진보 곡에 스윙스·쿤디판다·호림 등과 피처링. WhoSampled는 버벌진트 'Tight이란 낱말의 존재이유'(2008)를 원곡으로 등재한다. 같은 원곡이 저스디스 'Fax'·'Doppelgangem Freestyle'에도 등재되어 있다.",
+      "summary": "원곡 · Verbal Jint — Tight이란 낱말의 존재이유 (2008)\n\n진보 곡에 스윙스·쿤디판다·호림 등과 피처링. WhoSampled는 버벌진트 'Tight이란 낱말의 존재이유'(2008)를 원곡으로 등재한다. 같은 원곡이 저스디스 'Fax'·'Doppelgangem Freestyle'에도 등재되어 있다.",
       "quote": "",
       "tags": [
         "샘플링",
@@ -3101,7 +3101,7 @@ window.ARCHIVE = {
       "title": "House / Keepin' — Pudgee feat. Notorious B.I.G. & Lord Tariq 'Think Big'",
       "date": "2019-01-01",
       "dateLabel": "2019 · 피처링",
-      "summary": "**원곡**: Pudgee feat. Notorious B.I.G. & Lord Tariq — Think Big (1995)\n\n클라우디 비츠 곡에 피처링. WhoSampled는 퍼지 'Think Big'(1995)을 원곡으로 등재한다.",
+      "summary": "원곡 · Pudgee feat. Notorious B.I.G. & Lord Tariq — Think Big (1995)\n\n클라우디 비츠 곡에 피처링. WhoSampled는 퍼지 'Think Big'(1995)을 원곡으로 등재한다.",
       "quote": "",
       "tags": [
         "샘플링",
@@ -3129,7 +3129,7 @@ window.ARCHIVE = {
       "title": "Smoke U — Deepflow 'Bring Rap Justice'",
       "date": "2020-01-01",
       "dateLabel": "2020 · 피처링",
-      "summary": "**원곡**: Deepflow — Bring Rap Justice (2007)\n\n올티 곡에 피처링. WhoSampled는 딥플로우 'Bring Rap Justice'(2007)를 원곡으로 등재한다.",
+      "summary": "원곡 · Deepflow — Bring Rap Justice (2007)\n\n올티 곡에 피처링. WhoSampled는 딥플로우 'Bring Rap Justice'(2007)를 원곡으로 등재한다.",
       "quote": "",
       "tags": [
         "샘플링",
@@ -3157,7 +3157,7 @@ window.ARCHIVE = {
       "title": "Ron Interlude. (키드밀리, 2023) — JUSTHIS 'Motherfucker'",
       "date": "2023-01-01",
       "dateLabel": "2023 · 역샘플",
-      "summary": "**역샘플**: 타 아티스트가 저스디스 곡을 샘플링한 사례입니다.\n\n키드밀리의 'Ron Interlude.'가 저스디스 'Motherfucker'를 샘플링했다고 WhoSampled가 등재한다. 저스디스의 곡이 다른 아티스트의 원곡이 된 첫 사례로 볼 수 있다.",
+      "summary": "역샘플: 타 아티스트가 저스디스 곡을 샘플링한 사례입니다.\n\n키드밀리의 'Ron Interlude.'가 저스디스 'Motherfucker'를 샘플링했다고 WhoSampled가 등재한다. 저스디스의 곡이 다른 아티스트의 원곡이 된 첫 사례로 볼 수 있다.",
       "quote": "",
       "tags": [
         "샘플링",
@@ -3185,7 +3185,7 @@ window.ARCHIVE = {
       "title": "#DONMALIKSMTM11 (돈말릭, 2022) — lilBOI·TakeOne·Don Malik·JUSTHIS 'Bad News Cypher Vol.1 - Vv2 Remix'",
       "date": "2022-01-01",
       "dateLabel": "2022 · 역샘플",
-      "summary": "**역샘플**: 타 아티스트가 저스디스 곡을 샘플링한 사례입니다.\n\n돈말릭의 '#DONMALIKSMTM11'이 2019년 'Bad News Cypher Vol.1 - Vv2 Remix'를 샘플링했다고 WhoSampled가 등재한다. 저스디스가 참여한 사이퍼 곡이 다시 원곡으로 쓰인 사례다.",
+      "summary": "역샘플: 타 아티스트가 저스디스 곡을 샘플링한 사례입니다.\n\n돈말릭의 '#DONMALIKSMTM11'이 2019년 'Bad News Cypher Vol.1 - Vv2 Remix'를 샘플링했다고 WhoSampled가 등재한다. 저스디스가 참여한 사이퍼 곡이 다시 원곡으로 쓰인 사례다.",
       "quote": "",
       "tags": [
         "샘플링",

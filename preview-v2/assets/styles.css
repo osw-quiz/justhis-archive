@@ -22,11 +22,11 @@
   --bg: #050505;
   --bg-2: #090909;
   --panel: #0C0C0C;
-  --hair: #1D1D1D;        /* 1px 헤어라인 */
-  --hair-2: #343434;
+  --hair: #222222;        /* 1px 헤어라인 */
+  --hair-2: #444444;
   --ink: #FFFFFF;
-  --ink-2: #C9C9C9;
-  --dim: #7C7C7C;
+  --ink-2: #D4D4D4;
+  --dim: #A6A6A6;
   --accent: #FF6B13;      /* LIT ORANGE — 수상 · CTA */
   --accent-2: #0158B9;    /* COBALT — 음악 · 슬리브 B면 */
   --accent-ink: #FF8A4C;  /* 어두운 바탕 위 작은 글자 */
@@ -58,8 +58,8 @@ body[data-theme="light"] {
   --hair: #E3E3E3;
   --hair-2: #C4C4C4;
   --ink: #050505;
-  --ink-2: #262626;
-  --dim: #6B6B6B;
+  --ink-2: #222222;
+  --dim: #525252;
   --accent: #FF6B13;
   --accent-2: #0158B9;
   --accent-ink: #C2400A;
@@ -757,10 +757,10 @@ body.is-stage-lit .portrait-light-tag i {
   content: ''; display: block; width: 28px; height: 1px; background: var(--hair-2);
 }
 .sec-meta {
-  font-weight: 300;
+  font-weight: 400;
   grid-area: meta;
   justify-self: end;
-  font-family: var(--mono); font-size: 7px; letter-spacing: .22em;
+  font-family: var(--mono); font-size: 10px; letter-spacing: .16em;
   color: var(--dim); text-transform: uppercase;
   padding-bottom: 14px; white-space: nowrap;
 }
@@ -775,8 +775,9 @@ body.is-stage-lit .portrait-light-tag i {
 .t-ko { font-weight: 700; }
 .sec-sub {
   grid-area: sub;
-  font-size: 12.5px; line-height: 1.9; color: var(--dim);
-  margin-top: 22px; max-width: 66ch; letter-spacing: -.002em;
+  font-size: 14px; line-height: 1.85; color: var(--ink-2);
+  margin-top: 22px; max-width: 58ch; letter-spacing: -.01em;
+  word-break: keep-all; text-wrap: pretty;
 }
 .preview-tag {
   font-weight: 300;
@@ -1466,17 +1467,19 @@ a.aw-row:not(.head):focus-visible { outline: 1px solid var(--accent); outline-of
 
 .card:hover .c-cat { background: var(--tint); filter: brightness(1.12); }
 .card h3 {
-  font-size: 15px; font-weight: 600; line-height: 1.62;
-  letter-spacing: -.012em; margin-bottom: 16px;
+  font-size: 15.5px; font-weight: 600; line-height: 1.55;
+  letter-spacing: -.015em; margin-bottom: 14px;
+  word-break: keep-all; text-wrap: pretty;
 }
 .c-q {
-  font-size: 12px; line-height: 1.9; color: var(--ink-2);
-  letter-spacing: -.006em;
+  font-size: 13.5px; line-height: 1.85; color: var(--ink-2);
+  letter-spacing: -.008em;
+  word-break: keep-all; text-wrap: pretty;
   display: -webkit-box; -webkit-line-clamp: 5; -webkit-box-orient: vertical;
   overflow: hidden;
 }
 .c-kind {
-  font-family: var(--mono); font-size: 8px; letter-spacing: .2em;
+  font-family: var(--mono); font-size: 10px; letter-spacing: .14em;
   color: var(--dim); line-height: 1.9;
 }
 .c-foot {
@@ -1486,7 +1489,7 @@ a.aw-row:not(.head):focus-visible { outline: 1px solid var(--accent); outline-of
 }
 .c-src {
   min-width: 0;
-  font-family: var(--mono); font-size: 7.5px; letter-spacing: .04em;
+  font-family: var(--mono); font-size: 10.5px; letter-spacing: .02em;
   color: var(--dim); line-height: 1.6;
   overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
 }
@@ -1607,8 +1610,9 @@ a.aw-row:not(.head):focus-visible { outline: 1px solid var(--accent); outline-of
 }
 .nt-list li {
   padding: 24px 0; border-bottom: 1px solid var(--hair);
-  font-size: 12px; line-height: 1.9; color: var(--dim);
-  letter-spacing: -.004em;
+  font-size: 13.5px; line-height: 1.85; color: var(--ink-2);
+  letter-spacing: -.008em;
+  word-break: keep-all; text-wrap: pretty;
 }
 .nt-list b { color: var(--ink); font-weight: 700; }
 
@@ -1889,7 +1893,10 @@ body[data-view="mobile"] .sec-no { font-size: 8.5px; padding-bottom: 14px; }
 body[data-view="mobile"] .sec-no::after { width: 20px; }
 body[data-view="mobile"] .sec-title { font-size: 28px; gap: 10px; }
 body[data-view="mobile"] .t-num { font-size: 17px; }
-body[data-view="mobile"] .sec-sub { font-size: 11.5px; line-height: 1.85; margin-top: 16px; }
+body[data-view="mobile"] .sec-sub {
+  font-size: 13px; line-height: 1.85; margin-top: 16px;
+  word-break: keep-all; text-wrap: pretty;
+}
 body[data-view="mobile"] .tl-lede {
   font-size: 15px;
   line-height: 1.45;
