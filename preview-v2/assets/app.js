@@ -831,7 +831,7 @@
       var sTs = (tsInput ? tsInput.value : '').trim();
 
       if (!content) {
-        msg.textContent = '제보 내용을 적어 주세요 — 어떤 발언이 어디에 있는지.';
+        msg.textContent = '제보 내용을 적어주세요.';
         msg.style.color = 'var(--tone-orange, #FF4800)';
         body.focus();
         return;
