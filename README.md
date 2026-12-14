@@ -10,10 +10,10 @@
 
 | 파일 | 내용 |
 |---|---|
-| `index.html` | 페이지 골격·메타태그(OG) |
-| `assets/styles.css` | 에디토리얼 페이퍼 테마(라이트/다크) |
+| `index.html` | 페이지 골격·메타태그(OG)·화면 모드 초기화 |
+| `assets/styles.css` | 에디토리얼 페이퍼 테마(라이트/다크) + 모바일/PC 레이아웃 |
 | `assets/items.js` | 아카이브 94개 항목 데이터 — `work/archive/sources.json`에서 자동 생성 |
-| `assets/app.js` | 탭·검색·정렬·시간축·제보 게시판(Supabase) |
+| `assets/app.js` | 탭·검색·정렬·시간축·제보 게시판(Supabase)·화면 모드 전환 |
 | `og-image.png` | 공유 썸네일 (가사 퀴즈 사이트와 동일) |
 
 ## 데이터
@@ -23,8 +23,20 @@
 
 ```bash
 python3 work/archive/build_site.py   # items.js 재생성
-python3 work/archive/test_site.py    # 렌더링·검색·폼 검사(58 checks)
+python3 work/archive/test_site.py    # 렌더링·검색·폼·화면 모드 검사(94 checks)
 ```
+
+## 화면 모드 (📱 모바일 / 💻 PC)
+
+헤더의 `📱 모바일` · `💻 PC` 버튼으로 레이아웃을 바꿉니다. `body[data-view="mobile"|"pc"]`로 전환되고,
+선택은 `localStorage['jarchive_view']`에 저장됩니다. 저장값이 없으면 접속 기기 폭(`innerWidth <= 768`)이나
+모바일 UA로 자동 선택합니다.
+
+- **모바일**: 단일 컬럼, 44px 터치 타깃, 히어로 소개·시간축 접기, 하단 고정 바(검색·퀴즈·제보·맨 위).
+- **PC**: 최대 1200px, 3열 카드 그리드, 시간축 전체 펼침. PC에서 `📱 모바일`을 누르면 가운데 430px 프레임 미리보기,
+  모바일에서 `💻 PC`를 누르면 1060px 데스크톱 레이아웃을 가로 스크롤로 봅니다.
+
+자산 버전 쿼리(`?v=…`)는 배포할 때마다 올려 캐시를 갱신합니다.
 
 ## 카테고리
 

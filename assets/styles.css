@@ -454,6 +454,203 @@ footer { margin-top: 34px; border-top: 1px solid var(--line); background: color-
   .tl-rail { flex-basis: 100%; }
   .card { padding: 13px 13px 11px; }
 }
+/* ==========================================================================
+   화면 모드 — 📱 모바일 / 💻 PC
+   body[data-view="mobile"] · body[data-view="pc"] (index.html 인라인 스크립트가 첫 페인트 전에 지정)
+   ========================================================================== */
+
+/* ---------- 헤더 전환 버튼 ---------- */
+.view-switch {
+  display: inline-flex; align-items: center; gap: 2px; padding: 2px;
+  border: 1px solid var(--line); border-radius: 11px; background: var(--paper);
+}
+.view-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+  min-height: 30px; padding: 0 9px; border: 0; border-radius: 8px;
+  background: none; color: var(--muted);
+  font: inherit; font-size: 11.5px; font-weight: 700; line-height: 1; white-space: nowrap; cursor: pointer;
+  transition: background .15s ease, color .15s ease;
+}
+.view-btn:hover { background: var(--paper-2); color: var(--ink); }
+.view-btn[aria-pressed="true"], .view-btn[aria-pressed="true"]:hover { background: var(--ink); color: var(--bg); }
+.vw-ico { font-size: 12px; line-height: 1; }
+
+.tl-toggle, .hero-more { display: none; }
+
+/* ---------- 하단 고정 바 (모바일 전용) ---------- */
+.mobile-bar {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 50;
+  display: none; gap: 4px;
+  padding: 6px 8px calc(6px + env(safe-area-inset-bottom, 0px));
+  background: color-mix(in srgb, var(--paper) 93%, transparent);
+  backdrop-filter: saturate(1.3) blur(12px);
+  -webkit-backdrop-filter: saturate(1.3) blur(12px);
+  border-top: 1px solid var(--line);
+}
+.mb-btn {
+  flex: 1 1 0; min-height: 48px; min-width: 0;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px;
+  border: 0; border-radius: 11px; background: none; color: var(--ink-2);
+  font: inherit; font-size: 10.5px; font-weight: 700; line-height: 1.25;
+  text-decoration: none; cursor: pointer;
+}
+.mb-btn:hover { text-decoration: none; }
+.mb-btn:hover, .mb-btn:active, .mb-btn:focus-visible { background: var(--paper-2); color: var(--ink); }
+.mb-ico { font-size: 19px; line-height: 1; }
+
+/* ==========================================================================
+   📱 모바일 모드 — 단일 컬럼 · 44px 터치 타깃 · 히어로/시간축 접기
+   ========================================================================== */
+body[data-view="mobile"] {
+  --maxw: 430px;
+  overflow-x: hidden;
+}
+
+/* 헤더 */
+body[data-view="mobile"] .hdr-in { padding: 8px 12px; gap: 8px; }
+body[data-view="mobile"] .brand { gap: 7px; }
+body[data-view="mobile"] .brand-mark { width: 30px; height: 30px; border-radius: 8px; font-size: 16px; }
+body[data-view="mobile"] .brand-tx b { font-size: 15px; }
+body[data-view="mobile"] .brand-tx small { font-size: 9px; }
+body[data-view="mobile"] .hdr-nav { gap: 6px; }
+body[data-view="mobile"] .btn-icon { width: 44px; height: 44px; border-radius: 12px; font-size: 17px; }
+body[data-view="mobile"] .view-switch { padding: 2px; }
+body[data-view="mobile"] .view-btn { min-height: 44px; padding: 0 8px; font-size: 11.5px; gap: 4px; }
+body[data-view="mobile"] .vw-ico { font-size: 15px; }
+body[data-view="mobile"] .btn-quiz .long { display: none; }
+body[data-view="mobile"] .btn-quiz .short { display: inline; }
+
+/* 히어로 — 접힌 상태가 기본 */
+body[data-view="mobile"] .hero { padding: 14px 0 4px; }
+body[data-view="mobile"] .eyebrow { font-size: 9.5px; letter-spacing: .14em; margin-bottom: 7px; }
+body[data-view="mobile"] .hero h1 { font-size: 22px; line-height: 1.26; margin-bottom: 7px; }
+body[data-view="mobile"] .hero .lede { display: none; font-size: 13px; line-height: 1.6; }
+body[data-view="mobile"] .hero.hero-open .lede { display: block; }
+body[data-view="mobile"] .hero-more {
+  display: inline-flex; align-items: center; min-height: 36px; margin-top: 2px;
+  padding: 0 11px; border: 1px solid var(--line); border-radius: 9px;
+  background: var(--paper); color: var(--ink-2);
+  font: inherit; font-size: 11.5px; font-weight: 700; cursor: pointer;
+}
+body[data-view="mobile"] .stats {
+  flex-wrap: nowrap; overflow-x: auto; gap: 6px; margin-top: 10px; padding-bottom: 2px;
+  scrollbar-width: none; -ms-overflow-style: none;
+}
+body[data-view="mobile"] .stats::-webkit-scrollbar { display: none; }
+body[data-view="mobile"] .stats li { flex: 0 0 auto; padding: 5px 9px; }
+body[data-view="mobile"] .stats b { font-size: 12px; }
+body[data-view="mobile"] .stats span { font-size: 10.5px; }
+
+/* 시간축 — 아코디언 */
+body[data-view="mobile"] .timeline { padding: 10px 0 2px; }
+body[data-view="mobile"] .timeline .sec-head { margin-bottom: 8px; align-items: center; gap: 8px; }
+body[data-view="mobile"] .timeline .sec-head h2 { font-size: 16px; }
+body[data-view="mobile"] .timeline .sec-head .sub { display: none; }
+body[data-view="mobile"] .tl-toggle {
+  display: inline-flex; align-items: center; gap: 4px; margin-left: auto;
+  min-height: 40px; padding: 0 12px; border: 1px solid var(--line); border-radius: 10px;
+  background: var(--paper); color: var(--ink-2);
+  font: inherit; font-size: 12px; font-weight: 700; cursor: pointer;
+}
+body[data-view="mobile"] .timeline:not(.tl-open) .tl-list { display: none; }
+body[data-view="mobile"] .tl-list { gap: 6px; }
+body[data-view="mobile"] .tl { padding: 8px 10px; gap: 6px; border-radius: 12px; }
+body[data-view="mobile"] .tl-name { flex: 0 0 auto; font-size: 12.5px; }
+body[data-view="mobile"] .tl-rail { flex-basis: 100%; padding: 4px 0 6px; -webkit-overflow-scrolling: touch; }
+body[data-view="mobile"] .tl-node { min-width: 108px; min-height: 44px; }
+body[data-view="mobile"] .tl-node .t { font-size: 11.5px; }
+
+/* 컨트롤 · 카드 */
+body[data-view="mobile"] .archive { padding: 10px 0 8px; }
+body[data-view="mobile"] .controls { top: 61px; padding: 8px 0 6px; }
+body[data-view="mobile"] .tabs { gap: 6px; padding-bottom: 2px; }
+body[data-view="mobile"] .tab { min-height: 44px; padding: 0 14px; font-size: 14px; }
+body[data-view="mobile"] .tools { gap: 6px; margin-top: 6px; }
+body[data-view="mobile"] .search { flex: 1 1 100%; padding: 0 12px; border-radius: 12px; }
+body[data-view="mobile"] .search input { font-size: 16px; padding: 11px 0; }
+body[data-view="mobile"] .search button { min-width: 44px; min-height: 44px; font-size: 17px; }
+body[data-view="mobile"] .sort { flex: 1 1 auto; border-radius: 12px; }
+body[data-view="mobile"] .sort button { flex: 1 1 auto; min-height: 44px; font-size: 13px; }
+body[data-view="mobile"] .result { margin: 10px 0; }
+body[data-view="mobile"] .grid { grid-template-columns: 1fr; gap: 10px; }
+body[data-view="mobile"] .card { padding: 13px; border-radius: 12px; gap: 8px; }
+body[data-view="mobile"] .card h3 { font-size: 15px; }
+body[data-view="mobile"] .q-block { font-size: 14px; padding-left: 9px; }
+body[data-view="mobile"] .sum { font-size: 13px; }
+body[data-view="mobile"] .more { min-height: 36px; font-size: 12px; }
+body[data-view="mobile"] .tag { font-size: 10px; }
+body[data-view="mobile"] .btn-src { min-height: 40px; padding: 8px 12px; font-size: 11px; }
+body[data-view="mobile"] .empty { padding: 32px 14px; }
+
+/* 제보 게시판 */
+body[data-view="mobile"] .board { padding: 20px 0 8px; }
+body[data-view="mobile"] .board-card { padding: 14px; border-radius: 14px; }
+body[data-view="mobile"] .board-head h2 { font-size: 19px; }
+body[data-view="mobile"] .board-lede { font-size: 12.5px; }
+body[data-view="mobile"] .field input,
+body[data-view="mobile"] .field select,
+body[data-view="mobile"] .field textarea { font-size: 16px; padding: 11px; }
+body[data-view="mobile"] .field textarea { min-height: 104px; }
+body[data-view="mobile"] .btn-submit { width: 100%; min-height: 48px; margin-left: 0; }
+body[data-view="mobile"] .subs-head .btn-mini { min-height: 40px; padding: 0 12px; }
+
+/* 푸터 · 하단 바 자리 */
+body[data-view="mobile"] footer { margin-top: 22px; }
+body[data-view="mobile"] footer .foot-in { padding: 18px 14px calc(92px + env(safe-area-inset-bottom, 0px)); }
+body[data-view="mobile"] .foot-note { font-size: 11px; }
+body[data-view="mobile"] .mobile-bar { display: flex; }
+body[data-view="mobile"] .toast { bottom: calc(74px + env(safe-area-inset-bottom, 0px)); }
+
+/* ==========================================================================
+   💻 PC 모드 — 넓은 폭 · 3열 그리드 · 시간축 전체 펼침
+   ========================================================================== */
+body[data-view="pc"] {
+  --maxw: 1200px;
+}
+body[data-view="pc"] .grid { grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 14px; }
+body[data-view="pc"] .hero { padding: 40px 0 8px; }
+body[data-view="pc"] .hero h1 { font-size: clamp(30px, 3.6vw, 46px); }
+body[data-view="pc"] .hero .lede { max-width: 68ch; font-size: 15px; }
+body[data-view="pc"] .timeline { padding: 30px 0 6px; }
+body[data-view="pc"] .archive { padding: 30px 0 12px; }
+body[data-view="pc"] .board { padding: 40px 0 12px; }
+body[data-view="pc"] .card { padding: 16px 16px 14px; }
+body[data-view="pc"] .mobile-bar { display: none; }
+body[data-view="pc"] .hero-more, body[data-view="pc"] .tl-toggle { display: none; }
+
+/* PC 모드에서 📱 모바일을 누르면 — 가운데 430px 프레임으로 미리보기 */
+@media (min-width: 900px) {
+  body[data-view="mobile"] .hdr {
+    max-width: 430px; margin: 0 auto;
+    border-left: 1px solid var(--line); border-right: 1px solid var(--line);
+  }
+  body[data-view="mobile"] main {
+    max-width: 430px; margin: 0 auto; background: var(--bg);
+    border-left: 1px solid var(--line); border-right: 1px solid var(--line);
+    box-shadow: 0 24px 60px -40px rgba(20,16,12,.6);
+  }
+  body[data-view="mobile"] footer {
+    max-width: 430px; margin-left: auto; margin-right: auto;
+    border-left: 1px solid var(--line); border-right: 1px solid var(--line);
+  }
+  body[data-view="mobile"] .mobile-bar {
+    max-width: 430px; margin: 0 auto;
+    border-left: 1px solid var(--line); border-right: 1px solid var(--line);
+  }
+}
+
+/* 모바일 기기에서 💻 PC를 누르면 — 데스크톱 폭 그대로 가로 스크롤 */
+@media (max-width: 899px) {
+  body[data-view="pc"], html[data-view="pc"] { overflow-x: auto; }
+  body[data-view="pc"] .hdr,
+  body[data-view="pc"] main,
+  body[data-view="pc"] footer { min-width: 1060px; }
+  body[data-view="pc"] .mobile-bar { display: none; }
+  /* 좁은 화면의 모바일 모드 — 헤더는 브랜드 + 모드 + 테마만 (퀴즈는 하단 바에) */
+  body[data-view="mobile"] .hdr-nav .btn-quiz { display: none; }
+  body[data-view="mobile"] .brand-tx small { display: none; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   * { animation-duration: .001ms !important; transition-duration: .001ms !important; }
 }

@@ -45,6 +45,110 @@
     });
   }
 
+  /* --------------------------------------------------------------- 화면 모드
+     body[data-view="mobile"|"pc"] — 기본값은 기기 폭·UA, 버튼을 누르면 localStorage에 고정. */
+  var VIEW_KEY = 'jarchive_view';
+  var viewBtns = [];
+  ['view-mobile', 'view-pc'].forEach(function (id) { var b = $(id); if (b) viewBtns.push(b); });
+  var mobileBar = $('mobile-bar');
+  var tlSection = null, tlToggle = $('tl-toggle');
+  try { tlSection = document.querySelector('.timeline'); } catch (e) { /* noop */ }
+  var heroEl = null;
+  try { heroEl = document.querySelector('.hero'); } catch (e) { /* noop */ }
+  var heroMore = $('hero-more');
+
+  var savedView = null;
+  try {
+    var sv = localStorage.getItem(VIEW_KEY);
+    if (sv === 'mobile' || sv === 'pc') savedView = sv;
+  } catch (e) { /* noop */ }
+
+  function detectView() {
+    var ua = (typeof navigator !== 'undefined' && navigator && navigator.userAgent) || '';
+    var mobileUA = /iPhone|iPod|Android.*Mobile|Windows Phone|IEMobile|Opera Mini/i.test(ua);
+    var narrow = typeof window.innerWidth === 'number' && window.innerWidth <= 768;
+    var mqSmall = !!(window.matchMedia && window.matchMedia('(max-width: 768px)').matches);
+    return (narrow || mobileUA || mqSmall) ? 'mobile' : 'pc';
+  }
+
+  function syncViewButtons(v) {
+    viewBtns.forEach(function (b) {
+      var on = (b.dataset ? b.dataset.viewBtn : b.getAttribute('data-view-btn')) === v;
+      b.setAttribute('aria-pressed', String(on));
+    });
+    if (mobileBar) mobileBar.setAttribute('aria-hidden', String(v !== 'mobile'));
+  }
+
+  function syncTimelineToggle() {
+    if (!tlSection || !tlToggle) return;
+    var open = tlSection.classList.contains('tl-open');
+    tlToggle.setAttribute('aria-expanded', String(open));
+    tlToggle.textContent = open ? '접기 ▴' : '펼치기 ▾';
+  }
+
+  function applyView(v, opts) {
+    opts = opts || {};
+    var mobile = v === 'mobile';
+    document.body.setAttribute('data-view', v);
+    if (document.documentElement) document.documentElement.setAttribute('data-view', v);
+    syncViewButtons(v);
+    if (tlSection && !opts.keepTimeline) {
+      /* 모바일에서는 시간축을 접어 카드·검색이 바로 보이게, PC에서는 펼침 */
+      tlSection.classList.toggle('tl-open', !mobile);
+      syncTimelineToggle();
+    }
+    if (heroMore) heroMore.setAttribute('aria-expanded', String(!mobile ? false : !!(heroEl && heroEl.classList.contains('hero-open'))));
+    if (opts.render !== false) render();
+  }
+
+  viewBtns.forEach(function (b) {
+    b.addEventListener('click', function () {
+      var v = (b.dataset ? b.dataset.viewBtn : b.getAttribute('data-view-btn')) || 'pc';
+      savedView = v;
+      try { localStorage.setItem(VIEW_KEY, v); } catch (e) { /* noop */ }
+      applyView(v);
+      toast(v === 'mobile' ? '📱 모바일 화면으로 봅니다' : '💻 PC 화면으로 봅니다');
+    });
+  });
+
+  if (tlToggle && tlSection) {
+    tlToggle.addEventListener('click', function () {
+      tlSection.classList.toggle('tl-open');
+      syncTimelineToggle();
+    });
+  }
+  if (heroMore && heroEl) {
+    heroMore.addEventListener('click', function () {
+      var open = heroEl.classList.toggle('hero-open');
+      heroMore.setAttribute('aria-expanded', String(open));
+      heroMore.textContent = open ? '소개 접기' : '소개 더 보기';
+    });
+  }
+
+  /* 한 손 조작용 하단 바 */
+  function scrollToEl(el) {
+    if (el && el.scrollIntoView) { try { el.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) { el.scrollIntoView(); } }
+  }
+  function focusLater(el) {
+    if (!el || !el.focus) return;
+    setTimeout(function () { try { el.focus(); } catch (e) { /* noop */ } }, 280);
+  }
+  var mbSearch = $('mb-search'), mbBoard = $('mb-board'), mbTop = $('mb-top');
+  if (mbSearch) mbSearch.addEventListener('click', function () { scrollToEl($('archive')); focusLater($('q')); });
+  if (mbBoard) mbBoard.addEventListener('click', function () { scrollToEl($('board')); focusLater($('f-title')); });
+  if (mbTop) mbTop.addEventListener('click', function () {
+    if (typeof window.scrollTo !== 'function') return;
+    try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (e) { window.scrollTo(0, 0); }
+  });
+
+  /* 저장된 선택이 없으면 창 크기 변화에 따라 자동 전환 */
+  if (window.matchMedia) {
+    var mqView = window.matchMedia('(max-width: 768px)');
+    var onMq = function () { if (!savedView) applyView(detectView()); };
+    if (mqView.addEventListener) mqView.addEventListener('change', onMq);
+    else if (mqView.addListener) mqView.addListener(onMq);
+  }
+
   /* --------------------------------------------------------------- 토스트 */
   var toastEl = $('toast'), toastTimer = 0;
   function toast(msg) {
@@ -458,6 +562,7 @@
   var tsStat = $('stat-ts');
   if (tsStat) tsStat.textContent = tsCount;
 
+  applyView(savedView || detectView(), { render: false });
   renderTabs();
   renderTimeline();
   render();
