@@ -718,7 +718,7 @@
       var bdList = document.getElementById('bd-list');
       var metaCount = document.getElementById('bd-meta-count');
       if (!bdList) return;
-      var url = SB_URL + '/rest/v1/' + TABLE + '?select=' + encodeURIComponent(COLS) + '&status=neq.deleted&order=created_at.desc&limit=30';
+      var url = SB_URL + '/rest/v1/' + TABLE + '?select=' + encodeURIComponent(COLS) + '&status=eq.approved&order=created_at.desc&limit=30';
       fetch(url, { headers: sbHeaders(), cache: 'no-store' })
         .then(function (r) {
           if (!r.ok) return null;
@@ -761,12 +761,26 @@
         body.focus();
         return;
       }
+      if (content.length > 1000) {
+        msg.textContent = '제보 내용은 1,000자까지 작성할 수 있습니다.';
+        msg.style.color = 'var(--tone-orange, #FF4800)';
+        body.focus();
+        return;
+      }
       if (sUrl && !/^https?:\/\/[^\s.]+\.[^\s]+$/.test(sUrl)) {
         msg.textContent = '출처 링크는 https:// 로 시작하는 주소여야 합니다.';
         msg.style.color = 'var(--tone-orange, #FF4800)';
         urlInput.focus();
         return;
       }
+      try {
+        var lastAt = Number(localStorage.getItem('ja2_sub_last') || '0');
+        if (lastAt && (Date.now() - lastAt) < 30000) {
+          msg.textContent = '잠시 후(30초 뒤) 다시 제보해 주세요.';
+          msg.style.color = 'var(--tone-orange, #FF4800)';
+          return;
+        }
+      } catch (err) {}
 
       var sBtn = form.querySelector('.sbtn');
       if (sBtn) sBtn.disabled = true;
@@ -795,7 +809,8 @@
         return r.json();
       })
       .then(function () {
-        msg.textContent = '제보가 성공적으로 등록되었습니다. 확인 후 반영할게요 🙏';
+        try { localStorage.setItem('ja2_sub_last', String(Date.now())); } catch (err) {}
+        msg.textContent = '제보가 정상 접수되었습니다. 검토 후 아카이브에 반영됩니다 🙏';
         msg.style.color = '#10B981';
         form.reset();
         if (fBody) fBody.style.height = '';
