@@ -3,15 +3,20 @@
 window.ARCHIVE = {
 "generatedAt": "2026-12-14",
 "counts": {
+"life": 9,
 "studio": 14,
 "fashion": 13,
 "saju": 22,
 "quotes": 18,
 "source": 27
 },
-"total": 94,
-"uniqueSources": 38,
+"total": 103,
+"uniqueSources": 44,
 "cats": [
+{
+"key": "life",
+"label": "🧬 생애·커리어"
+},
 {
 "key": "studio",
 "label": "🎙️ 작업실·프로덕션"
@@ -66,6 +71,285 @@ window.ARCHIVE = {
 }
 ],
 "items": [
+{
+"id": "B01",
+"cat": "life",
+"date": "1991-05-07",
+"dateLabel": "출생 1991.05.07",
+"extraLabel": "",
+"sortDate": "1991-05-07",
+"title": "1991년 5월 7일 서울 노원구 상계동 출생 — 본명 허승",
+"quote": "",
+"summary": "본명 허승(許升). 1991년 5월 7일 서울특별시 노원구 상계동에서 태어났다. 청원고등학교를 거쳐(전학) 경동고등학교를 졸업하고 국제예술대학교 실용음악과를 중퇴했다.",
+"tags": [
+"생애",
+"출생",
+"학력"
+],
+"kind": "",
+"channel": "나무위키",
+"sourceTitle": "JUSTHIS — 기본 정보·학력",
+"url": "https://namu.wiki/w/JUSTHIS",
+"ts": "",
+"deepUrl": "https://namu.wiki/w/JUSTHIS",
+"evidence": "문서 기록",
+"evidenceNote": "나무위키·위키백과 문서 대조 — 본인 육성·1차 자료 미확인",
+"caution": "",
+"related": [
+{
+"title": "위키백과 — 저스디스",
+"url": "https://ko.wikipedia.org/wiki/저스디스"
+}
+]
+},
+{
+"id": "B02",
+"cat": "life",
+"date": "2010-11-17",
+"dateLabel": "활동 시작 2010.11.17",
+"extraLabel": "",
+"sortDate": "2010-11-17",
+"title": "2010년, 랩네임 'TiMe₩iNe'로 첫 피처링 — 시로스카이 'Peacemaker'",
+"quote": "",
+"summary": "2010년 11월 17일 시로스카이의 EP 《The Orbit》 수록곡 'Peacemaker'에 당시 활동명 TiMe₩iNe으로 피처링하며 처음 이름을 올렸다. 2011년 믹스테입 《A Little Bird Told Me》를 무료 배포했고, 2012년 예명을 JUSTHIS로 바꾸고 《QUAL N TITY: True Up》을 냈다.",
+"tags": [
+"생애",
+"데뷔",
+"믹스테입"
+],
+"kind": "",
+"channel": "나무위키",
+"sourceTitle": "JUSTHIS — 활동",
+"url": "https://namu.wiki/w/JUSTHIS",
+"ts": "",
+"deepUrl": "https://namu.wiki/w/JUSTHIS",
+"evidence": "문서 기록",
+"evidenceNote": "나무위키·위키백과 문서 대조 — 본인 육성·1차 자료 미확인",
+"caution": "힙합 입문 계기(대학 시절 교수 나찰이 들려준 Black Star)는 나무위키 활동 문단 기술 — 본인 육성은 미확인",
+"related": [
+{
+"title": "위키백과 — 저스디스",
+"url": "https://ko.wikipedia.org/wiki/저스디스"
+}
+]
+},
+{
+"id": "B03",
+"cat": "life",
+"date": "2014-05-07",
+"dateLabel": "공개 2014.05.07",
+"extraLabel": "",
+"sortDate": "2014-05-07",
+"title": "2014년, 믹스테입 《Money Vs. Love: Dream》(MVLD) 공개",
+"quote": "",
+"summary": "2014년 5월 7일 본인 텀블러를 통해 믹스테입 《Money Vs. Love: Dream》을 공개했다. 이후 크루 불한당의 《A Tribe Called Next》, 매드클라운의 《Piece Of Mind》 등에 피처링으로 참여하며 씬 안에서 인지도를 넓혔다. 'MVLD'는 2024년 10주년 공연(JT2DE)으로 이어졌다.",
+"tags": [
+"생애",
+"MVLD",
+"믹스테입"
+],
+"kind": "",
+"channel": "나무위키 · 위키백과",
+"sourceTitle": "JUSTHIS — 활동 / 디스코그래피",
+"url": "https://namu.wiki/w/JUSTHIS",
+"ts": "",
+"deepUrl": "https://namu.wiki/w/JUSTHIS",
+"evidence": "문서 기록",
+"evidenceNote": "나무위키·위키백과 문서 대조 — 본인 육성·1차 자료 미확인",
+"caution": "",
+"related": [
+{
+"title": "위키백과 — 저스디스",
+"url": "https://ko.wikipedia.org/wiki/저스디스"
+}
+]
+},
+{
+"id": "B04",
+"cat": "life",
+"date": "2015-06-12",
+"dateLabel": "발매 2015.06.12",
+"extraLabel": "",
+"sortDate": "2015-06-12",
+"title": "2015년 싱글 '노원 (No One)' (feat. 선우정아) 발표",
+"quote": "",
+"summary": "2015년 6월 12일 '노원 (No One)'(feat. 선우정아)을 발표하고, 이어 'Veni, Vidi, Bitch'(feat. 팔로알토, 오케이션)를 싱글로 냈다. 두 곡 모두 첫 정규앨범 《2 Many Homes 4 1 Kid》에 수록될 곡을 미리 내놓은 것이었다.",
+"tags": [
+"생애",
+"노원",
+"싱글"
+],
+"kind": "",
+"channel": "나무위키 · 위키백과",
+"sourceTitle": "JUSTHIS — 디스코그래피 / 경력",
+"url": "https://namu.wiki/w/JUSTHIS",
+"ts": "",
+"deepUrl": "https://namu.wiki/w/JUSTHIS",
+"evidence": "문서 기록",
+"evidenceNote": "나무위키·위키백과 문서 대조 — 본인 육성·1차 자료 미확인",
+"caution": "",
+"related": [
+{
+"title": "위키백과 — 저스디스",
+"url": "https://ko.wikipedia.org/wiki/저스디스"
+}
+]
+},
+{
+"id": "B05",
+"cat": "life",
+"date": "2017-08-08",
+"dateLabel": "합류 2017.08.08",
+"extraLabel": "",
+"sortDate": "2017-08-08",
+"title": "2017년, 인디고뮤직 세 번째 아티스트로 합류 — 스윙스 '어차피'",
+"quote": "",
+"summary": "2017년 8월 8일 스윙스와의 싱글 '어차피'를 발표하며 스윙스가 세운 레이블 인디고뮤직의 세 번째 아티스트로 영입됐다. 이듬해 3월 팔로알토와의 합작 정규 《4 the Youth》(22트랙)를 냈고, 같은 해 VMC와의 디스전을 거치며 'THISISJUSTHIS'(2018-04-04)를 발표했다.",
+"tags": [
+"생애",
+"인디고뮤직",
+"레이블"
+],
+"kind": "",
+"channel": "나무위키 · 위키백과",
+"sourceTitle": "JUSTHIS — 활동 / 경력",
+"url": "https://namu.wiki/w/JUSTHIS",
+"ts": "",
+"deepUrl": "https://namu.wiki/w/JUSTHIS",
+"evidence": "문서 기록",
+"evidenceNote": "나무위키·위키백과 문서 대조 — 본인 육성·1차 자료 미확인",
+"caution": "",
+"related": [
+{
+"title": "위키백과 — 저스디스",
+"url": "https://ko.wikipedia.org/wiki/저스디스"
+}
+]
+},
+{
+"id": "B06",
+"cat": "life",
+"date": "2020-10-16",
+"dateLabel": "방송 2020.10.16~12.18",
+"extraLabel": "",
+"sortDate": "2020-10-16",
+"title": "2020년 《Show Me The Money 9》 프로듀서 — 그루비룸과 '굴젓' 팀",
+"quote": "",
+"summary": "2020년 10월 16일 첫 방송된 Mnet 《Show Me The Money 9》에 그루비룸과 한 팀('굴젓')으로 프로듀서에 합류했다. 같은 팀의 릴보이가 우승했고, 'VVS'(미란이·먼치맨·쿤디판다·머쉬베놈)를 비롯해 '뿌리'·'Hero'(쿤디판다), '여백의 미'(머쉬베놈) 등 시즌 음원에 참여했다.",
+"tags": [
+"생애",
+"쇼미더머니9",
+"프로듀서"
+],
+"kind": "",
+"channel": "위키백과",
+"sourceTitle": "Show Me The Money 9 — 팀 구성·방송 기간",
+"url": "https://ko.wikipedia.org/wiki/Show_Me_The_Money_9",
+"ts": "",
+"deepUrl": "https://ko.wikipedia.org/wiki/Show_Me_The_Money_9",
+"evidence": "문서 기록",
+"evidenceNote": "나무위키·위키백과 문서 대조 — 본인 육성·1차 자료 미확인",
+"caution": "",
+"related": [
+{
+"title": "나무위키 — JUSTHIS 방송 출연",
+"url": "https://namu.wiki/w/JUSTHIS"
+}
+]
+},
+{
+"id": "B07",
+"cat": "life",
+"date": "2022-09-15",
+"dateLabel": "이적 2022.09.15",
+"extraLabel": "",
+"sortDate": "2022-09-15",
+"title": "2022년, 인디고뮤직 계약 종료 → 그루브린(GROOVL1N) 이적",
+"quote": "",
+"summary": "2017년 8월부터 몸담은 인디고뮤직과의 전속계약이 2022년 9월 15일 종료되고 GROOVL1N으로 이적했다. 그해 7월 22일에는 EP 《Do Not Go Gentle Into That Good Night II》를 먼저 냈다.",
+"tags": [
+"생애",
+"그루브린",
+"레이블"
+],
+"kind": "",
+"channel": "나무위키",
+"sourceTitle": "JUSTHIS — 레이블",
+"url": "https://namu.wiki/w/JUSTHIS",
+"ts": "",
+"deepUrl": "https://namu.wiki/w/JUSTHIS",
+"evidence": "문서 기록",
+"evidenceNote": "나무위키·위키백과 문서 대조 — 본인 육성·1차 자료 미확인",
+"caution": "",
+"related": [
+{
+"title": "위키백과 — 저스디스",
+"url": "https://ko.wikipedia.org/wiki/저스디스"
+}
+]
+},
+{
+"id": "B08",
+"cat": "life",
+"date": "2022-10-21",
+"dateLabel": "방송 2022.10.21~12.30",
+"extraLabel": "",
+"sortDate": "2022-10-21",
+"title": "2022년 《Show Me The Money 11》 프로듀서 — 알티와 '팀 알젓'",
+"quote": "",
+"summary": "2022년 10월 21일 첫 방송된 《Show Me The Money 11》에 알티(R.Tee)와 프로듀서 팀('알젓')으로 합류했다. 우승자는 이영지.",
+"tags": [
+"생애",
+"쇼미더머니11",
+"프로듀서"
+],
+"kind": "",
+"channel": "위키백과",
+"sourceTitle": "Show Me The Money 11 — 심사위원·방송 기간",
+"url": "https://ko.wikipedia.org/wiki/Show_Me_The_Money_11",
+"ts": "",
+"deepUrl": "https://ko.wikipedia.org/wiki/Show_Me_The_Money_11",
+"evidence": "문서 기록",
+"evidenceNote": "나무위키·위키백과 문서 대조 — 본인 육성·1차 자료 미확인",
+"caution": "",
+"related": [
+{
+"title": "나무위키 — JUSTHIS 방송 출연",
+"url": "https://namu.wiki/w/JUSTHIS"
+}
+]
+},
+{
+"id": "B09",
+"cat": "life",
+"date": "2025-11-16",
+"dateLabel": "독립 2025.11.16",
+"extraLabel": "",
+"sortDate": "2025-11-16",
+"title": "2025년, 그루브린 계약 종료 — 1인 레이블 ALL CAPS로 독립",
+"quote": "",
+"summary": "2025년 11월 16일 GROOVL1N과의 전속계약이 끝나고 1인 레이블 ALL CAPS ENTERTAINMENT 소속 인디펜던트가 됐다. 곧이어 정규 2집 《LIT》이 나왔고, 발매를 50분 앞둔 라이브에서 '정말 후회 없이 만들었고 단연코 커리어 최고작'이라고 말했다.",
+"tags": [
+"생애",
+"독립",
+"ALL CAPS"
+],
+"kind": "",
+"channel": "나무위키",
+"sourceTitle": "JUSTHIS — 레이블",
+"url": "https://namu.wiki/w/JUSTHIS",
+"ts": "",
+"deepUrl": "https://namu.wiki/w/JUSTHIS",
+"evidence": "문서 기록",
+"evidenceNote": "나무위키·위키백과 문서 대조 — 본인 육성·1차 자료 미확인",
+"caution": "",
+"related": [
+{
+"title": "위키백과 — 저스디스",
+"url": "https://ko.wikipedia.org/wiki/저스디스"
+}
+]
+},
 {
 "id": "G01",
 "cat": "studio",

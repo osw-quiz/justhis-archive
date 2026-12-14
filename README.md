@@ -1,7 +1,7 @@
 # JUSTHIS 아카이브
 
-저스디스가 라이브방송·인터뷰·팟캐스트에서 **직접 한 발언**만 골라 정리한 팬 아카이브.
-카드마다 원문 링크와 해당 구간 타임스탬프가 붙어 있습니다.
+저스디스가 라이브방송·인터뷰·팟캐스트에서 **직접 한 발언**과 **생애 이정표**를 정리한 팬 아카이브.
+카드마다 원문 링크가, 라이브·영상 카드에는 해당 구간 타임스탬프까지 붙어 있습니다.
 
 - 라이브: <https://osw-quiz.github.io/justhis-archive/>
 - 가사 퀴즈: <https://osw-quiz.github.io/justhis-lyrics-quiz/>
@@ -12,18 +12,18 @@
 |---|---|
 | `index.html` | 페이지 골격·메타태그(OG)·화면 모드 초기화 |
 | `assets/styles.css` | 에디토리얼 페이퍼 테마(라이트/다크) + 모바일/PC 레이아웃 |
-| `assets/items.js` | 아카이브 94개 항목 데이터 — `work/archive/sources.json`에서 자동 생성 |
+| `assets/items.js` | 아카이브 103개 항목 데이터 — `work/archive/sources.json`에서 자동 생성 |
 | `assets/app.js` | 탭·검색·정렬·시간축·제보 게시판(Supabase)·화면 모드 전환 |
 | `og-image.png` | 공유 썸네일 (THISISJUSTHIS 로고, 1200×1200 정사각형 흰 배경 중앙 배치 — 정사각형 썸네일과 1200×630 크롭 모두 글자 안 잘림) |
 
 ## 데이터
 
-`assets/items.js`는 손으로 고치지 않습니다. 검증 원본은 `work/archive/sources.json`(94개 항목, 고유 출처 38곳)이고,
+`assets/items.js`는 손으로 고치지 않습니다. 검증 원본은 `work/archive/sources.json`(103개 항목, 고유 출처 44곳)이고,
 `work/archive/build_site.py`로 다시 생성합니다.
 
 ```bash
 python3 work/archive/build_site.py   # items.js 재생성
-python3 work/archive/test_site.py    # 렌더링·검색·폼·화면 모드 검사(94 checks)
+python3 work/archive/test_site.py    # 렌더링·검색·폼·화면 모드 + 실제 Chromium 시간축 실측(125 checks)
 ```
 
 ## 화면 모드 (📱 모바일 / 💻 PC)
@@ -40,6 +40,7 @@ python3 work/archive/test_site.py    # 렌더링·검색·폼·화면 모드 검
 
 ## 카테고리
 
+- 🧬 생애·커리어 (9) — 1991 출생부터 2025 독립까지, 나무위키·위키백과·방송 시즌 문서로 교차 확인
 - 🎙️ 작업실·프로덕션 (14)
 - 👕 패션·타투 (13)
 - 🔮 사주·건강·루틴 (22)
@@ -47,6 +48,12 @@ python3 work/archive/test_site.py    # 렌더링·검색·폼·화면 모드 검
 - 📺 원문 영상·인터뷰 (27)
 
 > 마이크·DAW 등 구체 장비 모델명은 공개된 적이 없어 **넣지 않았습니다**(‘장비 목록’이 아니라 ‘작업실·프로덕션’).
+
+## 시간축
+
+`🕰️ 시간축`은 생애·음악·사주·금주·스튜디오·타투 6개 트랙이고, 노드를 누르면 해당 카드로 이동합니다.
+1991년 출생부터 2025년 《LIT》까지 이어지며, 모바일에서는 세로 스택, PC에서는 줄바꿈 레일로 그려 어느 폭에서도
+가로로 화면을 벗어나지 않습니다(390×844·1280×800 실측 검사).
 
 ## 제보 게시판
 

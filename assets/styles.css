@@ -164,17 +164,20 @@ a:hover { text-decoration: underline; text-underline-offset: 3px; }
   font-size: 20px; margin: 0; letter-spacing: .005em;
 }
 .sec-head .sub { font-size: 12px; color: var(--muted); }
-.tl-list { display: grid; gap: 8px; }
+/* 가로 이탈 방지: 그리드 트랙이 내용 min-content로 커지지 않게 minmax(0,1fr)로 고정한다 */
+.tl-list { display: grid; gap: 8px; grid-template-columns: minmax(0, 1fr); }
 .tl {
   border: 1px solid var(--line); border-radius: var(--radius); background: var(--paper);
   padding: 10px 12px; box-shadow: var(--shadow);
   display: flex; gap: 12px; align-items: center; flex-wrap: wrap;
+  min-width: 0; max-width: 100%;
 }
 .tl-name {
   font-family: 'Do Hyeon', Pretendard, sans-serif; font-size: 14px; flex: 0 0 84px;
   display: flex; align-items: center; gap: 5px; color: var(--ink);
+  min-width: 0;
 }
-.tl-rail { display: flex; align-items: flex-start; gap: 0; overflow-x: auto; flex: 1 1 260px; padding: 2px 0 4px; scrollbar-width: thin; }
+.tl-rail { display: flex; align-items: flex-start; gap: 0; overflow-x: auto; flex: 1 1 260px; padding: 2px 0 4px; scrollbar-width: thin; min-width: 0; max-width: 100%; }
 .tl-node {
   position: relative; flex: 1 1 0; min-width: 118px; padding: 0 10px 0 14px;
   border: 0; background: none; text-align: left; cursor: pointer; color: var(--ink);
@@ -189,7 +192,7 @@ a:hover { text-decoration: underline; text-underline-offset: 3px; }
 }
 .tl-node:last-child::after { display: none; }
 .tl-node .y { font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 700; color: var(--accent-ink); display: block; letter-spacing: .04em; }
-.tl-node .t { display: block; font-size: 11.8px; line-height: 1.4; color: var(--ink-2); margin-top: 1px; }
+.tl-node .t { display: block; font-size: 11.8px; line-height: 1.4; color: var(--ink-2); margin-top: 1px; overflow-wrap: anywhere; }
 .tl-node:hover .t, .tl-node:focus-visible .t { color: var(--ink); }
 
 /* ---------- 컨트롤 ---------- */
@@ -261,17 +264,20 @@ a:hover { text-decoration: underline; text-underline-offset: 3px; }
   letter-spacing: -0.01em;
 }
 .cat-studio { --c: #6D28D9; --cs: rgba(109,40,217,.11); }
+.cat-life { --c: #15803D; --cs: rgba(21,128,61,.11); }
 .cat-fashion { --c: #0F766E; --cs: rgba(15,118,110,.11); }
 .cat-saju { --c: #B45309; --cs: rgba(180,83,9,.13); }
 .cat-quotes { --c: #BE123C; --cs: rgba(190,18,60,.11); }
 .cat-source { --c: #1D4ED8; --cs: rgba(29,78,216,.11); }
 :root[data-theme="dark"] .cat-studio { --c: #A78BFA; --cs: rgba(167,139,250,.16); }
+:root[data-theme="dark"] .cat-life { --c: #4ADE80; --cs: rgba(74,222,128,.15); }
 :root[data-theme="dark"] .cat-fashion { --c: #2DD4BF; --cs: rgba(45,212,191,.15); }
 :root[data-theme="dark"] .cat-saju { --c: #FBBF24; --cs: rgba(251,191,36,.15); }
 :root[data-theme="dark"] .cat-quotes { --c: #FB7185; --cs: rgba(251,113,133,.15); }
 :root[data-theme="dark"] .cat-source { --c: #93C5FD; --cs: rgba(147,197,253,.15); }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) .cat-studio { --c: #A78BFA; --cs: rgba(167,139,250,.16); }
+  :root:not([data-theme="light"]) .cat-life { --c: #4ADE80; --cs: rgba(74,222,128,.15); }
   :root:not([data-theme="light"]) .cat-fashion { --c: #2DD4BF; --cs: rgba(45,212,191,.15); }
   :root:not([data-theme="light"]) .cat-saju { --c: #FBBF24; --cs: rgba(251,191,36,.15); }
   :root:not([data-theme="light"]) .cat-quotes { --c: #FB7185; --cs: rgba(251,113,133,.15); }
@@ -555,12 +561,26 @@ body[data-view="mobile"] .tl-toggle {
   font: inherit; font-size: 12px; font-weight: 700; cursor: pointer;
 }
 body[data-view="mobile"] .timeline:not(.tl-open) .tl-list { display: none; }
-body[data-view="mobile"] .tl-list { gap: 6px; }
-body[data-view="mobile"] .tl { padding: 8px 10px; gap: 6px; border-radius: 12px; }
-body[data-view="mobile"] .tl-name { flex: 0 0 auto; font-size: 12.5px; }
-body[data-view="mobile"] .tl-rail { flex-basis: 100%; padding: 4px 0 6px; -webkit-overflow-scrolling: touch; }
-body[data-view="mobile"] .tl-node { min-width: 108px; min-height: 44px; }
-body[data-view="mobile"] .tl-node .t { font-size: 11.5px; }
+body[data-view="mobile"] .tl-list { gap: 8px; }
+/* 모바일 시간축 — 가로 레일 대신 세로 스택. 점·연결선도 세로로 세운다 */
+body[data-view="mobile"] .tl {
+  flex-direction: column; align-items: stretch; gap: 3px;
+  padding: 10px 12px 9px; border-radius: 12px; min-width: 0;
+}
+body[data-view="mobile"] .tl-name { flex: 0 0 auto; min-width: 0; font-size: 13px; }
+body[data-view="mobile"] .tl-rail {
+  flex: 0 0 auto; flex-direction: column; align-items: stretch;
+  overflow: visible; overflow-x: visible; min-width: 0; max-width: 100%;
+  padding: 3px 0 2px; gap: 0;
+}
+body[data-view="mobile"] .tl-node {
+  flex: 0 0 auto; display: block; width: 100%; min-width: 0; max-width: 100%;
+  min-height: 40px; padding: 7px 0 7px 20px; overflow-wrap: anywhere;
+}
+body[data-view="mobile"] .tl-node::before { left: 3px; top: 13px; }
+body[data-view="mobile"] .tl-node::after { left: 6px; top: 23px; bottom: -9px; right: auto; width: 1px; height: auto; }
+body[data-view="mobile"] .tl-node .y { display: inline-block; margin-right: 7px; font-size: 10px; vertical-align: 1px; }
+body[data-view="mobile"] .tl-node .t { display: inline; font-size: 12.2px; line-height: 1.45; margin-top: 0; }
 
 /* 컨트롤 · 카드 */
 body[data-view="mobile"] .archive { padding: 10px 15px 8px; }
@@ -616,6 +636,11 @@ body[data-view="pc"] .hero { padding: 40px 0 8px; }
 body[data-view="pc"] .hero h1 { font-size: clamp(30px, 3.6vw, 46px); }
 body[data-view="pc"] .hero .lede { max-width: 68ch; font-size: 15px; }
 body[data-view="pc"] .timeline { padding: 30px 0 6px; }
+/* PC 시간축 — 노드가 많아도 한 줄에 밀어넣지 않고 줄바꿈해 화면 밖으로 나가지 않게 한다 */
+body[data-view="pc"] .tl-rail { flex-wrap: wrap; row-gap: 10px; }
+body[data-view="pc"] .tl-node { flex: 1 1 0; }
+body[data-view="pc"] .tl { align-items: flex-start; }
+body[data-view="pc"] .tl-name { padding-top: 2px; }
 body[data-view="pc"] .archive { padding: 30px 0 12px; }
 body[data-view="pc"] .board { padding: 40px 0 12px; }
 body[data-view="pc"] .card { padding: 16px 16px 14px; }
