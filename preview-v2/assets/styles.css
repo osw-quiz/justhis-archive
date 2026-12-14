@@ -304,7 +304,7 @@ body[data-theme="dark"] .brand-logo { filter: invert(1); }
 }
 .m-tag {
   font-family: var(--mono); font-weight: 300;
-  font-size: calc(var(--word) * .32);
+  font-size: calc(var(--word) * .23);
   line-height: .96;
   letter-spacing: .06em;
   color: var(--dim);
