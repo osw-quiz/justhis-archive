@@ -749,8 +749,8 @@ body.is-stage-lit .portrait-light-tag i {
 .sbtn:hover { background: var(--accent); border-color: var(--accent); color: #050505; }
 .smsg {
   grid-column: 1 / -1;
-  font-family: var(--mono); font-size: 9px; letter-spacing: .06em;
-  color: var(--ink-2); min-height: 0;
+  font-family: var(--mono); font-size: 13px; font-weight: 500; letter-spacing: .02em;
+  color: var(--ink-2); min-height: 0; margin-top: 6px;
 }
 .smsg:empty { display: none; }
 
@@ -1736,7 +1736,7 @@ body[data-view="mobile"] .ar-float-fold { padding: 13px 20px 12px; font-size: 13
   border-bottom: 1px solid var(--hair);
 }
 .src-d {
-  font-weight: 300; font-family: var(--mono); font-size: 8.5px; letter-spacing: .08em; color: var(--dim); padding-top: 3px; }
+  font-weight: 600; font-family: var(--mono); font-size: 8.5px; letter-spacing: .04em; color: var(--dim); padding-top: 3px; }
 .src-t { font-size: 11.5px; line-height: 1.6; letter-spacing: -.008em; color: var(--ink-2); }
 .src-t em {
   font-weight: 300;
@@ -2298,11 +2298,19 @@ body[data-os="win"] .c-cat,
 body[data-os="win"] .c-src,
 body[data-os="win"] .c-kind,
 body[data-os="win"] .c-ev,
-body[data-os="win"] .src-d,
 body[data-os="win"] .src-t em,
 body[data-os="win"] .foot-end {
   font-weight: 500;
   font-size: 12.5px;
+}
+body[data-os="win"] .src-d {
+  font-weight: 700;
+  font-size: 11px;
+  letter-spacing: .02em;
+}
+body[data-os="win"] .smsg {
+  font-weight: 600;
+  font-size: 14.5px;
 }
 body[data-os="win"] .sec-sub,
 body[data-os="win"] .submit-note,

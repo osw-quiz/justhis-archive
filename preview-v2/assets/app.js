@@ -1349,7 +1349,7 @@
   wire();
 
   /* 자동 버전 체크 — 새 버전 배포 시 구버전 캐시에서 1회 자동 새로고침 */
-  var SITE_VER = '108';
+  var SITE_VER = '109';
   function checkSiteVersion() {
     try {
       fetch('version.json?t=' + Date.now(), { cache: 'no-store' })
