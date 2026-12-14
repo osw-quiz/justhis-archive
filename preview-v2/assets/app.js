@@ -6,7 +6,7 @@
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
 
-  var START = 1991, MID = 2006, END = 2026;
+  var START = 1991, MID = 2010, END = 2026;
   var pct = function (y) {
     if (y <= START) return 0;
     if (y < MID) return ((y - START) / (MID - START)) * 10;
@@ -89,7 +89,7 @@
     gapMark.textContent = '···';
     years.appendChild(gapMark);
 
-    var marks = [START, 2006, 2011, 2016, 2021, END];
+    var marks = [START, 2010, 2014, 2018, 2022, END];
     marks.forEach(function (m) {
       var s = document.createElement('span');
       s.className = 'tl-yr' + (m === START || m === END ? ' edge' : '') +
