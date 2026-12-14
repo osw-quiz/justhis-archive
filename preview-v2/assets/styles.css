@@ -42,8 +42,8 @@
   --tone-works: #E0A164;  --tint-works: rgba(224,161,100,.13);
   --tone-source: #929DA9; --tint-source: rgba(146,157,169,.10);
 
-  --sans: 'Noto Sans KR', 'Noto Sans CJK KR', -apple-system, system-ui, sans-serif;
-  --mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  --sans: 'Noto Sans KR', 'Noto Sans CJK KR', 'Malgun Gothic', -apple-system, system-ui, sans-serif;
+  --mono: 'JetBrains Mono', 'Noto Sans KR', 'Malgun Gothic', ui-monospace, SFMono-Regular, Menlo, monospace;
 
   --gut: 72px;
   --maxw: 1240px;
@@ -181,15 +181,15 @@ body[data-theme="dark"] .brand-logo { filter: invert(1); }
 .brand-duo i:last-child { background: var(--accent-2); }
 .bar-nav { display: flex; align-items: center; gap: 26px; }
 .bar-link {
-  font-weight: 300;
-  font-family: var(--mono); font-size: 9.5px; letter-spacing: .22em;
+  font-weight: 400;
+  font-family: var(--mono); font-size: 11px; letter-spacing: .16em;
   color: var(--dim); text-transform: uppercase;
   border-bottom: 1px solid transparent; padding-bottom: 4px;
 }
 .bar-link:hover { color: var(--ink); border-bottom-color: var(--accent); }
 .bar-quiz {
-  font-family: var(--mono); font-size: 9.5px; font-weight: 700;
-  letter-spacing: .22em; text-transform: uppercase;
+  font-family: var(--mono); font-size: 11px; font-weight: 700;
+  letter-spacing: .16em; text-transform: uppercase;
   color: var(--ink);
   border-bottom: 1px solid var(--accent); padding-bottom: 4px;
   white-space: nowrap;
@@ -197,16 +197,16 @@ body[data-theme="dark"] .brand-logo { filter: invert(1); }
 .bar-quiz:hover { color: var(--accent-ink); }
 .viewsw { display: flex; border: 1px solid var(--hair-2); }
 .viewsw-btn {
-  font-weight: 300;
-  font-family: var(--mono); font-size: 8.5px; letter-spacing: .16em;
+  font-weight: 400;
+  font-family: var(--mono); font-size: 10px; letter-spacing: .14em;
   padding: 6px 10px; color: var(--dim);
 }
 .viewsw-btn + .viewsw-btn { border-left: 1px solid var(--hair-2); }
 .viewsw-btn[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
 .theme-btn {
-  font-weight: 300;
+  font-weight: 400;
   display: flex; align-items: center; gap: 7px;
-  font-family: var(--mono); font-size: 8.5px; letter-spacing: .18em;
+  font-family: var(--mono); font-size: 10px; letter-spacing: .14em;
   color: var(--dim);
 }
 .theme-btn:hover { color: var(--ink); }
@@ -325,9 +325,9 @@ body[data-theme="light"] .light-wall-glow {
 .k-duo i:last-child { background: var(--accent-2); }
 .k-sep { color: var(--hair-2); }
 .visits {
-  font-weight: 300;
+  font-weight: 400;
   display: flex; align-items: baseline; gap: 10px;
-  font-family: var(--mono); font-size: 9px; letter-spacing: .22em;
+  font-family: var(--mono); font-size: 10px; letter-spacing: .18em;
   color: var(--dim); white-space: nowrap;
 }
 .visits b {
@@ -336,7 +336,7 @@ body[data-theme="light"] .light-wall-glow {
 }
 .visits i { font-style: normal; color: var(--hair-2); }
 .visits-lb {
-  font-size: 7.5px; letter-spacing: .3em; color: var(--accent-ink);
+  font-size: 9px; letter-spacing: .24em; color: var(--accent-ink);
   padding-left: 10px; margin-left: 2px; border-left: 1px solid var(--hair);
 }
 
@@ -354,14 +354,14 @@ body[data-theme="light"] .light-wall-glow {
   padding-bottom: 14px;
 }
 .m-tx {
-  font-family: var(--mono); font-weight: 300;
-  font-size: 9px; letter-spacing: .46em; text-transform: uppercase;
+  font-family: var(--mono); font-weight: 400;
+  font-size: 10px; letter-spacing: .38em; text-transform: uppercase;
   color: var(--dim); white-space: nowrap;
 }
 .m-rule { display: block; flex: 1 1 auto; height: 1px; background: var(--hair); }
 .m-no {
-  font-family: var(--mono); font-weight: 300;
-  font-size: 8px; letter-spacing: .3em; text-transform: uppercase;
+  font-family: var(--mono); font-weight: 400;
+  font-size: 9.5px; letter-spacing: .24em; text-transform: uppercase;
   color: var(--dim); white-space: nowrap;
 }
 .m-core {
