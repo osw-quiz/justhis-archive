@@ -99,8 +99,8 @@
     grid.className = 'tl-grid';
     marks.forEach(function (m) {
       var g = document.createElement('i');
-      g.className = 'tl-gridline' + (m === START || m === END ? ' edge' : '');
-      g.style.left = pct(m) + '%';
+      g.className = 'tl-gridline' + (m === START || m === END ? ' edge' : '') + (m === END ? ' at-end' : '');
+      if (m !== END) g.style.left = pct(m) + '%';
       grid.appendChild(g);
     });
     rows.appendChild(grid);

@@ -313,10 +313,10 @@ body[data-theme="dark"] .brand-logo { filter: invert(1); }
 .mast-meta { display: none; }
 .hero-foot {
   display: flex; justify-content: center;
-  padding-top: 40px;
+  padding-top: 72px;
 }
 .hero-profile-col {
-  width: min(460px, 100%);
+  width: min(580px, 100%);
   display: flex; flex-direction: column; gap: 14px;
 }
 /* 프로필 플레이트 — PC는 원본 비율 그대로, 1px 헤어라인 프레임 */
@@ -585,7 +585,7 @@ body[data-theme="dark"] .brand-logo { filter: invert(1); }
 /* 레일 */
 .tl-axis {
   border-top: 1px solid var(--ink);
-  margin-bottom: 64px;
+  padding-right: 18px;
   background-image: repeating-linear-gradient(90deg, transparent 0 15px, rgba(255,255,255,.018) 15px 16px);
 }
 body[data-theme="light"] .tl-axis {
@@ -615,9 +615,10 @@ body[data-theme="light"] .tl-axis {
 .tl-rows { position: relative; border-bottom: 1px solid var(--hair); }
 .tl-gridline { position: absolute; top: 0; bottom: 0; width: 1px; background: var(--hair); }
 .tl-gridline.edge { background: var(--hair-2); }
+.tl-gridline.at-end { left: auto !important; right: 0; }
 .tl-row {
   position: relative;
-  display: grid; grid-template-columns: 132px minmax(0, 1fr);
+  display: grid; grid-template-columns: 126px minmax(0, 1fr);
   height: 112px;
   border-top: 1px solid var(--hair);
 }
@@ -903,6 +904,7 @@ body[data-theme="light"] .tl-axis {
   grid-template-columns: minmax(0, 1fr) 0px;
   gap: 0px;
   align-items: start;
+  margin-bottom: 64px;
   transition: grid-template-columns .36s cubic-bezier(.16, 1, .3, 1), gap .36s cubic-bezier(.16, 1, .3, 1);
 }
 .tl-main { min-width: 0; overflow: hidden; }
@@ -912,9 +914,7 @@ body[data-theme="light"] .tl-axis {
   opacity: 0;
   transform: translateX(18px);
   pointer-events: none;
-  position: sticky;
-  top: 84px;
-  max-height: calc(100vh - 108px);
+  max-height: 520px;
   overflow-y: auto;
   border-top: 2px solid var(--accent);
   border-left: 1px solid var(--hair-2);
@@ -931,9 +931,6 @@ body[data-theme="light"] .tl-axis {
   opacity: 1;
   transform: translateX(0);
   pointer-events: auto;
-}
-.tl-stage.has-panel .tl-index {
-  columns: 2; column-gap: 44px;
 }
 .tl-side .xp-pad {
   padding: 20px 22px 24px;
