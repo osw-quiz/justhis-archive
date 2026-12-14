@@ -343,9 +343,9 @@ body[data-theme="light"] .light-wall-glow {
 /* 마스트헤드 — 전시 도록 포스터 록업
    작은 모노 킥커 + 헤어라인 / 큰 'Home' + 작은 'page' 의 스케일 대비 */
 .mast {
-  --word: 150px;
-  margin: 30px 0 0 0;
-  padding-bottom: 24px;
+  --word: 96px;
+  margin: 16px 0 0 0;
+  padding-bottom: 16px;
   border-bottom: 1px solid var(--ink);
   word-break: keep-all;
 }
@@ -385,10 +385,10 @@ body[data-theme="light"] .light-wall-glow {
 .mast-meta { display: none; }
 .hero-foot {
   display: flex; justify-content: center;
-  padding-top: 110px;
+  padding-top: 38px;
 }
 .hero-profile-col {
-  width: min(720px, 100%);
+  width: min(640px, 100%);
   display: flex; flex-direction: column; gap: 14px;
 }
 .portrait-hint {
