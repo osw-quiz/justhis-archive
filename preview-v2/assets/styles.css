@@ -322,21 +322,22 @@ body[data-view="mobile"] .hero {
   color: var(--dim); white-space: nowrap;
 }
 .m-core {
-  display: flex; align-items: baseline; gap: 18px;
+  display: flex; align-items: flex-end; gap: 18px;
   padding-top: 4px;
 }
 .m-word {
   font-family: var(--sans);
   font-size: var(--word); font-weight: 250;
-  line-height: .84;
+  line-height: .78;
   letter-spacing: -.058em;
 }
 .m-tag {
   font-family: var(--mono); font-weight: 300;
   font-size: calc(var(--word) * .32);
-  line-height: 1;
+  line-height: .96;
   letter-spacing: .06em;
   color: var(--dim);
+  padding-bottom: 1px;
 }
 .mast-meta { display: none; }
 .hero-foot {
