@@ -312,12 +312,16 @@ body[data-theme="dark"] .brand-logo { filter: invert(1); }
 }
 .mast-meta { display: none; }
 .hero-foot {
-  display: grid; grid-template-columns: minmax(0, 1fr) 304px 240px;
+  display: grid; grid-template-columns: 1fr 304px 1fr;
   gap: 56px; align-items: start;
   padding-top: 32px;
 }
 .hero-profile-col {
+  grid-column: 2;
   display: flex; flex-direction: column; gap: 14px;
+}
+.hero-side {
+  grid-column: 3; justify-self: end;
 }
 /* 프로필 플레이트 — 도록 한 장처럼 3:4 포트레이트, 1px 헤어라인 프레임 */
 .hero-portrait { margin: 0; }
@@ -365,14 +369,19 @@ body[data-theme="dark"] .brand-logo { filter: invert(1); }
   color: var(--dim);
 }
 .ar-spec b { font-size: 15px; font-weight: 600; letter-spacing: .01em; color: var(--ink); }
+.lede-band {
+  padding: 92px 0;
+  border-top: 1px solid var(--hair);
+}
 .lede {
-  font-size: clamp(19px, 2.1vw, 27px);
-  line-height: 1.42;
+  font-size: clamp(20px, 2.3vw, 28px);
+  line-height: 1.45;
   color: var(--ink);
   font-weight: 700;
   letter-spacing: -.03em;
   word-break: keep-all;
-  text-align: left;
+  text-align: center;
+  margin: 0 auto;
 }
 .lede b { color: var(--ink); font-weight: 700; }
 .hero-side { display: flex; flex-direction: column; gap: 18px; align-items: flex-end; }
@@ -1465,15 +1474,16 @@ body[data-view="mobile"] .spec span { font-size: 6.5px; letter-spacing: .2em; }
 body[data-view="mobile"] .spec b { font-size: 10.5px; }
 
 body[data-view="mobile"] .hero-foot { grid-template-columns: 1fr; gap: 16px; padding-top: 16px; }
-body[data-view="mobile"] .hero-profile-col { gap: 12px; }
+body[data-view="mobile"] .hero-profile-col { grid-column: 1; gap: 12px; }
 body[data-view="mobile"] .hero-portrait { margin-top: 0; }
 body[data-view="mobile"] .hero-portrait img { aspect-ratio: 4 / 5; object-position: 52% 42%; }
+body[data-view="mobile"] .lede-band { padding: 56px 0; }
 body[data-view="mobile"] .lede {
-  font-size: 16.5px;
+  font-size: 17px;
   line-height: 1.45;
   letter-spacing: -.025em;
   font-weight: 700;
-  text-align: left;
+  text-align: center;
 }
 body[data-view="mobile"] .hero-side { display: none; }
 
