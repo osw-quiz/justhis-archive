@@ -794,6 +794,9 @@
         if (axis && !stage.classList.contains('has-panel')) {
           axis.style.minWidth = stage.clientWidth + 'px';
         }
+        if (axis && axis.offsetHeight > 0) {
+          side.style.maxHeight = axis.offsetHeight + 'px';
+        }
         side.innerHTML = trayInner(ev, 'side');
         stage.classList.add('has-panel');
         host.setAttribute('aria-expanded', 'true');
