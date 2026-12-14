@@ -600,7 +600,7 @@ body.is-stage-lit .portrait-light-tag i {
   display: grid;
   grid-template-columns: 1.1fr 104px 1.55fr auto;
   column-gap: 48px; row-gap: 0;
-  align-items: end;
+  align-items: start;
   padding: 24px 40px 24px;
   background: var(--bg-2);
 }
@@ -616,7 +616,8 @@ body.is-stage-lit .portrait-light-tag i {
   font-size: 7px; letter-spacing: .1em; color: var(--hair-2);
 }
 .fld-lb em { color: var(--accent-ink); font-style: normal; margin-left: -4px; }
-.fld input {
+.fld input,
+.fld textarea {
   font-family: var(--sans); font-size: 13px; font-weight: 400;
   letter-spacing: -.008em;
   color: var(--ink);
@@ -627,8 +628,19 @@ body.is-stage-lit .portrait-light-tag i {
   width: 100%;
   transition: border-color .14s ease;
 }
-.fld input::placeholder { color: var(--dim); opacity: .8; }
-.fld input:focus { outline: none; border-bottom-color: var(--ink); }
+.fld textarea {
+  resize: none;
+  min-height: 44px;
+  line-height: 1.65;
+  padding-top: 8px;
+  padding-bottom: 12px;
+  overflow-y: hidden;
+  field-sizing: content;
+}
+.fld input::placeholder,
+.fld textarea::placeholder { color: var(--dim); opacity: .8; }
+.fld input:focus,
+.fld textarea:focus { outline: none; border-bottom-color: var(--ink); }
 .fld:focus-within .fld-lb { color: var(--ink); }
 .sbtn {
   background: var(--ink); color: var(--bg);
@@ -636,6 +648,7 @@ body.is-stage-lit .portrait-light-tag i {
   font-size: 12.5px; font-weight: 600; letter-spacing: -.01em;
   padding: 16px 24px; white-space: nowrap;
   display: inline-flex; align-items: center; gap: 14px;
+  margin-top: 21px;
   transition: background .14s ease, border-color .14s ease, color .14s ease;
 }
 .sbtn-duo { display: inline-flex; gap: 2px; }
@@ -1774,17 +1787,21 @@ body[data-view="mobile"] .submit-hd h2,
 body[data-view="mobile"] .submit-hd h3 { grid-column: 1; grid-row: 2; font-size: 23px; margin-top: 8px; }
 body[data-view="mobile"] .bd-submit { margin-top: 28px; }
 body[data-view="mobile"] .submit-note { grid-column: 1; grid-row: 3; font-size: 10.5px; line-height: 1.7; margin-top: 9px; max-width: none; }
-body[data-view="mobile"] .sform { padding: 16px 20px 18px; }
-/* 두 줄 바 — 링크·타임코드 / 내용 + 제보 버튼 */
-body[data-view="mobile"] .sform { grid-template-columns: minmax(0, 1fr) 88px; column-gap: 20px; row-gap: 18px; }
+body[data-view="mobile"] .sform {
+  grid-template-columns: minmax(0, 1fr) 88px;
+  column-gap: 20px; row-gap: 18px;
+  align-items: start;
+}
 body[data-view="mobile"] .fld-lb { font-size: 7px; letter-spacing: .18em; padding-bottom: 7px; }
-body[data-view="mobile"] .fld input { font-size: 12.5px; padding: 8px 0 11px; }
+body[data-view="mobile"] .fld input,
+body[data-view="mobile"] .fld textarea { font-size: 12.5px; padding: 8px 0 11px; }
 body[data-view="mobile"] .fld-url { grid-column: 1; }
 body[data-view="mobile"] .fld-ts { grid-column: 2; }
-body[data-view="mobile"] .fld-body { grid-column: 1; }
+body[data-view="mobile"] .fld-body { grid-column: 1 / -1; }
 body[data-view="mobile"] .sbtn {
-  grid-column: 2; grid-row: 2; justify-content: center;
-  padding: 14px 8px; font-size: 12px; gap: 0;
+  grid-column: 1 / -1; justify-content: center;
+  padding: 14px 18px; font-size: 12px; gap: 0;
+  margin-top: 4px;
 }
 body[data-view="mobile"] .sbtn-duo { display: none; }
 body[data-view="mobile"] .sbtn span:last-child { margin-left: 6px; }

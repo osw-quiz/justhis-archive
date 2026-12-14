@@ -662,6 +662,15 @@
 
     /* 제보 */
     var form = document.getElementById('sform');
+    var fBody = document.getElementById('f-body');
+    if (fBody && fBody.tagName === 'TEXTAREA') {
+      var autoGrow = function () {
+        fBody.style.height = 'auto';
+        fBody.style.height = Math.max(44, fBody.scrollHeight) + 'px';
+      };
+      fBody.addEventListener('input', autoGrow);
+      fBody.addEventListener('change', autoGrow);
+    }
     if (form) form.addEventListener('submit', function (e) {
       e.preventDefault();
       var msg = document.getElementById('smsg');
@@ -673,6 +682,7 @@
       }
       msg.textContent = '시안 미리보기입니다 — 실제로 전송되지 않습니다. 지금 사이트에서는 제보 게시판에 바로 등록됩니다.';
       form.reset();
+      if (fBody) fBody.style.height = '';
     });
 
     /* ── 커리어 아코디언 — 점·연대기 행을 누르면 아래로 미디어 트레이 ── */
