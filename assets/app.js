@@ -646,7 +646,7 @@
       if (animTimer) { clearTimeout(animTimer); animTimer = null; }
       if (openTimer) { clearTimeout(openTimer); openTimer = null; }
       tlBtn.setAttribute('aria-expanded', String(open));
-      ttTx.textContent = '1991—2026 핵심 타임라인 ' + (open ? '접기' : '펼치기');
+      ttTx.textContent = '핵심 타임라인 ' + (open ? '접기' : '펼치기');
       tlBtn.querySelector('.tt-glyph').textContent = open ? '−' : '+';
 
       if (open) {
@@ -1265,7 +1265,7 @@
     document.getElementById('tl-body').hidden = !openByDefault;
     document.getElementById('tl-collapsed').hidden = openByDefault;
     document.getElementById('tt-tx').textContent =
-      '1991—2026 핵심 타임라인 ' + (openByDefault ? '접기' : '펼치기');
+      '핵심 타임라인 ' + (openByDefault ? '접기' : '펼치기');
     tlBtn.querySelector('.tt-glyph').textContent = openByDefault ? '−' : '+';
     if (openByDefault) buildAxis();
   }
