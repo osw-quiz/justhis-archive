@@ -237,68 +237,66 @@ body[data-theme="dark"] .brand-logo { filter: invert(1); }
   overflow: clip;   /* 거터 밖 1px 헤어라인이 1280px에서 만드는 6px 가로 스크롤 방지 */
 }
 .hero .wrap { position: relative; z-index: 1; }
-/* 진짜 스튜디오 조명(Stage Lights) — 좌 코발트 / 우 오렌지 핀조명이 벽면에 투사됨 */
+/* 진짜 스튜디오 조명(Stage Lights) — 사진 좌우에서 빛이 직접 뿜어져 나와 천천히(1.8s) 배경까지 이어짐 */
 .hero-stage-lights {
   position: absolute;
   inset: -80px -100px -60px -100px;
   pointer-events: none;
   opacity: 0;
-  transition: opacity .75s cubic-bezier(.16, 1, .3, 1);
+  transform: scale(0.92);
+  transition: opacity 1.8s cubic-bezier(.22, 1, .36, 1), transform 2.0s cubic-bezier(.22, 1, .36, 1);
   z-index: 0;
   overflow: hidden;
 }
 body.is-stage-lit .hero-stage-lights {
   opacity: 1;
+  transform: scale(1);
 }
 .light-beam-blue {
   position: absolute;
-  left: -12%;
-  top: 10%;
-  width: 75vw;
-  height: 95vh;
-  background: radial-gradient(ellipse 60% 45% at 20% 45%, rgba(1, 88, 185, 0.82) 0%, rgba(1, 88, 185, 0.45) 35%, rgba(1, 88, 185, 0.12) 65%, transparent 80%);
-  filter: blur(55px);
-  transform: rotate(-10deg);
+  left: -4%;
+  top: 22%;
+  width: 65vw;
+  height: 85vh;
+  background: radial-gradient(ellipse 65% 50% at 38% 50%, rgba(0, 82, 255, 0.56) 0%, rgba(1, 88, 185, 0.28) 42%, transparent 78%);
+  filter: blur(65px);
   mix-blend-mode: screen;
 }
 .light-beam-orange {
   position: absolute;
-  right: -12%;
-  top: 10%;
-  width: 75vw;
-  height: 95vh;
-  background: radial-gradient(ellipse 60% 45% at 80% 45%, rgba(255, 107, 19, 0.76) 0%, rgba(255, 107, 19, 0.42) 35%, rgba(255, 107, 19, 0.10) 65%, transparent 80%);
-  filter: blur(55px);
-  transform: rotate(10deg);
+  right: -4%;
+  top: 22%;
+  width: 65vw;
+  height: 85vh;
+  background: radial-gradient(ellipse 65% 50% at 62% 50%, rgba(255, 78, 10, 0.52) 0%, rgba(255, 107, 19, 0.26) 42%, transparent 78%);
+  filter: blur(65px);
   mix-blend-mode: screen;
 }
 .light-cone-blue {
   position: absolute;
-  left: -20%;
-  top: -15%;
-  width: 70vw;
-  height: 110vh;
-  background: conic-gradient(from 120deg at 0% 25%, transparent 0deg, rgba(1, 88, 185, 0.52) 20deg, rgba(13, 110, 253, 0.22) 36deg, transparent 52deg);
-  filter: blur(35px);
-  opacity: .85;
+  left: 0;
+  top: 15%;
+  width: 55vw;
+  height: 85vh;
+  background: radial-gradient(ellipse 70% 55% at 45% 55%, rgba(0, 72, 230, 0.34) 0%, transparent 75%);
+  filter: blur(50px);
   mix-blend-mode: screen;
 }
 .light-cone-orange {
   position: absolute;
-  right: -20%;
-  top: -15%;
-  width: 70vw;
-  height: 110vh;
-  background: conic-gradient(from 185deg at 100% 25%, transparent 0deg, rgba(255, 107, 19, 0.50) 20deg, rgba(255, 138, 76, 0.20) 36deg, transparent 52deg);
-  filter: blur(35px);
-  opacity: .85;
+  right: 0;
+  top: 15%;
+  width: 55vw;
+  height: 85vh;
+  background: radial-gradient(ellipse 70% 55% at 55% 55%, rgba(255, 85, 15, 0.32) 0%, transparent 75%);
+  filter: blur(50px);
   mix-blend-mode: screen;
 }
 .light-wall-glow {
   position: absolute;
   inset: 0;
-  background: linear-gradient(90deg, rgba(1, 88, 185, 0.22) 0%, rgba(0,0,0,0) 45%, rgba(0,0,0,0) 55%, rgba(255, 107, 19, 0.20) 100%);
-  filter: blur(40px);
+  background: linear-gradient(90deg, rgba(0, 72, 220, 0.14) 0%, rgba(0,0,0,0) 44%, rgba(0,0,0,0) 56%, rgba(255, 85, 15, 0.14) 100%);
+  filter: blur(45px);
   mix-blend-mode: screen;
 }
 body[data-theme="light"] .light-beam-blue,
@@ -430,22 +428,56 @@ body.is-portrait-clicked .portrait-hint {
 .hero-portrait:hover { transform: translateY(-2px); }
 .hero-portrait:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
 .hero-portrait img {
+  position: relative;
+  z-index: 2;
   display: block; width: 100%; height: auto;
   border: 1px solid var(--hair-2); background: var(--panel);
-  transition: border-color .4s ease, box-shadow .6s cubic-bezier(.16, 1, .3, 1);
+  transition: border-color 1.4s ease, box-shadow 1.8s cubic-bezier(.22, 1, .36, 1);
+}
+/* 사진 좌우 끝에서 직접 뿜어져 나오는 코발트·오렌지 빛 오라 */
+.portrait-aura {
+  position: absolute;
+  top: -22%;
+  width: 115%;
+  height: 144%;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0;
+  transform: scale(0.84);
+  transition: opacity 1.8s cubic-bezier(.22, 1, .36, 1), transform 2.0s cubic-bezier(.22, 1, .36, 1);
+}
+.portrait-aura-blue {
+  left: -62%;
+  background: radial-gradient(ellipse 68% 58% at 62% 48%, rgba(0, 82, 255, 0.92) 0%, rgba(1, 88, 185, 0.58) 34%, rgba(1, 65, 170, 0.20) 64%, transparent 82%);
+  filter: blur(46px);
+}
+.portrait-aura-orange {
+  right: -62%;
+  background: radial-gradient(ellipse 68% 58% at 38% 48%, rgba(255, 78, 10, 0.88) 0%, rgba(255, 107, 19, 0.55) 34%, rgba(215, 55, 5, 0.18) 64%, transparent 82%);
+  filter: blur(46px);
+}
+body.is-stage-lit .portrait-aura {
+  opacity: 1;
+  transform: scale(1);
+}
+body[data-theme="light"] .portrait-aura-blue {
+  background: radial-gradient(ellipse 68% 58% at 62% 48%, rgba(1, 88, 185, 0.55) 0%, rgba(1, 88, 185, 0.22) 45%, transparent 80%);
+}
+body[data-theme="light"] .portrait-aura-orange {
+  background: radial-gradient(ellipse 68% 58% at 38% 48%, rgba(255, 107, 19, 0.50) 0%, rgba(255, 107, 19, 0.20) 45%, transparent 80%);
 }
 body.is-stage-lit .hero-portrait img {
-  border-color: rgba(255, 255, 255, 0.12);
+  border-color: transparent;
   box-shadow:
-    -35px 0 85px -8px rgba(1, 88, 185, 0.70),
-    35px 0 85px -8px rgba(255, 107, 19, 0.62),
-    0 20px 70px rgba(0, 0, 0, 0.85);
+    -28px 0 70px -4px rgba(0, 82, 255, 0.78),
+    28px 0 70px -4px rgba(255, 78, 10, 0.72),
+    0 24px 65px rgba(0, 0, 0, 0.85);
 }
 body[data-theme="light"].is-stage-lit .hero-portrait img {
-  border-color: rgba(0, 0, 0, 0.15);
+  border-color: transparent;
   box-shadow:
-    -30px 0 70px -10px rgba(1, 88, 185, 0.38),
-    30px 0 70px -10px rgba(255, 107, 19, 0.34),
+    -24px 0 60px -6px rgba(1, 88, 185, 0.38),
+    24px 0 60px -6px rgba(255, 107, 19, 0.34),
     0 12px 45px rgba(0, 0, 0, 0.14);
 }
 .portrait-light-tag {
@@ -466,6 +498,7 @@ body[data-theme="light"].is-stage-lit .hero-portrait img {
   letter-spacing: .18em;
   color: #E6E6E6;
   pointer-events: none;
+  z-index: 3;
   transition: all .25s ease;
 }
 .portrait-light-tag i {
