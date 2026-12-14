@@ -62,7 +62,7 @@
   var aTs = document.getElementById('a-ts'); if (aTs) aTs.textContent = meta.tsCount || '';
   ['m-count'].forEach(function (id) { var e = document.getElementById(id); if (e) e.textContent = counts.all; });
   ['m-src'].forEach(function (id) { var e = document.getElementById(id); if (e) e.textContent = meta.sourceCount || ''; });
-  ['m-cats'].forEach(function (id) { var e = document.getElementById(id); if (e) e.textContent = Object.keys(counts).filter(function (k) { return k !== 'all'; }).length; });
+  ['m-cats'].forEach(function (id) { var e = document.getElementById(id); if (e) e.textContent = CATS.length - 1; });
   var mbCount = $('.mbar-btn[href="#archive"] .mb-s');
   if (mbCount) mbCount.textContent = counts.all + '건';
 
@@ -363,6 +363,7 @@
     { key: 'style', ko: '패션·타투', en: 'STYLE' },
     { key: 'saju', ko: '사주·건강', en: 'SAJU' },
     { key: 'works', ko: '어록·가사', en: 'WORKS' },
+    { key: 'offair', ko: '비공식·여담', en: 'OFF-AIR' },
     { key: 'source', ko: '원문', en: 'SOURCE' }
   ];
 
@@ -1348,7 +1349,7 @@
   wire();
 
   /* 자동 버전 체크 — 새 버전 배포 시 구버전 캐시에서 1회 자동 새로고침 */
-  var SITE_VER = '104';
+  var SITE_VER = '105';
   function checkSiteVersion() {
     try {
       fetch('version.json?t=' + Date.now(), { cache: 'no-store' })

@@ -1590,6 +1590,7 @@ body[data-view="mobile"] .ar-float-fold { padding: 13px 20px 12px; font-size: 13
 .card[data-cat="style"] { --tone: var(--tone-style); --tint: var(--tint-style); }
 .card[data-cat="saju"] { --tone: var(--tone-saju); --tint: var(--tint-saju); }
 .card[data-cat="works"] { --tone: var(--tone-works); --tint: var(--tint-works); }
+.card[data-cat="offair"] { --tone: var(--tone-style); --tint: var(--tint-style); }
 .card[data-cat="source"] { --tone: var(--tone-source); --tint: var(--tint-source); }
 
 .card:hover .c-cat { background: var(--tint); filter: brightness(1.12); }
