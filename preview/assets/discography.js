@@ -485,6 +485,9 @@
   function spotRing() {
     if (!ring.dgw) return;
     var slots = ring.slots, d0 = ring.dgw, K = ring.k || 1, front = ring.front < 0 ? 0 : ring.front;
+    /* 연속 위치 — 벌리기(sx)는 이산 front 가 아니라 연속 각도로 계산해
+       정면이 바뀔 때 카드가 튀지 않고 미끄러진다 */
+    var posR = ringPos();
     /* 밀도를 예전 슬롯 기준으로 환산 — 바퀴가 늘어도 스포트 계단이 같게 보인다 */
     var dens = slots / (ring.basis || slots);
     var full = !MOB;
@@ -494,8 +497,6 @@
       var raw = Math.abs(i - front);
       if (raw > slots / 2) raw = slots - raw;
       /* 부호 있는 칸 거리 — 정면 기준 왼쪽(-) / 오른쪽(+) */
-      var sd = i - front;
-      if (sd > slots / 2) sd -= slots; else if (sd < -slots / 2) sd += slots;
       var ad = raw / dens;
       var ps, py, pz, br, op;
       /* 정면 앨범의 좌우 폭만큼 앞쪽 카드를 바깥으로 밀어 벌린다 —
@@ -503,9 +504,18 @@
          퍼지는 폭(A)보다 칸 간격이 커서 순서가 뒤집히지 않는다(단조 증가). */
       var spreadA = Math.max(0, (ring.spotHalf || d0 * 1.2) + d0 * 0.30 - d0 * 0.62);
       var sx = 0;
-      if (raw > 0.01) {
-        var fall = Math.max(0, 1 - (raw - 1) / 2.4);
-        sx = (sd < 0 ? -1 : 1) * spreadA * fall;
+      {
+        /* 연속 각도 기준 — 정면 기준 왼쪽은 왼쪽 밖으로, 오른쪽은 오른쪽 밖으로.
+           정면 자체는 0 으로 수렴해 앞뒤 칸이 튀지 않는다 */
+        var sdC = i - posR;
+        if (sdC > slots / 2) sdC -= slots; else if (sdC < -slots / 2) sdC += slots;
+        var rawC = Math.abs(sdC);
+        if (rawC > 0.01) {
+          /* 앞쪽 몇 칸은 같은 거리만큼 통째로 밖으로 — 칸 사이 간격은 그대로 두어
+             카드가 서로 뭉치지 않고, 링이 정면에서 양옆으로 열린다 */
+          var fall = Math.max(0, Math.min(1, 1 - (rawC - 5) / 8)) * Math.min(1, rawC * 2.2);
+          sx = (sdC < 0 ? -1 : 1) * spreadA * fall;
+        }
       }
       /* 정면 판정은 '실제 슬롯 거리'로 — 밀도 환산값으로 하면 옆 카드까지 스포트를 받는다 */
       if (raw < 0.5) {

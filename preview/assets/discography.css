@@ -88,6 +88,7 @@
 }
 /* 레이아웃 측정 중에는 전환을 끈다 — 트랜지션 중간값으로 크기를 재면 잘림이 남는다 */
 .dg-stage.is-measuring .dg-pop,
+.dg-stage.is-measuring .dg-ritem,
 .dg-stage.is-measuring .dg-yaw,
 .dg-stage.is-measuring .dg-light,
 .dg-stage.is-measuring .dg-front { transition: none !important; }
@@ -386,7 +387,7 @@ body[data-theme="light"] .dg-light-photo { opacity: .62; filter: blur(58px) satu
   /* 링 궤도의 접선에 정확히 수직 — 카드마다 임의로 틀지 않는다 */
   /* 스포트 앨범 주변 카드 페이드 (--op, JS) — 옆·뒤 카드가 삐죽 나오지 않게 */
   opacity: var(--op, 1);
-  transition: opacity .3s ease;
+  transition: opacity .3s ease, transform .2s cubic-bezier(.22, 1, .36, 1);
   /* --sx: 앞쪽 카드를 정면 앨범 좌우 바깥으로 밀어 벌리는 거리 (링 접선 방향) */
   transform: rotateY(var(--ai)) translateZ(calc(var(--R, 900) * 1px)) translateX(var(--sx, 0px));
   cursor: pointer;
