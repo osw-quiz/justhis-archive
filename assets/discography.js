@@ -1,7 +1,10 @@
 /* ──────────────────────────────────────────────────────────────
    02 / DISCOGRAPHY — 링 · 스파인 셀프 · 유년 프로젝션 · 전체 보기
-   · 음반을 한 번 누르면 포커스(중앙 정렬 + 사진 색 조명), 한 번 더 누르면 트랙 패널
-   · 조명 색은 각 커버에서 뽑은 l/r/d (styles 의 data 파일 참고)
+   · 01 RING   화면 밖으로 나가는 방사형 3D 링 (IMG_1682 · unveil)
+   · 02 SHELF  대칭 커버플로우 스파인 선반 (IMG_1683)
+   · 03 PROJECTION  LIT Live Performance 〈유년〉 투사면
+   · 음반은 진짜 3D 박스 — 두께·스파인·개구부·상하 엣지
+   · 드래그 중에는 조명 없음 → 음반을 누르면 위로 튀어나오며 커버 색 조명이 켜진다
    ────────────────────────────────────────────────────────────── */
 (function () {
   'use strict';
@@ -29,22 +32,46 @@
     focus: N - 1,
     open: false,
     drag: null,
-    px: 0,
-    visible: false
+    visible: false,
+    sel: false,
+    moved: 0,
+    tip: true
   };
   try {
     var saved = localStorage.getItem('ja_dg_mode');
     if (saved && ['ring', 'shelf', 'proj', 'grid'].indexOf(saved) >= 0) state.mode = saved;
   } catch (e) {}
 
-  var dgw = 216;
-  var tilt = 12;
+  var dgw = 200;
+  var tilt = 13;
+  var persp = 2600;
 
-  /* ── 공통 마크업 ─────────────────────────────────────── */
+  /* ── 공통 ────────────────────────────────────────────── */
   function esc(s) {
     return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
       return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
     });
+  }
+  function clamp(v, a, b) { return v < a ? a : (v > b ? b : v); }
+  function mod(i) { return ((i % N) + N) % N; }
+
+  function luminance(hex) {
+    var h = String(hex || '').replace('#', '');
+    if (h.length !== 6) return 0;
+    var r = parseInt(h.slice(0, 2), 16) / 255, g = parseInt(h.slice(2, 4), 16) / 255, b = parseInt(h.slice(4, 6), 16) / 255;
+    return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+  }
+
+  /* 두께 — 실물 판본에 맞춘다 (2LP/트라이폴드 18, 1LP 11, CD 11, 디지털 4) */
+  function thickness(r) {
+    if (r.form === 'lp') {
+      var d = (r.lp && r.lp.discs) || 1;
+      var tf = r.lp && r.lp.sleeve === 'trifold';
+      if (d >= 2) return tf ? 18 : 16;
+      return 11;
+    }
+    if (r.form === 'cd') return 11;
+    return 4;
   }
 
   function formLabel(r) {
@@ -59,333 +86,347 @@
 
   function objHTML(r) {
     var pal = r.pal || {};
-    var style = '--l:' + (pal.l || '#FF6B13') + ';--r:' + (pal.r || '#0158B9') + ';--d:' + (pal.d || '#FF6B13') + ';';
-    if (r.form === 'lp' && r.lp) {
-      style += '--th:' + r.lp.thick + 'px;';
-      style += '--spine:' + (r.lp.color || '#161616') + ';';
-      style += '--disc:' + (r.lp.color || '#111') + ';';
-      var lum = luminance(r.lp.color || '#161616');
-      style += '--spineTx:' + (lum > 0.55 ? 'rgba(10,10,10,.86)' : 'rgba(255,255,255,.86)') + ';';
-    } else if (r.form === 'cd') {
-      style += '--th:11px;--spine:#d9dde0;--spineTx:#111;';
-    } else {
-      style += '--th:3px;--spine:#1c1c1c;--spineTx:rgba(255,255,255,.8);';
-    }
-    var spine = '<span class="dg-spine"><span class="dg-spine-tx">' + esc(r.artist) +
-      ' <em>' + esc(SHORT[r.id] || r.title) + '</em></span></span>';
+    var th = thickness(r);
+    var spineCol = r.form === 'lp' ? ((r.lp && r.lp.color) || '#171717')
+      : (r.form === 'cd' ? '#d9dde0' : '#1c1c1c');
+    var lum = luminance(spineCol);
+    var tx = (r.form === 'cd') ? '#14161a' : (lum > 0.55 ? 'rgba(10,10,10,.88)' : 'rgba(255,255,255,.88)');
+    var st = '--th:' + th + 'px;--l:' + (pal.l || '#FF6B13') + ';--r:' + (pal.r || '#0158B9') +
+      ';--d:' + (pal.d || '#FF6B13') + ';--spine:' + spineCol + ';--disc:' + spineCol + ';--spineTx:' + tx + ';';
+    var lbl = esc(r.artist) + ' <em>' + esc(SHORT[r.id] || r.title) + '</em>';
     var disc = r.form === 'lp' ? '<span class="dg-disc" aria-hidden="true"></span>' : '';
-    return '<span class="dg-obj" data-form="' + r.form + '" style="' + style + '">' + disc +
-      '<span class="dg-face"><img src="' + r.cover + '" alt="' + esc(r.title + ' — ' + r.artist) +
-      '" loading="lazy" decoding="async" width="900" height="900"></span>' + spine + '</span>';
+    return '<span class="dg-obj" data-form="' + r.form + '"' + (th < 8 ? ' data-thin="1"' : '') + ' style="' + st + '">' +
+      disc +
+      '<span class="dg-f dg-back" style="background-image:url(\'' + r.cover + '\')" aria-hidden="true"></span>' +
+      '<span class="dg-f dg-spine"><span class="dg-spine-tx">' + lbl + '</span></span>' +
+      '<span class="dg-f dg-mouth" aria-hidden="true"></span>' +
+      '<span class="dg-f dg-topf" aria-hidden="true"></span>' +
+      '<span class="dg-f dg-botf" aria-hidden="true"></span>' +
+      '<span class="dg-f dg-front"><img src="' + r.cover + '" alt="' + esc(r.title + ' — ' + r.artist) +
+      '" loading="lazy" decoding="async" width="900" height="900"></span>' +
+      '</span>';
   }
 
-  function luminance(hex) {
-    var h = String(hex).replace('#', '');
-    if (h.length !== 6) return 0;
-    var r = parseInt(h.slice(0, 2), 16) / 255, g = parseInt(h.slice(2, 4), 16) / 255, b = parseInt(h.slice(4, 6), 16) / 255;
-    return 0.2126 * r + 0.7152 * g + 0.0722 * b;
-  }
-
-  /* ── DOM 구성 ────────────────────────────────────────── */
+  /* ── DOM ─────────────────────────────────────────────── */
   var views = {};
-  var ringIn, ringItems = [], shelfIn, shelfItems = [], gridCells = [], chips = [], washes = [];
-  var light = document.getElementById('dg-light');
-  var detail = document.getElementById('dg-detail');
-  var tracksBox = document.getElementById('dg-tracks');
+  var light, detail, tracksBox;
+  var ringIn, ringItems = [], shelfItems = [], gridCells = [], shots = [], tipEl;
 
   function build() {
     stage.innerHTML =
       '<div class="dg-light" id="dg-light" aria-hidden="true"></div>' +
 
       '<div class="dg-view dg-ring" id="dg-ring"><div class="dg-ring-in" id="dg-ring-in">' +
-      '<div class="dg-ring-orbit"></div>' +
-      REL.map(function (r, i) {
-        return '<div class="dg-ritem dg-item" data-i="' + i + '" role="button" tabindex="0" aria-label="' +
-          esc(r.title + ', ' + r.year + (r.form === 'lp' ? ', LP' : '')) + '">' + objHTML(r) + '</div>';
+      '<div class="dg-ring-orbit" aria-hidden="true"></div>' +
+      REL.concat(REL).map(function (r, i) {
+        return '<div class="dg-ritem dg-item" data-i="' + (i % N) + '" data-s="' + i + '" role="button" tabindex="0" aria-label="' +
+          esc(r.title + ', ' + r.year) + '"><div class="dg-yaw"><div class="dg-pop">' + objHTML(r) + '</div></div></div>';
       }).join('') +
       '</div></div>' +
 
       '<div class="dg-view dg-shelf" id="dg-shelf"><div class="dg-shelf-in" id="dg-shelf-in">' +
-      '<div class="dg-shelf-shadow"></div><div class="dg-shelf-floor"></div>' +
+      '<div class="dg-shelf-shadow" aria-hidden="true"></div><div class="dg-shelf-floor" aria-hidden="true"></div>' +
       REL.map(function (r, i) {
         return '<div class="dg-sitem dg-item" data-i="' + i + '" role="button" tabindex="0" aria-label="' +
-          esc(r.title + ', ' + r.year) + '">' + objHTML(r) + '</div>';
+          esc(r.title + ', ' + r.year) + '"><div class="dg-pop">' + objHTML(r) + '</div></div>';
       }).join('') +
       '</div></div>' +
 
-      '<div class="dg-view dg-proj" id="dg-proj">' +
-      '<div class="dg-proj-wash" id="dg-wash-a"></div>' +
-      '<div class="dg-proj-wash" id="dg-wash-b"></div>' +
-      '<div class="dg-proj-tint"></div>' +
-      '<div class="dg-proj-scan"></div>' +
-      '<div class="dg-proj-grain"></div>' +
-      '<div class="dg-chips" id="dg-chips">' +
-      REL.map(function (r, i) {
-        var s = '--cw:' + (i % 3 === 0 ? 66 : (i % 3 === 1 ? 52 : 42)) + 'px;';
-        return '<button class="dg-chip" type="button" data-i="' + i + '" data-depth="' + (i % 3 === 0 ? 1 : (i % 3 === 1 ? 2 : 3)) +
-          '" style="' + s + '" aria-label="' + esc(r.title) + '"><span class="dg-chip-in"><img src="' +
-          r.cover + '" alt="" loading="lazy" decoding="async"></span></button>';
-      }).join('') +
+      '<div class="dg-view dg-proj" id="dg-proj"><div class="dg-pj-gate"><div class="dg-pj-screen">' +
+      '<figure class="dg-pj-shot" id="dg-shot-a"><img src="" alt=""></figure>' +
+      '<figure class="dg-pj-shot" id="dg-shot-b"><img src="" alt=""></figure>' +
+      '<div class="dg-pj-vig" aria-hidden="true"></div>' +
+      '<div class="dg-pj-grain" aria-hidden="true"></div>' +
+      '<div class="dg-pj-scan" aria-hidden="true"></div>' +
+      '<div class="dg-pj-type">' +
+      '<p class="dg-pj-top">JUSTHIS · LIT LIVE PERFORMANCE — 유년</p>' +
+      '<p class="dg-pj-title" id="dg-pj-title"></p>' +
+      '<p class="dg-pj-sub" id="dg-pj-sub"></p>' +
+      '<p class="dg-pj-cue" id="dg-pj-cue">사진을 누르면 트랙리스트가 열립니다</p>' +
+      '<div class="dg-pj-meta"><span id="dg-pj-l"></span><span id="dg-pj-r"></span></div>' +
       '</div>' +
-      '<div class="dg-proj-type">' +
-      '<p class="dg-proj-top">JUSTHIS · DISCOGRAPHY · PROJECTION</p>' +
-      '<p class="dg-proj-title" id="dg-proj-title"></p>' +
-      '<p class="dg-proj-cue" id="dg-proj-cue">한 번 더 누르면 트랙</p>' +
-      '<div class="dg-proj-meta"><span id="dg-proj-l"></span><span id="dg-proj-r"></span></div>' +
-      '<p class="dg-proj-foot">LIT LIVE PERFORMANCE — 유년(Childhood) 배경에서</p>' +
-      '</div>' +
-      '<figure class="dg-proj-print" id="dg-proj-print">' +
-      '<img src="" alt="" id="dg-proj-print-img">' +
-      '<figcaption id="dg-proj-print-cap"></figcaption>' +
-      '</figure>' +
-      '<div class="dg-proj-gate"></div>' +
-      '<div class="dg-proj-flash" id="dg-flash"></div>' +
-      '</div>' +
+      '<div class="dg-pj-shutter" id="dg-shutter" aria-hidden="true"></div>' +
+      '</div></div></div>' +
 
-      '<div class="dg-view dg-grid" id="dg-grid">' +
+      '<div class="dg-view dg-grid" id="dg-grid"><div class="dg-grid-in">' +
       REL.map(function (r, i) {
-        var pal = r.pal || {};
-        return '<div class="dg-gcell dg-item" data-i="' + i + '" role="button" tabindex="0" style="--l:' +
-          (pal.l || '#FF6B13') + ';--r:' + (pal.r || '#0158B9') + ';--d:' + (pal.d || '#FF6B13') + '" aria-label="' +
+        return '<div class="dg-gcell dg-item" data-i="' + i + '" role="button" tabindex="0" aria-label="' +
           esc(r.title + ', ' + r.year) + '"><span class="dg-gcell-art"><img src="' + r.cover +
           '" alt="' + esc(r.title + ' — ' + r.artist) + '" loading="lazy" decoding="async" style="transition-delay:' + (i * 26) + 'ms"><span class="dg-gform">' +
           esc(FORM[r.form]) + '</span></span><span class="dg-gcell-meta"><span>' + r.year + '</span><span>' +
           esc(TYPE[r.kind] || r.kind) + '</span></span><span class="dg-gcell-t">' + esc(r.title) + '</span></div>';
       }).join('') +
-      '</div>';
+      '</div></div>' +
 
-    var hintEl = document.createElement('div');
-    hintEl.className = 'dg-hintline';
-    hintEl.innerHTML = '<span id="dg-hint"><b>DRAG</b> 또는 <b>휠</b>로 돌리기</span><span>한 번 누르면 선택 · 한 번 더 누르면 트랙</span>';
-    stage.parentNode.insertBefore(hintEl, stage);
+      '<div class="dg-tip" id="dg-tip" role="status"><i aria-hidden="true">↑</i>음반을 눌러보세요!<em>한 번 더 누르면 트랙리스트</em></div>';
+
+    var wrap = stage.parentNode;
+    if (!wrap.querySelector('.dg-hintline')) {
+      var hintEl = document.createElement('div');
+      hintEl.className = 'dg-hintline';
+      hintEl.innerHTML = '<span id="dg-hint"><b>DRAG</b> 또는 <b>휠</b>로 돌리기</span><span>한 번 누르면 선택 · 한 번 더 누르면 트랙</span>';
+      wrap.insertBefore(hintEl, stage);
+    }
+
     views.ring = $('#dg-ring');
     views.shelf = $('#dg-shelf');
     views.proj = $('#dg-proj');
     views.grid = $('#dg-grid');
     ringIn = $('#dg-ring-in');
-    shelfIn = $('#dg-shelf-in');
     ringItems = $$('.dg-ritem', views.ring);
     shelfItems = $$('.dg-sitem', views.shelf);
     gridCells = $$('.dg-gcell', views.grid);
-    chips = $$('.dg-chip', views.proj);
-    washes = [$('#dg-wash-a'), $('#dg-wash-b')];
+    shots = [$('#dg-shot-a'), $('#dg-shot-b')];
     light = document.getElementById('dg-light');
+    tipEl = document.getElementById('dg-tip');
+    detail = document.getElementById('dg-detail');
+    tracksBox = document.getElementById('dg-tracks');
+
+    if (light) {
+      light.innerHTML = '<div class="dg-light-photo"></div>' +
+        '<div class="dg-light-beam" data-s="l"></div>' +
+        '<div class="dg-light-beam" data-s="r"></div>' +
+        '<div class="dg-light-pool"></div>';
+    }
+
     measure();
     layoutRing();
     layoutShelf();
-    initChips();
   }
 
   function measure() {
     var cs = getComputedStyle(stage);
-    dgw = parseFloat(cs.getPropertyValue('--dgw')) || 216;
-    tilt = parseFloat(cs.getPropertyValue('--tilt')) || 12;
+    dgw = parseFloat(cs.getPropertyValue('--dgw')) || 200;
+    tilt = parseFloat(cs.getPropertyValue('--tilt')) || 13;
+    persp = parseFloat(cs.getPropertyValue('--persp')) || 2600;
   }
 
-  /* ── RING ────────────────────────────────────────────── */
-  var ring = { rot: 0, vel: 0, R: 460, step: 360 / N, lastRot: null, lastFocus: -1 };
-  var ringGapRatio = 1.09;
+  /* ── 01 RING ─────────────────────────────────────────── */
+  var ring = { rot: 0, vel: 0, R: 900, rz: -270, ry: 0, slots: N * 2, step: 360 / (N * 2), slot: N - 1, lastRot: null, lastFocus: -1, idle: false };
 
   function layoutRing() {
-    ring.step = 360 / N;
-    var wMax = (stage.clientWidth || 1096) * 0.50;
-    ring.R = Math.max(150, Math.min((dgw * ringGapRatio * N) / (2 * Math.PI), wMax));
-    stage.style.setProperty('--R', ring.R.toFixed(1));
-    if (ringIn) ringIn.style.setProperty('--lift', (-ring.R * Math.sin(tilt * Math.PI / 180)).toFixed(1) + 'px');
+    var W = stage.clientWidth || 1200;
+    var H = stage.clientHeight || 660;
+    var k = W >= 820 ? 2 : 1;
+    ring.slots = N * k;
+    ring.step = 360 / ring.slots;
+    var R = dgw * 1.09 * ring.slots / (2 * Math.PI);
+    ring.R = R;
+    ring.rz = -R * 0.34;
+
     ringItems.forEach(function (el, i) {
-      el.style.setProperty('--ai', (i * ring.step).toFixed(3));
-      el.style.setProperty('--br', '1');
+      if (i < ring.slots) {
+        el.style.display = '';
+        el.style.setProperty('--ai', (i * ring.step).toFixed(3) + 'deg');
+      } else {
+        el.style.display = 'none';
+      }
     });
-    ring.rot = -state.focus * ring.step;
-    ringItems.forEach(function (el, i) {
-      el.style.setProperty('--ai', (i * ring.step).toFixed(3));
-    });
+
+    ring.slot = clamp(ring.slot, 0, ring.slots - 1);
+    ring.rot = -ring.slot * ring.step;
+
+    var t = tilt * Math.PI / 180;
+    var nearZ = ring.rz + R, farZ = ring.rz - R;
+    var sN = persp / Math.max(120, persp - nearZ);
+    var sF = persp / Math.max(120, persp - farZ);
+    var bottom = R * Math.sin(t) * sN + (dgw / 2) * sN;
+    var top = -(R * Math.sin(t) * sF + (dgw / 2) * sF);
+    var padB = W >= 820 ? 34 : 14;
+    var ry = H / 2 - bottom - padB;
+    var minRy = 6 - top - H / 2;
+    if (ry < minRy) ry = minRy;
+    ring.ry = ry;
+
+    stage.style.setProperty('--R', R.toFixed(1));
+    stage.style.setProperty('--rz', ring.rz.toFixed(1) + 'px');
+    stage.style.setProperty('--ry', ring.ry.toFixed(1) + 'px');
     applyRing(true);
   }
 
   function applyRing(force) {
     if (!ringIn) return;
-    if (!force && ring.lastRot !== null && Math.abs(ring.rot - ring.lastRot) < 0.01) return;
+    var near = clamp(Math.round(-ring.rot / ring.step), 0, ring.slots - 1);
+    if (!force && ring.lastRot !== null && Math.abs(ring.rot - ring.lastRot) < 0.008 && near === ring.lastNear) return;
     ring.lastRot = ring.rot;
-    ringIn.style.setProperty('--rot', ring.rot.toFixed(3));
-    var near = Math.round(-ring.rot / ring.step);
-    near = Math.max(0, Math.min(N - 1, near));
-    ringItems.forEach(function (el, i) {
-      var a = ((i * ring.step + ring.rot) % 360 + 360) % 360;
-      var d = Math.abs(a > 180 ? 360 - a : a);
-      var br = 1 - Math.min(d, 115) / 115 * 0.45;
-      el.style.setProperty('--br', br.toFixed(3));
-      el.classList.toggle('is-focus', i === near);
-    });
+    ring.lastNear = near;
+    ringIn.style.setProperty('--rot', ring.rot.toFixed(3) + 'deg');
+
+    var half = ring.slots / 2;
+    for (var i = 0; i < ringItems.length; i++) {
+      var el = ringItems[i];
+      if (i >= ring.slots) continue;
+      var a = ((i - near) * ring.step + 540) % 360 - 180;
+      var d = Math.abs(a);
+      var br = 1 - Math.min(d, 150) / 150 * 0.46;
+      var q = Math.round(br * 40) / 40;
+      if (el.__br !== q) { el.__br = q; el.style.setProperty('--br', q.toFixed(3)); }
+      var front = (i === near);
+      if (el.__front !== front) { el.__front = front; el.classList.toggle('is-front', front); }
+    }
     if (near !== ring.lastFocus) {
       ring.lastFocus = near;
-      setFocus(near, false);
+      setFocus(mod(near), false);
     }
   }
 
-  /* ── SHELF ───────────────────────────────────────────── */
-  var shelf = { sx: 0, vel: 0, gap: 140, lastSx: null, angs: [], brs: [] };
+  /* ── 02 SHELF ────────────────────────────────────────── */
+  var shelf = { pos: N - 1, vel: 0, gap: 124, last: null, gapStep: 0 };
 
   function layoutShelf() {
-    shelf.gap = dgw * 0.66;
-    shelf.angs = new Array(N);
-    shelf.brs = new Array(N);
-    shelf.sx = -((state.focus - (N - 1) / 2) * shelf.gap);
-    for (var i = 0; i < N; i++) { shelf.angs[i] = 37; shelf.brs[i] = 1; }
+    shelf.gap = dgw * 0.63;
+    shelf.pos = clamp(shelf.pos, 0, N - 1);
     applyShelf(true);
   }
 
   function applyShelf(force) {
-    if (!shelfIn) return;
-    var moved = force || shelf.lastSx === null || Math.abs(shelf.sx - shelf.lastSx) > 0.05;
-    if (moved) {
-      shelf.lastSx = shelf.sx;
-      shelfIn.style.setProperty('--sx', shelf.sx.toFixed(1) + 'px');
-    }
-    var focusIdx = Math.max(0, Math.min(N - 1, Math.round(-shelf.sx / shelf.gap + (N - 1) / 2)));
+    var changed = force || shelf.last === null || Math.abs(shelf.pos - shelf.last) > 0.0015;
+    var focusIdx = clamp(Math.round(shelf.pos), 0, N - 1);
     for (var i = 0; i < N; i++) {
       var el = shelfItems[i];
-      var xi = (i - (N - 1) / 2) * shelf.gap;
-      var dist = Math.abs(i - focusIdx);
-      var angT = i === focusIdx ? 14 : 37;
-      var brT = 1 - Math.min(dist, 6) / 6 * 0.30;
-      if (force) { shelf.angs[i] = angT; shelf.brs[i] = brT; }
-      else {
-        shelf.angs[i] += (angT - shelf.angs[i]) * 0.16;
-        shelf.brs[i] += (brT - shelf.brs[i]) * 0.16;
+      var d = i - shelf.pos;
+      var ad = Math.abs(d);
+      var xi = d * shelf.gap;
+      var zi = 42 - Math.min(ad, 5) * 26;
+      var ang;
+      if (ad <= 1) ang = -d * 62;
+      else ang = (d < 0 ? 1 : -1) * (62 + Math.min(ad - 1, 2) * 4);
+      var br = 1 - Math.min(ad, 5) * 0.09;
+      if (changed || force) {
+        el.style.setProperty('--xi', xi.toFixed(2) + 'px');
+        el.style.setProperty('--zi', zi.toFixed(1) + 'px');
+        el.style.setProperty('--ang', ang.toFixed(2) + 'deg');
+        el.style.setProperty('--br', br.toFixed(3));
       }
-      el.style.setProperty('--xi', xi.toFixed(1) + 'px');
-      el.style.setProperty('--ang', shelf.angs[i].toFixed(2) + 'deg');
-      el.style.setProperty('--br', shelf.brs[i].toFixed(3));
-      el.classList.toggle('is-focus', i === focusIdx);
+      var f = (i === focusIdx);
+      if (el.__front !== f) { el.__front = f; el.classList.toggle('is-front', f); }
     }
+    if (changed) shelf.last = shelf.pos;
     if (focusIdx !== shelf.lastFocus) {
       shelf.lastFocus = focusIdx;
       setFocus(focusIdx, false);
     }
   }
 
-  /* ── 유년 프로젝션 ───────────────────────────────────── */
-  var proj = { chips: [], washed: 0, pointer: { x: 0, y: 0 }, t: 0, last: 0 };
-
-  function initChips() {
-    var W = stage.clientWidth, H = stage.clientHeight;
-    proj.chips = chips.map(function (el, i) {
-      var seed = (i * 137.5) % 100 / 100;
-      var cw = parseFloat(el.style.getPropertyValue('--cw')) || 52;
-      el.style.setProperty('--cr', (((i * 37) % 15) - 7) + 'deg');
-      return {
-        el: el, x: (seed * 0.82 + 0.08) * W, y: ((i * 47) % 100) / 100 * (H - 90) + 40,
-        vx: (REDUCE ? 0 : (seed - 0.5) * 9), vy: (REDUCE ? 0 : ((i % 5) - 2) * 3.2),
-        cw: cw, depth: parseFloat(el.dataset.depth) || 1
-      };
-    });
-  }
-
-  function stepChips(dt) {
-    var W = stage.clientWidth, H = stage.clientHeight;
-    for (var i = 0; i < proj.chips.length; i++) {
-      var c = proj.chips[i];
-      c.x += c.vx * dt;
-      c.y += c.vy * dt;
-      var pad = c.cw + 30;
-      if (c.x < -pad) c.x = W + pad;
-      if (c.x > W + pad) c.x = -pad;
-      if (c.y < -pad) c.y = H + pad;
-      if (c.y > H + pad) c.y = -pad;
-      var par = (c.depth === 1 ? 10 : c.depth === 2 ? 6 : 3);
-      var ox = proj.pointer.x * par, oy = proj.pointer.y * par;
-      c.el.style.setProperty('--cx', (c.x + ox).toFixed(1) + 'px');
-      c.el.style.setProperty('--cy', (c.y + oy).toFixed(1) + 'px');
-      c.el.style.setProperty('--cs', (c.depth === 1 ? 1 : c.depth === 2 ? 0.86 : 0.74).toFixed(2));
-      c.el.classList.toggle('is-focus', i === state.focus);
-      c.el.style.opacity = i === state.focus ? '0' : (c.depth === 3 ? '.55' : c.depth === 2 ? '.78' : '.95');
-    }
-  }
-
-  function mixHex(a, b, t) {
-    var pa = hex2rgb(a), pb = hex2rgb(b);
-    if (!pa || !pb) return b;
-    var o = '#';
-    for (var i = 0; i < 3; i++) o += ('0' + Math.round(pa[i] * (1 - t) + pb[i] * t).toString(16)).slice(-2);
-    return o;
-  }
-  function hex2rgb(h) {
-    h = String(h || '').replace('#', '');
-    if (h.length !== 6) return null;
-    return [parseInt(h.slice(0, 2), 16), parseInt(h.slice(2, 4), 16), parseInt(h.slice(4, 6), 16)];
-  }
+  /* ── 03 PROJECTION ───────────────────────────────────── */
+  var proj = { which: 0, ready: false };
 
   function renderProj(instant) {
     var r = REL[state.focus];
-    var pal = r.pal || {};
-    views.proj.style.background = '#cbd8cf';
-    views.proj.style.setProperty('--tint', mixHex(pal.d, '#dfe8e1', 0.90));
-    var next = washes[proj.washed ^ 1];
-    next.style.backgroundImage = 'url("' + r.cover + '")';
-    next.classList.add('is-on');
-    washes[proj.washed].classList.remove('is-on');
-    proj.washed ^= 1;
-    var title = $('#dg-proj-title');
-    title.textContent = SHORT[r.id] || r.title;
-    title.style.fontSize = (SHORT[r.id] || r.title).length > 12 ? 'clamp(26px, 4.4vw, 58px)' : '';
-    var pi = $('#dg-proj-print-img');
-    pi.src = r.cover;
-    pi.alt = r.title + ' — ' + r.artist;
-    $('#dg-proj-print-cap').textContent = r.date.replace(/-/g, '.') + ' · ' + (TYPE[r.kind] || r.kind);
-    $('#dg-proj-l').textContent = r.artist;
-    $('#dg-proj-r').innerHTML = '<b>' + (state.focus + 1) + '</b> / ' + N + ' · ' + r.year;
-    if (!instant && !REDUCE) {
-      var fl = $('#dg-flash');
-      fl.style.transition = 'none';
-      fl.style.opacity = '.5';
-      requestAnimationFrame(function () {
-        fl.style.transition = 'opacity .55s ease';
-        fl.style.opacity = '0';
-      });
+    var title = SHORT[r.id] || r.title;
+    var t = $('#dg-pj-title');
+    $('#dg-pj-sub').textContent = r.title;
+    $('#dg-pj-l').textContent = r.artist;
+    $('#dg-pj-r').innerHTML = '<b>' + String(state.focus + 1).padStart(2, '0') + '</b> / ' + N + ' · ' + r.year;
+    t.textContent = title;
+    var len = title.length;
+    t.style.fontSize = len > 14 ? 'clamp(24px, 3.9vw, 54px)' : (len > 9 ? 'clamp(30px, 5vw, 68px)' : '');
+    t.style.letterSpacing = len > 12 ? '.1em' : (len > 7 ? '.14em' : '.18em');
+
+    var cur = shots[proj.which], next = shots[proj.which ^ 1];
+    var img = next.querySelector('img');
+    img.src = r.cover;
+    img.alt = r.title + ' — ' + r.artist;
+    next.classList.remove('is-leave');
+    if (instant || !proj.ready || REDUCE) {
+      cur.classList.remove('is-on', 'is-leave', 'is-enter');
+      next.classList.add('is-on');
+      next.classList.remove('is-enter');
+    } else {
+      next.classList.add('is-enter');
+      next.classList.remove('is-on');
+      // 강제 리플로우 후 전환
+      void next.offsetWidth;
+      next.classList.remove('is-enter');
+      next.classList.add('is-on');
+      cur.classList.remove('is-on');
+      cur.classList.add('is-leave');
+      var sh = $('#dg-shutter');
+      if (sh) {
+        sh.classList.remove('is-flash');
+        void sh.offsetWidth;
+        sh.classList.add('is-flash');
+      }
     }
-    var cue = $('#dg-proj-cue');
-    cue.textContent = '한 번 더 누르면 트랙';
+    proj.which ^= 1;
+    proj.ready = true;
+  }
+
+  /* ── 선택(튀어나옴) ──────────────────────────────────── */
+  function focusEl() {
+    if (state.mode === 'ring') return ringItems[ring.slot] || null;
+    if (state.mode === 'shelf') return shelfItems[Math.round(shelf.pos)] || null;
+    return null;
+  }
+
+  function setSel(on) {
+    on = !!on && state.mode !== 'grid' && state.mode !== 'proj';
+    if (state.sel === on) { if (on) placeLight(); return; }
+    state.sel = on;
+    $$('.dg-item', stage).forEach(function (el) { el.classList.remove('is-sel'); });
+    if (on) {
+      var el = focusEl();
+      if (el) el.classList.add('is-sel');
+      hideTip();
+      if (state.mode === 'shelf') {
+        setTimeout(function () { if (state.sel) placeLight(); }, 420);
+      }
+    }
+    placeLight();
+  }
+
+  function placeLight() {
+    if (!light) return;
+    if (!state.sel || state.mode === 'grid' || state.mode === 'proj') {
+      light.classList.remove('is-on');
+      return;
+    }
+    if (state.mode === 'ring' && !ring.idle) { light.classList.remove('is-on'); return; }
+    var r = REL[state.focus], pal = r.pal || {};
+    light.style.setProperty('--l', pal.l || '#FF6B13');
+    light.style.setProperty('--r', pal.r || '#0158B9');
+    light.style.setProperty('--d', pal.d || '#FF6B13');
+    light.style.setProperty('--dgw', dgw + 'px');
+    var ph = $('.dg-light-photo', light);
+    if (ph) ph.style.backgroundImage = 'url("' + r.cover + '")';
+    var el = focusEl();
+    if (el) {
+      var b = el.getBoundingClientRect(), s = stage.getBoundingClientRect();
+      light.style.setProperty('--lx', (b.left + b.width / 2 - (s.left + s.width / 2)).toFixed(1) + 'px');
+      light.style.setProperty('--ly', (b.top + b.height / 2 - (s.top + s.height / 2)).toFixed(1) + 'px');
+    }
+    light.classList.add('is-on');
+  }
+
+  function hideTip() {
+    if (!state.tip || !tipEl) return;
+    state.tip = false;
+    tipEl.classList.add('is-off');
+    setTimeout(function () { if (tipEl && tipEl.parentNode) tipEl.parentNode.removeChild(tipEl); }, 520);
   }
 
   /* ── 포커스 · 상세 ───────────────────────────────────── */
   function setFocus(i, animate) {
-    i = Math.max(0, Math.min(N - 1, i));
+    i = clamp(i, 0, N - 1);
     var changed = i !== state.focus;
     state.focus = i;
     if (changed) {
-      ring.lastFocus = Math.round(-ring.rot / ring.step);
-      shelf.lastFocus = Math.round(-shelf.sx / shelf.gap + (N - 1) / 2);
+      if (state.mode === 'ring') ring.lastFocus = clamp(Math.round(-ring.rot / ring.step), 0, ring.slots - 1);
+      if (state.mode === 'shelf') shelf.lastFocus = clamp(Math.round(shelf.pos), 0, N - 1);
     }
-    updateLight();
     renderDetail();
     if (state.mode === 'proj') renderProj(!animate);
     if (state.mode === 'grid') syncGrid();
     gridCells.forEach(function (c, k) { c.classList.toggle('is-focus', k === i); });
     var cnt = document.getElementById('dg-i');
     if (cnt) cnt.textContent = String(i + 1).padStart(2, '0');
+    if (state.sel) { setSel(false); }
     if (state.open) {
       renderTracks();
       requestAnimationFrame(function () {
         if (state.open && tracksBox) tracksBox.style.maxHeight = tracksBox.scrollHeight + 'px';
       });
     }
-  }
-
-  function updateLight() {
-    var r = REL[state.focus];
-    var pal = r.pal || {};
-    var root = state.mode === 'grid' ? gridCells[state.focus] : stage;
-    if (light.parentNode !== root) {
-      if (state.mode === 'grid') root.insertBefore(light, root.firstChild);
-      else stage.insertBefore(light, stage.firstChild);
-    }
-    light.style.setProperty('--l', pal.l || '#FF6B13');
-    light.style.setProperty('--r', pal.r || '#0158B9');
-    light.style.setProperty('--d', pal.d || '#FF6B13');
-    var ph = $('.dg-light-photo', light);
-    if (ph) ph.style.backgroundImage = 'url("' + r.cover + '")';
-    light.classList.toggle('is-on', state.mode !== 'proj');
   }
 
   function runtime(r) {
@@ -406,7 +447,7 @@
       '<div class="dg-d-l">' +
         '<p class="dg-d-ix"><b>' + num + '</b>RELEASE / ' + N + ' · ' + (FORM[r.form]) + ' · ' + esc(TYPE[r.kind] || r.kind) + '</p>' +
         '<h3 class="dg-d-tt">' + esc(r.title) + '</h3>' +
-        '<p class="dg-d-ko">' + esc(r.artist) + ' — ' + esc(r.ko || '') + '</p>' +
+        '<p class="dg-d-ko">' + esc(r.artist) + '</p>' +
       '</div>' +
       '<div class="dg-d-r">' +
         '<p class="dg-d-note">' + esc(r.note) + '</p>' +
@@ -414,7 +455,7 @@
           '<dt>발매</dt><dd>' + r.date.replace(/-/g, '.') + ' · ' + esc(r.label) + '</dd>' +
           '<dt>형태</dt><dd>' + esc(formLabel(r)) + '</dd>' +
           '<dt>수록</dt><dd>' + r.tracks.length + '곡 · ' + runtime(r) + (lk ? ' · 유튜브 ' + lk + '곡 연결' : '') + '</dd>' +
-          '<dt>발매 판본</dt><dd>' + r.editions.map(esc).join('<br>') + '</dd>' +
+          '<dt>발매 판본</dt><dd>' + esc(r.edShort || (r.editions || []).join(' · ')) + '</dd>' +
         '</dl>' +
         '<div class="dg-d-acts">' +
           '<button class="dg-cta" type="button" id="dg-open">트랙 ' + r.tracks.length + '곡 보기 <span aria-hidden="true">→</span></button>' +
@@ -444,12 +485,13 @@
       }
       return '<div class="dg-tr">' + inner + '<span class="dg-tr-a is-off" aria-hidden="true">·</span></div>';
     }).join('');
+    var half = Math.ceil(r.tracks.length / 2);
     tracksBox.innerHTML =
       '<div class="dg-tr-head">' +
         '<p class="dg-tr-h"><em>TRACKLIST</em>' + esc(r.title) + '</p>' +
         '<p class="dg-tr-sub">' + r.tracks.length + '곡 · 유튜브 ' + lk + '곡 연결</p>' +
       '</div>' +
-      '<div class="dg-tr-list">' + rows + '</div>';
+      '<div class="dg-tr-list" style="--rows:' + half + '">' + rows + '</div>';
   }
 
   function toggleTracks(open) {
@@ -486,17 +528,16 @@
     [['ring', views.ring], ['shelf', views.shelf], ['proj', views.proj], ['grid', views.grid]].forEach(function (p) {
       p[1].classList.toggle('is-on', p[0] === m);
     });
-    // 모드마다 위치 초기화
-    if (m === 'ring') { ring.rot = -state.focus * ring.step; ring.vel = 0; applyRing(true); }
-    if (m === 'shelf') { shelf.sx = -((state.focus - (N - 1) / 2) * shelf.gap); shelf.vel = 0; applyShelf(true); }
-    if (m === 'proj') { initChips(); renderProj(true); }
+    setSel(false);
+    if (m === 'ring') { ring.slot = clamp(ring.slot, 0, ring.slots - 1); ring.rot = -ring.slot * ring.step; ring.vel = 0; applyRing(true); }
+    if (m === 'shelf') { shelf.pos = state.focus; shelf.vel = 0; applyShelf(true); }
+    if (m === 'proj') { renderProj(true); }
     if (m === 'grid') { views.grid.classList.add('is-in'); syncGrid(); }
-    updateLight();
     var hint = $('#dg-hint');
     if (hint) {
       hint.innerHTML = m === 'ring' ? '<b>DRAG</b> 또는 <b>휠</b>로 링 회전'
         : m === 'shelf' ? '<b>DRAG</b> · <b>휠</b> · <b>← →</b> 로 서가 넘기기'
-        : m === 'proj' ? '<b>DRAG</b> 로 사진 조각 밀기 · <b>CLICK</b> 으로 선택'
+        : m === 'proj' ? '<b>DRAG</b> · <b>휠</b> 로 다음 사진'
         : '<b>CLICK</b> 으로 선택 · 한 번 더 누르면 트랙';
     }
     syncModeBar();
@@ -519,10 +560,19 @@
   }
 
   function go(i) {
-    i = Math.max(0, Math.min(N - 1, i));
-    setFocus(i, true);
-    if (state.mode === 'ring') ring.vel = 0;
-    if (state.mode === 'shelf') shelf.vel = 0;
+    if (state.mode === 'ring') {
+      var dir = i > state.focus ? 1 : -1;
+      var s = ring.slot + dir;
+      if (s >= 0 && s <= ring.slots - 1) {
+        ring.slot = s; ring.vel = 0; setFocus(mod(s), true); kick(); return;
+      }
+    }
+    i = clamp(i, 0, N - 1);
+    if (state.mode === 'shelf') {
+      shelf.vel = 0; setFocus(i, true);
+    } else {
+      setFocus(i, true);
+    }
     kick();
   }
 
@@ -530,6 +580,13 @@
   var raf = null, lastT = 0;
 
   function kick() { if (!raf) raf = requestAnimationFrame(frame); }
+
+  function setIdle(on) {
+    if (ring.idle === on) return;
+    ring.idle = on;
+    views.ring.classList.toggle('is-idle', on);
+    if (on && state.sel) placeLight();
+  }
 
   function frame(t) {
     raf = null;
@@ -541,43 +598,47 @@
 
     if (state.mode === 'ring') {
       if (!state.drag) {
-        if (Math.abs(ring.vel) > 0.06) { ring.rot += ring.vel; ring.vel *= 0.9; busy = true; }
+        if (Math.abs(ring.vel) > 0.04) { ring.rot += ring.vel; ring.vel *= 0.9; busy = true; }
         else {
-          var target = -state.focus * ring.step;
-          var d = target - ring.rot;
-          if (Math.abs(d) > 0.02) { ring.rot += d * 0.16; busy = true; }
+          ring.vel = 0;
+          var target = -ring.slot * ring.step;
+          var d0 = target - ring.rot;
+          if (Math.abs(d0) > 0.02) { ring.rot += d0 * 0.14; busy = true; }
           else if (ring.rot !== target) { ring.rot = target; }
         }
-        ring.rot = Math.max(-(N - 1) * ring.step, Math.min(0, ring.rot));
+        ring.rot = clamp(ring.rot, -(ring.slots - 1) * ring.step, 0);
+        var settled = !state.drag && Math.abs(ring.vel) < 0.04 &&
+          Math.abs(-ring.slot * ring.step - ring.rot) < 0.08;
+        setIdle(settled);
+      } else {
+        setIdle(false);
       }
       applyRing(false);
     } else if (state.mode === 'shelf') {
       if (!state.drag) {
-        if (Math.abs(shelf.vel) > 0.4) { shelf.sx += shelf.vel; shelf.vel *= 0.9; busy = true; }
-        var tg = -((state.focus - (N - 1) / 2) * shelf.gap);
-        var dd = tg - shelf.sx;
-        if (Math.abs(shelf.vel) < 0.4 && Math.abs(dd) > 0.3) { shelf.sx += dd * 0.16; busy = true; }
-        var slo2 = -((N - 1) / 2) * shelf.gap, shi2 = ((N - 1) / 2) * shelf.gap;
-        shelf.sx = Math.max(slo2, Math.min(shi2, shelf.sx));
+        if (Math.abs(shelf.vel) > 0.02) { shelf.pos += shelf.vel; shelf.vel *= 0.88; busy = true; }
+        else {
+          shelf.vel = 0;
+          var dd = state.focus - shelf.pos;
+          if (Math.abs(dd) > 0.002) { shelf.pos += dd * 0.15; busy = true; }
+          else if (shelf.pos !== state.focus) shelf.pos = state.focus;
+        }
+        shelf.pos = clamp(shelf.pos, 0, N - 1);
       }
       applyShelf(false);
-    } else if (state.mode === 'proj') {
-      stepChips(dt);
-      busy = !REDUCE;
     }
 
-    if (busy || state.mode === 'proj') kick();
+    if (busy) kick();
   }
 
   /* ── 입력 ────────────────────────────────────────────── */
   function onPointerDown(e) {
     if (e.button != null && e.button !== 0) return;
-    var t = e.target.closest ? e.target.closest('.dg-item, .dg-chip') : null;
-    if (e.target.closest('.dg-proj-print') || e.target.closest('.dg-tr')) t = null;
+    state.moved = 0;
+    var t = e.target.closest ? e.target.closest('.dg-item') : null;
     state.drag = {
       x0: e.clientX, y0: e.clientY, t0: Date.now(), moved: 0,
-      rot0: ring.rot, sx0: shelf.sx, item: t, last: e.clientX, lastT: Date.now(),
-      vx: 0, id: e.pointerId
+      rot0: ring.rot, pos0: shelf.pos, item: t, last: e.clientX, lastT: Date.now(), vx: 0
     };
     window.addEventListener('pointermove', onPointerMove, { passive: false });
     window.addEventListener('pointerup', onPointerUp);
@@ -585,131 +646,145 @@
   }
 
   function onPointerMove(e) {
-    var px = (e.clientX - stage.getBoundingClientRect().left) / stage.clientWidth - 0.5;
-    proj.pointer.x = px;
-    var py = (e.clientY - stage.getBoundingClientRect().top) / stage.clientHeight - 0.5;
-    proj.pointer.y = py;
-    stage.style.setProperty('--px', (px * 46).toFixed(1) + 'px');
-
     var d = state.drag;
     if (!d) return;
-    var dx = e.clientX - d.x0;
-    var dy = e.clientY - d.y0;
+    var dx = e.clientX - d.x0, dy = e.clientY - d.y0;
     d.moved = Math.max(d.moved, Math.abs(dx) + Math.abs(dy));
     var now = Date.now();
     var dtm = Math.max(16, now - d.lastT);
-    var step = e.clientX - d.last;
+    var stepPx = e.clientX - d.last;
     d.last = e.clientX;
     d.lastT = now;
-
     if (d.moved < 6) return;
+    if (state.sel) setSel(false);
     if (state.mode === 'ring') {
-      d.vx = (step / dtm) * 16 * 0.32;
-      var r0 = d.rot0 + dx * 0.32;
-      var lo = -(N - 1) * ring.step;
-      if (r0 > 0) r0 *= 0.34;
-      else if (r0 < lo) r0 = lo + (r0 - lo) * 0.34;
+      d.vx = (stepPx / dtm) * 16 * 0.28;
+      var r0 = d.rot0 + dx * 0.28;
+      var lo = -(ring.slots - 1) * ring.step;
+      if (r0 > 0) r0 *= 0.32;
+      else if (r0 < lo) r0 = lo + (r0 - lo) * 0.32;
       ring.rot = r0;
       applyRing(false);
-    } else if (state.mode === 'proj') {
-      if (d.moved > 6) {
-        for (var ci = 0; ci < proj.chips.length; ci++) proj.chips[ci].x += step;
-        stepChips(0);
-      }
     } else if (state.mode === 'shelf') {
-      d.vx = (step / dtm) * 16;
-      var s0 = d.sx0 + dx;
-      var shi = ((N - 1) / 2) * shelf.gap, slo = -shi;
-      if (s0 > shi) s0 = shi + (s0 - shi) * 0.34;
-      else if (s0 < slo) s0 = slo + (s0 - slo) * 0.34;
-      shelf.sx = s0;
+      d.vx = (stepPx / dtm) * 16 / shelf.gap;
+      var p0 = d.pos0 - dx / shelf.gap;
+      if (p0 < 0) p0 *= 0.34;
+      else if (p0 > N - 1) p0 = (N - 1) + (p0 - (N - 1)) * 0.34;
+      shelf.pos = p0;
       applyShelf(false);
     }
     if (d.moved > 6 && e.cancelable) e.preventDefault();
     kick();
   }
 
-  function onPointerUp(e) {
+  function onPointerUp() {
     window.removeEventListener('pointermove', onPointerMove);
     window.removeEventListener('pointerup', onPointerUp);
     window.removeEventListener('pointercancel', onPointerUp);
     var d = state.drag;
     state.drag = null;
     if (!d) return;
-    var quick = Date.now() - d.t0 < 480;
+    state.moved = d.moved;
+    var quick = Date.now() - d.t0 < 520;
     if (d.moved < 8 && quick) {
       var it = d.item;
-      if (it) {
-        var idx = +it.dataset.i;
-        if (idx === state.focus) toggleTracks(!state.open);
-        else { go(idx); if (state.open) toggleTracks(false); }
+      if (it) handleItemTap(it);
+      return;
+    }
+    if (state.mode === 'proj') {
+      if (d.moved > 40) {
+        var ddx = d.last - d.x0;
+        go(state.focus + (ddx > 0 ? -1 : 1));
       }
       return;
     }
-    // 관성
     if (state.mode === 'ring') {
-      ring.vel = Math.max(-16, Math.min(16, d.vx));
-      var k = Math.round(-ring.rot / ring.step);
-      k = Math.max(0, Math.min(N - 1, k));
-      setFocus(k, true);
+      ring.vel = clamp(d.vx, -14, 14);
+      var k = clamp(Math.round(-ring.rot / ring.step), 0, ring.slots - 1);
+      ring.slot = k;
+      setFocus(mod(k), true);
     } else if (state.mode === 'shelf') {
-      shelf.vel = Math.max(-90, Math.min(90, d.vx));
-      var k2 = Math.round(-shelf.sx / shelf.gap + (N - 1) / 2);
-      k2 = Math.max(0, Math.min(N - 1, k2));
+      shelf.vel = clamp(d.vx * 9, -0.6, 0.6);
+      var k2 = clamp(Math.round(shelf.pos), 0, N - 1);
       setFocus(k2, true);
     }
     kick();
   }
 
+  function handleItemTap(it) {
+    var i = +it.dataset.i;
+    var isFocus;
+    if (state.mode === 'ring') {
+      isFocus = (+it.dataset.s === ring.slot);
+      if (!isFocus) {
+        ring.slot = clamp(+it.dataset.s, 0, ring.slots - 1);
+        ring.vel = 0;
+        setFocus(i, true);
+        setSel(true);
+        kick();
+        return;
+      }
+    } else if (state.mode === 'shelf') {
+      isFocus = Math.round(shelf.pos) === i;
+      if (!isFocus) { shelf.vel = 0; setFocus(i, true); setSel(true); kick(); return; }
+    } else if (state.mode === 'grid') {
+      if (state.focus !== i) { setFocus(i, true); return; }
+      toggleTracks(!state.open);
+      return;
+    } else {
+      toggleTracks(!state.open);
+      return;
+    }
+    if (!state.sel) { setSel(true); }
+    else { toggleTracks(!state.open); }
+  }
+
   function onWheel(e) {
     var horizontal = Math.abs(e.deltaX) > Math.abs(e.deltaY);
-    if (!horizontal && !e.shiftKey) return;   // 세로 휠은 페이지 스크롤에 넘긴다
+    if (!horizontal && !e.shiftKey) return;
     var dv = horizontal ? e.deltaX : e.deltaY;
     if (!dv) return;
     e.preventDefault();
-    if (state.mode === 'ring') {
-      ring.vel += dv * 0.02;
-      ring.vel = Math.max(-14, Math.min(14, ring.vel));
-      var k = Math.round(-ring.rot / ring.step);
-      k = Math.max(0, Math.min(N - 1, k));
-      state.focus = k;
-      updateLight(); renderDetail();
-    } else if (state.mode === 'shelf') {
-      shelf.vel += dv * 0.5;
-      shelf.vel = Math.max(-90, Math.min(90, shelf.vel));
-      var k2 = Math.round(-shelf.sx / shelf.gap + (N - 1) / 2);
-      k2 = Math.max(0, Math.min(N - 1, k2));
-      if (k2 !== state.focus) setFocus(k2, true);
+    if (state.mode === 'proj') {
+      if (Math.abs(dv) < 12) return;
+      go(state.focus + (dv > 0 ? 1 : -1));
+      return;
     }
-    kick();
+    if (state.sel) setSel(false);
+    if (state.mode === 'ring') {
+      ring.rot = clamp(ring.rot - dv * 0.06, -(ring.slots - 1) * ring.step, 0);
+      ring.vel = 0;
+      var k = clamp(Math.round(-ring.rot / ring.step), 0, ring.slots - 1);
+      ring.slot = k;
+      applyRing(false);
+      setFocus(mod(k), true);
+      setIdle(false);
+      kick();
+    } else if (state.mode === 'shelf') {
+      shelf.pos = clamp(shelf.pos + dv * 0.006, 0, N - 1);
+      var k2 = clamp(Math.round(shelf.pos), 0, N - 1);
+      if (k2 !== state.focus) setFocus(k2, true);
+      applyShelf(false);
+      kick();
+    }
   }
 
   function onKey(e) {
     if (/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) return;
-    var inside = stage.contains(e.target);
-    if (e.key === 'Escape' && state.open) { toggleTracks(false); return; }
+    var inside = stage.contains(e.target) || stage === document.activeElement;
     if (!inside) return;
+    if (e.key === 'Escape' && state.open) { toggleTracks(false); return; }
     if (e.key === 'ArrowRight') { go(state.focus + 1); e.preventDefault(); }
     else if (e.key === 'ArrowLeft') { go(state.focus - 1); e.preventDefault(); }
-    else if (e.key === 'Enter') {
+    else if (e.key === 'Enter' || e.key === ' ') {
       var it = e.target.closest && e.target.closest('.dg-item');
-      if (it) {
-        var i = +it.dataset.i;
-        if (i === state.focus) toggleTracks(!state.open); else go(i);
-        e.preventDefault();
-      }
+      if (it) { handleItemTap(it); e.preventDefault(); }
     }
   }
 
   /* ── 초기화 ──────────────────────────────────────────── */
   function init() {
     build();
-    if (light) {
-      light.innerHTML = '<div class="dg-light-photo"></div>' +
-        '<div class="dg-light-beam" data-s="l"></div>' +
-        '<div class="dg-light-beam" data-s="r"></div>' +
-        '<div class="dg-light-pool"></div>';
-    }
     var meta = document.getElementById('dg-meta');
     if (meta) meta.textContent = N + ' RELEASES';
     var nn = document.getElementById('dg-n');
@@ -726,19 +801,20 @@
     stage.addEventListener('wheel', onWheel, { passive: false });
     stage.setAttribute('tabindex', '0');
     stage.addEventListener('keydown', onKey);
-    stage.addEventListener('dblclick', function (e) {
-      if (e.target.closest('.dg-item')) { e.preventDefault(); toggleTracks(true); }
-    });
 
-    var print = document.getElementById('dg-proj-print');
-    if (print) print.addEventListener('click', function () { toggleTracks(!state.open); });
+    var gate = $('#dg-proj');
+    if (gate) gate.addEventListener('click', function () {
+      if (state.moved > 8) return;
+      hideTip();
+      toggleTracks(!state.open);
+    });
 
     var ro;
     if ('ResizeObserver' in window) {
-      ro = new ResizeObserver(function () { measure(); layoutRing(); layoutShelf(); initChips(); });
+      ro = new ResizeObserver(function () { measure(); layoutRing(); layoutShelf(); });
       ro.observe(stage);
     }
-    window.addEventListener('resize', function () { measure(); layoutRing(); layoutShelf(); initChips(); });
+    window.addEventListener('resize', function () { measure(); layoutRing(); layoutShelf(); });
 
     if ('IntersectionObserver' in window) {
       new IntersectionObserver(function (es) {
@@ -751,6 +827,7 @@
 
     setMode(state.mode, true);
     setFocus(state.focus, false);
+    setIdle(true);
     views.grid.classList.remove('is-in');
     setTimeout(function () { views.grid.classList.add('is-in'); }, 80);
   }

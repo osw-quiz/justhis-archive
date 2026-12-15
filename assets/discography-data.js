@@ -5,7 +5,6 @@ window.DISCO = {
    "id": "mvld",
    "cover": "assets/covers/mvld.jpg",
    "title": "Money Vs. Love: Dream (MVLD)",
-   "ko": "머니 vs. 러브: 드림",
    "artist": "JUSTHIS",
    "date": "2014-05-07",
    "year": "2014",
@@ -16,6 +15,7 @@ window.DISCO = {
    "editions": [
     "실물 판본 없음 — 2014.05.07 텀블러 무료 공개 (13곡 · 31분)"
    ],
+   "edShort": "실물 없음 · 2014 디지털 (13곡)",
    "lp": null,
    "pal": {
     "l": "#600300",
@@ -83,7 +83,10 @@ window.DISCO = {
     },
     {
      "title": "CommonCold Freestyle (feat. Mad Clown)",
-     "dur": "4:09"
+     "dur": "4:09",
+     "yt": "https://www.youtube.com/watch?v=B1edxvUVvmc",
+     "ytTitle": "Justhis(저스디스) - CommonCold Freestyle (feat. Mad Clown of CommonCold) [Money Vs. Love: Dream (MVLD)]",
+     "ytCh": "THISISJUSTHIS"
     },
     {
      "title": "Let Me Go",
@@ -119,7 +122,6 @@ window.DISCO = {
    "id": "nowon",
    "cover": "assets/covers/nowon.jpg",
    "title": "노원 (No One)",
-   "ko": "노원",
    "artist": "JUSTHIS",
    "date": "2015-06-12",
    "year": "2015",
@@ -130,6 +132,7 @@ window.DISCO = {
    "editions": [
     "실물 판본 없음 — 디지털 싱글"
    ],
+   "edShort": "실물 없음 · 디지털 싱글",
    "lp": null,
    "pal": {
     "l": "#72995C",
@@ -140,7 +143,7 @@ window.DISCO = {
    },
    "tracks": [
     {
-     "title": "Nowon (No One) [feat. sunwoojunga]",
+     "title": "노원 (No One) (feat. 선우정아)",
      "dur": "3:40",
      "yt": "https://www.youtube.com/watch?v=TKSb64wi-8k",
      "ytTitle": "Nowon (No One)",
@@ -152,7 +155,6 @@ window.DISCO = {
    "id": "twomh",
    "cover": "assets/covers/twomh.jpg",
    "title": "2 MANY HOMES 4 1 KID",
-   "ko": "투 매니 홈스 포 원 키드",
    "artist": "JUSTHIS",
    "date": "2016-06-14",
    "year": "2016",
@@ -164,6 +166,7 @@ window.DISCO = {
     "1CD · 2016.07.06 · Loen/Kakao (2024 · 2026 재발매)",
     "12\" 2LP · 2026.12.22 · ALL CAPS/Universal · 블랙 바이닐 · 33⅓ RPM · 싱글 포켓 슬리브 ×1 + 이너슬리브 ×2 + 크레딧 인서트"
    ],
+   "edShort": "2LP (블랙 · 33⅓) · 1CD (2016)",
    "lp": {
     "discs": 2,
     "color": "#0d0d0d",
@@ -180,8 +183,11 @@ window.DISCO = {
    },
    "tracks": [
     {
-     "title": "M**********r",
-     "dur": "4:44"
+     "title": "Motherfucker",
+     "dur": "4:44",
+     "yt": "https://www.youtube.com/watch?v=B9DJ-fEnVVk",
+     "ytTitle": "Motherfucker",
+     "ytCh": "THISISJUSTHIS"
     },
     {
      "title": "HOME. 1",
@@ -191,8 +197,11 @@ window.DISCO = {
      "ytCh": "THISISJUSTHIS"
     },
     {
-     "title": "M**********r Pt. 2",
-     "dur": "3:59"
+     "title": "씹새끼 (Motherfucker Pt. 2)",
+     "dur": "3:59",
+     "yt": "https://www.youtube.com/watch?v=HuJwJOHUeDI",
+     "ytTitle": "Motherfucker Pt. 2",
+     "ytCh": "THISISJUSTHIS"
     },
     {
      "title": "HOME. 2",
@@ -202,7 +211,7 @@ window.DISCO = {
      "ytCh": "THISISJUSTHIS"
     },
     {
-     "title": "Nowon (No One) [feat. sunwoojunga]",
+     "title": "노원 (No One) (feat. 선우정아)",
      "dur": "3:40",
      "yt": "https://www.youtube.com/watch?v=XuKwCQQr6cs",
      "ytTitle": "Nowon (No One)",
@@ -238,7 +247,10 @@ window.DISCO = {
     },
     {
      "title": "HOME. 4",
-     "dur": "0:50"
+     "dur": "0:50",
+     "yt": "https://www.youtube.com/watch?v=Nl1rRYHyfVg",
+     "ytTitle": "HOME. 4",
+     "ytCh": "THISISJUSTHIS"
     },
     {
      "title": "Doppelgänger",
@@ -248,7 +260,7 @@ window.DISCO = {
      "ytCh": "THISISJUSTHIS"
     },
     {
-     "title": "Atelier",
+     "title": "아뜰리에 (Atelier)",
      "dur": "3:22",
      "yt": "https://www.youtube.com/watch?v=1h9AZ_MP8cg",
      "ytTitle": "Atelier",
@@ -274,7 +286,6 @@ window.DISCO = {
    "id": "inst",
    "cover": "assets/covers/inst.jpg",
    "title": "2MH41K : Instrumentals & Remixes",
-   "ko": "2MH41K 인스트루멘털 & 리믹스",
    "artist": "JUSTHIS",
    "date": "2017-08-17",
    "year": "2017",
@@ -285,6 +296,7 @@ window.DISCO = {
    "editions": [
     "실물 판본 없음 — 디지털 음원"
    ],
+   "edShort": "실물 없음 · 디지털 (인스트루멘털 & 리믹스)",
    "lp": null,
    "pal": {
     "l": "#62F09F",
@@ -295,11 +307,14 @@ window.DISCO = {
    },
    "tracks": [
     {
-     "title": "M**********r (Instrumental)",
-     "dur": "4:44"
+     "title": "Motherfucker (Instrumental)",
+     "dur": "4:44",
+     "yt": "https://www.youtube.com/watch?v=ahJbwZbPCVE",
+     "ytTitle": "Motherfucker (Instrumental)",
+     "ytCh": "THISISJUSTHIS"
     },
     {
-     "title": "Nowon (No One) [feat. sunwoojunga] [Instrumental]",
+     "title": "노원 (No One) (feat. 선우정아) [Instrumental]",
      "dur": "3:48",
      "yt": "https://www.youtube.com/watch?v=e7GNWweJgag",
      "ytTitle": "Nowon (No One) (Instrumental)",
@@ -307,10 +322,13 @@ window.DISCO = {
     },
     {
      "title": "I Ain't Got None (feat. DJ Djanga) [Instrumental]",
-     "dur": "3:18"
+     "dur": "3:18",
+     "yt": "https://www.youtube.com/watch?v=BJwZmVL_HDQ",
+     "ytTitle": "I Ain't Got None (Instrumental)",
+     "ytCh": "THISISJUSTHIS"
     },
     {
-     "title": "Atelier (Instrumental)",
+     "title": "아뜰리에 (Atelier) (Instrumental)",
      "dur": "3:26",
      "yt": "https://www.youtube.com/watch?v=U-NNNRrmkNw",
      "ytTitle": "Atelier (Instrumental)",
@@ -324,8 +342,11 @@ window.DISCO = {
      "ytCh": "THISISJUSTHIS"
     },
     {
-     "title": "M**********r Pt. 2 (feat. Tokki & Snacky Chan) [Remix]",
-     "dur": "4:24"
+     "title": "씹새끼 (Motherfucker Pt. 2) (feat. Tokki & Snacky Chan) [Remix]",
+     "dur": "4:24",
+     "yt": "https://www.youtube.com/watch?v=BIlZsvbI7uM",
+     "ytTitle": "Motherfucker Pt. 2 (Remix)",
+     "ytCh": "THISISJUSTHIS"
     },
     {
      "title": "Welcome to My HOME (Remix)",
@@ -340,7 +361,6 @@ window.DISCO = {
    "id": "truerich",
    "cover": "assets/covers/truerich.jpg",
    "title": "Tru Rich",
-   "ko": "트루 리치",
    "artist": "JUSTHIS",
    "date": "2017-10-28",
    "year": "2017",
@@ -351,6 +371,7 @@ window.DISCO = {
    "editions": [
     "실물 판본 없음 — 디지털 싱글"
    ],
+   "edShort": "실물 없음 · 디지털 싱글",
    "lp": null,
    "pal": {
     "l": "#3E9B2E",
@@ -373,7 +394,6 @@ window.DISCO = {
    "id": "youth",
    "cover": "assets/covers/youth.jpg",
    "title": "4 the Youth",
-   "ko": "포 더 유스",
    "artist": "JUSTHIS & Paloalto",
    "date": "2018-03-07",
    "year": "2018",
@@ -385,6 +405,7 @@ window.DISCO = {
     "2CD · 2018.03.07 · Hi-Lite / Beyond Music · 22곡",
     "2LP + 7\" · 2021 (프랑스 프레싱) · DKDKVINYL 동교동계 바이닐 프로젝트 · 2,000장 한정 · 오렌지·그린 투명반 · 게이트폴드 + 프린트 이너슬리브 + 600×400 포스터"
    ],
+   "edShort": "2LP + 7″ (2,000장 한정 · 오렌지/그린) · 2CD",
    "lp": {
     "discs": 2,
     "color": "#FF7A2E",
@@ -445,7 +466,7 @@ window.DISCO = {
      "ytCh": "THISISJUSTHIS"
     },
     {
-     "title": "Lock Up (feat. ILLINIT)",
+     "title": "잠궈 (Lock Up) (feat. ILLINIT)",
      "dur": "3:51",
      "yt": "https://www.youtube.com/watch?v=sYmp422duzU",
      "ytTitle": "Lock Up (feat. ILLINIT)",
@@ -523,7 +544,10 @@ window.DISCO = {
     },
     {
      "title": "Love & Drunk (feat. Ugly Duck)",
-     "dur": "3:11"
+     "dur": "3:11",
+     "yt": "https://www.youtube.com/watch?v=HyAVJDnH2yg",
+     "ytTitle": "Love & Drunk (feat. Ugly Duck)",
+     "ytCh": "THISISJUSTHIS"
     },
     {
      "title": "Brown Eyes View (feat. CIFIKA)",
@@ -533,8 +557,11 @@ window.DISCO = {
      "ytCh": "Hi-Lite Records 하이라이트레코즈"
     },
     {
-     "title": "F**k Out My Face (feat. Bassagong)",
-     "dur": "4:02"
+     "title": "Fuck Out My Face (feat. 뱃사공)",
+     "dur": "4:02",
+     "yt": "https://www.youtube.com/watch?v=jpJdylKGO5Q",
+     "ytTitle": "Fuck Out My Face (feat. Bassagong)",
+     "ytCh": "THISISJUSTHIS"
     },
     {
      "title": "No Reason",
@@ -556,7 +583,6 @@ window.DISCO = {
    "id": "justice",
    "cover": "assets/covers/justice.jpg",
    "title": "THISISJUSTHIS",
-   "ko": "디스이즈저스디스",
    "artist": "JUSTHIS",
    "date": "2018-04-04",
    "year": "2018",
@@ -567,6 +593,7 @@ window.DISCO = {
    "editions": [
     "실물 판본 없음 — 디지털 싱글 (9:12)"
    ],
+   "edShort": "실물 없음 · 디지털 싱글",
    "lp": null,
    "pal": {
     "l": "#FF0001",
@@ -589,7 +616,6 @@ window.DISCO = {
    "id": "retired",
    "cover": "assets/covers/retired.jpg",
    "title": "Re: Tired.",
-   "ko": "리: 타이어드",
    "artist": "JUSTHIS",
    "date": "2018-12-10",
    "year": "2018",
@@ -600,6 +626,7 @@ window.DISCO = {
    "editions": [
     "실물 판본 없음 — 디지털 싱글 (2곡 · 7분)"
    ],
+   "edShort": "실물 없음 · 디지털 싱글",
    "lp": null,
    "pal": {
     "l": "#869DC0",
@@ -629,7 +656,6 @@ window.DISCO = {
    "id": "thataint",
    "cover": "assets/covers/thataint.jpg",
    "title": "That Ain't Real",
-   "ko": "댓 에인트 리얼",
    "artist": "JUSTHIS",
    "date": "2020-06-06",
    "year": "2020",
@@ -640,6 +666,7 @@ window.DISCO = {
    "editions": [
     "실물 판본 없음 — 디지털 싱글"
    ],
+   "edShort": "실물 없음 · 디지털 싱글",
    "lp": null,
    "pal": {
     "l": "#551B1E",
@@ -651,7 +678,10 @@ window.DISCO = {
    "tracks": [
     {
      "title": "That Ain't Real",
-     "dur": "3:16"
+     "dur": "3:16",
+     "yt": "https://www.youtube.com/watch?v=XUxq95dBFlA",
+     "ytTitle": "That Ain't Real (That Ain't Real)",
+     "ytCh": "THISISJUSTHIS"
     }
    ]
   },
@@ -659,7 +689,6 @@ window.DISCO = {
    "id": "dng1",
    "cover": "assets/covers/dng1.jpg",
    "title": "Do Not Go Gentle Into That Good Night",
-   "ko": "두 낫 고 젠틀 인투 댓 굿 나이트",
    "artist": "JUSTHIS",
    "date": "2021-07-15",
    "year": "2021",
@@ -670,6 +699,7 @@ window.DISCO = {
    "editions": [
     "실물 판본 없음 — 디지털 싱글 (2곡 · 8분)"
    ],
+   "edShort": "실물 없음 · 디지털 싱글",
    "lp": null,
    "pal": {
     "l": "#F9F9F9",
@@ -688,7 +718,10 @@ window.DISCO = {
     },
     {
      "title": "Quarantine Freestyle (feat. The Quiett)",
-     "dur": "6:03"
+     "dur": "6:03",
+     "yt": "https://www.youtube.com/watch?v=WeWSBJ0Fgbg",
+     "ytTitle": "[Audio] [ENG/CC] JUSTHIS - Quarantine Freestyle (Feat. The Quiett)",
+     "ytCh": "THISISJUSTHIS"
     }
    ]
   },
@@ -696,7 +729,6 @@ window.DISCO = {
    "id": "dng2",
    "cover": "assets/covers/dng2.jpg",
    "title": "Do Not Go Gentle Into That Good Night II",
-   "ko": "두 낫 고 젠틀 인투 댓 굿 나이트 II",
    "artist": "JUSTHIS",
    "date": "2022-07-22",
    "year": "2022",
@@ -707,6 +739,7 @@ window.DISCO = {
    "editions": [
     "1LP · 2023.04.10 · Indigo Music / Kakao · 게이트폴드 · 12\" 솔리드 화이트 바이닐 · 프린트 이너슬리브 + 포토북 6p + 접지 포스터 600×400"
    ],
+   "edShort": "1LP (게이트폴드 · 화이트 12″)",
    "lp": {
     "discs": 1,
     "color": "#EDEAE3",
@@ -763,7 +796,6 @@ window.DISCO = {
    "id": "vivid",
    "cover": "assets/covers/vivid.jpg",
    "title": "VIVID",
-   "ko": "비비드",
    "artist": "JUSTHIS",
    "date": "2024-12-11",
    "year": "2024",
@@ -774,6 +806,7 @@ window.DISCO = {
    "editions": [
     "실물 판본 없음 — 디지털 싱글"
    ],
+   "edShort": "실물 없음 · 디지털 싱글",
    "lp": null,
    "pal": {
     "l": "#76180B",
@@ -796,7 +829,6 @@ window.DISCO = {
    "id": "lit",
    "cover": "assets/covers/lit.jpg",
    "title": "LIT",
-   "ko": "릿 (Lost In Translation)",
    "artist": "JUSTHIS",
    "date": "2025-11-20",
    "year": "2025",
@@ -808,6 +840,7 @@ window.DISCO = {
     "2CD · 2026.02.23 · ALL CAPS / 지니뮤직·스톤뮤직 · 123mm 틴케이스 + 8P 북클릿 + CD-R 2장",
     "2LP · 2026.04.16 · 트라이폴드 케이스 · 솔리드 오렌지 / 솔리드 블루 180g · 이너슬리브 2 + 접지 포스터"
    ],
+   "edShort": "2LP (트라이폴드 · 오렌지/블루 180g) · 2CD (틴케이스)",
    "lp": {
     "discs": 2,
     "color": "#F2761B",
@@ -832,14 +865,14 @@ window.DISCO = {
      "ytCh": "THISISJUSTHIS"
     },
     {
-     "title": "Who Am I To Say (feat. BUMKEY)",
+     "title": "내가 뭐라고 (feat. BUMKEY)",
      "dur": "3:54",
      "yt": "https://www.youtube.com/watch?v=PqPfRSWLbAI",
      "ytTitle": "JUSTHIS(저스디스) - 내가 뭐라고(Who Am I To Say) + 내놔(Gimmie) (LIT Live Performance)",
      "ytCh": "THISISJUSTHIS"
     },
     {
-     "title": "Gimmie",
+     "title": "내놔",
      "dur": "4:13",
      "yt": "https://www.youtube.com/watch?v=PqPfRSWLbAI",
      "ytTitle": "JUSTHIS(저스디스) - 내가 뭐라고(Who Am I To Say) + 내놔(Gimmie) (LIT Live Performance)",
@@ -874,7 +907,7 @@ window.DISCO = {
      "ytCh": "THISISJUSTHIS"
     },
     {
-     "title": "Childhood",
+     "title": "유년",
      "dur": "2:48",
      "yt": "https://www.youtube.com/watch?v=ofqQasNCRgo",
      "ytTitle": "JUSTHIS(저스디스) - 유년(Childhood) (LIT Live Performance)",
@@ -882,7 +915,10 @@ window.DISCO = {
     },
     {
      "title": "VIVID (feat. Insooni)",
-     "dur": "4:42"
+     "dur": "4:42",
+     "yt": "https://www.youtube.com/watch?v=iBO2c-EPg0U",
+     "ytTitle": "저스디스(JUSTHIS) - VIVID (feat. 인순이)",
+     "ytCh": "THISISJUSTHIS"
     },
     {
      "title": "Dusty Mauve Intermission",
@@ -892,7 +928,7 @@ window.DISCO = {
      "ytCh": "THISISJUSTHIS"
     },
     {
-     "title": "Round and Round (feat. Ra.D)",
+     "title": "돌고 돌고 돌고 (feat. Ra.D)",
      "dur": "4:43",
      "yt": "https://www.youtube.com/watch?v=OTseqhKXBOo",
      "ytTitle": "Round and Round",
@@ -927,11 +963,14 @@ window.DISCO = {
      "ytCh": "THISISJUSTHIS"
     },
     {
-     "title": "Friend (feat. DEAN)",
-     "dur": "3:22"
+     "title": "친구 (feat. DEAN)",
+     "dur": "3:22",
+     "yt": "https://www.youtube.com/watch?v=tjSlBqx8DYM",
+     "ytTitle": "JUSTHIS(저스디스) - 친구(Friend) (LIT Live Performance)",
+     "ytCh": "THISISJUSTHIS"
     },
     {
-     "title": "Mine",
+     "title": "내 얘기",
      "dur": "3:47",
      "yt": "https://www.youtube.com/watch?v=0RnBhlY9jQc",
      "ytTitle": "Mine",
@@ -939,7 +978,10 @@ window.DISCO = {
     },
     {
      "title": "XXX",
-     "dur": "4:20"
+     "dur": "4:20",
+     "yt": "https://www.youtube.com/watch?v=sXmm4FkdAS8",
+     "ytTitle": "XXX",
+     "ytCh": "THISISJUSTHIS"
     },
     {
      "title": "Lost Love (feat. DUT2, Street Baby & GongGongGoo009)",
