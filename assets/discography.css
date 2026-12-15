@@ -73,10 +73,10 @@
 .dg-stage {
   position: relative;
   width: 100%;
-  height: 390px;
+  height: 370px;
   overflow: clip;
   isolation: isolate;
-  --dgw: 112px;          /* 음반 앞면 한 변 */
+  --dgw: 106px;          /* 음반 앞면 한 변 */
   --tilt: 13deg;         /* 링을 내려다보는 각 */
   --persp: 2000px;       /* 깊은 원근 */
   --po: 50%;             /* 소실점 높이 */
@@ -562,8 +562,8 @@ body[data-theme="dark"] .dg-tip { background: rgba(16,17,16,.86); color: #f3f4f2
   grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.25fr);
   gap: 0 54px;
   border-top: 1px solid var(--ink);
-  margin-top: 14px;
-  padding-top: 14px;
+  margin-top: 10px;
+  padding-top: 10px;
   min-height: 0;
 }
 .dg-d-l { border-right: 1px solid var(--hair); padding-right: 44px; }
@@ -686,12 +686,12 @@ body[data-theme="light"] .dg-light-photo { opacity: .48; }
 
 /* ── 반응형 ─────────────────────────────────────────── */
 @media (max-width: 1180px) {
-  .dg-stage { --dgw: 106px; height: 366px; }
+  .dg-stage { --dgw: 100px; height: 350px; }
   .dg-detail { grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 0 34px; }
   .dg-d-l { padding-right: 30px; }
 }
 @media (max-width: 980px) {
-  .dg-stage { --dgw: 100px; height: 344px; }
+  .dg-stage { --dgw: 96px; height: 332px; }
 }
 @media (max-width: 900px) {
   .dg-bar { flex-wrap: wrap; }
