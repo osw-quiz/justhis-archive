@@ -351,9 +351,8 @@
     }
 
     /* 스포트 앨범은 모바일에서 화면상 크기를 v142(232px)로 고정한다 —
-       링 카드가 폰 폭에 따라 달라져도 실측으로 배율을 한 번 보정한다. */
+       링 카드가 폰 폭에 따라 달라져도 마지막에 실측으로 한 번 보정한다. */
     spotFixMob = 1;
-    calibrateSpot();
 
     /* 스포트 앨범을 링 영역 정중앙(모바일은 위쪽 정중앙)에 앉힌다 */
     alignSpot();
@@ -374,23 +373,28 @@
     ringItems.forEach(function (el) { el.classList.remove('is-front'); });
     spotRing();
     applyRing(true);
+    /* 최종 각도까지 앉힌 뒤 스포트 앨범 크기를 실측 보정하고 다시 세로 정렬 */
+    if (MOB) { calibrateSpot(); alignSpot(); }
     flushDetail();
   }
 
-  /* 모바일 스포트 앨범의 화면상 크기를 v142와 같게 맞춘다(실측 1~2회). */
+  /* 모바일 스포트 앨범의 화면상 크기를 v142와 같게 맞춘다(실측).
+     전환을 끈 상태에서 재야 중간값을 재지 않는다. */
   function calibrateSpot() {
     if (!MOB || !ring.frontEl) return;
+    stage.classList.add('is-measuring');
     for (var pass = 0; pass < 3; pass++) {
       var card = ring.frontEl.querySelector('.dg-pop');
-      if (!card) return;
+      if (!card) break;
       var w = card.getBoundingClientRect().width;
-      if (!w) return;
-      if (Math.abs(w - SPOT_PX_MOB) < 1.5) return;
+      if (!w) break;
+      if (Math.abs(w - SPOT_PX_MOB) < 1.5) break;
       spotFixMob *= SPOT_PX_MOB / w;
       ringItems.forEach(function (el) { el.__sv = {}; });
       spotRing();
       applyRing(true);
     }
+    stage.classList.remove('is-measuring');
   }
 
   /* 스포트 앨범을 무대 기준 정위치(PC 정중앙 · 모바일 위쪽 정중앙)에 앉힌다.
