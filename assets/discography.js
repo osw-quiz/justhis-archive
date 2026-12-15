@@ -1,13 +1,18 @@
 /* ──────────────────────────────────────────────────────────────
-   02 / DISCOGRAPHY — 링 · 스파인 셀프 · 전체 보기
-   · 01 RING   화면 밖으로 나가는 방사형 3D 링 (IMG_1682 · unveil)
-   · 02 SHELF  대칭 커버플로우 스파인 선반 (IMG_1683)
-   · 03 GRID   전체 보기
+   02 / DISCOGRAPHY — 스파인 셀프 · 전체 보기
+   · 01 SHELF  대칭 커버플로우 스파인 선반 (IMG_1683)
+   · 02 GRID   전체 보기
    · 음반은 진짜 3D 박스 — 두께·스파인·개구부·상하 엣지, 뒷면도 커버
-   · 링은 360° 무한 순환 — 마지막 앨범에서 다음으로 넘기면 첫 앨범으로 이어진다
+   · 셸프는 순환하지 않는 '한 덱' — 01 … 13 이 처음과 끝으로 분명히 있고,
+     양옆 |← · →| 버튼으로 처음/끝 앨범으로 바로 건너뛴다
    · 정면 스포트 앨범만 셸프처럼 위로 떠오르고 커지며 조명을 받는다 (나머지는 작게)
-   · 링 전체 크기는 무대에 실제로 재어 맞춘다 — 위·아래 어느 쪽도 잘리지 않는다
    · 세로 스크롤은 브라우저 기본(touch-action: pan-y)에 맡긴다 — JS가 페이지를 밀지 않는다
+   · v146 — 셸프는 순환하지 않는 한 덱(01…13): 양 끝에서 멈추고 |← · →| 로 처음/끝 점프
+   · v146 — 드래그 중 조명 색 실시간 전환(중앙 앨범 인덱스 기준), 위치는 무대 중앙 고정
+   · v145k — RING 모드를 완전히 걷어냈다 (PC·모바일 공통 SHELF · GRID 두 가지)
+   · v145l — 셸프 조명 튜닝: PC는 조금 더 진하고 좁게, 모바일은 라이브(v142)처럼
+     앨범 뒤에서 진하고 또렷하게(공기층 복원). 드래그·전환 중 조명이 옆으로 흘러가던
+     좌표 문제를 없애고, 좌표는 정지 후 한 번만 잰다
    ────────────────────────────────────────────────────────────── */
 (function () {
   'use strict';
@@ -44,7 +49,7 @@
   var FORM = { lp: 'LP', cd: 'CD', digital: 'DIGITAL' };
 
   var state = {
-    mode: 'ring',
+    mode: 'shelf',
     focus: N - 1,
     open: false,
     drag: null,
@@ -53,15 +58,17 @@
     moved: 0,
     tip: true
   };
+  /* v145k — 모드는 SHELF · GRID 둘뿐이다. 예전에 저장된 'ring' 이나 모르는 값은
+     SHELF 로 열고, 저장값도 SHELF 로 고쳐 다음 방문부터 그대로 열리게 한다 */
   try {
     var saved = localStorage.getItem('ja_dg_mode');
-    if (saved && ['ring', 'shelf', 'grid'].indexOf(saved) >= 0) state.mode = saved;
+    state.mode = saved === 'grid' ? 'grid' : 'shelf';
+    if (saved && saved !== state.mode) localStorage.setItem('ja_dg_mode', state.mode);
   } catch (e) {}
 
   var dgw = 200;
   var tilt = 13;
   var persp = 2600;
-  var layoutBusy = false;
 
   /* ── 공통 ────────────────────────────────────────────── */
   function esc(s) {
@@ -69,9 +76,29 @@
       return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
     });
   }
+  /* 문장 단위로 줄을 떨어뜨린다 — PC 상세 패널의 앨범 소개가 문장 중간에서
+     어색하게 꺾이거나 마지막 한 낱말만 다음 줄로 떨어지지 않게. 너무 짧은
+     앞 문장(예: "정규 2집.")은 다음 문장과 붙여 둔다. */
+  function sentLines(txt) {
+    var out = [], last = 0, m, re = /([.!?])\s+/g, t = String(txt || '');
+    var ABBR = { feat: 1, ft: 1, vol: 1, no: 1, vs: 1, etc: 1, ex: 1, dr: 1, mr: 1, mrs: 1, prod: 1, ver: 1, op: 1, i: 1, e: 1 };
+    while ((m = re.exec(t))) {
+      var end = m.index + 1;
+      if (t.slice(last, end).trim().length < 15) continue;
+      /* feat. No. Vol. 같은 약어 뒤에서는 줄을 끊지 않는다 */
+      var w = t.slice(last, m.index).match(/([A-Za-z][A-Za-z.]*)$/);
+      if (w && ABBR[w[1].toLowerCase().replace(/\./g, '')]) continue;
+      out.push(t.slice(last, end).trim());
+      last = end;
+      while (t.charAt(last) === ' ') last++;
+      re.lastIndex = last;
+    }
+    if (t.slice(last).trim()) out.push(t.slice(last).trim());
+    return out;
+  }
+
   function clamp(v, a, b) { return v < a ? a : (v > b ? b : v); }
   function mod(i) { return ((i % N) + N) % N; }
-  function wrapMod(i, m) { return ((i % m) + m) % m; }
 
   function luminance(hex) {
     var h = String(hex || '').replace('#', '');
@@ -85,16 +112,6 @@
     return 6;
   }
 
-  function formLabel(r) {
-    if (r.form === 'lp') {
-      var s = r.lp && r.lp.sleeve;
-      var extra = s === 'trifold' ? '트라이폴드' : (s === 'gatefold' ? '게이트폴드' : '싱글 포켓');
-      return r.lp.discs + 'LP · 12″ ' + extra + (r.lp.seven ? ' + 7″' : '');
-    }
-    if (r.form === 'cd') return 'CD · 주얼케이스';
-    return 'DIGITAL · 실물 판본 없음';
-  }
-
   function objHTML(r) {
     var pal = r.pal || {};
     var th = thickness(r);
@@ -102,6 +119,9 @@
       : (r.form === 'cd' ? '#d9dde0' : '#1c1c1c');
     var lum = luminance(spineCol);
     var tx = (r.form === 'cd') ? '#14161a' : (lum > 0.55 ? 'rgba(10,10,10,.88)' : 'rgba(255,255,255,.88)');
+    /* 두께는 v142 그대로 — layout 이 아니라 '화면 픽셀'로 잡는다.
+       옆면은 3D 로 돌아서 있어 카드의 scale(--ps)을 받지 않으므로, 여기에 --k 를 곱하면
+       화면에서만 두꺼운 벽돌이 되고 옆으로 선 카드가 두꺼운 막대로 떠 보인다 */
     var st = '--th:' + th + 'px;--l:' + (pal.l || '#FF6B13') + ';--r:' + (pal.r || '#0158B9') +
       ';--d:' + (pal.d || '#FF6B13') + ';--spine:' + spineCol + ';--disc:' + spineCol + ';--spineTx:' + tx + ';';
     var lbl = esc(r.artist) + ' <em>' + esc(SHORT[r.id] || r.title) + '</em>';
@@ -113,42 +133,47 @@
       '<span class="dg-f dg-mouth" aria-hidden="true"></span>' +
       '<span class="dg-f dg-topf" aria-hidden="true"></span>' +
       '<span class="dg-f dg-botf" aria-hidden="true"></span>' +
+      /* 링·셸프 커버는 eager + sync — 돌리는 순간 빈 카드가 뜨지 않게(init 에서 미리 디코드) */
       '<span class="dg-f dg-front"><img src="' + r.cover + '" alt="' + esc(r.title + ' — ' + r.artist) +
-      '" decoding="async" draggable="false" width="900" height="900"></span>' +
+      '" loading="eager" decoding="sync" draggable="false" width="900" height="900"></span>' +
       '</span>';
   }
 
-  /* 링 바퀴 — 음반 13장을 LAPS 바퀴만큼 돌려 깐다 (52장이 링 둘레를 더 풍성하게 채운다) */
-  var LAPS = 4;
-  function ringPool() {
-    var out = [];
-    for (var n = 0; n < LAPS; n++) out = out.concat(REL);
-    return out;
+  /* ── 커버 프리로드 ─────────────────────────────────────
+     서가를 빠르게 넘기면 카드가 교체되며 커버 디코드가 밀린다. 13장을 미리 받아
+     전부 디코드해 두면 어떤 속도로 돌려도 커버가 즉시 뜬다. */
+  var warmed = [];
+  function warmCovers() {
+    REL.forEach(function (r) {
+      if (!r.cover) return;
+      var img = new Image();
+      img.decoding = 'sync';
+      img.src = r.cover;
+      warmed.push(img);
+      if (img.decode) { img.decode().catch(function () {}); }
+    });
   }
 
   /* ── DOM ─────────────────────────────────────────────── */
   var views = {};
   var light, detail, tracksBox;
-  var ringIn, ringItems = [], shelfItems = [], gridCells = [], tipEl;
+  var shelfItems = [], gridCells = [], tipEl;
 
   function build() {
     stage.innerHTML =
-      '<div class="dg-light" id="dg-light" aria-hidden="true"></div>' +
-
-      '<div class="dg-view dg-ring" id="dg-ring"><div class="dg-ring-in" id="dg-ring-in">' +
-      '<div class="dg-ring-floor" aria-hidden="true"></div><div class="dg-ring-orbit" aria-hidden="true"></div>' +
-      ringPool().map(function (r, i) {
-        return '<div class="dg-ritem dg-item" data-i="' + (i % N) + '" data-s="' + i + '" role="button" tabindex="0" aria-label="' +
-          esc(r.title + ', ' + r.year) + '"><div class="dg-yaw"><div class="dg-pop">' + objHTML(r) + '</div></div></div>';
-      }).join('') +
-      '</div></div>' +
-
       '<div class="dg-view dg-shelf" id="dg-shelf"><div class="dg-shelf-in" id="dg-shelf-in">' +
       '<div class="dg-shelf-shadow" aria-hidden="true"></div><div class="dg-shelf-floor" aria-hidden="true"></div>' +
       REL.map(function (r, i) {
         return '<div class="dg-sitem dg-item" data-i="' + i + '" role="button" tabindex="0" aria-label="' +
           esc(r.title + ', ' + r.year) + '"><div class="dg-pop">' + objHTML(r) + '</div></div>';
       }).join('') +
+      '</div>' +
+      /* 처음·끝으로 점프 — 한 덱(01…13)의 양 끝으로 바로 건너뛴다 */
+      '<div class="dg-jumps">' +
+        '<button class="dg-jump is-first" type="button" data-jump="first" aria-label="처음 앨범으로" title="처음 앨범(01)으로">' +
+          '<span class="dg-jump-g" aria-hidden="true">|←</span><em>처음으로</em></button>' +
+        '<button class="dg-jump is-last" type="button" data-jump="last" aria-label="마지막 앨범으로" title="마지막 앨범(13)으로">' +
+          '<em>끝으로</em><span class="dg-jump-g" aria-hidden="true">→|</span></button>' +
       '</div></div>' +
 
       '<div class="dg-view dg-grid" id="dg-grid"><div class="dg-grid-in">' +
@@ -161,24 +186,19 @@
       }).join('') +
       '</div></div>' +
 
-      '<div class="dg-ringfade" aria-hidden="true"></div>' +
-
       '<div class="dg-tip" id="dg-tip" role="status">CLICK FOR TRACKS<em>누르면 수록곡</em></div>';
 
     var wrap = stage.parentNode;
     if (!wrap.querySelector('.dg-hintline')) {
       var hintEl = document.createElement('div');
       hintEl.className = 'dg-hintline';
-      hintEl.innerHTML = '<span id="dg-hint"><b>DRAG</b> 또는 <b>휠</b>로 돌리기</span><span>앨범을 누르면 바로 트랙리스트</span>';
+      hintEl.innerHTML = '<span id="dg-hint"><b>DRAG</b> · <b>휠</b> · <b>← →</b> 로 서가 넘기기</span><span>앨범을 누르면 바로 트랙리스트</span>';
       wrap.insertBefore(hintEl, stage);
     }
 
-    views.ring = $('#dg-ring');
     views.shelf = $('#dg-shelf');
     views.grid = $('#dg-grid');
-    ringIn = $('#dg-ring-in');
     views.shelfIn = $('#dg-shelf-in');
-    ringItems = $$('.dg-ritem', views.ring);
     shelfItems = $$('.dg-sitem', views.shelf);
     gridCells = $$('.dg-gcell', views.grid);
     light = document.getElementById('dg-light');
@@ -186,15 +206,21 @@
     detail = document.getElementById('dg-detail');
     tracksBox = document.getElementById('dg-tracks');
 
-    if (light) {
-      /* 커버 밑광(blurred cover) + 핀포인트 스포트 + 바닥 웅덩이 — 빔은 쓰지 않는다 */
-      light.innerHTML = '<div class="dg-light-photo"></div>' +
-        '<div class="dg-light-pool"></div>' +
-        '<div class="dg-light-spot"></div>';
+    /* 조명 — 무대 바깥(.dg-stagewrap)의 2D 레이어. 무대는 overflow: clip 이라
+       안에 두면 위아래가 뚝 잘린다. 카드·궤도는 무대(z-index 1) 안에 있으므로
+       조명이 앨범 앞면을 덮을 수 없다. */
+    if (!light || !light.parentNode) {
+      var lw0 = document.createElement('div');
+      lw0.className = 'dg-light';
+      lw0.id = 'dg-light';
+      lw0.setAttribute('aria-hidden', 'true');
+      lw0.innerHTML = '<i class="dg-l-air"></i><i class="dg-l-warm"></i>' +
+        '<i class="dg-l-cool"></i><i class="dg-l-core"></i>';
+      wrap.insertBefore(lw0, stage);
+      light = lw0;
     }
 
     measure();
-    layoutRing();
     layoutShelf();
   }
 
@@ -205,262 +231,9 @@
     persp = parseFloat(cs.getPropertyValue('--persp')) || 2600;
   }
 
-  /* ── 01 RING ─────────────────────────────────────────── */
-  /* 정면 스포트: 셸프처럼 위로 떠오르고 커진다 / 나머지는 작게 */
-  var SPOT_PS_PC = 1.92;   /* 정면 앨범 확대 배율 — PC */
-  var SPOT_PS_MOB = 1.6;   /* 모바일은 화면이 좁아 조금 작게 */
-  var SPOT_Y_PC = 0.47;    /* 스포트 앨범 중심이 놓일 무대 높이 비율 (무대 정가운데보다 살짝 위) */
-  var SPOT_Y_MOB = 0.31;
-  var FRONT_LIFT = 0.56;   /* dgw 대비 위로 뜨는 높이 (여기에 정렬 보정이 더해진다) */
-  var FRONT_PUSH = 0.88;   /* dgw 대비 앞으로 나오는 깊이 — 옆 카드가 관통하지 못하는 거리 */
-  var NEAR_PS = 0.9;       /* 정면 바로 옆 */
-  var FAR_PS = 0.72;       /* 뒤쪽 */
-
-  var ring = {
-    rot: 0, vel: 0, target: 0, R: 900, rz: -270, ry: 0,
-    slots: N * 2, step: 360 / (N * 2), dgw: 200, basis: N * 2,
-    front: -1, frontEl: null, lastRot: null, lastNear: -1, idle: false, degPerPx: 0.1,
-    spotAdj: 0           /* 스포트 앨범을 무대 정중앙(모바일은 위쪽)에 앉히는 3D Y 보정 */
-  };
-
-  function ringPos() { return -ring.rot / ring.step; }
-
-  function ringAlign(album, posHint) {
-    /* item i 의 앨범 = i % N — 같은 앨범이 slots/N 개 그려져 있으므로 가장 가까운 사본을 고른다 */
-    var best = album, bd = Infinity;
-    for (var n = 0; n * N < ring.slots; n++) {
-      var s = album + n * N;
-      var d = Math.abs(s - posHint);
-      if (d < bd) { bd = d; best = s; }
-    }
-    return best;
-  }
-
-  function setRingGeom(w) {
-    ring.dgw = w;
-    if (views.ring) views.ring.style.setProperty('--dgw', w.toFixed(2) + 'px');
-    /* 반지름은 '기준 바퀴(basis)'로만 정한다 — 바퀴를 더 깔아도 링 크기·구도는 그대로,
-       둘레에 앨범이 더 촘촘하게 서는 것만 달라진다 */
-    ring.R = Math.max(120, w * 1.06 * ring.basis / (2 * Math.PI));
-    ring.rz = -ring.R * 0.34;
-    stage.style.setProperty('--R', ring.R.toFixed(1));
-    stage.style.setProperty('--rz', ring.rz.toFixed(1) + 'px');
-  }
-
-  function ringBox() {
-    var sr = stage.getBoundingClientRect();
-    var top = Infinity, bottom = -Infinity;
-    for (var i = 0; i < ring.slots; i++) {
-      var el = ringItems[i];
-      if (!el || el.style.display === 'none') continue;
-      /* 실제로 그려지는 카드는 .dg-pop (스포트 확대·리프트 포함) — 아이템 박스로 재면 잘림을 놓친다 */
-      var card = el.querySelector('.dg-pop') || el;
-      var b = card.getBoundingClientRect();
-      if (!b.width && !b.height) continue;
-      var t = b.top - sr.top, bt = b.bottom - sr.top;
-      if (t < top) top = t;
-      if (bt > bottom) bottom = bt;
-    }
-    if (!isFinite(top)) { top = 0; bottom = 0; }
-    return { top: top, bottom: bottom, h: bottom - top };
-  }
-
-  function layoutRing() {
-    var W = stage.clientWidth || 1200;
-    var H = stage.clientHeight || 660;
-    var basis = N * (W >= 820 ? 2 : 1);
-    var keepAlbum = mod(ring.front >= 0 ? ring.front : state.focus, N);
-
-    ring.basis = basis;
-    /* 스포트 정렬 보정은 매 레이아웃에서 새로 잡는다 — 이전 값이 남으면
-       측정 상자가 위로 부풀어 여백 보정이 발산한다 */
-    ring.spotAdj = 0;
-    /* 모바일은 순환덱을 한 바퀴 줄인다(39장) — 좁은 화면에서 카드가 과하게 빽빽하지 않게 */
-    ring.slots = N * (MOB ? 3 : LAPS);
-    ring.step = 360 / ring.slots;
-
-    /* 이전 레이아웃의 스포트 클래스를 먼저 닦는다 — 두 장이 동시에 정면이 되면 안 된다 */
-    ringItems.forEach(function (el) { el.classList.remove('is-front'); });
-    ring.front = -1;
-    ring.frontEl = null;
-
-    ringItems.forEach(function (el, i) {
-      if (i < ring.slots) {
-        el.style.display = '';
-        el.style.setProperty('--ai', (i * ring.step).toFixed(3) + 'deg');
-      } else {
-        el.style.display = 'none';
-      }
-    });
-
-    var base = parseFloat(getComputedStyle(stage).getPropertyValue('--dgw')) || 200;
-    var avail = Math.max(120, H - (MOB ? 14 : 26));
-    var w = base;
-    var box = null;
-
-    layoutBusy = true;
-    stage.classList.add('is-measuring');
-    ring.ry = 0;
-    stage.style.setProperty('--ry', '0px');
-
-    /* 무대 높이에 실제로 맞출 때까지 카드 크기를 줄여 본다 — 잘림 없음 보장 */
-    for (var pass = 0; pass < 4; pass++) {
-      setRingGeom(w);
-      ringItems.forEach(function (el) { el.__sv = {}; });
-      spotRing();
-      applyRing(true);
-      box = ringBox();
-      if (box.h <= avail) break;
-      w = Math.max(36, w * (avail / box.h) * (pass === 3 ? 1 : 0.998));
-    }
-
-    /* 위·아래 여백을 고르게 앉힌다 */
-    if (box) {       var shift = ((H - box.bottom) - box.top) / 2;
-      ring.ry = shift;
-      stage.style.setProperty('--ry', shift.toFixed(1) + 'px');
-      for (var c = 0; c < 4; c++) {
-        var b2 = ringBox();
-        var overTop = 2 - b2.top;              /* 위가 잘리면 내린다 */
-        var overBottom = b2.bottom - (H - 2);  /* 아래가 잘리면 올린다 */
-        var over = overTop > 0 ? overTop : (overBottom > 0 ? -overBottom : 0);
-        if (over === 0) break;
-        ring.ry += over * 0.9;
-        stage.style.setProperty('--ry', ring.ry.toFixed(1) + 'px');
-      }
-    }
-    /* 모바일 — 링 궤도 자체를 아래로 내려 스포트 앨범과 확실히 분리한다
-       (스포트 앨범은 위쪽 정중앙에 크게 뜨고, 링은 그 아래에서 돈다).
-       내린 만큼은 아래 alignSpot() 이 스포트 앨범을 다시 제자리에 올린다. */
-    if (MOB) {
-      ring.ry += H * 0.17;
-      stage.style.setProperty('--ry', ring.ry.toFixed(1) + 'px');
-    }
-
-    /* 스포트 앨범을 링 영역 정중앙(모바일은 위쪽 정중앙)에 앉힌다 */
-    alignSpot();
-
-    stage.classList.remove('is-measuring');
-    layoutBusy = false;
-
-    /* 지금 보던 앨범을 유지한 채 각도 앉히기 */
-    var align = ringAlign(keepAlbum, ringPos());
-    ring.rot = -align * ring.step;
-    ring.target = align;
-    ring.degPerPx = 57.2958 / Math.max(200, ring.R * (persp / Math.max(120, persp - (ring.rz + ring.R))));
-
-    ring.lastRot = null;
-    ring.lastNear = -1;
-    ring.front = -1;
-    ring.frontEl = null;
-    ringItems.forEach(function (el) { el.classList.remove('is-front'); });
-    spotRing();
-    applyRing(true);
-    flushDetail();
-  }
-
-  /* 스포트 앨범을 무대 기준 정위치(PC 정중앙 · 모바일 위쪽 정중앙)에 앉힌다.
-     링의 기울기·원근·리프트가 얽혀 계산으로는 어긋나므로, 실제 그려진 카드의
-     화면 좌표를 재서 3D Y 보정값을 몇 번에 걸쳐 맞춘다(측정 중 전환은 꺼져 있다). */
-  function alignSpot() {
-    if (!ring.frontEl) return;
-    var fracY = MOB ? SPOT_Y_MOB : SPOT_Y_PC;
-    var k = Math.max(0.55, Math.cos(tilt * Math.PI / 180));
-    for (var pass = 0; pass < 5; pass++) {
-      var card = ring.frontEl.querySelector('.dg-pop');
-      if (!card) return;
-      var sr = stage.getBoundingClientRect();
-      var cb = card.getBoundingClientRect();
-      if (!cb.height) return;
-      var want = sr.top + sr.height * fracY;
-      var dy = (cb.top + cb.height / 2) - want;
-      if (Math.abs(dy) < 1) return;
-      ring.spotAdj -= dy / k;
-      ringItems.forEach(function (el) { el.__sv = {}; });
-      spotRing();
-      applyRing(true);
-    }
-  }
-
-  /* 정면에 가까운 앨범만 셸프처럼 뜨고 커진다 — 나머지는 작게 */
-  function spotRing() {
-    if (!ring.dgw) return;
-    var slots = ring.slots, d0 = ring.dgw, front = ring.front < 0 ? 0 : ring.front;
-    /* 밀도를 예전 슬롯 기준으로 환산 — 바퀴가 늘어도 스포트 계단이 같게 보인다 */
-    var dens = slots / (ring.basis || slots);
-    var full = !MOB;
-    for (var i = 0; i < slots; i++) {
-      var el = ringItems[i];
-      if (!el || el.style.display === 'none') continue;
-      var raw = Math.abs(i - front);
-      if (raw > slots / 2) raw = slots - raw;
-      var ad = raw / dens;
-      var ps, py, pz, br, op;
-      /* 정면 판정은 '실제 슬롯 거리'로 — 밀도 환산값으로 하면 옆 카드까지 스포트를 받는다 */
-      if (raw < 0.5) {
-        /* 앞으로 크게 나와 세워 둔다 — 옆 카드(반폭 ≈ 0.45·dgw)보다 반드시 앞이라
-           어떤 카드도 정면 앨범을 관통하거나 가리지 않는다.
-           py 에는 무대 기준 정렬 보정(spotAdj)을 더해 링 영역 정중앙(모바일은 위쪽)에 앉힌다 */
-        ps = MOB ? SPOT_PS_MOB : SPOT_PS_PC;
-        py = -d0 * FRONT_LIFT + ring.spotAdj;
-        pz = d0 * FRONT_PUSH; br = 1;
-        op = 1;
-      } else {
-        var f = Math.min(1, (ad - 1) / 2.4);
-        ps = NEAR_PS + (FAR_PS - NEAR_PS) * f;
-        py = 0; pz = 0;
-        br = Math.max(0.6, 0.94 - Math.min(ad, 6) * 0.045);
-        /* 스포트 앨범 바로 옆·바로 뒤 카드는 서서히 투명하게 —
-           스포트 앨범 주변에 스파인·모서리가 삐죽 나오지 않는다 (가까운 쪽 1칸은 완전히 숨김) */
-        var depth = Math.cos(raw * ring.step * Math.PI / 180);
-        var opNear = Math.min(1, (raw - 1) / 1.8);            /* 옆쪽: 1칸 0 → 2.8칸 1 */
-        var opFar = depth < -0.1 ? Math.min(1, (depth + 0.62) / 0.42) : 1;  /* 바로 뒤쪽: 뒤편 중심 0 → 100° 1 */
-        op = Math.min(opNear, opFar);
-      }
-      /* 뒤 반구 — 은은한 피사계 심도 블러. PC(perf=full)에서만 건다 */
-      var bl = 0;
-      if (full && raw >= 0.5) {
-        var depth2 = Math.cos(raw * ring.step * Math.PI / 180);
-        if (depth2 < 0.1) {
-          var k = Math.min(1, (0.1 - depth2) / 0.7);
-          bl = Math.round(k * d0 * 0.055 * 4) / 4;   /* 0.25px 단위 */
-        }
-      }
-      setProp(el, '--ps', ps.toFixed(3));
-      setProp(el, '--py', py.toFixed(1) + 'px');
-      setProp(el, '--pz', pz.toFixed(1) + 'px');
-      setProp(el, '--br', br.toFixed(3));
-      setProp(el, '--blur', bl.toFixed(2) + 'px');
-      setProp(el, '--op', op.toFixed(3));
-    }
-  }
-
-  /* 프레임마다 하는 일: 컨테이너 각도 한 번, 정면 슬롯이 바뀔 때 클래스 한 번 */
-  function applyRing(force) {
-    if (!ringIn) return;
-    var near = wrapMod(Math.round(ringPos()), ring.slots);
-    if (!force && ring.lastRot !== null && Math.abs(ring.rot - ring.lastRot) < 0.006 && near === ring.lastNear) return;
-    ring.lastRot = ring.rot;
-    ring.lastNear = near;
-    ringIn.style.setProperty('--rot', ring.rot.toFixed(3) + 'deg');
-
-    if (ring.front !== near) {
-      var cur = ringItems[near];
-      if (ring.frontEl && ring.frontEl !== cur) ring.frontEl.classList.remove('is-front');
-      if (cur) cur.classList.add('is-front');
-      ring.frontEl = cur;
-      ring.front = near;
-      spotRing();
-      placeLightSoon();
-      hideTip();
-    }
-
-    var album = mod(near, N);
-    if (album !== state.focus) setFocus(album, false);
-  }
-
   /* ── 02 SHELF ────────────────────────────────────────── */
-  /* pos·goal 은 '앨범 단위'의 연속 좌표. 이제 서가는 감싸 돈다(링처럼) —
-     마지막 앨범에서 더 밀면 끊기지 않고 첫 앨범으로 이어진다.
+  /* pos·goal 은 '앨범 단위'의 연속 좌표. 셸프는 순환하지 않는 한 덱(01…13)이다 —
+     처음 앨범 왼쪽·마지막 앨범 오른쪽에서 더 밀면 이어지지 않고 그 자리에서 멈춘다.
      goal 은 정수 칸으로 떨어지는 목표, spread 는 '멈췄을 때 벌어지는 양옆 간격'. */
   var shelf = {
     pos: N - 1, goal: N - 1, vel: 0, pitch: 200, lift: 90,
@@ -482,26 +255,22 @@
     el.style.setProperty(k, v);
   }
 
-  /* 앨범 i 가 지금 중심에서 몇 칸 떨어져 있는지 — 서가를 한 바퀴 도는 최단 거리 */
-  function shelfDelta(i) {
-    var d = i - shelf.pos;
-    if (d > N / 2) d -= N;
-    else if (d <= -N / 2) d += N;
-    return d;
-  }
-  /* 지금 중앙에 서 있는 앨범(0..N-1) */
-  function shelfAlbum() { return mod(Math.round(shelf.pos), N); }
-  /* 지금 앨범 → album 까지 최단 방향(칸 수) */
-  function shelfStep(album) {
-    var d = album - shelfAlbum();
-    if (d > N / 2) d -= N;
-    else if (d <= -N / 2) d += N;
-    return d;
-  }
+  /* 앨범 i 가 지금 중심에서 몇 칸 떨어져 있는지 — 한 덱이므로 그냥 차이 */
+  function shelfDelta(i) { return i - shelf.pos; }
+  /* 지금 중앙에 서 있는 앨범(0..N-1) — 덱의 끝을 넘보지 않는다 */
+  function shelfAlbum() { return clamp(Math.round(shelf.pos), 0, N - 1); }
+  /* 지금 앨범 → album 까지 (한 덱이라 방향만 남는다) */
+  function shelfStep(album) { return clamp(album, 0, N - 1) - shelfAlbum(); }
   /* 목표를 정수 칸으로 잡는다 (관성 없이 바로 그 칸으로 미끄러진다) */
   function shelfAim(step) {
     shelf.vel = 0;
-    shelf.goal = Math.round(shelf.pos) + (step || 0);
+    shelf.goal = clamp(Math.round(shelf.pos) + (step || 0), 0, N - 1);
+  }
+  /* 서가 좌표를 덱 범위 안으로 — 양 끝에서는 살짝 늘어났다 돌아오는 고무줄 */
+  function shelfClampPos(v) {
+    if (v < 0) return v * 0.32;
+    if (v > N - 1) return (N - 1) + (v - (N - 1)) * 0.32;
+    return v;
   }
 
   function layoutShelf() {
@@ -525,7 +294,9 @@
     stage.classList.add('is-measuring');
     views.shelfIn.style.setProperty('--sy', '0px');
     var mt = MOB ? 18 : 14;
-    var pad = MOB ? 26 : 40;
+    /* 아래 여유 — 바닥선·바닥 그림자(.dg-shelf-shadow, 150px)가 무대 밑선에 닿아
+       잘리지 않게 조금 더 넉넉하게 잡는다 */
+    var pad = MOB ? 56 : 72;
     var H = stage.clientHeight;
     var top0 = 0, bot0 = 0;
     for (var pass = 0; pass < 4; pass++) {
@@ -604,54 +375,120 @@
       setFocus(focusIdx, false);
       placeLightSoon();
     }
+    updateJumps();   /* 처음·끝 점프는 덱의 끝에서만 나타난다 */
   }
 
   /* ── 선택(튀어나옴) ──────────────────────────────────── */
   function focusEl() {
-    if (state.mode === 'ring') return ringItems[ring.front] || null;
     if (state.mode === 'shelf') return shelfItems[shelfAlbum()] || null;
     return null;
   }
 
   /* ── 조명 ─────────────────────────────────────────────
-     조명은 좌표로 띄우지 않고 포커스 앨범의 .dg-pop 안으로 옮겨 심는다.
-     그러면 앨범이 어디로 뜨든(리프트·확대·원근) 조명이 그 앨범 정중앙 뒤에 정확히 붙고,
-     앨범 앞면·옆 카드를 덮는 일이 없다. 앨범 뒤쪽 z에서 은은하게 퍼지는 타원 확산광. */
-  var lightTimer = 0, lightFocus = -1;
+     v145j — 조명은 앨범 카드(3D) 안이 아니라 무대 바깥(wrap)의 2D 레이어다.
+     위치·크기는 포커스 앨범이 화면에 그려진 사각형에서 계산해 --lx/--ly/--lw/--lh 로
+     넣는다. 그래서 리프트·확대·원근이 끝난 뒤에도 앨범 뒤에 정확히 앉고, 카드보다
+     뒤(z-index 0 < 무대 1)라 앞면을 덮지 않는다.
+     v146 — 색은 드래그 중에도 중앙 앨범이 바뀔 때마다 즉시 전환('따다다닥'), 좌표는
+     드래그 중 무대 중앙에 고정한 채 손을 뗀 뒤에만 다시 잰다.
+     v145l — 좌표는 '멈춰서 전환(0.26s)까지 끝난' 순간에만 잰다(lightGeom 캐시).
+     드래그 중에는 스포트 카드가 옆으로 밀려 있고, 손을 뗀 직후에는 .dg-pop 이 아직
+     커지는 중이라 그 사각형을 재면 조명이 엉뚱한 자리·크기로 튀었다. 또 셸프의 스포트
+     앨범은 언제나 무대 정중앙에 서므로 x 는 아예 재지 않고 무대 중앙으로 고정한다. */
+  var lightTimer = 0, lightFocus = -1, lightDirty = false, lightSettle = 0;
+  var lightGeom = null;   /* 정지 상태에서 한 번 잰 셸프 조명 기하 — 앨범이 바뀌어도 같다 */
+  var lightStill = false; /* 전환이 끝나 좌표를 믿어도 되는 순간인가 */
+  /* 빛의 넓이 — 앨범 실측 크기 대비 배율. v145l: PC 를 조금 좁혀 앨범 뒤에 응축,
+     모바일은 라이브 v142 셸프처럼 앨범 바로 뒤에서 진하고 또렷하게 */
+  var LMUL_PC = { w: 2.6, h: 2.1 }, LMUL_MOB = { w: 2.6, h: 2.15 };
 
-  function lightHost() {
-    var el = focusEl();
-    return el ? el.querySelector('.dg-pop') : null;
-  }
-
-  function anchorLight() {
+  /* 조명의 색(--l/--r/--d)만 즉시 맞춘다 — 스포트 앨범이 바뀔 때만 부른다 */
+  function tintLight() {
     if (!light) return;
-    var host = lightHost() || stage;
-    if (light.parentNode !== host) {
-      host.appendChild(light);
-      light.classList.toggle('is-in-card', host !== stage);
-    }
-  }
-
-  function placeLightSoon() {
-    if (lightTimer) return;
-    lightTimer = setTimeout(function () { lightTimer = 0; placeLight(); }, 0);
-  }
-
-  function placeLight() {
-    if (!light) return;
-    if (state.mode === 'grid') { light.classList.remove('is-on'); return; }
     var r = REL[state.focus], pal = r.pal || {};
     light.style.setProperty('--l', pal.l || '#FF6B13');
     light.style.setProperty('--r', pal.r || '#0158B9');
     light.style.setProperty('--d', pal.d || '#FF6B13');
-    var ph = $('.dg-light-photo', light);
-    if (ph && lightFocus !== state.focus) {
-      ph.style.backgroundImage = 'url("' + r.cover + '")';
-      lightFocus = state.focus;
+    lightFocus = state.focus;
+  }
+
+  function placeLightSoon() {
+    /* 색은 언제나 즉시 — 드래그 중에도 중앙을 지나는 앨범 색으로 따다다닥 바뀐다.
+       (중앙 앨범이 바뀌는 순간 applyShelf → placeLightSoon 이 불린다) */
+    tintLight();
+    /* 위치·크기는 드래그 중에 재지 않는다 — 스포트 카드가 밀린 좌표를 따라가면
+       조명만 옆으로 흘러간다. 캐시한 무대 중앙 좌표를 그대로 두고, 멈춘 뒤 한 번 잰다 */
+    if (state.drag) { lightDirty = true; return; }
+    if (lightTimer) return;
+    lightTimer = setTimeout(function () { lightTimer = 0; placeLight(); }, 0);
+  }
+
+  /* 지금 그려진 스포트 앨범의 사각형을 잰다 — 정지 상태에서만 부른다 */
+  function measureLight() {
+    var el = focusEl(), wrap = stage.parentNode;
+    if (!el || !wrap) return null;
+    var card = el.querySelector('.dg-pop') || el;
+    var cr = card.getBoundingClientRect(), wr = wrap.getBoundingClientRect();
+    if (cr.width <= 4 || wr.width <= 4) return null;
+    return {
+      key: Math.round(wr.width) + (isMobileView() ? 'm' : 'p'),
+      x: wr.width / 2,                                  /* 셸프 스포트는 늘 무대 중앙 */
+      y: cr.top - wr.top + cr.height / 2,
+      w: cr.width, h: cr.height
+    };
+  }
+
+  function applyLight(g) {
+    if (!light || !g) return;
+    var m = isMobileView() ? LMUL_MOB : LMUL_PC;
+    /* 조명은 앨범보다 넉넉히 넓게 — 넓게 퍼지되 무대 위아래로 넘치지 않게 */
+    var lw = g.w * m.w;
+    var lh = Math.max(g.h * m.h, lw * 0.6);
+    light.style.setProperty('--lx', g.x.toFixed(1) + 'px');
+    light.style.setProperty('--ly', g.y.toFixed(1) + 'px');
+    light.style.setProperty('--lw', lw.toFixed(1) + 'px');
+    light.style.setProperty('--lh', lh.toFixed(1) + 'px');
+  }
+
+  function placeLight() {
+    if (!light) return;
+    if (state.mode === 'grid') { light.classList.remove('is-on'); lightGeom = null; return; }
+    tintLight();
+    var wrap = stage.parentNode;
+    var wr = wrap ? wrap.getBoundingClientRect() : null;
+    if (!wr || wr.width < 5) { light.classList.add('is-on'); return; }
+    var key = Math.round(wr.width) + (isMobileView() ? 'm' : 'p');
+    if (lightStill) {
+      var g = measureLight();
+      if (g) lightGeom = g;
+    } else if (!lightGeom || lightGeom.key !== key || lightGeom.h < 5) {
+      /* 캐시가 없거나 폭·모드가 바뀐 첫 순간 — 어쩔 수 없이 한 번 재고,
+         정지한 뒤의 정확한 측정이 곧 덮어쓴다 */
+      var g2 = measureLight();
+      if (g2) lightGeom = g2;
     }
-    anchorLight();
+    applyLight(lightGeom);
     light.classList.add('is-on');
+  }
+
+  /* 모드·앨범이 바뀐 직후 — 캐시로 즉시 앉히고, 전환(0.26s)이 끝난 자리에서 다시 잰다 */
+  function placeLightSettled() {
+    lightStill = false;
+    placeLight();
+    if (lightSettle) { clearTimeout(lightSettle); lightSettle = 0; }
+    kick();
+  }
+
+  /* 조명을 다시 잴 시점 — 멈춘 자리에 앉은 뒤 .dg-pop 전환(.26s)까지 기다린다 */
+  function lightSettleSoon() {
+    if (lightSettle) return;
+    lightSettle = setTimeout(function () {
+      lightSettle = 0;
+      if (state.drag) return;
+      lightStill = true;
+      tintLight();
+      placeLight();
+    }, 300);
   }
 
   function hideTip() {
@@ -662,7 +499,7 @@
   }
 
   /* ── 포커스 · 상세 ───────────────────────────────────── */
-  var detailTimer = 0, focusAt = 0;
+  var detailTimer = 0, focusAt = 0, detailDirty = false;
 
   function scheduleDetail(delay) {
     if (detailTimer) return;
@@ -677,20 +514,22 @@
     i = clamp(i, 0, N - 1);
     var changed = i !== state.focus;
     var now = Date.now();
-    /* 링을 빠르게 돌리는 동안 상세 패널을 매 슬롯마다 다시 그리면 그 자리에서 끊긴다 */
+    /* 링을 빠르게 돌리는 동안 상세 패널을 매 슬롯마다 다시 그리면 그 자리에서 끊긴다.
+       드래그 중에는 상세·트랙 패널을 아예 그리지 않고 손을 뗀 뒤 한 번만 그린다 */
     var spinning = !!state.drag || (now - focusAt) < 60;
     focusAt = now;
     state.focus = i;
 
-    if (spinning) scheduleDetail(60); else flushDetail();
+    if (state.drag) detailDirty = true;
+    else if (spinning) scheduleDetail(60);
+    else flushDetail();
     if (state.mode === 'grid') {
       syncGrid();
       gridCells.forEach(function (c, k) { c.classList.toggle('is-focus', k === i); });
     }
     var cnt = document.getElementById('dg-i');
     if (cnt) cnt.textContent = String(i + 1).padStart(2, '0');
-    if (layoutBusy) return;
-    if (state.open) {
+    if (state.open && !state.drag) {
       renderTracks();
       requestAnimationFrame(function () {
         if (state.open && tracksBox) tracksBox.style.maxHeight = tracksBox.scrollHeight + 'px';
@@ -720,10 +559,11 @@
         '<p class="dg-d-ko">' + esc(r.artist) + '</p>' +
       '</div>' +
       '<div class="dg-d-r">' +
-        '<p class="dg-d-note">' + esc(r.note) + '</p>' +
+        '<p class="dg-d-note">' + (isMobileView()
+            ? esc(r.note)
+            : sentLines(r.note).map(esc).join('<br>')) + '</p>' +
         '<dl class="dg-d-spec">' +
           '<dt>발매</dt><dd>' + r.date.replace(/-/g, '.') + ' · ' + esc(r.label) + '</dd>' +
-          '<dt>형태</dt><dd>' + esc(formLabel(r)) + '</dd>' +
           '<dt>수록</dt><dd>' + r.tracks.length + '곡 · ' + runtime(r) + (lk ? ' · 유튜브 ' + lk + '곡 연결' : '') + '</dd>' +
           '<dt>발매 판본</dt><dd>' + esc(r.edShort || (r.editions || []).join(' · ')) + '</dd>' +
         '</dl>' +
@@ -787,7 +627,12 @@
   }
 
   /* ── 모드 ────────────────────────────────────────────── */
+  /* 뷰 판정 — 모바일 뷰에서도 모드는 SHELF · GRID 두 가지로 같다 */
+  function isMobileView() { return document.body.dataset.view === 'mobile'; }
+
   function setMode(m, instant) {
+    /* v145k — 모드는 SHELF · GRID 둘뿐이다. 'ring' 이나 모르는 값은 SHELF 로 모인다 */
+    if (m !== 'grid') m = 'shelf';
     if (m === state.mode && !instant) return;
     state.mode = m;
     stage.dataset.mode = m;
@@ -796,7 +641,7 @@
     $$('.dg-mode', document).forEach(function (b) {
       b.setAttribute('aria-pressed', String(b.dataset.dgMode === m));
     });
-    [['ring', views.ring], ['shelf', views.shelf], ['grid', views.grid]].forEach(function (p) {
+    [['shelf', views.shelf], ['grid', views.grid]].forEach(function (p) {
       p[1].classList.toggle('is-on', p[0] === m);
     });
     hideTip();
@@ -807,22 +652,21 @@
       shelf.spread = 1;
       shelf.spreadTo = 1;
     }
-    if (m === 'ring') ring.target = ringAlign(state.focus, ringPos());
-    ring.vel = 0; shelf.vel = 0;
+    shelf.vel = 0;
     /* 그리드는 무대 높이가 내용에 맞게 바뀌고, 돌아올 때는 다시 고정 높이 기준으로 잰다 */
     relayout(true);
     if (m === 'grid') { views.grid.classList.add('is-in'); syncGrid(); }
-    placeLight();
+    placeLightSettled();
     var hint = $('#dg-hint');
     if (hint) {
-      hint.innerHTML = m === 'ring' ? '<b>DRAG</b> 또는 <b>휠</b>로 링 회전'
-        : m === 'shelf' ? '<b>DRAG</b> · <b>휠</b> · <b>← →</b> 로 서가 넘기기'
+      hint.innerHTML = m === 'shelf' ? '<b>DRAG</b> · <b>휠</b> · <b>← →</b> 로 서가 넘기기'
         : '<b>CLICK</b> 이면 바로 트랙리스트';
     }
     syncModeBar();
     kick();
   }
 
+  /* 모드 버튼 — SHELF · GRID 두 개뿐이라 번호(01·02)는 HTML 그대로 둔다 */
   function syncModeBar() {
     var rock = document.querySelector('.dg-mode[data-dg-mode="' + state.mode + '"]');
     if (rock) rock.setAttribute('aria-pressed', 'true');
@@ -840,19 +684,9 @@
   }
 
   function go(i) {
-    if (state.mode === 'ring') {
-      /* 한 칸씩 — 앨범 인덱스가 아니라 현재 각도 기준이라 13 → 1 로 이어진다 */
-      var dir = i >= state.focus ? 1 : -1;
-      ring.vel = 0;
-      ring.target = Math.round(ring.target) + dir;
-      var album = mod(wrapMod(Math.round(ring.target), ring.slots), N);
-      setFocus(album, true);
-      kick();
-      return;
-    }
     if (state.mode === 'shelf') {
-      /* 서가도 한 바퀴 돌아 이어진다 — 13 → 다음은 1 */
-      var step = shelfStep(mod(i, N));
+      /* 한 덱 — 0..N-1 사이에서만 움직이고 양 끝은 막힌다 */
+      var step = shelfStep(i);
       if (!step) return;
       shelfAim(step);
       kick();
@@ -862,16 +696,44 @@
     setFocus(i, true);
   }
 
+  /* 처음(01) · 끝(13) 으로 바로 건너뛰기 — 셸프는 부드럽게 미끄러진다 */
+  function jumpTo(which) {
+    var target = which === 'first' ? 0 : N - 1;
+    if (state.mode === 'shelf') {
+      if (target === shelfAlbum() && Math.abs(shelf.pos - target) < 0.02) return;
+      shelf.vel = 0;
+      shelf.goal = target;
+      setFocus(target, true);
+      kick();
+      return;
+    }
+    setFocus(target, true);
+  }
+
+  /* 처음·끝 점프 — 한 덱(01…13)의 끝에 섰을 때만 반대쪽 끝 점프가 앨범 옆에 나타난다.
+     모바일에서는 버튼이 앨범 위에 겹치므로 중간 구간에서는 숨긴다.
+     · 첫 앨범(01) → '끝으로 →|'   · 마지막 앨범(13) → '|← 처음으로' */
+  var jumpFirstEl = null, jumpLastEl = null, jumpAt = -1;
+  function updateJumps() {
+    if (!jumpFirstEl || !jumpLastEl) return;
+    var at = shelfAlbum();
+    if (at === jumpAt) return;
+    jumpAt = at;
+    jumpFirstEl.classList.toggle('is-show', at >= N - 1);
+    jumpLastEl.classList.toggle('is-show', at <= 0);
+  }
+
   /* ── 루프 ────────────────────────────────────────────── */
   var raf = null, lastT = 0;
 
   function kick() { if (!raf) raf = requestAnimationFrame(frame); }
 
+  /* 무대가 멈췄을 때 한 번 — 조명 위치·상세 패널을 정리한다 */
   function setIdle(on) {
-    if (ring.idle === on) return;
-    ring.idle = on;
-    views.ring.classList.toggle('is-idle', on);
-    if (on) placeLight();
+    if (!on) return;
+    lightDirty = false;
+    placeLightSettled();
+    if (detailDirty) { detailDirty = false; flushDetail(); }
   }
 
   function frame(t) {
@@ -882,48 +744,23 @@
     lastT = t;
     var busy = false;
 
-    if (state.mode === 'ring') {
+    if (state.mode === 'shelf') {
       if (!state.drag) {
-        if (Math.abs(ring.vel) > 0.04) {
-          ring.rot += ring.vel;
-          ring.vel *= 0.9;
-          ring.target = Math.round(ringPos());
+        if (Math.abs(shelf.vel) > 0.02) {
+          shelf.pos += shelf.vel;
+          shelf.vel *= 0.88;
+          /* 한 덱 — 끝을 넘어가면 고무줄처럼 조금만 늘어나다 돌아온다 */
+          if (shelf.pos < -0.28) shelf.pos = -0.28;
+          if (shelf.pos > N - 1 + 0.28) shelf.pos = N - 1 + 0.28;
           busy = true;
         } else {
-          ring.vel = 0;
-          var tgt = -ring.target * ring.step;
-          var d0 = tgt - ring.rot;
-          if (Math.abs(d0) > 0.02) { ring.rot += d0 * 0.18; busy = true; }
-          else if (ring.rot !== tgt) { ring.rot = tgt; }
-        }
-        var settled = Math.abs(ring.vel) < 0.04 && Math.abs(-ring.target * ring.step - ring.rot) < 0.08;
-        setIdle(settled);
-        /* 각도를 작게 유지 — 360° 는 화면상 같은 자리다.
-           target 은 '슬롯' 단위이므로 rot 과 같은 방향으로 옮겨야 한다:
-           rot -= n·360 이면 target += n·slots. (부호를 뒤집으면 720° 넘게 돌린 뒤
-           멈췄을 때 링이 저 혼자 1440° 를 더 굴러간다 — v139 의 자동 회전 버그) */
-        if (settled && Math.abs(ring.rot) > 720) {
-          var n = Math.round(ring.rot / 360);
-          ring.rot -= n * 360;
-          ring.target += n * ring.slots;
-          ring.lastRot = null;
-          busy = true;
-        }
-      } else {
-        setIdle(false);
-      }
-      applyRing(false);
-    } else if (state.mode === 'shelf') {
-      if (!state.drag) {
-        if (Math.abs(shelf.vel) > 0.02) { shelf.pos += shelf.vel; shelf.vel *= 0.88; busy = true; }
-        else {
           shelf.vel = 0;
           var dd = shelf.goal - shelf.pos;
           if (Math.abs(dd) > 0.002) { shelf.pos += dd * 0.2; busy = true; }
           else if (shelf.pos !== shelf.goal) shelf.pos = shelf.goal;
         }
       }
-      /* 멈춰 있으면 양옆 간격이 벌어지고, 드래그·이동 중에는 좁아진다 */
+      /* 멈춰 있으면 양옆 간격이 벌어지고(v142 의 0.16 이징), 드래그·이동 중에는 좁아진다 */
       var resting = !state.drag && Math.abs(shelf.vel) < 0.02 && Math.abs(shelf.goal - shelf.pos) < 0.02;
       shelf.spreadTo = resting ? 1 : SPREAD_TIGHT;
       if (Math.abs(shelf.spread - shelf.spreadTo) > 0.0006) {
@@ -932,6 +769,13 @@
       } else if (shelf.spread !== shelf.spreadTo) {
         shelf.spread = shelf.spreadTo;
       }
+      /* 회전·드래그 중 미뤄 둔 조명 — 멈춘 자리에 앉고 전환까지 끝나야 정확히 잰다.
+         그 전에는 캐시한 좌표(무대 중앙)를 그대로 유지해 조명이 따라 흘러가지 않는다 */
+      var still = resting && Math.abs(shelf.goal - shelf.pos) < 0.002 &&
+                  Math.abs(shelf.spread - shelf.spreadTo) < 0.0008;
+      if (!still) lightStill = false;
+      if (still && lightDirty) { lightDirty = false; tintLight(); placeLight(); }
+      if (still) lightSettleSoon();
       applyShelf(false);
     }
 
@@ -946,6 +790,8 @@
      가로 드래그만 우리가 받는다. */
   function onPointerDown(e) {
     if (state.mode === 'grid') return;                 /* 전체 보기는 세로 스크롤 영역 */
+    /* 처음으로·끝으로 버튼은 드래그 시작이 아니다 */
+    if (e.target.closest && e.target.closest('.dg-jump')) return;
     if (e.pointerType === 'mouse' && e.button != null && e.button !== 0) return;
     state.moved = 0;
     var it = e.target.closest ? e.target.closest('.dg-item') : null;
@@ -953,10 +799,9 @@
       id: e.pointerId,
       x0: e.clientX, y0: e.clientY, t0: Date.now(), moved: 0, axis: null,
       touch: e.pointerType !== 'mouse',
-      rot0: ring.rot, pos0: shelf.pos, item: it,
+      pos0: shelf.pos, item: it,
       last: e.clientX, lastY: e.clientY, lastT: Date.now(), vx: 0
     };
-    if (views.ring) views.ring.classList.add('is-drag');
     if (views.shelf) views.shelf.classList.add('is-drag');
     /* 마우스만 캡처 — 터치는 캡처하면 세로 스크롤이 죽는다 */
     if (e.pointerType === 'mouse') {
@@ -980,7 +825,6 @@
     stage.removeEventListener('pointerup', onPointerUp);
     stage.removeEventListener('pointercancel', onPointerUp);
     stage.removeEventListener('touchmove', onTouchMove);
-    if (views.ring) views.ring.classList.remove('is-drag');
     if (views.shelf) views.shelf.classList.remove('is-drag');
   }
 
@@ -1008,16 +852,11 @@
       hideTip();
     }
 
-    if (state.mode === 'ring') {
-      /* 손가락이 움직인 거리 = 링 위 카드가 움직인 거리 (1:1) */
-      d.vx = (stepX / dtm) * 16 * ring.degPerPx;
-      ring.rot = d.rot0 + dx * ring.degPerPx;
-      ring.target = Math.round(ringPos());
-    } else if (state.mode === 'shelf') {
+    if (state.mode === 'shelf') {
       var pitch = shelf.pitch;
       d.vx = (stepX / dtm) * 16 / pitch;
-      /* 서가가 한 바퀴 돌아 이어지므로 끝에서 막히지 않는다 — 감싸 도는 좌표 */
-      shelf.pos = d.pos0 - (dx / pitch) * SHELF_GAIN;
+      /* 한 덱(01…13) — 양 끝에서 더 오면 고무줄처럼 조금만 늘어난다. 순환 없음 */
+      shelf.pos = shelfClampPos(d.pos0 - (dx / pitch) * SHELF_GAIN);
     }
     kick();
   }
@@ -1031,8 +870,11 @@
     if (!d) return;
     try { if (stage.releasePointerCapture && d.id != null) stage.releasePointerCapture(d.id); } catch (err) {}
     state.moved = d.moved;
+    /* 색은 드래그 내내 중앙 앨범 따라 이미 맞춰져 있다 — 손을 뗀 자리에서 좌표만
+       캐시한 무대 중앙 그대로 다시 앉힌다(여기서 좌표를 재지 않는다) */
+    placeLightSoon();
 
-    if (cancelled) { ring.target = Math.round(ringPos()); shelf.goal = Math.round(shelf.pos); kick(); return; }
+    if (cancelled) { shelf.goal = clamp(Math.round(shelf.pos), 0, N - 1); kick(); return; }
 
     var quick = Date.now() - d.t0 < 620;
     if (d.moved < 9 && quick) {
@@ -1041,15 +883,12 @@
       return;
     }
 
-    if (state.mode === 'ring') {
-      ring.vel = clamp(d.vx * (d.touch ? 1.5 : 1), -20, 20);
-      ring.target = Math.round(ringPos());
-    } else if (state.mode === 'shelf') {
-      /* 튕기면 그 방향으로 몇 칸 미끄러진 뒤 제 칸에 멈춘다 */
+    if (state.mode === 'shelf') {
+      /* 튕기면 그 방향으로 몇 칸 미끄러진 뒤 제 칸에 멈춘다 — 덱 끝을 넘지 않는다 */
       var proj = Math.abs(d.vx) > 0.02 ? clamp(d.vx * 5, -3, 3) : 0;
       shelf.vel = 0;
-      shelf.goal = Math.round(shelf.pos + proj);
-      setFocus(mod(shelf.goal, N), true);
+      shelf.goal = clamp(Math.round(shelf.pos + proj), 0, N - 1);
+      setFocus(shelf.goal, true);
     }
     kick();
   }
@@ -1057,20 +896,6 @@
   function handleItemTap(it) {
     var i = +it.dataset.i;
     hideTip();
-    if (state.mode === 'ring') {
-      var s = +it.dataset.s;
-      /* 뒤쪽 앨범을 누르면 그 자리로 — 가까운 사본으로 돌려 세운다 */
-      if (s !== ring.front) {
-        ring.vel = 0;
-        /* 같은 앨범의 가까운 사본으로 — 멀리 돌아가지 않는다 */
-        ring.target = s + Math.round((ring.target - s) / ring.slots) * ring.slots;
-        setFocus(i, true);
-        kick();
-        return;
-      }
-      toggleTracks(!state.open);
-      return;
-    }
     if (state.mode === 'shelf') {
       if (shelfAlbum() !== i) { shelfAim(shelfStep(i)); kick(); return; }
       toggleTracks(!state.open);
@@ -1087,16 +912,9 @@
     var dv = horizontal ? e.deltaX : e.deltaY;
     if (!dv) return;
     e.preventDefault();
-    if (state.mode === 'ring') {
-      ring.rot -= dv * 0.06;
-      ring.vel = 0;
-      ring.target = Math.round(ringPos());
-      applyRing(false);
-      setIdle(false);
-      kick();
-    } else if (state.mode === 'shelf') {
-      shelf.pos += dv * 0.006;
-      shelf.goal = Math.round(shelf.pos);
+    if (state.mode === 'shelf') {
+      shelf.pos = shelfClampPos(shelf.pos + dv * 0.006);
+      shelf.goal = clamp(Math.round(shelf.pos), 0, N - 1);
       var k2 = shelfAlbum();
       if (k2 !== state.focus) setFocus(k2, true);
       applyShelf(false);
@@ -1111,6 +929,8 @@
     if (e.key === 'Escape' && state.open) { toggleTracks(false); return; }
     if (e.key === 'ArrowRight') { go(state.focus + 1); e.preventDefault(); }
     else if (e.key === 'ArrowLeft') { go(state.focus - 1); e.preventDefault(); }
+    else if (e.key === 'Home') { jumpTo('first'); e.preventDefault(); }
+    else if (e.key === 'End') { jumpTo('last'); e.preventDefault(); }
     else if (e.key === 'Enter' || e.key === ' ') {
       var it = e.target.closest && e.target.closest('.dg-item');
       if (it) { handleItemTap(it); e.preventDefault(); }
@@ -1127,13 +947,15 @@
     setPerf();
     measure();
     if (state.mode !== 'shelf') stage.style.height = '';
-    layoutRing();
     layoutShelf();
+    lightStill = false;      /* 새 레이아웃 — 정지한 뒤 다시 잰다 */
     placeLight();
+    kick();
   }
 
   /* ── 초기화 ──────────────────────────────────────────── */
   function init() {
+    warmCovers();   /* 커버 13장 프리로드·디코드 — 링을 빨리 돌려도 빈 카드가 없다 */
     build();
     var meta = document.getElementById('dg-meta');
     if (meta) meta.textContent = N + ' RELEASES';
@@ -1146,6 +968,16 @@
     var prev = document.getElementById('dg-prev'), next = document.getElementById('dg-next');
     if (prev) prev.addEventListener('click', function () { go(state.focus - 1); });
     if (next) next.addEventListener('click', function () { go(state.focus + 1); });
+
+    /* 셸프 양옆 처음으로 · 끝으로 */
+    jumpFirstEl = $('.dg-jump.is-first');
+    jumpLastEl = $('.dg-jump.is-last');
+    $$('.dg-jump').forEach(function (b) {
+      b.addEventListener('click', function (e) {
+        if (e) { e.preventDefault(); e.stopPropagation(); }
+        jumpTo(b.dataset.jump);
+      });
+    });
 
     /* 그리드는 드래그 대신 클릭 — 카드를 누르면 바로 상세·트랙리스트 */
     if (views.grid) {

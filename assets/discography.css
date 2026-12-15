@@ -1,8 +1,8 @@
 /* ──────────────────────────────────────────────────────────────
    02 / DISCOGRAPHY — 음반 서가
-   01 RING      방사형 3D 링 (IMG_1682 · unveil.fr) — 화면 밖으로 나가는 큰 링
-   02 SHELF     대칭 커버플로우 스파인 선반 (IMG_1683)
-   03 GRID      전체 보기
+   01 SHELF     대칭 커버플로우 스파인 선반 (IMG_1683)
+   02 GRID      전체 보기
+   v145k — RING 모드는 완전히 걷어냈다 (PC·모바일 공통 SHELF · GRID 두 가지)
    음반은 전부 진짜 3D 박스(앞면·뒷면·좌우 스파인·상하 엣지)로 세운다.
    두께는 실제 자켓 비율(2LP 11~12px · 1LP 7px · CD 6px · 디지털 4px)로 얇게.
    모바일(data-perf="lite")에서는 필터·블러·그림자를 끄고 transform만 탄다.
@@ -21,6 +21,7 @@
   border-bottom: 1px solid var(--hair);
 }
 .dg-modes { display: flex; align-items: stretch; }
+.dg-mode[hidden] { display: none !important; }
 .dg-mode {
   display: flex; align-items: center; gap: 9px;
   padding: 12px 18px 11px;
@@ -62,6 +63,7 @@
 /* ── 무대 (화면 폭 전체를 쓴다 — 링이 화면 밖으로 나간다) ── */
 .dg-stagewrap { position: relative; margin-top: 12px; }
 .dg-hintline {
+  position: relative; z-index: 1;
   display: flex; justify-content: space-between; gap: 16px;
   max-width: var(--maxw); margin: 0 auto;
   padding: 8px calc(var(--gut) + 2px) 6px;
@@ -71,7 +73,7 @@
 }
 .dg-hintline b { font-weight: 400; color: var(--accent-ink); }
 .dg-stage {
-  position: relative;
+  position: relative; z-index: 1;
   width: 100%;
   height: 400px;
   overflow: clip;
@@ -88,7 +90,6 @@
 }
 /* 레이아웃 측정 중에는 전환을 끈다 — 트랜지션 중간값으로 크기를 재면 잘림이 남는다 */
 .dg-stage.is-measuring .dg-pop,
-.dg-stage.is-measuring .dg-yaw,
 .dg-stage.is-measuring .dg-light,
 .dg-stage.is-measuring .dg-front { transition: none !important; }
 /* 전체 보기는 세로 스크롤 영역 — 무대도 손을 뗀다 (touch-action은 자손과 교차 적용된다)
@@ -121,7 +122,10 @@ body[data-view="mobile"] .dg-stage[data-mode="grid"] {
 .dg-obj {
   display: block;
   position: relative;
-  width: var(--dgw); height: var(--dgw);
+  /* --dgl = 카드의 layout 한 변 = 화면상 크기(--dgw) × 배율(--k).
+     링은 카드를 스포트 배율만큼 크게 깔고 1/--k 로 줄여 그린다(래스터를 늘리지 않는다) */
+  --dgl: calc(var(--dgw) * var(--k, 1));
+  width: var(--dgl); height: var(--dgl);
   transform-style: preserve-3d;
   -webkit-transform-style: preserve-3d;
   --th: 8px;                       /* 두께 */
@@ -255,7 +259,6 @@ body[data-view="mobile"] .dg-stage[data-mode="grid"] {
   /* 스포트는 거의 즉각 — 0.26s */
   transition: transform .26s cubic-bezier(.22, 1, .36, 1);
 }
-
 /* 밝기 감쇠는 각 면에만 건다 — 3D 박스에 filter를 걸면 preserve-3d가 풀린다 */
 .dg-item .dg-front { filter: brightness(var(--br, 1)); }
 .dg-item .dg-back,
@@ -266,171 +269,84 @@ body[data-view="mobile"] .dg-stage[data-mode="grid"] {
 
 .dg-item.is-front .dg-front {
   border-color: transparent;
-  box-shadow:
-    calc(var(--dgw) * -.15) 0 64px -10px var(--l),
-    calc(var(--dgw) * .15) 0 64px -10px var(--r),
-    0 26px 54px rgba(0, 0, 0, .58);
+  /* v145j — 색 번짐은 box-shadow 로 그리지 않는다. 3D 카드에 걸린 이 그림자는
+     브라우저가 블러 없이 사각 판으로 그려 앨범 옆에 뚝 잘린 직사각형이 튀어나왔다.
+     색은 무대 뒤 2D 조명(.dg-light)이 맡고, 카드에는 접지 그림자만 남긴다. */
+  box-shadow: 0 calc(22px * var(--k, 1)) calc(46px * var(--k, 1)) rgba(0, 0, 0, .55);
 }
 body[data-theme="light"] .dg-item.is-front .dg-front {
-  box-shadow:
-    calc(var(--dgw) * -.14) 0 50px -12px var(--l),
-    calc(var(--dgw) * .14) 0 50px -12px var(--r),
-    0 16px 34px rgba(0, 0, 0, .16);
+  box-shadow: 0 calc(16px * var(--k, 1)) calc(34px * var(--k, 1)) rgba(0, 0, 0, .17);
 }
 
 /* ── 음반 뒤 조명 ───────────────────────────────────────
-   조명은 포커스 앨범의 .dg-pop 안에 심긴다(JS). 그래서 좌표 보정 없이도
-   앨범 정중앙 뒤에 정확히 붙는다. 모양은 정원이 아니라 넓은 타원 확산 —
-   0% → 20% → 40% → 60% → 78% → 100% 로 단계마다 투명하게 녹아 경계선이 없다. */
+   v145j — 조명을 앨범 카드(3D) 안에서 꺼내 무대 바깥(.dg-stagewrap)의 2D 레이어로 깐다.
+   카드·궤도는 무대(z-index 1) 안에서 통째로 그려지므로 조명이 앨범 앞면을 덮는 일이
+   구조적으로 불가능하고, 무대의 overflow 클립에도 잘리지 않는다.
+   모양은 전부 radial-gradient(closest-side … 0% → transparent 100%)의 타원 확산뿐 —
+   상자 끝이 완전 투명이라 어떤 사각 경계·직선도 생기지 않는다. 블러 필터는 쓰지 않는다.
+   위치·크기는 JS(placeLight)가 포커스 앨범의 화면 사각형에서 계산해 --lx/--ly/--lw/--lh
+   로 넣는다. */
 .dg-light {
-  position: absolute; left: 50%; top: 50%;
-  width: 0; height: 0;
+  position: absolute; left: 0; top: 0;
+  width: var(--lw, 640px); height: var(--lh, 470px);
+  transform: translate(var(--lx, 50%), var(--ly, 50%)) translate(-50%, -50%) scale(.94);
   pointer-events: none;
   z-index: 0;
   opacity: 0;
-  transform: translateZ(-7px) scale(.96);
-  transition: opacity .34s cubic-bezier(.22, 1, .36, 1), transform .3s cubic-bezier(.22, 1, .36, 1);
-}
-.dg-light.is-on { opacity: 1; transform: translateZ(-7px) scale(1); }
-/* 커버 색 공기 — 가장 크고 흐린 층 */
-.dg-light-photo {
-  position: absolute; left: 50%; top: 50%;
-  width: calc(var(--dgw) * 3.2); height: calc(var(--dgw) * 2.6);
-  margin-left: calc(var(--dgw) * -1.6); margin-top: calc(var(--dgw) * -1.3);
-  background-size: cover; background-position: center; background-repeat: no-repeat;
-  filter: blur(52px) saturate(1.7) brightness(1.06);
-  opacity: .4;
-  -webkit-mask-image: radial-gradient(ellipse 50% 50% at 50% 50%,
-    rgba(0,0,0,.9) 0%, rgba(0,0,0,.55) 30%, rgba(0,0,0,.22) 52%, rgba(0,0,0,.06) 72%, rgba(0,0,0,0) 88%);
-  mask-image: radial-gradient(ellipse 50% 50% at 50% 50%,
-    rgba(0,0,0,.9) 0%, rgba(0,0,0,.55) 30%, rgba(0,0,0,.22) 52%, rgba(0,0,0,.06) 72%, rgba(0,0,0,0) 88%);
-}
-/* 뒤에서 퍼지는 확산광 — 넓은 타원 */
-.dg-light-spot {
-  position: absolute; left: 50%; top: 50%;
-  width: calc(var(--dgw) * 2.6); height: calc(var(--dgw) * 2.1);
-  margin-left: calc(var(--dgw) * -1.3); margin-top: calc(var(--dgw) * -1.05);
-  background: radial-gradient(ellipse 50% 50% at 50% 50%,
-    color-mix(in srgb, var(--d) 44%, #ffffff) 0%,
-    color-mix(in srgb, var(--d) 52%, transparent) 20%,
-    color-mix(in srgb, var(--l) 34%, transparent) 40%,
-    color-mix(in srgb, var(--l) 14%, transparent) 60%,
-    color-mix(in srgb, var(--l) 5%, transparent) 78%,
-    transparent 100%);
-  filter: blur(28px) saturate(1.16);
   mix-blend-mode: screen;
-  opacity: 1;
-  /* 무대 윗변에서 조명이 일자로 뚝 끊기지 않게 윗면만 천천히 녹인다 */
-  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, rgba(0,0,0,.4) 10%, #000 28%, #000 100%);
-  mask-image: linear-gradient(to bottom, transparent 0%, rgba(0,0,0,.4) 10%, #000 28%, #000 100%);
+  transition: opacity .46s ease, transform .46s cubic-bezier(.22, 1, .36, 1);
 }
-body[data-theme="light"] .dg-light-spot {
-  background: radial-gradient(ellipse 50% 50% at 50% 50%,
-    color-mix(in srgb, var(--d) 34%, #ffffff) 0%,
-    color-mix(in srgb, var(--d) 24%, #ffffff) 22%,
-    color-mix(in srgb, var(--d) 12%, #ffffff) 44%,
-    color-mix(in srgb, var(--l) 5%, #ffffff) 66%,
-    transparent 100%);
-  filter: blur(24px);
-  mix-blend-mode: normal;
-  opacity: 1;
-}
-/* 바닥 웅덩이 — 아주 낮고 넓은 타원 */
-.dg-light-pool {
-  position: absolute; left: 50%; top: 50%;
-  width: calc(var(--dgw) * 3.6); height: calc(var(--dgw) * 1.6);
-  margin-left: calc(var(--dgw) * -1.8); margin-top: calc(var(--dgw) * -0.8);
-  background: radial-gradient(ellipse 50% 50% at 50% 50%,
-    color-mix(in srgb, var(--d) 34%, transparent) 0%,
-    color-mix(in srgb, var(--d) 18%, transparent) 32%,
-    color-mix(in srgb, var(--d) 6%, transparent) 60%,
-    transparent 100%);
-  filter: blur(18px);
-  mix-blend-mode: screen;
-}
-body[data-theme="light"] .dg-light-pool { mix-blend-mode: multiply; opacity: .24; }
-body[data-theme="light"] .dg-light-photo { opacity: .46; filter: blur(58px) saturate(1.4) brightness(.98); }
+.dg-light.is-on { opacity: 1; transform: translate(var(--lx, 50%), var(--ly, 50%)) translate(-50%, -50%) scale(1); }
+/* 라이트(화이트) 모드 — 조명 없이 바닥 톤과 접지 그림자만 */
+body[data-theme="light"] .dg-light { display: none !important; }
+.dg-light > i { position: absolute; display: block; pointer-events: none; }
 
-/* ── 01 RING ──────────────────────────────────────────── */
-.dg-ring {
-  position: absolute; inset: 0;
-  perspective: var(--persp);
-  perspective-origin: 50% var(--po);
-  cursor: grab;
+/* 가장 큰 공기 — 아주 옅게 사방으로 넓게 (v145l: 모바일에서도 다시 살린다) */
+.dg-l-air {
+  inset: -26%;
+  background: radial-gradient(closest-side,
+    color-mix(in srgb, var(--d) 22%, transparent) 0%,
+    color-mix(in srgb, var(--d) 16%, transparent) 22%,
+    color-mix(in srgb, var(--l) 10%, transparent) 40%,
+    color-mix(in srgb, var(--l) 5%, transparent) 58%,
+    color-mix(in srgb, var(--l) 2%, transparent) 76%,
+    transparent 92%);
 }
-.dg-ring:active { cursor: grabbing; }
-.dg-ring-in {
-  position: absolute; inset: 0;
-  transform-style: preserve-3d;
-  transform: translateY(var(--ry, 0px)) translateZ(var(--rz, 0px))
-             rotateX(calc(var(--tilt) * -1)) rotateY(var(--rot, 0deg));
-  will-change: transform;
+/* 커버에서 뽑은 두 색 — 왼쪽(따뜻한 색)·오른쪽(차가운 색)으로 갈라져 번진다 */
+.dg-l-warm {
+  left: -12%; right: 44%; top: -14%; bottom: -14%;
+  background: radial-gradient(closest-side,
+    color-mix(in srgb, var(--l) 56%, transparent) 0%,
+    color-mix(in srgb, var(--l) 44%, transparent) 20%,
+    color-mix(in srgb, var(--l) 28%, transparent) 38%,
+    color-mix(in srgb, var(--l) 14%, transparent) 56%,
+    color-mix(in srgb, var(--l) 4%, transparent) 74%,
+    transparent 92%);
 }
-.dg-ritem {
-  position: absolute; left: 50%; top: 50%;
-  width: var(--dgw); height: var(--dgw);
-  margin-left: calc(var(--dgw) / -2); margin-top: calc(var(--dgw) / -2);
-  transform-style: preserve-3d;
-  -webkit-transform-style: preserve-3d;
-  /* 링 궤도의 접선에 정확히 수직 — 카드마다 임의로 틀지 않는다 */
-  /* 스포트 앨범 주변 카드 페이드 (--op, JS) — 옆·뒤 카드가 삐죽 나오지 않게 */
-  opacity: var(--op, 1);
-  transition: opacity .3s ease;
-  transform: rotateY(var(--ai)) translateZ(calc(var(--R, 900) * 1px));
-  cursor: pointer;
-  -webkit-tap-highlight-color: transparent;
+.dg-l-cool {
+  left: 44%; right: -12%; top: -14%; bottom: -14%;
+  background: radial-gradient(closest-side,
+    color-mix(in srgb, var(--r) 54%, transparent) 0%,
+    color-mix(in srgb, var(--r) 42%, transparent) 20%,
+    color-mix(in srgb, var(--r) 26%, transparent) 38%,
+    color-mix(in srgb, var(--r) 13%, transparent) 56%,
+    color-mix(in srgb, var(--r) 4%, transparent) 74%,
+    transparent 92%);
 }
-.dg-ritem.is-front .dg-front { border-color: var(--hair-2); }
-/* 카드는 링의 접선 방향으로 선다 — 기울이지 않고 수직으로 반듯하게 */
-.dg-yaw {
-  position: absolute; inset: 0;
-  transform-style: preserve-3d;
-  -webkit-transform-style: preserve-3d;
-  transform: rotateY(90deg);
-  transition: transform .3s cubic-bezier(.22, 1, .36, 1);
+/* 앨범 바로 뒤에서 가장 진하게 — 앞면이 가운데를 덮어 테두리로만 번져 나온다 */
+.dg-l-core {
+  inset: 8% 12%;
+  background: radial-gradient(closest-side,
+    color-mix(in srgb, var(--d) 78%, #ffffff) 0%,
+    color-mix(in srgb, var(--d) 66%, transparent) 18%,
+    color-mix(in srgb, var(--d) 47%, transparent) 34%,
+    color-mix(in srgb, var(--l) 25%, transparent) 52%,
+    color-mix(in srgb, var(--l) 9%, transparent) 68%,
+    transparent 88%);
 }
-/* 스포트 받는 맨 앞 앨범은 언제나 카메라 정면 — 커버를 똑바로 보여준다 */
-.dg-ritem.is-front .dg-yaw { transform: rotateY(0deg); }
 
-/* 회전 중(드래그)에만 승격 — 평소엔 레이어를 만들지 않는다 */
-.dg-ring.is-drag .dg-ritem,
+/* 서가를 끄는 동안에만 승격 — 평소엔 레이어를 만들지 않는다 */
 .dg-shelf.is-drag .dg-sitem { will-change: transform; }
-/* 링이 서 있는 바닥 — 그림자와 궤도 */
-.dg-ring-floor {
-  position: absolute; left: 50%; top: 50%;
-  width: calc(var(--R, 900) * 2.18px); height: calc(var(--R, 900) * 2.18px);
-  margin-left: calc(var(--R, 900) * -1.09px); margin-top: calc(var(--R, 900) * -1.09px);
-  border-radius: 50%;
-  transform: rotateX(90deg);
-  background: radial-gradient(circle at 50% 50%, rgba(0,0,0,.34) 0%, rgba(0,0,0,.16) 46%, rgba(0,0,0,0) 70%);
-  filter: blur(34px);
-  pointer-events: none;
-}
-body[data-theme="light"] .dg-ring-floor {
-  background: radial-gradient(circle at 50% 50%, rgba(60,70,64,.10) 0%, rgba(60,70,64,.05) 46%, transparent 70%);
-}
-/* 링 바닥 궤도 */
-.dg-ring-orbit {
-  position: absolute; left: 50%; top: 50%;
-  width: calc(var(--R, 900) * 2px); height: calc(var(--R, 900) * 2px);
-  margin-left: calc(var(--R, 900) * -1px); margin-top: calc(var(--R, 900) * -1px);
-  border-radius: 50%;
-  border: 1px solid var(--hair);
-  transform: rotateX(90deg);
-  opacity: .16;
-}
-
-/* 링 거리감 — 카드별 밝기 필터 대신 화면에 한 겹 (라이트 등급에서만) */
-.dg-ringfade {
-  position: absolute; inset: 0; z-index: 3;
-  pointer-events: none;
-  opacity: 0; transition: opacity .35s ease;
-  background: linear-gradient(to top, rgba(0,0,0,0) 44%, rgba(0,0,0,.32) 100%);
-}
-body[data-theme="light"] .dg-ringfade {
-  background: linear-gradient(to top, rgba(20,26,22,0) 44%, rgba(20,26,22,.17) 100%);
-}
-.dg-stage[data-mode="ring"][data-perf="lite"] .dg-ringfade { opacity: 1; }
 
 /* ── 02 SHELF ─────────────────────────────────────────── */
 .dg-shelf {
@@ -451,8 +367,9 @@ body[data-theme="light"] .dg-ringfade {
 }
 .dg-sitem {
   position: absolute; left: 50%; top: 50%;
-  width: var(--dgw); height: var(--dgw);
-  margin-left: calc(var(--dgw) / -2); margin-top: calc(var(--dgw) / -2);
+  --dgl: calc(var(--dgw) * var(--k, 1));
+  width: var(--dgl); height: var(--dgl);
+  margin-left: calc(var(--dgl) / -2); margin-top: calc(var(--dgl) / -2);
   transform-style: preserve-3d;
   -webkit-transform-style: preserve-3d;
   transform: translate3d(var(--xi, 0px), 0, var(--zi, 0px)) rotateY(var(--ang, 0deg));
@@ -476,7 +393,31 @@ body[data-theme="light"] .dg-ringfade {
 }
 body[data-theme="light"] .dg-shelf-shadow { background: radial-gradient(ellipse 44% 100% at 50% 0%, rgba(0,0,0,.11), transparent 72%); }
 
-/* 03 PROJECTION(유년) 모드는 삭제됐다 — RING · SHELF · GRID 세 가지 모드만 남는다 */
+/* 처음으로·끝으로 — 무대 양옆에 붙은 작은 점프 버튼 (셸프 모드에서만 보인다) */
+.dg-jumps { position: absolute; inset: 0; pointer-events: none; z-index: 30; }
+.dg-jump {
+  position: absolute; top: 50%; transform: translateY(-50%);
+  pointer-events: auto; cursor: pointer;
+  display: inline-flex; align-items: center; gap: 9px;
+  padding: 10px 13px 9px;
+  border: 1px solid var(--hair-2);
+  background: color-mix(in srgb, var(--bg) 72%, transparent);
+  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+  color: var(--dim);
+  transition: border-color .25s ease, color .25s ease, background .25s ease, transform .18s ease,
+              opacity .28s ease, visibility .28s;
+  -webkit-tap-highlight-color: transparent;
+}
+.dg-jump.is-first { left: calc(var(--gut) + 2px); }
+.dg-jump.is-last { right: calc(var(--gut) + 2px); }
+.dg-jump-g { font-family: var(--mono); font-size: 12px; letter-spacing: .02em; line-height: 1; }
+.dg-jump em { font-style: normal; font-family: var(--sans); font-size: 10.5px; letter-spacing: .04em; line-height: 1; }
+.dg-jump:hover { border-color: var(--accent); color: var(--ink); }
+.dg-jump:active { transform: translateY(-50%) scale(.95); }
+.dg-jump:focus-visible { outline: 1px solid var(--accent); outline-offset: 2px; }
+.dg-stage[data-perf="lite"] .dg-jump { -webkit-backdrop-filter: none; backdrop-filter: none; }
+
+/* 03 PROJECTION(유년) 모드와 RING 모드는 삭제됐다 — SHELF · GRID 두 가지 모드만 남는다 */
 
 /* ── 04 GRID ─────────────────────────────────────────── */
 .dg-grid {
@@ -562,6 +503,8 @@ body[data-theme="light"] .dg-gform { background: rgba(255, 255, 255, .9); color:
 
 /* ── 상세 패널 ───────────────────────────────────────── */
 .dg-detail {
+  /* 조명(.dg-light, z-index 0)보다 위 — 상세 글자가 조명에 잠기지 않게 */
+  position: relative; z-index: 1;
   display: grid;
   grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.25fr);
   gap: 0 54px;
@@ -588,12 +531,16 @@ body[data-theme="light"] .dg-gform { background: rgba(255, 255, 255, .9); color:
   font-size: 13.5px; line-height: 1.62; color: var(--ink-2);
   max-width: 58ch;
   word-break: keep-all;
+  /* 소개가 1~3줄로 달라도 아래 스펙·버튼 줄이 움직이지 않게 — 가장 긴 소개(3줄) 기준 */
+  min-height: 4.86em;   /* line-height 1.62 × 3줄 */
 }
 .dg-d-spec {
   display: grid; grid-template-columns: 84px minmax(0, 1fr);
   gap: 6px 14px;
   font-size: 11.5px;
   align-items: start;
+  /* 줄바꿈이 생기는 음반(수록·발매 판본이 긴 경우)에서도 아래 버튼 줄이 밀리지 않게 */
+  min-height: 65px;
 }
 .dg-d-spec dt {
   font-family: var(--mono); font-size: 8px; letter-spacing: .2em; color: var(--dim);
@@ -601,7 +548,7 @@ body[data-theme="light"] .dg-gform { background: rgba(255, 255, 255, .9); color:
 }
 .dg-d-spec dd { color: var(--ink-2); line-height: 1.55; }
 .dg-d-spec dd + dd { margin-top: 0; }
-.dg-d-acts { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 2px; align-items: center; }
+.dg-d-acts { display: flex; gap: 10px; flex-wrap: wrap; margin-top: auto; align-items: center; }
 .dg-cta {
   display: inline-flex; align-items: center; gap: 12px;
   padding: 11px 16px;
@@ -624,6 +571,7 @@ body[data-theme="light"] .dg-gform { background: rgba(255, 255, 255, .9); color:
 
 /* ── 트랙 패널 ───────────────────────────────────────── */
 .dg-tracks {
+  position: relative; z-index: 1;
   margin-top: 22px;
   border-top: 1px solid var(--ink);
   border-bottom: 1px solid var(--hair);
@@ -689,7 +637,6 @@ a.dg-tr:hover .dg-tr-t { color: var(--ink); }
    순백 바닥에만 서 있는 앨범은 떠 보이니, 무대 하단을 아주 은은한 웜 그레이로
    내리고 각 앨범 받침에 얇은 접지 그림자를 깔는다. 경계선 없이 그라데이션만.
    (링 PC·모바일 / 셸프 PC — 모바일 셸프는 프레임 보호를 위해 제외) */
-body[data-theme="light"] .dg-stage[data-mode="ring"],
 body[data-theme="light"] .dg-stage[data-mode="shelf"]:not([data-perf="lite"]) {
   background: linear-gradient(to bottom,
     rgba(255, 255, 255, 0) 56%,
@@ -697,31 +644,19 @@ body[data-theme="light"] .dg-stage[data-mode="shelf"]:not([data-perf="lite"]) {
     rgba(140, 133, 122, .16) 100%);
 }
 /* 접지 그림자 — 앨범 바로 아래 평평한 타원 (그라데이션만, 블러 필터 없음) */
-body[data-theme="light"] .dg-ritem::after {
-  content: '';
-  position: absolute; left: 50%; top: 50%;
-  width: calc(var(--dgw) * 1.3); height: calc(var(--dgw) * 1.05);
-  margin-left: calc(var(--dgw) * -.65); margin-top: calc(var(--dgw) * -.525);
-  border-radius: 50%;
-  background: radial-gradient(ellipse 50% 50% at 50% 50%,
-    rgba(48, 46, 42, .34) 0%, rgba(48, 46, 42, .16) 40%, rgba(48, 46, 42, 0) 66%);
-  transform: translateZ(0.01px) translateY(calc(var(--dgw) * .5)) translateZ(calc(var(--dgw) * .34)) rotateX(90deg);
-  pointer-events: none;
-}
 body[data-theme="light"] .dg-stage[data-mode="shelf"]:not([data-perf="lite"]) .dg-sitem::after {
   content: '';
   position: absolute; left: 50%; top: 50%;
-  width: calc(var(--dgw) * 1.4); height: calc(var(--dgw) * 1.05);
-  margin-left: calc(var(--dgw) * -.7); margin-top: calc(var(--dgw) * -.525);
+  width: calc(var(--dgl) * 1.4); height: calc(var(--dgl) * 1.05);
+  margin-left: calc(var(--dgl) * -.7); margin-top: calc(var(--dgl) * -.525);
   border-radius: 50%;
   background: radial-gradient(ellipse 50% 50% at 50% 50%,
     rgba(48, 46, 42, .28) 0%, rgba(48, 46, 42, .13) 40%, rgba(48, 46, 42, 0) 66%);
-  transform: translate3d(0, calc(var(--dgw) * .44), calc(var(--dgw) * .16)) rotateX(90deg);
+  transform: translate3d(0, calc(var(--dgl) * .44), calc(var(--dgl) * .16)) rotateX(90deg);
   pointer-events: none;
 }
 
 body[data-theme="light"] .dg-mode[aria-pressed="true"] { background: var(--panel); }
-body[data-theme="light"] .dg-light-photo { opacity: .48; }
 
 /* ── 반응형 ─────────────────────────────────────────── */
 @media (max-width: 1180px) {
@@ -746,7 +681,7 @@ body[data-theme="light"] .dg-light-photo { opacity: .48; }
 /* 모바일 뷰 — data-view="mobile" */
 body[data-view="mobile"] .dg { padding-bottom: 74px; }
 body[data-view="mobile"] .dg-detail { grid-template-columns: minmax(0, 1fr); gap: 16px 0; }
-body[data-view="mobile"] .dg-d-l { border-right: 0; padding-right: 0; padding-bottom: 14px; border-bottom: 1px solid var(--hair); }
+body[data-view="mobile"] .dg-d-l { border-right: 0; padding-right: 0; padding-bottom: 14px; border-bottom: 1px solid var(--hair); /* 제목이 두 줄로 접히는 음반(10·11)에서도 아래 설명·버튼이 밀리지 않게 */ min-height: 116px; }
 body[data-view="mobile"] .dg-tr-list { grid-template-columns: minmax(0, 1fr); grid-auto-flow: row; grid-template-rows: none; }
 body[data-view="mobile"] .dg-d-note { max-width: none; }
 body[data-view="mobile"] .dg .sec-head { padding-top: 32px; }
@@ -779,17 +714,26 @@ body[data-view="mobile"] .dg-stage {
   --persp: 1400px;
   height: 372px;
 }
-/* 모바일 링 — 스포트 앨범은 위쪽에 크게, 링은 그 아래에서 돌도록 무대를 더 높인다 */
-body[data-view="mobile"] .dg-stage[data-mode="ring"] { height: 430px; }
+/* v143 — 링 카드는 작아졌지만 스포트 앨범은 그대로 크다. 조명은 카드(—dgw)가 아니라
+   v142의 스포트 크기(112px)를 기준으로 퍼지게 해서 빛무리가 작아지지 않게 한다. */
 /* 모바일 셸프 — 좁은 화면에 양옆 앨범까지 보이도록 조금 작게 */
 body[data-view="mobile"] .dg-shelf { --dgw: 154px; perspective: 1400px; }
+body[data-view="mobile"] .dg-jump { padding: 11px 10px 10px; gap: 5px; }
+body[data-view="mobile"] .dg-jump.is-first { left: 2px; }
+body[data-view="mobile"] .dg-jump.is-last { right: 2px; }
+body[data-view="mobile"] .dg-jump em { font-size: 9px; letter-spacing: 0; }
+body[data-view="mobile"] .dg-jump-g { font-size: 12px; }
+/* 모바일 — 처음·끝 점프는 한 덱의 끝에 섰을 때만 앨범 옆에 뜬다(중간 구간은 숨김).
+   첫 앨범 01 → '끝으로 →|', 마지막 앨범 13 → '|← 처음으로' */
+body[data-view="mobile"] .dg-jump { opacity: 0; visibility: hidden; pointer-events: none; }
+body[data-view="mobile"] .dg-jump.is-show { opacity: 1; visibility: visible; pointer-events: auto; }
 body[data-view="mobile"] .dg-grid { padding: 4px var(--gut) 26px; }
 body[data-view="mobile"] .dg-grid-in { grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 18px 12px; }
 body[data-view="mobile"] .dg-gcell-t { font-size: 11px; }
 body[data-view="mobile"] .dg-detail { margin-top: 16px; padding-top: 14px; min-height: 0; }
 body[data-view="mobile"] .dg-d-tt { font-size: 20px; }
-body[data-view="mobile"] .dg-d-note { font-size: 12.5px; line-height: 1.68; }
-body[data-view="mobile"] .dg-d-spec { grid-template-columns: 62px minmax(0, 1fr); gap: 6px 10px; font-size: 10.5px; }
+body[data-view="mobile"] .dg-d-note { font-size: 12.5px; line-height: 1.68; min-height: 6.72em; }
+body[data-view="mobile"] .dg-d-spec { grid-template-columns: 62px minmax(0, 1fr); gap: 6px 10px; font-size: 10.5px; min-height: 78px; }
 body[data-view="mobile"] .dg-cta, body[data-view="mobile"] .dg-ghost { padding: 9px 12px; font-size: 8.5px; letter-spacing: .12em; }
 body[data-view="mobile"] .dg-tr { grid-template-columns: 20px minmax(0, 1fr) auto auto; gap: 8px; font-size: 12px; padding: 8px 0; }
 body[data-view="mobile"] .dg-tr-list { padding: 6px 0 12px; }
@@ -814,26 +758,10 @@ body[data-view="mobile"] .dg-tip em { display: none; }
 body[data-theme="light"] .dg-stage[data-perf="lite"] .dg-item.is-front .dg-front {
   box-shadow: 0 12px 24px rgba(0, 0, 0, .16), inset 0 0 0 1px rgba(0, 0, 0, .06);
 }
-/* 바닥 그림자의 블러(34px)는 큰 레이어를 매번 다시 긁는다 — 그라데이션만 */
-.dg-stage[data-perf="lite"] .dg-ring-floor { filter: none; }
-.dg-stage[data-perf="lite"] .dg-ring-orbit { opacity: .1; }
-/* 조명은 스포트 + 커버 밑광 + 바닥 웅덩이 — 블러 필터 없이 그라데이션만으로 가볍게,
-   그래도 스포트 앨범 뒤에서 또렷하게 보이도록 */
-.dg-stage[data-perf="lite"] .dg-light { transition-duration: .2s, .18s; }
-/* 모바일은 블러 반경을 줄이고 커버 공기는 아주 옅게 — 타원 확산은 그대로 */
-.dg-stage[data-perf="lite"] .dg-light-photo { filter: blur(28px) saturate(1.55); opacity: .34; }
-.dg-stage[data-perf="lite"] .dg-light-spot {
-  width: calc(var(--dgw) * 2.3); height: calc(var(--dgw) * 1.9);
-  margin-left: calc(var(--dgw) * -1.15); margin-top: calc(var(--dgw) * -0.95);
-  filter: blur(20px);
-  opacity: 1;
-}
-.dg-stage[data-perf="lite"] .dg-light-pool {
-  width: calc(var(--dgw) * 3); height: calc(var(--dgw) * 1.4);
-  margin-left: calc(var(--dgw) * -1.5); margin-top: calc(var(--dgw) * -0.7);
-  filter: blur(14px);
-  mix-blend-mode: screen;
-}
+/* 조명은 무대 밖 2D 레이어 — 모바일도 라이브 v142 처럼 공기층(.dg-l-air)을 그대로 쓴다 */
+body[data-view="mobile"] .dg-light { transition-duration: .36s, .36s; }
+/* 모바일은 빛이 무대 밖으로 너무 번지지 않게 공기층을 조금 당겨 앨범 뒤에 모은다 */
+body[data-view="mobile"] .dg-l-air { inset: -20%; }
 .dg-stage[data-perf="lite"] .dg-pop { transition-duration: .22s; }
 /* 떠 있는 말풍선의 backdrop-filter + 무한 바운스는 정지 상태에서도 매 프레임 비용을 낸다 */
 .dg-stage[data-perf="lite"] .dg-tip {
@@ -844,8 +772,8 @@ body[data-theme="light"] .dg-stage[data-perf="lite"] .dg-item.is-front .dg-front
 
 /* 모션 최소화 */
 @media (prefers-reduced-motion: reduce) {
-  .dg-light, .dg-light-spot, .dg-front, .dg-pop,
-  .dg-mode::after, .dg-gcell, .dg-gcell-art img, .dg-ringfade { transition-duration: .01ms !important; }
+  .dg-light, .dg-front, .dg-pop,
+  .dg-mode::after, .dg-gcell, .dg-gcell-art img { transition-duration: .01ms !important; }
   .dg-tip, .dg-tip i { animation: none !important; }
 }
 

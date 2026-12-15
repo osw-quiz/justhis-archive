@@ -7,6 +7,8 @@
      양옆 |← · →| 버튼으로 처음/끝 앨범으로 바로 건너뛴다
    · 정면 스포트 앨범만 셸프처럼 위로 떠오르고 커지며 조명을 받는다 (나머지는 작게)
    · 세로 스크롤은 브라우저 기본(touch-action: pan-y)에 맡긴다 — JS가 페이지를 밀지 않는다
+   · v146 — 셸프는 순환하지 않는 한 덱(01…13): 양 끝에서 멈추고 |← · →| 로 처음/끝 점프
+   · v146 — 드래그 중 조명 색 실시간 전환(중앙 앨범 인덱스 기준), 위치는 무대 중앙 고정
    · v145k — RING 모드를 완전히 걷어냈다 (PC·모바일 공통 SHELF · GRID 두 가지)
    · v145l — 셸프 조명 튜닝: PC는 조금 더 진하고 좁게, 모바일은 라이브(v142)처럼
      앨범 뒤에서 진하고 또렷하게(공기층 복원). 드래그·전환 중 조명이 옆으로 흘러가던
@@ -165,6 +167,13 @@
         return '<div class="dg-sitem dg-item" data-i="' + i + '" role="button" tabindex="0" aria-label="' +
           esc(r.title + ', ' + r.year) + '"><div class="dg-pop">' + objHTML(r) + '</div></div>';
       }).join('') +
+      '</div>' +
+      /* 처음·끝으로 점프 — 한 덱(01…13)의 양 끝으로 바로 건너뛴다 */
+      '<div class="dg-jumps">' +
+        '<button class="dg-jump is-first" type="button" data-jump="first" aria-label="처음 앨범으로" title="처음 앨범(01)으로">' +
+          '<span class="dg-jump-g" aria-hidden="true">|←</span><em>처음으로</em></button>' +
+        '<button class="dg-jump is-last" type="button" data-jump="last" aria-label="마지막 앨범으로" title="마지막 앨범(13)으로">' +
+          '<em>끝으로</em><span class="dg-jump-g" aria-hidden="true">→|</span></button>' +
       '</div></div>' +
 
       '<div class="dg-view dg-grid" id="dg-grid"><div class="dg-grid-in">' +
@@ -223,8 +232,8 @@
   }
 
   /* ── 02 SHELF ────────────────────────────────────────── */
-  /* pos·goal 은 '앨범 단위'의 연속 좌표. 서가는 감싸 돈다(링처럼) —
-     마지막 앨범에서 더 밀면 끊기지 않고 첫 앨범으로 이어진다.
+  /* pos·goal 은 '앨범 단위'의 연속 좌표. 셸프는 순환하지 않는 한 덱(01…13)이다 —
+     처음 앨범 왼쪽·마지막 앨범 오른쪽에서 더 밀면 이어지지 않고 그 자리에서 멈춘다.
      goal 은 정수 칸으로 떨어지는 목표, spread 는 '멈췄을 때 벌어지는 양옆 간격'. */
   var shelf = {
     pos: N - 1, goal: N - 1, vel: 0, pitch: 200, lift: 90,
@@ -246,26 +255,22 @@
     el.style.setProperty(k, v);
   }
 
-  /* 앨범 i 가 지금 중심에서 몇 칸 떨어져 있는지 — 서가를 한 바퀴 도는 최단 거리 */
-  function shelfDelta(i) {
-    var d = i - shelf.pos;
-    if (d > N / 2) d -= N;
-    else if (d <= -N / 2) d += N;
-    return d;
-  }
-  /* 지금 중앙에 서 있는 앨범(0..N-1) */
-  function shelfAlbum() { return mod(Math.round(shelf.pos), N); }
-  /* 지금 앨범 → album 까지 최단 방향(칸 수) */
-  function shelfStep(album) {
-    var d = album - shelfAlbum();
-    if (d > N / 2) d -= N;
-    else if (d <= -N / 2) d += N;
-    return d;
-  }
+  /* 앨범 i 가 지금 중심에서 몇 칸 떨어져 있는지 — 한 덱이므로 그냥 차이 */
+  function shelfDelta(i) { return i - shelf.pos; }
+  /* 지금 중앙에 서 있는 앨범(0..N-1) — 덱의 끝을 넘보지 않는다 */
+  function shelfAlbum() { return clamp(Math.round(shelf.pos), 0, N - 1); }
+  /* 지금 앨범 → album 까지 (한 덱이라 방향만 남는다) */
+  function shelfStep(album) { return clamp(album, 0, N - 1) - shelfAlbum(); }
   /* 목표를 정수 칸으로 잡는다 (관성 없이 바로 그 칸으로 미끄러진다) */
   function shelfAim(step) {
     shelf.vel = 0;
-    shelf.goal = Math.round(shelf.pos) + (step || 0);
+    shelf.goal = clamp(Math.round(shelf.pos) + (step || 0), 0, N - 1);
+  }
+  /* 서가 좌표를 덱 범위 안으로 — 양 끝에서는 살짝 늘어났다 돌아오는 고무줄 */
+  function shelfClampPos(v) {
+    if (v < 0) return v * 0.32;
+    if (v > N - 1) return (N - 1) + (v - (N - 1)) * 0.32;
+    return v;
   }
 
   function layoutShelf() {
@@ -370,6 +375,7 @@
       setFocus(focusIdx, false);
       placeLightSoon();
     }
+    updateJumps();   /* 처음·끝 점프는 덱의 끝에서만 나타난다 */
   }
 
   /* ── 선택(튀어나옴) ──────────────────────────────────── */
@@ -383,6 +389,8 @@
      위치·크기는 포커스 앨범이 화면에 그려진 사각형에서 계산해 --lx/--ly/--lw/--lh 로
      넣는다. 그래서 리프트·확대·원근이 끝난 뒤에도 앨범 뒤에 정확히 앉고, 카드보다
      뒤(z-index 0 < 무대 1)라 앞면을 덮지 않는다.
+     v146 — 색은 드래그 중에도 중앙 앨범이 바뀔 때마다 즉시 전환('따다다닥'), 좌표는
+     드래그 중 무대 중앙에 고정한 채 손을 뗀 뒤에만 다시 잰다.
      v145l — 좌표는 '멈춰서 전환(0.26s)까지 끝난' 순간에만 잰다(lightGeom 캐시).
      드래그 중에는 스포트 카드가 옆으로 밀려 있고, 손을 뗀 직후에는 .dg-pop 이 아직
      커지는 중이라 그 사각형을 재면 조명이 엉뚱한 자리·크기로 튀었다. 또 셸프의 스포트
@@ -405,10 +413,12 @@
   }
 
   function placeLightSoon() {
-    /* 드래그 중에는 색도 위치도 그대로 둔다 — 지나가는 앨범마다 색이 튀고, 카드가
-       밀린 좌표를 따라가면 조명만 옆으로 흘러간다. 손을 뗀 뒤 한 번에 맞춘다 */
-    if (state.drag) { lightDirty = true; return; }
+    /* 색은 언제나 즉시 — 드래그 중에도 중앙을 지나는 앨범 색으로 따다다닥 바뀐다.
+       (중앙 앨범이 바뀌는 순간 applyShelf → placeLightSoon 이 불린다) */
     tintLight();
+    /* 위치·크기는 드래그 중에 재지 않는다 — 스포트 카드가 밀린 좌표를 따라가면
+       조명만 옆으로 흘러간다. 캐시한 무대 중앙 좌표를 그대로 두고, 멈춘 뒤 한 번 잰다 */
+    if (state.drag) { lightDirty = true; return; }
     if (lightTimer) return;
     lightTimer = setTimeout(function () { lightTimer = 0; placeLight(); }, 0);
   }
@@ -675,8 +685,8 @@
 
   function go(i) {
     if (state.mode === 'shelf') {
-      /* 서가도 한 바퀴 돌아 이어진다 — 13 → 다음은 1 */
-      var step = shelfStep(mod(i, N));
+      /* 한 덱 — 0..N-1 사이에서만 움직이고 양 끝은 막힌다 */
+      var step = shelfStep(i);
       if (!step) return;
       shelfAim(step);
       kick();
@@ -684,6 +694,33 @@
     }
     i = clamp(i, 0, N - 1);
     setFocus(i, true);
+  }
+
+  /* 처음(01) · 끝(13) 으로 바로 건너뛰기 — 셸프는 부드럽게 미끄러진다 */
+  function jumpTo(which) {
+    var target = which === 'first' ? 0 : N - 1;
+    if (state.mode === 'shelf') {
+      if (target === shelfAlbum() && Math.abs(shelf.pos - target) < 0.02) return;
+      shelf.vel = 0;
+      shelf.goal = target;
+      setFocus(target, true);
+      kick();
+      return;
+    }
+    setFocus(target, true);
+  }
+
+  /* 처음·끝 점프 — 한 덱(01…13)의 끝에 섰을 때만 반대쪽 끝 점프가 앨범 옆에 나타난다.
+     모바일에서는 버튼이 앨범 위에 겹치므로 중간 구간에서는 숨긴다.
+     · 첫 앨범(01) → '끝으로 →|'   · 마지막 앨범(13) → '|← 처음으로' */
+  var jumpFirstEl = null, jumpLastEl = null, jumpAt = -1;
+  function updateJumps() {
+    if (!jumpFirstEl || !jumpLastEl) return;
+    var at = shelfAlbum();
+    if (at === jumpAt) return;
+    jumpAt = at;
+    jumpFirstEl.classList.toggle('is-show', at >= N - 1);
+    jumpLastEl.classList.toggle('is-show', at <= 0);
   }
 
   /* ── 루프 ────────────────────────────────────────────── */
@@ -712,6 +749,9 @@
         if (Math.abs(shelf.vel) > 0.02) {
           shelf.pos += shelf.vel;
           shelf.vel *= 0.88;
+          /* 한 덱 — 끝을 넘어가면 고무줄처럼 조금만 늘어나다 돌아온다 */
+          if (shelf.pos < -0.28) shelf.pos = -0.28;
+          if (shelf.pos > N - 1 + 0.28) shelf.pos = N - 1 + 0.28;
           busy = true;
         } else {
           shelf.vel = 0;
@@ -750,6 +790,8 @@
      가로 드래그만 우리가 받는다. */
   function onPointerDown(e) {
     if (state.mode === 'grid') return;                 /* 전체 보기는 세로 스크롤 영역 */
+    /* 처음으로·끝으로 버튼은 드래그 시작이 아니다 */
+    if (e.target.closest && e.target.closest('.dg-jump')) return;
     if (e.pointerType === 'mouse' && e.button != null && e.button !== 0) return;
     state.moved = 0;
     var it = e.target.closest ? e.target.closest('.dg-item') : null;
@@ -813,8 +855,8 @@
     if (state.mode === 'shelf') {
       var pitch = shelf.pitch;
       d.vx = (stepX / dtm) * 16 / pitch;
-      /* 서가가 한 바퀴 돌아 이어지므로 끝에서 막히지 않는다 — 감싸 도는 좌표 */
-      shelf.pos = d.pos0 - (dx / pitch) * SHELF_GAIN;
+      /* 한 덱(01…13) — 양 끝에서 더 오면 고무줄처럼 조금만 늘어난다. 순환 없음 */
+      shelf.pos = shelfClampPos(d.pos0 - (dx / pitch) * SHELF_GAIN);
     }
     kick();
   }
@@ -828,11 +870,11 @@
     if (!d) return;
     try { if (stage.releasePointerCapture && d.id != null) stage.releasePointerCapture(d.id); } catch (err) {}
     state.moved = d.moved;
-    /* 드래그 동안은 색을 멈춰 두었으니, 손을 뗀 자리에서 지금 스포트 앨범 색으로 맞춘다
-       (위치는 캐시한 무대 중앙 그대로 — 여기서 좌표를 재지 않는다) */
+    /* 색은 드래그 내내 중앙 앨범 따라 이미 맞춰져 있다 — 손을 뗀 자리에서 좌표만
+       캐시한 무대 중앙 그대로 다시 앉힌다(여기서 좌표를 재지 않는다) */
     placeLightSoon();
 
-    if (cancelled) { shelf.goal = Math.round(shelf.pos); kick(); return; }
+    if (cancelled) { shelf.goal = clamp(Math.round(shelf.pos), 0, N - 1); kick(); return; }
 
     var quick = Date.now() - d.t0 < 620;
     if (d.moved < 9 && quick) {
@@ -842,11 +884,11 @@
     }
 
     if (state.mode === 'shelf') {
-      /* 튕기면 그 방향으로 몇 칸 미끄러진 뒤 제 칸에 멈춘다 */
+      /* 튕기면 그 방향으로 몇 칸 미끄러진 뒤 제 칸에 멈춘다 — 덱 끝을 넘지 않는다 */
       var proj = Math.abs(d.vx) > 0.02 ? clamp(d.vx * 5, -3, 3) : 0;
       shelf.vel = 0;
-      shelf.goal = Math.round(shelf.pos + proj);
-      setFocus(mod(shelf.goal, N), true);
+      shelf.goal = clamp(Math.round(shelf.pos + proj), 0, N - 1);
+      setFocus(shelf.goal, true);
     }
     kick();
   }
@@ -871,8 +913,8 @@
     if (!dv) return;
     e.preventDefault();
     if (state.mode === 'shelf') {
-      shelf.pos += dv * 0.006;
-      shelf.goal = Math.round(shelf.pos);
+      shelf.pos = shelfClampPos(shelf.pos + dv * 0.006);
+      shelf.goal = clamp(Math.round(shelf.pos), 0, N - 1);
       var k2 = shelfAlbum();
       if (k2 !== state.focus) setFocus(k2, true);
       applyShelf(false);
@@ -887,6 +929,8 @@
     if (e.key === 'Escape' && state.open) { toggleTracks(false); return; }
     if (e.key === 'ArrowRight') { go(state.focus + 1); e.preventDefault(); }
     else if (e.key === 'ArrowLeft') { go(state.focus - 1); e.preventDefault(); }
+    else if (e.key === 'Home') { jumpTo('first'); e.preventDefault(); }
+    else if (e.key === 'End') { jumpTo('last'); e.preventDefault(); }
     else if (e.key === 'Enter' || e.key === ' ') {
       var it = e.target.closest && e.target.closest('.dg-item');
       if (it) { handleItemTap(it); e.preventDefault(); }
@@ -924,6 +968,16 @@
     var prev = document.getElementById('dg-prev'), next = document.getElementById('dg-next');
     if (prev) prev.addEventListener('click', function () { go(state.focus - 1); });
     if (next) next.addEventListener('click', function () { go(state.focus + 1); });
+
+    /* 셸프 양옆 처음으로 · 끝으로 */
+    jumpFirstEl = $('.dg-jump.is-first');
+    jumpLastEl = $('.dg-jump.is-last');
+    $$('.dg-jump').forEach(function (b) {
+      b.addEventListener('click', function (e) {
+        if (e) { e.preventDefault(); e.stopPropagation(); }
+        jumpTo(b.dataset.jump);
+      });
+    });
 
     /* 그리드는 드래그 대신 클릭 — 카드를 누르면 바로 상세·트랙리스트 */
     if (views.grid) {
