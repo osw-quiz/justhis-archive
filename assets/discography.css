@@ -375,7 +375,9 @@ body[data-theme="light"] .dg-ring-floor {
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
 }
+.dg-sitem .dg-pop { transform: translate3d(0, var(--py, 0px), var(--pz, 0px)) scale(var(--ps, 1)); }
 .dg-sitem .dg-obj { filter: brightness(var(--br, 1)); transition: filter .35s ease; }
+.dg-sitem.is-front { z-index: 12; }
 .dg-shelf-floor {
   position: absolute; left: -10%; right: -10%;
   top: calc(50% + var(--dgw) * 0.5 + 26px);

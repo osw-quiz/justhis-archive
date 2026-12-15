@@ -67,11 +67,11 @@
     if (r.form === 'lp') {
       var d = (r.lp && r.lp.discs) || 1;
       var tf = r.lp && r.lp.sleeve === 'trifold';
-      if (d >= 2) return tf ? 18 : 16;
-      return 11;
+      if (d >= 2) return tf ? 26 : 24;
+      return 20;
     }
-    if (r.form === 'cd') return 11;
-    return 4;
+    if (r.form === 'cd') return 16;
+    return 8;
   }
 
   function formLabel(r) {
@@ -288,24 +288,34 @@
       var d = i - shelf.pos;
       var ad = Math.abs(d);
       var xi = d * shelf.gap;
-      var zi = 42 - Math.min(ad, 5) * 26;
+      var zi = 152 - Math.min(ad, 5) * 30;
       var ang;
-      if (ad <= 1) ang = -d * 62;
-      else ang = (d < 0 ? 1 : -1) * (62 + Math.min(ad - 1, 2) * 4);
+      if (ad <= 1) ang = -d * 60;
+      else ang = (d < 0 ? 1 : -1) * (60 + Math.min(ad - 1, 2) * 4);
+      var near = Math.max(0, 1 - ad);
+      var py = -58 * near;
+      var pz = 96 * near;
+      var ps = 1 + 0.055 * near;
       var br = 1 - Math.min(ad, 5) * 0.09;
       if (changed || force) {
         el.style.setProperty('--xi', xi.toFixed(2) + 'px');
         el.style.setProperty('--zi', zi.toFixed(1) + 'px');
         el.style.setProperty('--ang', ang.toFixed(2) + 'deg');
         el.style.setProperty('--br', br.toFixed(3));
+        el.style.setProperty('--py', py.toFixed(1) + 'px');
+        el.style.setProperty('--pz', pz.toFixed(1) + 'px');
+        el.style.setProperty('--ps', ps.toFixed(3));
       }
       var f = (i === focusIdx);
       if (el.__front !== f) { el.__front = f; el.classList.toggle('is-front', f); }
+      el.style.zIndex = f ? 12 : 1;
     }
     if (changed) shelf.last = shelf.pos;
     if (focusIdx !== shelf.lastFocus) {
       shelf.lastFocus = focusIdx;
       setFocus(focusIdx, false);
+      placeLight();
+      requestAnimationFrame(placeLight);
     }
   }
 
@@ -378,7 +388,8 @@
 
   function placeLight() {
     if (!light) return;
-    if (!state.sel || state.mode === 'grid' || state.mode === 'proj') {
+    var want = state.mode === 'shelf' || (state.sel && state.mode !== 'grid' && state.mode !== 'proj');
+    if (!want) {
       light.classList.remove('is-on');
       return;
     }
@@ -534,6 +545,7 @@
     if (m === 'shelf') { shelf.pos = state.focus; shelf.vel = 0; applyShelf(true); }
     if (m === 'proj') { renderProj(true); }
     if (m === 'grid') { views.grid.classList.add('is-in'); syncGrid(); }
+    placeLight();
     var hint = $('#dg-hint');
     if (hint) {
       hint.innerHTML = m === 'ring' ? '<b>DRAG</b> 또는 <b>휠</b>로 링 회전'
@@ -727,7 +739,9 @@
       }
     } else if (state.mode === 'shelf') {
       isFocus = Math.round(shelf.pos) === i;
-      if (!isFocus) { shelf.vel = 0; setFocus(i, true); setSel(true); kick(); return; }
+      if (!isFocus) { shelf.vel = 0; setFocus(i, true); kick(); return; }
+      toggleTracks(!state.open);
+      return;
     } else if (state.mode === 'grid') {
       if (state.focus !== i) { setFocus(i, true); return; }
       toggleTracks(!state.open);
