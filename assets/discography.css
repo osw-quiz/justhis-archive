@@ -101,7 +101,7 @@ body[data-view="mobile"] .dg-stage[data-mode="grid"] {
   overflow: visible;
   height: auto;
   max-height: none;
-  padding-top: 4px; padding-bottom: 10px;
+  padding-top: 4px; padding-bottom: 22px;
 }
 .dg-view {
   position: absolute; inset: 0;
