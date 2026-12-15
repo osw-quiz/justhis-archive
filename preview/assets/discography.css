@@ -387,7 +387,8 @@ body[data-theme="light"] .dg-light-photo { opacity: .62; filter: blur(58px) satu
   /* 스포트 앨범 주변 카드 페이드 (--op, JS) — 옆·뒤 카드가 삐죽 나오지 않게 */
   opacity: var(--op, 1);
   transition: opacity .3s ease;
-  transform: rotateY(var(--ai)) translateZ(calc(var(--R, 900) * 1px));
+  /* --sx: 앞쪽 카드를 정면 앨범 좌우 바깥으로 밀어 벌리는 거리 (링 접선 방향) */
+  transform: rotateY(var(--ai)) translateZ(calc(var(--R, 900) * 1px)) translateX(var(--sx, 0px));
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
 }

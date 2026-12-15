@@ -267,7 +267,8 @@
     front: -1, frontEl: null, lastRot: null, lastNear: -1, idle: false, degPerPx: 0.1,
     spotAdj: 0,          /* 스포트 앨범을 무대 정중앙(모바일은 위쪽)에 앉히는 3D Y 보정 */
     k: 1,                /* 카드 DOM 배율 — 스포트 앨범이 화면상 배율 1로 래스터되게 */
-    hold: null           /* 클릭·버튼으로 정한 목표 슬롯 — 도착 전까지 이 칸이 스포트를 받는다 */
+    hold: null,          /* 클릭·버튼으로 정한 목표 슬롯 — 도착 전까지 이 칸이 스포트를 받는다 */
+    spotHalf: 150        /* 스포트 앨범의 화면상 반폭(px) — 옆 카드를 이만큼 밖으로 밀어 벌린다 */
   };
 
   function ringPos() { return -ring.rot / ring.step; }
@@ -419,7 +420,23 @@
     if (MOB) { calibrateSpot(); alignSpot(); }
     spotRing();
     applyRing(true);
+    /* 스포트 앨범의 화면 폭을 재서 옆 카드를 벌리는 기준으로 쓴다 */
+    measureSpotWidth();
+    spotRing();
+    applyRing(true);
     flushDetail();
+  }
+
+  /* 정면 스포트 앨범의 화면상 반폭 — 앞쪽 링 카드를 이 폭의 바깥으로 밀어낸다.
+     배율·원근은 뷰포트마다 달라서 계산식보다 실제 그려진 사각형이 정확하다(레이아웃 때 1회). */
+  function measureSpotWidth() {
+    var card = ring.frontEl && ring.frontEl.querySelector('.dg-pop');
+    if (!card) return;
+    /* 전환을 끈 채로 재야 중간값(작은 크기)을 쓰지 않는다 */
+    stage.classList.add('is-measuring');
+    var b = card.getBoundingClientRect();
+    stage.classList.remove('is-measuring');
+    if (b.width > 20) ring.spotHalf = b.width / 2;
   }
 
   /* 모바일 스포트 앨범의 화면상 크기를 v142와 같게 맞춘다(실측).
@@ -476,8 +493,20 @@
       if (!el || el.style.display === 'none') continue;
       var raw = Math.abs(i - front);
       if (raw > slots / 2) raw = slots - raw;
+      /* 부호 있는 칸 거리 — 정면 기준 왼쪽(-) / 오른쪽(+) */
+      var sd = i - front;
+      if (sd > slots / 2) sd -= slots; else if (sd < -slots / 2) sd += slots;
       var ad = raw / dens;
       var ps, py, pz, br, op;
+      /* 정면 앨범의 좌우 폭만큼 앞쪽 카드를 바깥으로 밀어 벌린다 —
+         정면 앨범 뒤로 옆면이 비치지 않고, 바로 옆 앨범(다음·이전)이 가리지 않고 보인다.
+         퍼지는 폭(A)보다 칸 간격이 커서 순서가 뒤집히지 않는다(단조 증가). */
+      var spreadA = Math.max(0, (ring.spotHalf || d0 * 1.2) + d0 * 0.30 - d0 * 0.62);
+      var sx = 0;
+      if (raw > 0.01) {
+        var fall = Math.max(0, 1 - (raw - 1) / 2.4);
+        sx = (sd < 0 ? -1 : 1) * spreadA * fall;
+      }
       /* 정면 판정은 '실제 슬롯 거리'로 — 밀도 환산값으로 하면 옆 카드까지 스포트를 받는다 */
       if (raw < 0.5) {
         /* 앞으로 크게 나와 세워 둔다 — 옆 카드(반폭 ≈ 0.45·dgw)보다 반드시 앞이라
@@ -492,11 +521,10 @@
         ps = (NEAR_PS + (FAR_PS - NEAR_PS) * f) / K;
         py = 0; pz = 0;
         br = Math.max(0.6, 0.94 - Math.min(ad, 6) * 0.045);
-        /* 스포트 앨범 앞·옆은 앨범이 '옆으로 선' 얇은 막대(스파인)만 보인다 — 그 칸들은
-           정면 앨범 양옆에 둥둥 뜬 작대기로 보이므로 조용히 사라지게 한다.
-           3칸까지만 0, 4칸부터 부드럽게 나타난다(무더기 숨김 없음 — 양쪽 3칸씩) */
+        /* 바로 앞쪽 칸도 그대로 보인다 — 많이 벌려 놓아서 정면 앨범과 겹치지 않는다.
+           회전 중 정면을 스치는 순간만 살짝 투명해진다 */
         var depth = Math.cos(raw * ring.step * Math.PI / 180);
-        var opNear = Math.min(1, Math.max(0, (raw - 2.8) / 1.4));   /* 옆쪽: 3칸 0 → 4.2칸 1 */
+        var opNear = Math.min(1, raw);                              /* 1칸부터 그대로 */
         var opFar = depth < -0.1 ? Math.min(1, (depth + 0.62) / 0.42) : 1;  /* 바로 뒤쪽: 뒤편 중심 0 → 100° 1 */
         op = Math.min(opNear, opFar);
       }
@@ -509,6 +537,7 @@
           bl = Math.round(kk * d0 * 0.055 * 4) / 4;   /* 0.25px 단위 */
         }
       }
+      setProp(el, '--sx', sx.toFixed(1) + 'px');
       setProp(el, '--ps', ps.toFixed(3));
       setProp(el, '--py', py.toFixed(1) + 'px');
       setProp(el, '--pz', pz.toFixed(1) + 'px');
