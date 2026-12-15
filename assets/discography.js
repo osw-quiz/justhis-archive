@@ -188,6 +188,7 @@
     ring.step = 360 / N;
     ring.R = Math.max(180, (dgw * ringGapRatio * N) / (2 * Math.PI));
     stage.style.setProperty('--R', ring.R.toFixed(1));
+    if (ringIn) ringIn.style.setProperty('--lift', (ring.R * Math.sin(tilt * Math.PI / 180)).toFixed(1) + 'px');
     ringItems.forEach(function (el, i) {
       el.style.setProperty('--ai', (i * ring.step).toFixed(3));
       el.style.setProperty('--br', '1');
