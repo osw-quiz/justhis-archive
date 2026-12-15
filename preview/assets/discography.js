@@ -7,6 +7,9 @@
      양옆 |← · →| 버튼으로 처음/끝 앨범으로 바로 건너뛴다
    · 정면 스포트 앨범만 셸프처럼 위로 떠오르고 커지며 조명을 받는다 (나머지는 작게)
    · 세로 스크롤은 브라우저 기본(touch-action: pan-y)에 맡긴다 — JS가 페이지를 밀지 않는다
+   · v147 — 드래그 중 좌우 간격 곡선을 연속으로: ad=1 경계에서 옆 앨범이 한 프레임에
+     튀던 점프(PC 83px)를 없앴고, 카드가 커진 만큼 늘 밀어 두는 몫을 더해
+     움직이는 동안에도 중앙 앨범과 옆 앨범이 겹치지 않는다
    · v146 — 셸프는 순환하지 않는 한 덱(01…13): 양 끝에서 멈추고 |← · →| 로 처음/끝 점프
    · v146 — 드래그 중 조명 색 실시간 전환(중앙 앨범 인덱스 기준), 위치는 무대 중앙 고정
    · v145k — RING 모드를 완전히 걷어냈다 (PC·모바일 공통 SHELF · GRID 두 가지)
@@ -241,11 +244,43 @@
     spread: 1.3, spreadTo: 1.3
   };
   /* 멈춰 있을 때 중앙 스포트 앨범과 바로 양옆 사이의 간격을 벌려주는 양
-   (피치 대비 비율) — 움직이는 동안에는 0 으로 좁아진다 */
-  var SPREAD_WIDE_PC = 0.42;
-  var SPREAD_WIDE_MOB = 0.26;
+   (피치 대비 비율) — 움직이는 동안에는 0 으로 좁아진다.
+   v147 — 예전 0.42/0.26 중 겹침 방지(CLEAR) 몫을 덜어낸 값이다. 둘을 합치면
+   정지했을 때 간격이 v146 과 똑같아진다(PC 0.42·모바 0.26) — 서 있는 모습은
+   그대로 두고 움직이는 동안의 겹침만 없앤다. */
+  var SPREAD_WIDE_PC = 0.335;
+  var SPREAD_WIDE_MOB = 0.112;
   var SPREAD_TIGHT = 0;
+  /* v147 — 카드가 중앙에 가까워져 커진 만큼 늘 밀어내 두는 여유(피치 대비).
+     드래그 중에는 spread 가 0 이라 간격이 완전히 닫혔고, 그래서 커진 중앙 앨범과
+     한 칸 옆 앨범(둘 다 0.9배로 커진 순간)의 가장자리가 PC 30px·모바일 37px 씩
+     겹쳤다. 이 몫은 움직이는 동안에도 켜져 있어 겹치지 않는다. */
+  var CLEAR_PC = 0.115;
+  var CLEAR_MOB = 0.20;
   var SHELF_GAIN = 1.28;    /* 손가락 이동량 대비 서가 이동량 — 링처럼 가볍게 */
+
+  /* ── 곡선 두 개 (v147) ──────────────────────────────────
+     예전 extra 는 ad<1 에서 0, ad>=1 에서 곧바로 1 이었다. 그래서 ad=1 을 지나는
+     한 프레임에 옆 앨범이 eMax(PC 83px) 만큼 순간이동하고, 그 전 구간에서는 간격이
+     0 이라 겹쳤다. 이제 두 몫 모두 ad=0 과 ad=1 에서 값이 이어지고 기울기도 꺾이지
+     않는다. */
+  function shelfSS(t) {                       /* smoothstep 0→1, 양 끝 기울기 0 */
+    if (t <= 0) return 0;
+    if (t >= 1) return 1;
+    return t * t * (3 - 2 * t);
+  }
+  /* ① 겹침 방지 몫 — ad 0.45~0.7 에서 최대, 1.5 칸 밖에서는 0.
+     ad=0 에서 0 이라 중앙 앨범은 제자리(부호가 뒤집혀도 튀지 않는다) */
+  function shelfClear(ad) { return shelfSS(ad / 0.62) * (1 - shelfSS((ad - 0.75) / 0.75)); }
+  /* ② 멈췄을 때 벌어지는 몫 — 0→1 로 매끄럽게 올라 ad=1 에서 1,
+     ad=2 에서 0.6, ad=3.2 에서 0 (바깥으로 갈수록 원래 피치로 돌아온다) */
+  function shelfProf(ad) {
+    if (ad <= 0) return 0;
+    if (ad < 1) return shelfSS(ad);
+    if (ad < 2) return 1 - 0.4 * shelfSS(ad - 1);
+    if (ad < 3.2) return 0.6 * (1 - shelfSS((ad - 2) / 1.2));
+    return 0;
+  }
 
   /* 같은 값이면 DOM에 쓰지 않는다 — 스타일 재계산을 줄이는 핵심 */
   function setProp(el, k, v) {
@@ -339,13 +374,15 @@
         var d = shelfDelta(i);
         var ad = Math.abs(d);
         var near = Math.max(0, 1 - ad);
-        /* 양옆 간격은 spread 로 늘었다 줄었다 한다 — 중앙 앨범은 제자리.
-           넓어지는 건 중앙 바로 옆 칸이 중심 — 바깥으로 갈수록 원래 피치로 돌아온다 */
+        /* 양옆 간격 — ① 카드가 커진 만큼 늘 벌려 두는 여유 + ② 멈췄을 때 더 벌어지는 공기.
+           중앙 앨범은 제자리이고 바깥으로 갈수록 원래 피치로 돌아온다 */
         var extra = 0;
-        if (ad >= 1) {
-          var prof = ad <= 1 ? 1 : (ad <= 2 ? 1 - 0.4 * (ad - 1) : Math.max(0, 0.6 - 0.5 * (ad - 2)));
-          var eMax = (MOB ? SPREAD_WIDE_MOB : SPREAD_WIDE_PC) * shelf.pitch;
-          extra = (d < 0 ? -1 : 1) * eMax * prof * shelf.spread;
+        if (d !== 0) {
+          /* ① 겹침 방지(늘 켜짐) + ② 정지했을 때 벌어지는 공기(spread) —
+             둘 다 shelf.pitch 배율. ad=0·1 에서 값이 이어져 경계 점프가 없다. */
+          var gapK = (MOB ? CLEAR_MOB : CLEAR_PC) * shelfClear(ad) +
+                     (MOB ? SPREAD_WIDE_MOB : SPREAD_WIDE_PC) * shelfProf(ad) * shelf.spread;
+          extra = (d < 0 ? -1 : 1) * shelf.pitch * gapK;
         }
         setProp(el, '--xi', (d * shelf.pitch + extra).toFixed(2) + 'px');
         setProp(el, '--zi', (112 - Math.min(ad, 5) * 26).toFixed(1) + 'px');
