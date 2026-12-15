@@ -2455,6 +2455,15 @@ body[data-os="win"] .tab {
   font-weight: 600;
 }
 
+/* v160 — 카테고리가 12개로 늘어 PC에서는 한 줄에 다 들어가지 않는다.
+   가로 스크롤로 마지막 탭이 잘리지 않도록 두 줄로 감싼다. */
+body[data-view="pc"] .tabs {
+  flex-wrap: wrap; row-gap: 2px; overflow-x: visible;
+  padding-bottom: 6px;
+}
+body[data-view="pc"] .tabs::-webkit-scrollbar { height: 0; display: none; }
+body[data-view="pc"] .tabs { scrollbar-width: none; }
+
 @media print {
   .bar, .mbar { display: none; }
   .js-reveal [data-reveal] { opacity: 1 !important; animation: none !important; transition: none !important; }
