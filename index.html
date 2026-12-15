@@ -24,8 +24,8 @@
 <meta name="twitter:title" content="Welcome to My HOME.page">
 <meta name="twitter:description" content="1991년 출생부터 2026년까지 — 저스디스 발언·인터뷰·생애 165건(샘플링 61곡 포함)과 연도별 시간축을 원문 영상 링크·타임코드와 함께 정리한 팬 아카이브.">
 <meta name="twitter:image" content="https://osw-quiz.github.io/welcometomyhomepage/og-image.png?v=20261214v113">
-<link rel="stylesheet" href="assets/styles.css?v=140">
-<link rel="stylesheet" href="assets/discography.css?v=140">
+<link rel="stylesheet" href="assets/styles.css?v=141">
+<link rel="stylesheet" href="assets/discography.css?v=141">
 </head>
 <body data-view="pc" data-theme="dark">
 <script>
@@ -316,7 +316,7 @@ if ('IntersectionObserver' in window && !(window.matchMedia && window.matchMedia
         <p class="sec-no"><span class="sec-idx">05</span><span class="slash">/</span>SUBMISSIONS</p>
         <p class="sec-meta">FILE 05 · <span id="bd-meta-count">0 ENTRIES</span></p>
         <h2 class="sec-title" id="bd-h"><span class="t-ko">제보</span> <span class="t-num">기록</span></h2>
-        <p class="sec-sub">로그인 없이 누구나 빠진 라방·인터뷰 구간이나 수정을 제보할 수 있습니다.</p>
+        <p class="sec-sub">로그인 없이 누구나 빠진 라방·인터뷰 구간, 수정, 사이트 오류를 제보할 수 있습니다.</p>
       </div>
 
       <div class="submit-in bd-submit">
@@ -324,19 +324,26 @@ if ('IntersectionObserver' in window && !(window.matchMedia && window.matchMedia
         <div class="submit-hd">
           <p class="submit-en"><span class="se-ix">05</span>SUBMIT A RECORD</p>
           <h3 id="submit-h">제보하기</h3>
-          <p class="submit-note">빠진 라방·인터뷰 구간이나 잘못 적힌 내용을 알려 주세요. 출처와 타임코드를 함께 적어 주시면 확인 후 반영합니다.</p>
+          <p class="submit-note">빠진 라방·인터뷰 구간이나 잘못 적힌 내용, 사이트 오류(버그·재생/링크 오류·오탈자)도 알려 주세요. 출처와 타임코드를 함께 적어 주시면 확인 후 반영합니다.</p>
         </div>
         <form class="sform" id="sform" novalidate>
+          <label class="fld fld-cat">
+            <span class="fld-lb"><i aria-hidden="true">01</i>제보 종류</span>
+            <select id="f-cat" autocomplete="off">
+              <option value="아카이브 제보" selected>아카이브 제보 — 빠진 라방·인터뷰</option>
+              <option value="오류 제보">오류 제보 — 사이트 버그·재생/링크 오류·오탈자</option>
+            </select>
+          </label>
           <label class="fld fld-url">
-            <span class="fld-lb"><i aria-hidden="true">01</i>출처 링크</span>
+            <span class="fld-lb"><i aria-hidden="true">02</i>출처 링크</span>
             <input id="f-url" type="url" inputmode="url" autocomplete="off" placeholder="https://youtube.com/watch?v=…">
           </label>
           <label class="fld fld-ts">
-            <span class="fld-lb"><i aria-hidden="true">02</i>타임코드</span>
+            <span class="fld-lb"><i aria-hidden="true">03</i>타임코드</span>
             <input id="f-ts" type="text" inputmode="numeric" autocomplete="off" placeholder="34:25">
           </label>
           <label class="fld fld-body">
-            <span class="fld-lb"><i aria-hidden="true">03</i>내용 <em aria-hidden="true">*</em></span>
+            <span class="fld-lb"><i aria-hidden="true">04</i>내용 <em aria-hidden="true">*</em></span>
             <textarea id="f-body" rows="1" autocomplete="off" placeholder="어떤 발언이 어디에 있는지, 들은 그대로 적어 주세요"></textarea>
           </label>
           <button class="sbtn" type="submit"><span class="sbtn-duo" aria-hidden="true"><i></i><i></i></span>제보하기 <span aria-hidden="true">→</span></button>
@@ -402,8 +409,8 @@ if ('IntersectionObserver' in window && !(window.matchMedia && window.matchMedia
 
 <script src="assets/data.js?v=126"></script>
 <script src="assets/media.js?v=125"></script>
-<script src="assets/discography-data.js?v=140"></script>
-<script src="assets/discography.js?v=140"></script>
-<script src="assets/app.js?v=140"></script>
+<script src="assets/discography-data.js?v=141"></script>
+<script src="assets/discography.js?v=141"></script>
+<script src="assets/app.js?v=141"></script>
 </body>
 </html>

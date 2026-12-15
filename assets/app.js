@@ -961,6 +961,14 @@
 
     var form = document.getElementById('sform');
     var fBody = document.getElementById('f-body');
+    var fCat = document.getElementById('f-cat');
+    if (fCat && fBody) {
+      fCat.addEventListener('change', function () {
+        fBody.placeholder = fCat.value === '오류 제보'
+          ? '어디에서 어떤 오류가 있는지 적어 주세요 (페이지·링크·오탈자 등)'
+          : '어떤 발언이 어디에 있는지, 들은 그대로 적어 주세요';
+      });
+    }
     if (fBody && fBody.tagName === 'TEXTAREA') {
       var autoGrow = function () {
         fBody.style.height = 'auto';
@@ -1013,7 +1021,7 @@
 
       var payload = {
         nickname: '익명',
-        category: '제보',
+        category: fCat && fCat.value ? fCat.value : '아카이브 제보',
         source_title: sUrl ? '출처 링크' : null,
         source_url: sUrl || null,
         source_timestamp: sTs || null,
@@ -1386,7 +1394,7 @@
   wire();
 
   /* 자동 버전 체크 — 새 버전 배포 시 스크롤 위치 유지하며 자동 새로고침 */
-  var SITE_VER = '140';
+  var SITE_VER = '141';
   (function restoreScrollAfterReload() {
     try {
       var savedY = sessionStorage.getItem('wthp_scroll_y');
