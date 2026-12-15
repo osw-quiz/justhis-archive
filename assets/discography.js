@@ -67,11 +67,11 @@
     if (r.form === 'lp') {
       var d = (r.lp && r.lp.discs) || 1;
       var tf = r.lp && r.lp.sleeve === 'trifold';
-      if (d >= 2) return tf ? 34 : 30;
-      return 24;
+      if (d >= 2) return tf ? 23 : 21;
+      return 16;
     }
-    if (r.form === 'cd') return 20;
-    return 13;
+    if (r.form === 'cd') return 14;
+    return 7;
   }
 
   function formLabel(r) {
