@@ -238,7 +238,9 @@
     for (var i = 0; i < ring.slots; i++) {
       var el = ringItems[i];
       if (!el || el.style.display === 'none') continue;
-      var b = el.getBoundingClientRect();
+      /* 실제로 그려지는 카드는 .dg-pop (스포트 확대·리프트 포함) — 아이템 박스로 재면 잘림을 놓친다 */
+      var card = el.querySelector('.dg-pop') || el;
+      var b = card.getBoundingClientRect();
       if (!b.width && !b.height) continue;
       var t = b.top - sr.top, bt = b.bottom - sr.top;
       if (t < top) top = t;
