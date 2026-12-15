@@ -106,7 +106,7 @@
       '</div></div>' +
 
       '<div class="dg-view dg-shelf" id="dg-shelf"><div class="dg-shelf-in" id="dg-shelf-in">' +
-      '<div class="dg-sheel-floor"></div>' +
+      '<div class="dg-shelf-shadow"></div><div class="dg-shelf-floor"></div>' +
       REL.map(function (r, i) {
         return '<div class="dg-sitem dg-item" data-i="' + i + '" role="button" tabindex="0" aria-label="' +
           esc(r.title + ', ' + r.year) + '">' + objHTML(r) + '</div>';
@@ -228,7 +228,7 @@
     shelf.angs = new Array(N);
     shelf.brs = new Array(N);
     shelf.sx = -((state.focus - (N - 1) / 2) * shelf.gap);
-    for (var i = 0; i < N; i++) { shelf.angs[i] = -36; shelf.brs[i] = 1; }
+    for (var i = 0; i < N; i++) { shelf.angs[i] = 37; shelf.brs[i] = 1; }
     applyShelf(true);
   }
 
@@ -244,7 +244,7 @@
       var el = shelfItems[i];
       var xi = (i - (N - 1) / 2) * shelf.gap;
       var dist = Math.abs(i - focusIdx);
-      var angT = i === focusIdx ? -14 : -36;
+      var angT = i === focusIdx ? 14 : 37;
       var brT = 1 - Math.min(dist, 4) / 4 * 0.42;
       if (force) { shelf.angs[i] = angT; shelf.brs[i] = brT; }
       else {
@@ -461,6 +461,7 @@
   function setMode(m, instant) {
     if (m === state.mode && !instant) return;
     state.mode = m;
+    stage.dataset.mode = m;
     try { localStorage.setItem('ja_dg_mode', m); } catch (e) {}
     $$('.dg-mode', document).forEach(function (b) {
       b.setAttribute('aria-pressed', String(b.dataset.dgMode === m));
