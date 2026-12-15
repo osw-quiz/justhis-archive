@@ -188,7 +188,7 @@
     ring.step = 360 / N;
     ring.R = Math.max(180, (dgw * ringGapRatio * N) / (2 * Math.PI));
     stage.style.setProperty('--R', ring.R.toFixed(1));
-    if (ringIn) ringIn.style.setProperty('--lift', (ring.R * Math.sin(tilt * Math.PI / 180)).toFixed(1) + 'px');
+    if (ringIn) ringIn.style.setProperty('--lift', (-ring.R * Math.sin(tilt * Math.PI / 180)).toFixed(1) + 'px');
     ringItems.forEach(function (el, i) {
       el.style.setProperty('--ai', (i * ring.step).toFixed(3));
       el.style.setProperty('--br', '1');
@@ -210,7 +210,7 @@
     ringItems.forEach(function (el, i) {
       var a = ((i * ring.step + ring.rot) % 360 + 360) % 360;
       var d = Math.abs(a > 180 ? 360 - a : a);
-      var br = 1 - Math.min(d, 110) / 110 * 0.62;
+      var br = 1 - Math.min(d, 115) / 115 * 0.45;
       el.style.setProperty('--br', br.toFixed(3));
       el.classList.toggle('is-focus', i === near);
     });

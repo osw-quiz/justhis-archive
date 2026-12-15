@@ -65,8 +65,8 @@
   margin-top: 26px;
   overflow: clip;
   isolation: isolate;
-  --dgw: 216px;          /* 음반 앞면 한 변 */
-  --tilt: 10deg;         /* 링을 내려다보는 각 */
+  --dgw: 200px;          /* 음반 앞면 한 변 */
+  --tilt: 7deg;          /* 링을 내려다보는 각 */
   touch-action: pan-y;
   transition: background .8s ease;
 }
@@ -240,22 +240,22 @@ body[data-theme="light"] .dg-light-photo { opacity: .55; filter: blur(52px) satu
 /* ── RING ─────────────────────────────────────────────── */
 .dg-ring {
   position: absolute; inset: 0;
-  perspective: 2200px;
-  perspective-origin: calc(50% + var(--px, 0px)) 46%;
+  perspective: 2400px;
+  perspective-origin: calc(50% + var(--px, 0px)) 44%;
   cursor: grab;
 }
 .dg-ring:active { cursor: grabbing; }
 .dg-ring-in {
   position: absolute; inset: 0;
   transform-style: preserve-3d;
-  transform: translateY(var(--lift, 0px)) rotateX(var(--tilt)) rotateY(calc(var(--rot, 0) * 1deg));
+  transform: translateY(var(--lift, 0px)) rotateX(calc(var(--tilt) * -1)) rotateY(calc(var(--rot, 0) * 1deg));
   will-change: transform;
 }
 .dg-ritem {
   position: absolute; left: 50%; top: 50%;
   margin-left: calc(var(--dgw) / -2); margin-top: calc(var(--dgw) / -2);
   transform-style: preserve-3d;
-  transform: rotateY(calc(var(--ai) * 1deg)) translateZ(calc(var(--R, 460) * 1px)) rotateX(calc(var(--tilt) * -1));
+  transform: rotateY(calc(var(--ai) * 1deg)) translateZ(calc(var(--R, 460) * 1px)) rotateX(var(--tilt));
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
 }
@@ -684,7 +684,7 @@ body[data-view="mobile"] .dg-count { font-size: 8.5px; min-width: 46px; }
 body[data-view="mobile"] .dg-count b { font-size: 12px; }
 body[data-view="mobile"] .dg-stage {
   --dgw: 132px;
-  --tilt: 8deg;
+  --tilt: 6deg;
   height: 372px;
   margin-top: 12px;
 }
