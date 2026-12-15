@@ -91,6 +91,9 @@ body[data-theme="dark"]::after {
 
 html {
   -webkit-text-size-adjust: 100%;
+  /* iOS 핀치 축소 시 페이지가 왼쪽으로 쏠리지 않도록 — 어떤 자식도 뷰포트 폭을 넘지 못한다 */
+  overflow-x: clip;
+  max-width: 100%;
 }
 
 body {
@@ -106,6 +109,8 @@ body {
   overflow-wrap: break-word;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
+  overflow-x: clip;
+  max-width: 100%;
 }
 
 ::selection { background: var(--accent); color: #050505; }
