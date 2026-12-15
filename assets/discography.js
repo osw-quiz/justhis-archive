@@ -527,6 +527,8 @@
     if (m === state.mode && !instant) return;
     state.mode = m;
     stage.dataset.mode = m;
+    /* 전체 보기에서는 무대가 스크롤을 가로채지 않는다 */
+    if (m === 'grid') { endDragListeners(); state.drag = null; stopScrollMomentum(); }
     try { localStorage.setItem('ja_dg_mode', m); } catch (e) {}
     $$('.dg-mode', document).forEach(function (b) {
       b.setAttribute('aria-pressed', String(b.dataset.dgMode === m));
@@ -800,6 +802,7 @@
   }
 
   function onWheel(e) {
+    if (state.mode === 'grid') return;                 /* 그리드 스크롤은 브라우저에 맡긴다 */
     var horizontal = Math.abs(e.deltaX) > Math.abs(e.deltaY);
     if (!horizontal && !e.shiftKey) return;
     var dv = horizontal ? e.deltaX : e.deltaY;

@@ -84,6 +84,8 @@
   touch-action: none;
   -webkit-user-select: none; user-select: none;
 }
+/* 전체 보기는 세로 스크롤 영역 — 무대도 손을 뗀다 (touch-action은 자손과 교차 적용된다) */
+.dg-stage[data-mode="grid"] { touch-action: pan-y; -webkit-user-select: auto; user-select: auto; }
 .dg-view {
   position: absolute; inset: 0;
   opacity: 0; visibility: hidden;
@@ -471,7 +473,7 @@ body[data-theme="light"] .dg-shelf-shadow { background: radial-gradient(ellipse 
   -webkit-overflow-scrolling: touch;
   padding: 4px calc(var(--gut) + 2px) 34px;
   scrollbar-width: thin;
-  overscroll-behavior: contain;
+  overscroll-behavior-y: auto;
 }
 .dg-grid-in {
   display: grid;
