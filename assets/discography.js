@@ -234,8 +234,9 @@
     var nearZ = ring.rz + R, farZ = ring.rz - R;
     var sN = persp / Math.max(120, persp - nearZ);
     var sF = persp / Math.max(120, persp - farZ);
-    var bottom = R * Math.sin(t) * sN + (dgw / 2) * sN;
-    var top = -(R * Math.sin(t) * sF + (dgw / 2) * sF);
+    /* 정면 스포트 카드는 scale 1.17로 커지고 앞으로 나온다 — 그만큼 여유를 두고 앉힌다 */
+    var bottom = R * Math.sin(t) * sN + (dgw / 2) * sN * 1.22;
+    var top = -(R * Math.sin(t) * sF + (dgw / 2) * sF * 1.08);
     var padB = W >= 820 ? 34 : 14;
     var ry = H / 2 - bottom - padB;
     var minRy = 6 - top - H / 2;
