@@ -1797,6 +1797,7 @@
             '<span class="lib-cat" data-cat="' + esc(h.v.catKo || '') + '">' + esc(h.v.catKo || '영상') + '</span>' +
             '<h3 class="libr-t">' + esc(h.v.title || '') + '</h3>' +
           '</div>' +
+          (h.v.recTitle && h.v.recTitle !== h.v.title ? '<p class="libr-rec">' + esc(h.v.recTitle) + '</p>' : '') +
           '<p class="libr-meta">' + (h.v.channel ? '<span>' + esc(h.v.channel) + '</span>' : '') +
             (date ? '<i>·</i><span>' + date + '</span>' : '') + '</p>' +
           '<p class="libr-say">' + hi(h.text, tokens) + '</p>' +
