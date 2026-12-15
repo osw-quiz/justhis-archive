@@ -266,7 +266,8 @@
     slots: N * 2, step: 360 / (N * 2), dgw: 200, basis: N * 2,
     front: -1, frontEl: null, lastRot: null, lastNear: -1, idle: false, degPerPx: 0.1,
     spotAdj: 0,          /* 스포트 앨범을 무대 정중앙(모바일은 위쪽)에 앉히는 3D Y 보정 */
-    k: 1                 /* 카드 DOM 배율 — 스포트 앨범이 화면상 배율 1로 래스터되게 */
+    k: 1,                /* 카드 DOM 배율 — 스포트 앨범이 화면상 배율 1로 래스터되게 */
+    hold: null           /* 클릭·버튼으로 정한 목표 슬롯 — 도착 전까지 이 칸이 스포트를 받는다 */
   };
 
   function ringPos() { return -ring.rot / ring.step; }
@@ -527,18 +528,23 @@
     ring.lastNear = near;
     ringIn.style.setProperty('--rot', ring.rot.toFixed(3) + 'deg');
 
-    if (ring.front !== near) {
-      var cur = ringItems[near];
+    /* 클릭·버튼으로 이동을 시작하면 목표 칸이 '지금부터' 스포트를 받고,
+       링이 그 칸에 닿으면 놓아준다 — 회전이 끝나기를 기다리지 않는다 */
+    if (ring.hold != null && near === wrapMod(ring.hold, ring.slots)) ring.hold = null;
+    var showFront = ring.hold != null ? wrapMod(ring.hold, ring.slots) : near;
+
+    if (ring.front !== showFront) {
+      var cur = ringItems[showFront];
       if (ring.frontEl && ring.frontEl !== cur) ring.frontEl.classList.remove('is-front');
       if (cur) cur.classList.add('is-front');
       ring.frontEl = cur;
-      ring.front = near;
+      ring.front = showFront;
       spotRing();
       placeLightSoon();
       hideTip();
     }
 
-    var album = mod(near, N);
+    var album = mod(showFront, N);
     if (album !== state.focus) setFocus(album, false);
   }
 
@@ -549,7 +555,8 @@
   var shelf = {
     pos: N - 1, goal: N - 1, vel: 0, pitch: 200, lift: 90,
     last: null, lastSpread: null, lastFocus: -1, dgw: 220, persp: 1700, fit: 0,
-    spread: 1.3, spreadTo: 1.3
+    spread: 1.3, spreadTo: 1.3,
+    hold: null      /* 클릭·버튼으로 정한 목표 앨범 — 도착 전까지 이 앨범이 스포트를 받는다 */
   };
   /* 멈춰 있을 때 중앙 스포트 앨범과 바로 양옆 사이의 간격을 벌려주는 양
    (피치 대비 비율) — 움직이는 동안에는 0 으로 좁아진다 */
@@ -640,7 +647,8 @@
     var moved = force || shelf.last === null || Math.abs(shelf.pos - shelf.last) > 0.0015;
     var spreadMoved = force || shelf.lastSpread === null || Math.abs(shelf.spread - shelf.lastSpread) > 0.0006;
     var changed = moved || spreadMoved;
-    var focusIdx = shelfAlbum();
+    if (shelf.hold != null && shelfAlbum() === shelf.hold) shelf.hold = null;
+    var focusIdx = shelf.hold != null ? shelf.hold : shelfAlbum();
     for (var i = 0; i < N; i++) {
       var el = shelfItems[i];
       if (!el) continue;
@@ -903,6 +911,7 @@
       p[1].classList.toggle('is-on', p[0] === m);
     });
     hideTip();
+    ring.hold = null; shelf.hold = null;
     if (m === 'shelf') {
       shelf.pos = state.focus;
       shelf.goal = state.focus;
@@ -948,8 +957,10 @@
       var dir = i >= state.focus ? 1 : -1;
       ring.vel = 0;
       ring.target = Math.round(ring.target) + dir;
-      var album = mod(wrapMod(Math.round(ring.target), ring.slots), N);
-      setFocus(album, true);
+      /* 누른 순간 목표 앨범이 스포트·조명·정보를 받는다 — 회전이 끝날 때까지 기다리지 않는다 */
+      ring.hold = wrapMod(Math.round(ring.target), ring.slots);
+      setFocus(mod(ring.hold, N), true);
+      applyRing(true);
       kick();
       return;
     }
@@ -958,6 +969,9 @@
       var step = shelfStep(i);
       if (!step) return;
       shelfAim(step);
+      shelf.hold = shelf.goal;
+      setFocus(shelf.goal, true);
+      applyShelf(true);
       kick();
       return;
     }
@@ -972,7 +986,9 @@
       if (target === shelfAlbum() && Math.abs(shelf.pos - target) < 0.02) return;
       shelf.vel = 0;
       shelf.goal = target;
+      shelf.hold = target;
       setFocus(target, true);
+      applyShelf(true);
       kick();
       return;
     }
@@ -980,7 +996,9 @@
       var s = ringAlign(target, ringPos());
       ring.vel = 0;
       ring.target = s + Math.round((ring.target - s) / ring.slots) * ring.slots;
+      ring.hold = wrapMod(s, ring.slots);
       setFocus(target, true);
+      applyRing(true);
       kick();
       return;
     }
@@ -1103,6 +1121,9 @@
     /* 처음으로·끝으로 버튼은 드래그 시작이 아니다 */
     if (e.target.closest && e.target.closest('.dg-jump')) return;
     if (e.pointerType === 'mouse' && e.button != null && e.button !== 0) return;
+    /* 손으로 직접 돌리기 시작하면 클릭으로 잡아 둔 목표는 놓아준다 */
+    ring.hold = null;
+    shelf.hold = null;
     state.moved = 0;
     var it = e.target.closest ? e.target.closest('.dg-item') : null;
     state.drag = {
@@ -1220,7 +1241,10 @@
         ring.vel = 0;
         /* 같은 앨범의 가까운 사본으로 — 멀리 돌아가지 않는다 */
         ring.target = s + Math.round((ring.target - s) / ring.slots) * ring.slots;
+        /* 누른 즉시 그 앨범이 스포트를 받는다 */
+        ring.hold = s;
         setFocus(i, true);
+        applyRing(true);
         kick();
         return;
       }
@@ -1228,7 +1252,14 @@
       return;
     }
     if (state.mode === 'shelf') {
-      if (shelfAlbum() !== i) { shelfAim(shelfStep(i)); kick(); return; }
+      if (shelfAlbum() !== i) {
+        shelfAim(shelfStep(i));
+        shelf.hold = shelf.goal;
+        setFocus(shelf.goal, true);
+        applyShelf(true);
+        kick();
+        return;
+      }
       toggleTracks(!state.open);
       return;
     }
@@ -1243,6 +1274,7 @@
     var dv = horizontal ? e.deltaX : e.deltaY;
     if (!dv) return;
     e.preventDefault();
+    ring.hold = null; shelf.hold = null;   /* 휠로 직접 돌리면 클릭 목표는 놓는다 */
     if (state.mode === 'ring') {
       ring.rot -= dv * 0.06;
       ring.vel = 0;
