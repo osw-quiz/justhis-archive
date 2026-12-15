@@ -287,27 +287,6 @@ body[data-theme="light"] .dg-item.is-front .dg-front {
   -webkit-mask-image: radial-gradient(closest-side, rgba(0,0,0,.95) 0%, rgba(0,0,0,.5) 42%, rgba(0,0,0,0) 76%);
   mask-image: radial-gradient(closest-side, rgba(0,0,0,.95) 0%, rgba(0,0,0,.5) 42%, rgba(0,0,0,0) 76%);
 }
-.dg-light-beam {
-  position: absolute; top: 50%;
-  width: calc(var(--dgw) * 1.16); height: calc(var(--dgw) * 2.4);
-  margin-top: calc(var(--dgw) * -1.2);
-  filter: blur(41px);
-  mix-blend-mode: screen;
-}
-.dg-light-beam[data-s="l"] {
-  right: calc(50% + var(--dgw) * 0.40);
-  background: radial-gradient(ellipse 68% 58% at 74% 50%,
-    color-mix(in srgb, var(--l) 92%, transparent) 0%,
-    color-mix(in srgb, var(--l) 46%, transparent) 38%,
-    transparent 80%);
-}
-.dg-light-beam[data-s="r"] {
-  left: calc(50% + var(--dgw) * 0.40);
-  background: radial-gradient(ellipse 68% 58% at 26% 50%,
-    color-mix(in srgb, var(--r) 92%, transparent) 0%,
-    color-mix(in srgb, var(--r) 46%, transparent) 38%,
-    transparent 80%);
-}
 .dg-light-pool {
   position: absolute; left: 50%; top: 50%;
   width: calc(var(--dgw) * 2.6); height: calc(var(--dgw) * 0.9);
@@ -341,8 +320,7 @@ body[data-theme="light"] .dg-light-spot {
   mix-blend-mode: normal;
   opacity: .95;
 }
-body[data-theme="light"] .dg-light-beam,
-body[data-theme="light"] .dg-light-pool { mix-blend-mode: multiply; opacity: .62; }
+body[data-theme="light"] .dg-light-pool { mix-blend-mode: multiply; opacity: .28; }
 body[data-theme="light"] .dg-light-photo { opacity: .52; filter: blur(52px) saturate(1.5) brightness(.96); }
 
 /* ── 01 RING ──────────────────────────────────────────── */
@@ -776,8 +754,7 @@ body[data-theme="light"] .dg-stage[data-perf="lite"] .dg-item.is-front .dg-front
 /* 바닥 그림자의 블러(34px)는 큰 레이어를 매번 다시 긁는다 — 그라데이션만 */
 .dg-stage[data-perf="lite"] .dg-ring-floor { filter: none; }
 .dg-stage[data-perf="lite"] .dg-ring-orbit { opacity: .1; }
-/* 조명은 스포트 + 커버 밑광만 — 빔·풀의 41px/30px 블러는 끈다 */
-.dg-stage[data-perf="lite"] .dg-light-beam,
+/* 조명은 스포트 + 커버 밑광만 — 바닥 웅덩이(30px 블러)는 끈다 */
 .dg-stage[data-perf="lite"] .dg-light-pool { display: none; }
 .dg-stage[data-perf="lite"] .dg-light { transition-duration: .24s, .28s; }
 .dg-stage[data-perf="lite"] .dg-light-photo { filter: blur(24px) saturate(1.7); opacity: .46; }
@@ -792,7 +769,7 @@ body[data-theme="light"] .dg-stage[data-perf="lite"] .dg-item.is-front .dg-front
 
 /* 모션 최소화 */
 @media (prefers-reduced-motion: reduce) {
-  .dg-light, .dg-light-beam, .dg-light-spot, .dg-front, .dg-pop,
+  .dg-light, .dg-light-spot, .dg-front, .dg-pop,
   .dg-mode::after, .dg-gcell, .dg-gcell-art img, .dg-ringfade { transition-duration: .01ms !important; }
   .dg-tip, .dg-tip i { animation: none !important; }
 }

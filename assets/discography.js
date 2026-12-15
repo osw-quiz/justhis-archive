@@ -182,9 +182,8 @@
     tracksBox = document.getElementById('dg-tracks');
 
     if (light) {
+      /* 커버 밑광(blurred cover) + 핀포인트 스포트 + 바닥 웅덩이 — 빔은 쓰지 않는다 */
       light.innerHTML = '<div class="dg-light-photo"></div>' +
-        '<div class="dg-light-beam" data-s="l"></div>' +
-        '<div class="dg-light-beam" data-s="r"></div>' +
         '<div class="dg-light-pool"></div>' +
         '<div class="dg-light-spot"></div>';
     }
