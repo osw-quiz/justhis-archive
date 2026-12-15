@@ -284,7 +284,7 @@ body[data-theme="light"] .dg-light-photo { opacity: .55; filter: blur(52px) satu
 .dg-shelf-in {
   position: absolute; inset: 0;
   transform-style: preserve-3d;
-  transform: translateX(var(--sx, 0px)) rotateY(-13deg);
+  transform: rotateY(-13deg) translateX(var(--sx, 0px));
   will-change: transform;
 }
 .dg-sitem {
@@ -304,13 +304,13 @@ body[data-theme="light"] .dg-light-photo { opacity: .55; filter: blur(52px) satu
   opacity: .45;
 }
 .dg-shelf-shadow {
-  position: absolute; left: -10%; right: -10%;
+  position: absolute; left: 0; right: 0;
   top: calc(50% + var(--dgw) * 0.5);
-  height: 120px;
-  background: linear-gradient(180deg, rgba(0,0,0,.42), transparent 78%);
+  height: 150px;
+  background: radial-gradient(ellipse 46% 100% at 50% 0%, rgba(0,0,0,.38), rgba(0,0,0,.10) 46%, transparent 74%);
   pointer-events: none;
 }
-body[data-theme="light"] .dg-shelf-shadow { background: linear-gradient(180deg, rgba(0,0,0,.10), transparent 78%); }
+body[data-theme="light"] .dg-shelf-shadow { background: radial-gradient(ellipse 46% 100% at 50% 0%, rgba(0,0,0,.09), transparent 72%); }
 
 /* ── PROJECTION (유년 · LIT Live Performance 배경 모티브) ─ */
 .dg-proj {
