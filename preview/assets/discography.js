@@ -73,6 +73,27 @@
       return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
     });
   }
+  /* 문장 단위로 줄을 떨어뜨린다 — PC 상세 패널의 앨범 소개가 문장 중간에서
+     어색하게 꺾이거나 마지막 한 낱말만 다음 줄로 떨어지지 않게. 너무 짧은
+     앞 문장(예: "정규 2집.")은 다음 문장과 붙여 둔다. */
+  function sentLines(txt) {
+    var out = [], last = 0, m, re = /([.!?])\s+/g, t = String(txt || '');
+    var ABBR = { feat: 1, ft: 1, vol: 1, no: 1, vs: 1, etc: 1, ex: 1, dr: 1, mr: 1, mrs: 1, prod: 1, ver: 1, op: 1, i: 1, e: 1 };
+    while ((m = re.exec(t))) {
+      var end = m.index + 1;
+      if (t.slice(last, end).trim().length < 15) continue;
+      /* feat. No. Vol. 같은 약어 뒤에서는 줄을 끊지 않는다 */
+      var w = t.slice(last, m.index).match(/([A-Za-z][A-Za-z.]*)$/);
+      if (w && ABBR[w[1].toLowerCase().replace(/\./g, '')]) continue;
+      out.push(t.slice(last, end).trim());
+      last = end;
+      while (t.charAt(last) === ' ') last++;
+      re.lastIndex = last;
+    }
+    if (t.slice(last).trim()) out.push(t.slice(last).trim());
+    return out;
+  }
+
   function clamp(v, a, b) { return v < a ? a : (v > b ? b : v); }
   function mod(i) { return ((i % N) + N) % N; }
   function wrapMod(i, m) { return ((i % m) + m) % m; }
@@ -148,9 +169,6 @@
 
   function build() {
     stage.innerHTML =
-      /* 조명은 포커스 앨범의 .dg-pop 안으로 옮겨 심는다(라이브 v142 와 같은 구조) */
-      '<div class="dg-light" id="dg-light" aria-hidden="true"></div>' +
-
       '<div class="dg-view dg-ring" id="dg-ring"><div class="dg-ring-in" id="dg-ring-in">' +
       '<div class="dg-ring-floor" aria-hidden="true"></div><div class="dg-ring-orbit" aria-hidden="true"></div>' +
       ringPool().map(function (r, i) {
@@ -209,11 +227,18 @@
     detail = document.getElementById('dg-detail');
     tracksBox = document.getElementById('dg-tracks');
 
-    if (light) {
-      /* 커버 밑광(blurred cover) + 핀포인트 스포트 + 바닥 웅덩이 — 빔은 쓰지 않는다 */
-      light.innerHTML = '<div class="dg-light-photo"></div>' +
-        '<div class="dg-light-pool"></div>' +
-        '<div class="dg-light-spot"></div>';
+    /* 조명 — 무대 바깥(.dg-stagewrap)의 2D 레이어. 무대는 overflow: clip 이라
+       안에 두면 위아래가 뚝 잘린다. 카드·궤도는 무대(z-index 1) 안에 있으므로
+       조명이 앨범 앞면을 덮을 수 없다. */
+    if (!light || !light.parentNode) {
+      var lw0 = document.createElement('div');
+      lw0.className = 'dg-light';
+      lw0.id = 'dg-light';
+      lw0.setAttribute('aria-hidden', 'true');
+      lw0.innerHTML = '<i class="dg-l-air"></i><i class="dg-l-warm"></i>' +
+        '<i class="dg-l-cool"></i><i class="dg-l-core"></i>';
+      wrap.insertBefore(lw0, stage);
+      light = lw0;
     }
 
     measure();
@@ -809,59 +834,56 @@
   }
 
   /* ── 조명 ─────────────────────────────────────────────
-     라이브 v142 와 같은 구조 — 조명을 포커스 앨범의 .dg-pop 안으로 옮겨 심는다.
-     그러면 앨범이 어디로 뜨든(리프트·확대·원근) 조명이 그 앨범 정중앙 뒤에
-     정확히 붙고, 앞면·앞 카드를 덮는 일도 없다. 앨범 뒤쪽 z 에서 은은하게 퍼지는
-     타원 확산광. */
-  var lightTimer = 0, lightFocus = -1, lightDirty = false;
+     v145j — 조명은 앨범 카드(3D) 안이 아니라 무대 바깥(wrap)의 2D 레이어다.
+     위치·크기는 포커스 앨범이 화면에 그려진 사각형에서 계산해 --lx/--ly/--lw/--lh 로
+     넣는다. 그래서 리프트·확대·원근이 끝난 뒤에도 앨범 뒤에 정확히 앉고, 카드보다
+     뒤(z-index 0 < 무대 1)라 앞면을 덮지 않는다. */
+  var lightTimer = 0, lightFocus = -1, lightDirty = false, lightSettle = 0;
 
-  /* 스포트 앨범의 카드(.dg-pop) — 조명을 심을 자리 */
-  function lightHost() {
-    var el = focusEl();
-    return el ? el.querySelector('.dg-pop') : null;
-  }
-
-  /* 조명을 포커스 앨범의 카드 안으로 — 모드·슬롯이 바뀌면 다시 심는다 */
-  function anchorLight() {
-    if (!light) return;
-    var host = lightHost() || stage;
-    if (light.parentNode !== host) {
-      /* 카드(.dg-obj)보다 앞 순서로 넣는다 — 조명은 카드 뒤에서 비친다 */
-      host.insertBefore(light, host.firstChild);
-      light.classList.toggle('is-in-card', host !== stage);
-    }
-  }
-
-  function placeLightSoon() {
-    /* 색 팔레트는 회전·드래그 중에도 그 자리에서 바뀌다 — 스포트 자리에 들어온 앨범의
-       조명색이 손을 떼기 전부터 바로 맞는다 */
-    tintLight();
-    if (state.drag) { lightDirty = true; return; }
-    if (lightTimer) return;
-    lightTimer = setTimeout(function () { lightTimer = 0; placeLight(); }, 0);
-  }
-
-  /* 조명의 색(--l/--r/--d)과 커버 공기만 즉시 맞춘다 — 매 프레임 부르지 않고
-     스포트 앨범이 바뀔 때만 부르므로 프레임 비용이 없다 */
+  /* 조명의 색(--l/--r/--d)만 즉시 맞춘다 — 스포트 앨범이 바뀔 때만 부른다 */
   function tintLight() {
     if (!light) return;
     var r = REL[state.focus], pal = r.pal || {};
     light.style.setProperty('--l', pal.l || '#FF6B13');
     light.style.setProperty('--r', pal.r || '#0158B9');
     light.style.setProperty('--d', pal.d || '#FF6B13');
-    var ph = $('.dg-light-photo', light);
-    if (ph && lightFocus !== state.focus) {
-      ph.style.backgroundImage = 'url("' + r.cover + '")';
-      lightFocus = state.focus;
-    }
+    lightFocus = state.focus;
+  }
+
+  function placeLightSoon() {
+    tintLight();
+    if (state.drag) { lightDirty = true; return; }
+    if (lightTimer) return;
+    lightTimer = setTimeout(function () { lightTimer = 0; placeLight(); }, 0);
   }
 
   function placeLight() {
     if (!light) return;
     if (state.mode === 'grid') { light.classList.remove('is-on'); return; }
     tintLight();
-    anchorLight();
+    var el = focusEl(), wrap = stage.parentNode;
+    if (el && wrap) {
+      var card = el.querySelector('.dg-pop') || el;
+      var cr = card.getBoundingClientRect(), wr = wrap.getBoundingClientRect();
+      if (cr.width > 4 && wr.width > 4) {
+        var mob = isMobileView();
+        /* 조명은 앨범보다 넉넉히 넓게 — 넓게 퍼지되 무대 위아래로 넘치지 않게 */
+        var lw = cr.width * (mob ? 2.6 : 3.05);
+        var lh = Math.max(cr.height * (mob ? 2.15 : 2.35), lw * 0.6);
+        light.style.setProperty('--lx', (cr.left - wr.left + cr.width / 2).toFixed(1) + 'px');
+        light.style.setProperty('--ly', (cr.top - wr.top + cr.height / 2).toFixed(1) + 'px');
+        light.style.setProperty('--lw', lw.toFixed(1) + 'px');
+        light.style.setProperty('--lh', lh.toFixed(1) + 'px');
+      }
+    }
     light.classList.add('is-on');
+  }
+
+  /* 모드·앨범이 바뀐 직후 — 전환(0.26s)이 끝난 자리에서 한 번 더 맞춘다 */
+  function placeLightSettled() {
+    placeLight();
+    if (lightSettle) clearTimeout(lightSettle);
+    lightSettle = setTimeout(function () { lightSettle = 0; placeLight(); }, 340);
   }
 
   function hideTip() {
@@ -933,7 +955,9 @@
         '<p class="dg-d-ko">' + esc(r.artist) + '</p>' +
       '</div>' +
       '<div class="dg-d-r">' +
-        '<p class="dg-d-note">' + esc(r.note) + '</p>' +
+        '<p class="dg-d-note">' + (isMobileView()
+            ? esc(r.note)
+            : sentLines(r.note).map(esc).join('<br>')) + '</p>' +
         '<dl class="dg-d-spec">' +
           '<dt>발매</dt><dd>' + r.date.replace(/-/g, '.') + ' · ' + esc(r.label) + '</dd>' +
           '<dt>수록</dt><dd>' + r.tracks.length + '곡 · ' + runtime(r) + (lk ? ' · 유튜브 ' + lk + '곡 연결' : '') + '</dd>' +
@@ -1031,7 +1055,7 @@
     /* 그리드는 무대 높이가 내용에 맞게 바뀌고, 돌아올 때는 다시 고정 높이 기준으로 잰다 */
     relayout(true);
     if (m === 'grid') { views.grid.classList.add('is-in'); syncGrid(); }
-    placeLight();
+    placeLightSettled();
     var hint = $('#dg-hint');
     if (hint) {
       hint.innerHTML = m === 'ring' ? '<b>DRAG</b> 또는 <b>휠</b>로 링 회전'
@@ -1158,7 +1182,7 @@
     if (on) {
       /* 멈출 때 한 번 — 조명 위치·상세 패널을 정리한다 */
       lightDirty = false;
-      placeLight();
+      placeLightSettled();
       if (detailDirty) { detailDirty = false; flushDetail(); }
     }
   }

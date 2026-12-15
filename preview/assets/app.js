@@ -508,7 +508,7 @@
               (vid ? mediaHtml : '') +
               (isMeta
                 ? '<p class="c-kind">' + esc(kind) + '</p>'
-                : '<p class="c-q">' + (it.quote ? '“' : '') + esc(body) + (it.quote ? '”' : '') + '</p>') +
+                : '<p class="c-q">' + (it.quote ? '“' : '') + sentLines(body).map(esc).join('<br>') + (it.quote ? '”' : '') + '</p>') +
               (!vid ? mediaHtml : '') +
             '</div></div>' +
           '</div>' +
@@ -531,7 +531,7 @@
         thumbHtml +
         (isMeta
           ? '<p class="c-kind">' + esc(kind) + '</p>'
-          : '<p class="c-q">' + (it.quote ? '“' : '') + esc(body) + (it.quote ? '”' : '') + '</p>') +
+          : '<p class="c-q">' + (it.quote ? '“' : '') + sentLines(body).map(esc).join('<br>') + (it.quote ? '”' : '') + '</p>') +
         '<div class="c-foot"><span class="c-src">' + esc(src) + '</span>' +
         '<span class="c-go"><span class="c-go-tx">' + footLabel(it) + '</span>' +
         '<i class="c-go-ar" aria-hidden="true">↗</i></span></div>' +
@@ -605,6 +605,26 @@
     syncMobileMeta(list.length);
     /* 새로 렌더된 카드도 같은 페이드 리듬으로 (28ms 스태거) */
     revealWatch($$('#grid .card'), 28, 200);
+  }
+
+  /* 문장 단위로 줄을 떨어뜨린다 (PC 카드 본문) — 문장이 중간에서 꺾여
+     마지막 한 낱말만 남는 일이 없게. 너무 짧은 앞 문장은 붙여 둔다. */
+  function sentLines(txt) {
+    var out = [], last = 0, m, re = /([.!?])\s+/g, t = String(txt || '');
+    var ABBR = { feat: 1, ft: 1, vol: 1, no: 1, vs: 1, etc: 1, ex: 1, dr: 1, mr: 1, mrs: 1, prod: 1, ver: 1, op: 1, i: 1, e: 1 };
+    while ((m = re.exec(t))) {
+      var end = m.index + 1;
+      if (t.slice(last, end).trim().length < 15) continue;
+      /* feat. No. Vol. 같은 약어 뒤에서는 줄을 끊지 않는다 */
+      var w = t.slice(last, m.index).match(/([A-Za-z][A-Za-z.]*)$/);
+      if (w && ABBR[w[1].toLowerCase().replace(/\./g, '')]) continue;
+      out.push(t.slice(last, end).trim());
+      last = end;
+      while (t.charAt(last) === ' ') last++;
+      re.lastIndex = last;
+    }
+    if (t.slice(last).trim()) out.push(t.slice(last).trim());
+    return out;
   }
 
   function esc(s) {

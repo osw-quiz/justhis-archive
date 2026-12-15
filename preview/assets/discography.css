@@ -65,6 +65,7 @@ body[data-view="mobile"] .dg-mode[data-dg-mode="ring"] { display: none !importan
 /* ── 무대 (화면 폭 전체를 쓴다 — 링이 화면 밖으로 나간다) ── */
 .dg-stagewrap { position: relative; margin-top: 12px; }
 .dg-hintline {
+  position: relative; z-index: 1;
   display: flex; justify-content: space-between; gap: 16px;
   max-width: var(--maxw); margin: 0 auto;
   padding: 8px calc(var(--gut) + 2px) 6px;
@@ -74,7 +75,7 @@ body[data-view="mobile"] .dg-mode[data-dg-mode="ring"] { display: none !importan
 }
 .dg-hintline b { font-weight: 400; color: var(--accent-ink); }
 .dg-stage {
-  position: relative;
+  position: relative; z-index: 1;
   width: 100%;
   height: 400px;
   overflow: clip;
@@ -277,97 +278,81 @@ body[data-view="mobile"] .dg-stage[data-mode="grid"] {
 
 .dg-item.is-front .dg-front {
   border-color: transparent;
-  /* v145i — 색 번짐은 라이브 v142 그대로: 앞면 카드 좌우의 색 그림자(좌 --l · 우 --r).
-     그림자 값은 카드가 화면에 그려지는 배율(--k)만큼 함께 키운다 — 링은 카드 DOM 을
-     K 배로 깔고 1/K 로 줄여 그리므로, 그냥 두면 라이브보다 번짐이 작고 얇아진다. */
-  box-shadow:
-    calc(var(--dgl, var(--dgw)) * -.15) 0 calc(64px * var(--k, 1)) calc(-10px * var(--k, 1)) var(--l),
-    calc(var(--dgl, var(--dgw)) * .15) 0 calc(64px * var(--k, 1)) calc(-10px * var(--k, 1)) var(--r),
-    0 calc(26px * var(--k, 1)) calc(54px * var(--k, 1)) rgba(0, 0, 0, .58);
+  /* v145j — 색 번짐은 box-shadow 로 그리지 않는다. 3D 카드에 걸린 이 그림자는
+     브라우저가 블러 없이 사각 판으로 그려 앨범 옆에 뚝 잘린 직사각형이 튀어나왔다.
+     색은 무대 뒤 2D 조명(.dg-light)이 맡고, 카드에는 접지 그림자만 남긴다. */
+  box-shadow: 0 calc(22px * var(--k, 1)) calc(46px * var(--k, 1)) rgba(0, 0, 0, .55);
 }
 body[data-theme="light"] .dg-item.is-front .dg-front {
-  box-shadow:
-    calc(var(--dgl, var(--dgw)) * -.14) 0 calc(50px * var(--k, 1)) calc(-12px * var(--k, 1)) var(--l),
-    calc(var(--dgl, var(--dgw)) * .14) 0 calc(50px * var(--k, 1)) calc(-12px * var(--k, 1)) var(--r),
-    0 calc(16px * var(--k, 1)) calc(34px * var(--k, 1)) rgba(0, 0, 0, .16);
+  box-shadow: 0 calc(16px * var(--k, 1)) calc(34px * var(--k, 1)) rgba(0, 0, 0, .17);
 }
 
 /* ── 음반 뒤 조명 ───────────────────────────────────────
-   v145i — 구조를 라이브 v142 와 똑같이 되돌린다. 조명은 포커스 앨범의 .dg-pop 안에
-   심긴다(JS). 그래서 좌표 보정 없이도 앨범 정중앙 뒤에 정확히 붙고, 앨범이 어디로
-   뜨든(리프트·확대·원근) 함께 따라간다. 모양은 정원이 아니라 넓은 타원 확산 —
-   0% → 20% → 40% → 60% → 78% → 100% 로 단계마다 투명하게 녹아 경계선이 없다.
-   크기는 카드 DOM 한 변(--dgl) 기준, 블러는 화면 배율(--k)만큼 키워 라이브와 같은
-   화면상 번짐이 된다. */
+   v145j — 조명을 앨범 카드(3D) 안에서 꺼내 무대 바깥(.dg-stagewrap)의 2D 레이어로 깐다.
+   카드·궤도는 무대(z-index 1) 안에서 통째로 그려지므로 조명이 앨범 앞면을 덮는 일이
+   구조적으로 불가능하고, 무대의 overflow 클립에도 잘리지 않는다.
+   모양은 전부 radial-gradient(closest-side … 0% → transparent 100%)의 타원 확산뿐 —
+   상자 끝이 완전 투명이라 어떤 사각 경계·직선도 생기지 않는다. 블러 필터는 쓰지 않는다.
+   위치·크기는 JS(placeLight)가 포커스 앨범의 화면 사각형에서 계산해 --lx/--ly/--lw/--lh
+   로 넣는다. */
 .dg-light {
-  position: absolute; left: 50%; top: 50%;
-  width: 0; height: 0;
+  position: absolute; left: 0; top: 0;
+  width: var(--lw, 640px); height: var(--lh, 470px);
+  transform: translate(var(--lx, 50%), var(--ly, 50%)) translate(-50%, -50%) scale(.94);
   pointer-events: none;
   z-index: 0;
   opacity: 0;
-  transform: translateZ(calc(-7px * var(--k, 1))) scale(.96);
-  transition: opacity .34s cubic-bezier(.22, 1, .36, 1), transform .3s cubic-bezier(.22, 1, .36, 1);
-}
-.dg-light.is-on { opacity: 1; transform: translateZ(calc(-7px * var(--k, 1))) scale(1); }
-/* 커버 색 공기 — 가장 크고 흐린 층 */
-.dg-light-photo {
-  position: absolute; left: 50%; top: 50%;
-  width: calc(var(--dgl, var(--dgw)) * 3.2); height: calc(var(--dgl, var(--dgw)) * 2.6);
-  margin-left: calc(var(--dgl, var(--dgw)) * -1.6); margin-top: calc(var(--dgl, var(--dgw)) * -1.3);
-  background-size: cover; background-position: center; background-repeat: no-repeat;
-  filter: blur(calc(52px * var(--k, 1))) saturate(1.7) brightness(1.06);
-  opacity: .4;
-  -webkit-mask-image: radial-gradient(ellipse 50% 50% at 50% 50%,
-    rgba(0,0,0,.9) 0%, rgba(0,0,0,.55) 30%, rgba(0,0,0,.22) 52%, rgba(0,0,0,.06) 72%, rgba(0,0,0,0) 88%);
-  mask-image: radial-gradient(ellipse 50% 50% at 50% 50%,
-    rgba(0,0,0,.9) 0%, rgba(0,0,0,.55) 30%, rgba(0,0,0,.22) 52%, rgba(0,0,0,.06) 72%, rgba(0,0,0,0) 88%);
-}
-/* 뒤에서 퍼지는 확산광 — 넓은 타원 */
-.dg-light-spot {
-  position: absolute; left: 50%; top: 50%;
-  width: calc(var(--dgl, var(--dgw)) * 2.6); height: calc(var(--dgl, var(--dgw)) * 2.1);
-  margin-left: calc(var(--dgl, var(--dgw)) * -1.3); margin-top: calc(var(--dgl, var(--dgw)) * -1.05);
-  background: radial-gradient(ellipse 50% 50% at 50% 50%,
-    color-mix(in srgb, var(--d) 44%, #ffffff) 0%,
-    color-mix(in srgb, var(--d) 52%, transparent) 20%,
-    color-mix(in srgb, var(--l) 34%, transparent) 40%,
-    color-mix(in srgb, var(--l) 14%, transparent) 60%,
-    color-mix(in srgb, var(--l) 5%, transparent) 78%,
-    transparent 100%);
-  filter: blur(calc(28px * var(--k, 1))) saturate(1.16);
   mix-blend-mode: screen;
-  opacity: 1;
-  /* 무대 윗변에서 조명이 일자로 뚝 끊기지 않게 윗면만 천천히 녹인다 */
-  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, rgba(0,0,0,.4) 10%, #000 28%, #000 100%);
-  mask-image: linear-gradient(to bottom, transparent 0%, rgba(0,0,0,.4) 10%, #000 28%, #000 100%);
+  transition: opacity .46s ease, transform .46s cubic-bezier(.22, 1, .36, 1);
 }
-body[data-theme="light"] .dg-light-spot {
-  background: radial-gradient(ellipse 50% 50% at 50% 50%,
-    color-mix(in srgb, var(--d) 88%, #ffffff) 0%,
-    color-mix(in srgb, var(--d) 62%, #ffffff) 20%,
-    color-mix(in srgb, var(--l) 36%, #ffffff) 42%,
-    color-mix(in srgb, var(--l) 15%, #ffffff) 66%,
-    transparent 100%);
-  filter: blur(calc(26px * var(--k, 1))) saturate(1.4);
-  mix-blend-mode: normal;
-  opacity: 1;
-}
+.dg-light.is-on { opacity: 1; transform: translate(var(--lx, 50%), var(--ly, 50%)) translate(-50%, -50%) scale(1); }
+/* 라이트(화이트) 모드 — 조명 없이 바닥 톤과 접지 그림자만 */
+body[data-theme="light"] .dg-light { display: none !important; }
+.dg-light > i { position: absolute; display: block; pointer-events: none; }
 
-/* 바닥 웅덩이 — 아주 낮고 넓은 타원 */
-.dg-light-pool {
-  position: absolute; left: 50%; top: 50%;
-  width: calc(var(--dgl, var(--dgw)) * 3.6); height: calc(var(--dgl, var(--dgw)) * 1.6);
-  margin-left: calc(var(--dgl, var(--dgw)) * -1.8); margin-top: calc(var(--dgl, var(--dgw)) * -0.8);
-  background: radial-gradient(ellipse 50% 50% at 50% 50%,
-    color-mix(in srgb, var(--d) 34%, transparent) 0%,
-    color-mix(in srgb, var(--d) 18%, transparent) 32%,
-    color-mix(in srgb, var(--d) 6%, transparent) 60%,
-    transparent 100%);
-  filter: blur(calc(18px * var(--k, 1)));
-  mix-blend-mode: screen;
+/* 가장 큰 공기 — 아주 옅게 사방으로 넓게 */
+.dg-l-air {
+  inset: -26%;
+  background: radial-gradient(closest-side,
+    color-mix(in srgb, var(--d) 22%, transparent) 0%,
+    color-mix(in srgb, var(--d) 16%, transparent) 22%,
+    color-mix(in srgb, var(--l) 10%, transparent) 40%,
+    color-mix(in srgb, var(--l) 5%, transparent) 58%,
+    color-mix(in srgb, var(--l) 2%, transparent) 76%,
+    transparent 92%);
 }
-body[data-theme="light"] .dg-light-pool { mix-blend-mode: multiply; opacity: .24; }
-body[data-theme="light"] .dg-light-photo { opacity: .72; filter: blur(calc(58px * var(--k, 1))) saturate(1.65) brightness(.99); }
+/* 커버에서 뽑은 두 색 — 왼쪽(따뜻한 색)·오른쪽(차가운 색)으로 갈라져 번진다 */
+.dg-l-warm {
+  left: -12%; right: 44%; top: -14%; bottom: -14%;
+  background: radial-gradient(closest-side,
+    color-mix(in srgb, var(--l) 46%, transparent) 0%,
+    color-mix(in srgb, var(--l) 36%, transparent) 20%,
+    color-mix(in srgb, var(--l) 22%, transparent) 38%,
+    color-mix(in srgb, var(--l) 10%, transparent) 56%,
+    color-mix(in srgb, var(--l) 3%, transparent) 74%,
+    transparent 92%);
+}
+.dg-l-cool {
+  left: 44%; right: -12%; top: -14%; bottom: -14%;
+  background: radial-gradient(closest-side,
+    color-mix(in srgb, var(--r) 44%, transparent) 0%,
+    color-mix(in srgb, var(--r) 34%, transparent) 20%,
+    color-mix(in srgb, var(--r) 20%, transparent) 38%,
+    color-mix(in srgb, var(--r) 9%, transparent) 56%,
+    color-mix(in srgb, var(--r) 3%, transparent) 74%,
+    transparent 92%);
+}
+/* 앨범 바로 뒤에서 가장 진하게 — 앞면이 가운데를 덮어 테두리로만 번져 나온다 */
+.dg-l-core {
+  inset: 8% 12%;
+  background: radial-gradient(closest-side,
+    color-mix(in srgb, var(--d) 70%, #ffffff) 0%,
+    color-mix(in srgb, var(--d) 58%, transparent) 18%,
+    color-mix(in srgb, var(--d) 40%, transparent) 34%,
+    color-mix(in srgb, var(--l) 20%, transparent) 52%,
+    color-mix(in srgb, var(--l) 7%, transparent) 68%,
+    transparent 88%);
+}
 
 /* ── 01 RING ──────────────────────────────────────────── */
 .dg-ring {
@@ -612,6 +597,8 @@ body[data-theme="light"] .dg-gform { background: rgba(255, 255, 255, .9); color:
 
 /* ── 상세 패널 ───────────────────────────────────────── */
 .dg-detail {
+  /* 조명(.dg-light, z-index 0)보다 위 — 상세 글자가 조명에 잠기지 않게 */
+  position: relative; z-index: 1;
   display: grid;
   grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.25fr);
   gap: 0 54px;
@@ -678,6 +665,7 @@ body[data-theme="light"] .dg-gform { background: rgba(255, 255, 255, .9); color:
 
 /* ── 트랙 패널 ───────────────────────────────────────── */
 .dg-tracks {
+  position: relative; z-index: 1;
   margin-top: 22px;
   border-top: 1px solid var(--ink);
   border-bottom: 1px solid var(--hair);
@@ -775,7 +763,6 @@ body[data-theme="light"] .dg-stage[data-mode="shelf"]:not([data-perf="lite"]) .d
 }
 
 body[data-theme="light"] .dg-mode[aria-pressed="true"] { background: var(--panel); }
-body[data-theme="light"] .dg-light-photo { opacity: .72; }
 
 /* ── 반응형 ─────────────────────────────────────────── */
 @media (max-width: 1180px) {
@@ -882,25 +869,9 @@ body[data-theme="light"] .dg-stage[data-perf="lite"] .dg-item.is-front .dg-front
 /* 바닥 그림자의 블러(34px)는 큰 레이어를 매번 다시 긁는다 — 그라데이션만 */
 .dg-stage[data-perf="lite"] .dg-ring-floor { filter: none; }
 .dg-stage[data-perf="lite"] .dg-ring-orbit { opacity: .1; }
-/* 조명은 스포트 + 커버 밑광 + 바닥 웅덩이 — 블러 필터 없이 그라데이션만으로 가볍게,
-   그래도 스포트 앨범 뒤에서 또렷하게 보이도록 */
-.dg-stage[data-perf="lite"] .dg-light { transition-duration: .2s, .18s; }
-/* 모바일은 블러 반경을 줄이고 커버 공기는 아주 옅게 — 타원 확산은 그대로 */
-.dg-stage[data-perf="lite"] .dg-light-photo { filter: blur(calc(28px * var(--k, 1))) saturate(1.55); opacity: .34; }
-/* 라이트 모드의 모바일 — 흰 배경에서도 커버 색 공기가 보이게 조금 진하게 */
-body[data-theme="light"] .dg-stage[data-perf="lite"] .dg-light-photo { filter: blur(calc(30px * var(--k, 1))) saturate(1.75); opacity: .5; }
-.dg-stage[data-perf="lite"] .dg-light-spot {
-  width: calc(var(--dgl, var(--dgw)) * 2.3); height: calc(var(--dgl, var(--dgw)) * 1.9);
-  margin-left: calc(var(--dgl, var(--dgw)) * -1.15); margin-top: calc(var(--dgl, var(--dgw)) * -0.95);
-  filter: blur(calc(20px * var(--k, 1)));
-  opacity: 1;
-}
-.dg-stage[data-perf="lite"] .dg-light-pool {
-  width: calc(var(--dgl, var(--dgw)) * 3); height: calc(var(--dgl, var(--dgw)) * 1.4);
-  margin-left: calc(var(--dgl, var(--dgw)) * -1.5); margin-top: calc(var(--dgl, var(--dgw)) * -0.7);
-  filter: blur(calc(14px * var(--k, 1)));
-  mix-blend-mode: screen;
-}
+/* 조명은 무대 밖 2D 레이어 — 모바일은 겹을 하나 줄여 더 가볍게 */
+body[data-view="mobile"] .dg-light { transition-duration: .36s, .36s; }
+body[data-view="mobile"] .dg-l-air { display: none; }
 .dg-stage[data-perf="lite"] .dg-pop { transition-duration: .22s; }
 /* 떠 있는 말풍선의 backdrop-filter + 무한 바운스는 정지 상태에서도 매 프레임 비용을 낸다 */
 .dg-stage[data-perf="lite"] .dg-tip {
@@ -911,7 +882,7 @@ body[data-theme="light"] .dg-stage[data-perf="lite"] .dg-light-photo { filter: b
 
 /* 모션 최소화 */
 @media (prefers-reduced-motion: reduce) {
-  .dg-light, .dg-light-spot, .dg-front, .dg-pop,
+  .dg-light, .dg-front, .dg-pop,
   .dg-mode::after, .dg-gcell, .dg-gcell-art img, .dg-ringfade { transition-duration: .01ms !important; }
   .dg-tip, .dg-tip i { animation: none !important; }
 }
