@@ -74,9 +74,9 @@
   height: 660px;
   overflow: clip;
   isolation: isolate;
-  --dgw: 200px;          /* 음반 앞면 한 변 */
-  --tilt: 13deg;         /* 링을 내려다보는 각 */
-  --persp: 2600px;       /* 깊은 원근 */
+  --dgw: 170px;          /* 음반 앞면 한 변 */
+  --tilt: 15deg;         /* 링을 내려다보는 각 */
+  --persp: 2100px;       /* 깊은 원근 */
   --po: 50%;             /* 소실점 높이 */
   touch-action: pan-y;
 }
@@ -741,12 +741,12 @@ body[data-theme="light"] .dg-light-photo { opacity: .48; }
 
 /* ── 반응형 ─────────────────────────────────────────── */
 @media (max-width: 1180px) {
-  .dg-stage { --dgw: 188px; height: 600px; }
+  .dg-stage { --dgw: 162px; height: 600px; }
   .dg-detail { grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 0 34px; }
   .dg-d-l { padding-right: 30px; }
 }
 @media (max-width: 980px) {
-  .dg-stage { --dgw: 172px; height: 540px; }
+  .dg-stage { --dgw: 152px; height: 540px; }
 }
 @media (max-width: 900px) {
   .dg-bar { flex-wrap: wrap; }
@@ -790,9 +790,10 @@ body[data-view="mobile"] .dg-stagewrap { margin-top: 12px; }
 body[data-view="mobile"] .dg-hintline { font-size: 6.5px; letter-spacing: .1em; padding-top: 8px; }
 body[data-view="mobile"] .dg-hintline span:last-child { display: none; }
 body[data-view="mobile"] .dg-stage {
-  --dgw: 148px;
-  --tilt: 12deg;
-  height: 392px;
+  --dgw: 112px;
+  --tilt: 14deg;
+  --persp: 1400px;
+  height: 348px;
 }
 body[data-view="mobile"] .dg-pj-gate { inset: 5px; border-radius: 20px / 26px; box-shadow: 0 0 0 8px #07090a, 0 0 0 9px rgba(255,255,255,.10), inset 0 0 0 1px rgba(255,255,255,.18), inset 0 0 46px rgba(0,0,0,.28); }
 body[data-view="mobile"] .dg-pj-top { top: 14px; font-size: 7px; letter-spacing: .34em; }
