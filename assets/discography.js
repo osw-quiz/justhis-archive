@@ -132,12 +132,9 @@
       }).join('') +
       '</div></div>' +
 
-      '<div class="dg-view dg-proj" id="dg-proj"><div class="dg-pj-gate"><div class="dg-pj-screen">' +
+      '<div class="dg-view dg-proj" id="dg-proj"><div class="dg-pj-wall">' +
       '<figure class="dg-pj-shot" id="dg-shot-a"><img src="" alt=""></figure>' +
       '<figure class="dg-pj-shot" id="dg-shot-b"><img src="" alt=""></figure>' +
-      '<div class="dg-pj-vig" aria-hidden="true"></div>' +
-      '<div class="dg-pj-grain" aria-hidden="true"></div>' +
-      '<div class="dg-pj-scan" aria-hidden="true"></div>' +
       '<div class="dg-pj-type"><div class="dg-pj-scrim" aria-hidden="true"></div>' +
       '<p class="dg-pj-top">JUSTHIS · LIT LIVE PERFORMANCE — 유년</p>' +
       '<p class="dg-pj-title" id="dg-pj-title"></p>' +
@@ -145,8 +142,7 @@
       '<p class="dg-pj-cue" id="dg-pj-cue">사진을 누르면 트랙리스트가 열립니다</p>' +
       '<div class="dg-pj-meta"><span id="dg-pj-l"></span><span id="dg-pj-r"></span></div>' +
       '</div>' +
-      '<div class="dg-pj-shutter" id="dg-shutter" aria-hidden="true"></div>' +
-      '</div></div></div>' +
+      '</div></div>' +
 
       '<div class="dg-view dg-grid" id="dg-grid"><div class="dg-grid-in">' +
       REL.map(function (r, i) {
@@ -340,26 +336,12 @@
     var img = next.querySelector('img');
     img.src = r.cover;
     img.alt = r.title + ' — ' + r.artist;
-    next.classList.remove('is-leave');
     if (instant || !proj.ready || REDUCE) {
-      cur.classList.remove('is-on', 'is-leave', 'is-enter');
+      cur.classList.remove('is-on');
       next.classList.add('is-on');
-      next.classList.remove('is-enter');
     } else {
-      next.classList.add('is-enter');
-      next.classList.remove('is-on');
-      // 강제 리플로우 후 전환
-      void next.offsetWidth;
-      next.classList.remove('is-enter');
       next.classList.add('is-on');
       cur.classList.remove('is-on');
-      cur.classList.add('is-leave');
-      var sh = $('#dg-shutter');
-      if (sh) {
-        sh.classList.remove('is-flash');
-        void sh.offsetWidth;
-        sh.classList.add('is-flash');
-      }
     }
     proj.which ^= 1;
     proj.ready = true;
