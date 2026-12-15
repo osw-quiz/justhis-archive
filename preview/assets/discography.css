@@ -337,12 +337,12 @@ body[data-theme="light"] .dg-item.is-front .dg-front {
 }
 body[data-theme="light"] .dg-light-spot {
   background: radial-gradient(ellipse 50% 50% at 50% 50%,
-    color-mix(in srgb, var(--d) 74%, #ffffff) 0%,
-    color-mix(in srgb, var(--d) 52%, #ffffff) 20%,
-    color-mix(in srgb, var(--l) 30%, #ffffff) 42%,
-    color-mix(in srgb, var(--l) 12%, #ffffff) 66%,
+    color-mix(in srgb, var(--d) 88%, #ffffff) 0%,
+    color-mix(in srgb, var(--d) 62%, #ffffff) 20%,
+    color-mix(in srgb, var(--l) 36%, #ffffff) 42%,
+    color-mix(in srgb, var(--l) 15%, #ffffff) 66%,
     transparent 100%);
-  filter: blur(26px) saturate(1.35);
+  filter: blur(26px) saturate(1.4);
   mix-blend-mode: normal;
   opacity: 1;
 }
@@ -360,7 +360,7 @@ body[data-theme="light"] .dg-light-spot {
   mix-blend-mode: screen;
 }
 body[data-theme="light"] .dg-light-pool { mix-blend-mode: multiply; opacity: .24; }
-body[data-theme="light"] .dg-light-photo { opacity: .62; filter: blur(58px) saturate(1.6) brightness(.99); }
+body[data-theme="light"] .dg-light-photo { opacity: .72; filter: blur(58px) saturate(1.65) brightness(.99); }
 
 /* ── 01 RING ──────────────────────────────────────────── */
 .dg-ring {
@@ -759,7 +759,7 @@ body[data-theme="light"] .dg-stage[data-mode="shelf"]:not([data-perf="lite"]) .d
 }
 
 body[data-theme="light"] .dg-mode[aria-pressed="true"] { background: var(--panel); }
-body[data-theme="light"] .dg-light-photo { opacity: .62; }
+body[data-theme="light"] .dg-light-photo { opacity: .72; }
 
 /* ── 반응형 ─────────────────────────────────────────── */
 @media (max-width: 1180px) {
