@@ -106,10 +106,11 @@
   inset: 0;
   transform: translateZ(calc(var(--th) / 2));
   background: var(--panel);
-  border: 1px solid var(--hair-2);
+  border: 0;
   overflow: hidden;
   backface-visibility: hidden;
-  transition: border-color 1.2s ease, box-shadow 1.6s cubic-bezier(.22, 1, .36, 1);
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .22);
+  transition: box-shadow 1.6s cubic-bezier(.22, 1, .36, 1);
 }
 .dg-front img {
   width: 100%; height: 100%; object-fit: cover;
@@ -120,18 +121,19 @@
 .dg-front::after {
   content: ''; position: absolute; inset: 0; pointer-events: none;
   background:
-    linear-gradient(90deg, rgba(0,0,0,.55) 0, rgba(0,0,0,.22) 4px, rgba(255,255,255,.14) 5px, transparent 9px),
-    linear-gradient(270deg, rgba(0,0,0,.42) 0, rgba(0,0,0,.14) 4px, transparent 8px),
-    linear-gradient(0deg, rgba(0,0,0,.30) 0, transparent 6%),
-    linear-gradient(180deg, rgba(255,255,255,.16) 0, transparent 5%);
+    linear-gradient(90deg, rgba(0,0,0,.30) 0, rgba(0,0,0,.10) 2px, rgba(255,255,255,.08) 3px, transparent 7px),
+    linear-gradient(270deg, rgba(0,0,0,.20) 0, rgba(0,0,0,.06) 3px, transparent 6px),
+    linear-gradient(0deg, rgba(0,0,0,.16) 0, transparent 5%),
+    linear-gradient(180deg, rgba(255,255,255,.10) 0, transparent 4%);
 }
 /* 뒷면 */
 .dg-back {
   inset: 0;
   transform: translateZ(calc(var(--th) / -2)) rotateY(180deg);
   background: var(--panel) center / cover no-repeat;
-  border: 1px solid var(--hair-2);
+  border: 0;
   overflow: hidden;
+  box-shadow: inset 0 0 0 1px rgba(0,0,0,.28);
 }
 .dg-back::after {
   content: ''; position: absolute; inset: 0;
@@ -220,20 +222,29 @@
 .dg-obj[data-form="cd"] .dg-spine-tx { color: #14161a; }
 
 /* 선택(튀어나옴) — 커버 색이 뒤로 번지는 조명은 이 순간에만 켠다 */
-.dg-pop { position: absolute; inset: 0; transform-style: preserve-3d; transition: transform .62s cubic-bezier(.2, .9, .2, 1); }
-.dg-item.is-sel .dg-pop { transform: translate3d(0, var(--popy, -58px), var(--popz, 88px)) scale(1.05); }
+.dg-pop { position: absolute; inset: 0; transform-style: preserve-3d; transition: transform .7s cubic-bezier(.16, 1, .3, 1); }
+.dg-item.is-sel .dg-pop { transform: translate3d(0, var(--popy, -58px), var(--popz, 88px)) scale(1.045); }
+
+/* 밝기 감쇠는 각 면에만 건다 — 3D 박스에 filter를 걸면 preserve-3d가 풀린다 */
+.dg-item .dg-front { filter: brightness(var(--br, 1)); }
+.dg-item .dg-back,
+.dg-item .dg-spine,
+.dg-item .dg-mouth,
+.dg-item .dg-topf,
+.dg-item .dg-botf { filter: brightness(calc(var(--br, 1) * .9)); }
+
 .dg-item.is-sel .dg-front {
   border-color: transparent;
   box-shadow:
-    calc(var(--dgw) * -.16) 0 70px -6px var(--l),
-    calc(var(--dgw) * .16) 0 70px -6px var(--r),
-    0 28px 62px rgba(0, 0, 0, .66);
+    calc(var(--dgw) * -.15) 0 64px -10px var(--l),
+    calc(var(--dgw) * .15) 0 64px -10px var(--r),
+    0 26px 54px rgba(0, 0, 0, .58);
 }
 body[data-theme="light"] .dg-item.is-sel .dg-front {
   box-shadow:
-    calc(var(--dgw) * -.15) 0 56px -8px var(--l),
-    calc(var(--dgw) * .15) 0 56px -8px var(--r),
-    0 16px 40px rgba(0, 0, 0, .18);
+    calc(var(--dgw) * -.14) 0 50px -12px var(--l),
+    calc(var(--dgw) * .14) 0 50px -12px var(--r),
+    0 16px 34px rgba(0, 0, 0, .16);
 }
 .dg-item.is-sel .dg-disc { transform: translateZ(calc(var(--th) / -2 - 1px)) translateX(17%); }
 
@@ -325,7 +336,6 @@ body[data-theme="light"] .dg-light-photo { opacity: .52; filter: blur(52px) satu
 }
 /* 정면 슬롯(포커스)만 카메라 쪽으로 부드럽게 틀어진다 */
 .dg-ring.is-idle .dg-ritem.is-front .dg-yaw { transform: rotateY(0deg) rotateX(0deg); }
-.dg-ritem .dg-obj { filter: brightness(var(--br, 1)); transition: filter .35s ease; }
 .dg-ritem.is-front .dg-front { border-color: var(--hair-2); }
 /* 링이 서 있는 바닥 — 그림자와 궤도 */
 .dg-ring-floor {
@@ -378,7 +388,6 @@ body[data-theme="light"] .dg-ring-floor {
   -webkit-tap-highlight-color: transparent;
 }
 .dg-sitem .dg-pop { transform: translate3d(0, var(--py, 0px), var(--pz, 0px)) scale(var(--ps, 1)); }
-.dg-sitem .dg-obj { filter: brightness(var(--br, 1)); transition: filter .35s ease; }
 .dg-sitem.is-front { z-index: 12; }
 .dg-shelf-floor {
   position: absolute; left: -10%; right: -10%;
