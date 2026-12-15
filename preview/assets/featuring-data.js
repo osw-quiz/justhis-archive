@@ -115,7 +115,7 @@ window.FEATURING = [
  {
   "id": "chameleon-dakshood",
   "title": "Chameleon",
-  "artist": "Dakshood",
+  "artist": "닥스후드",
   "album": "Chameleon (feat. Ja Mezz, JUSTHIS & Owen)",
   "year": "2017",
   "cover": "assets/covers/feat/chameleon-dakshood.jpg",
@@ -165,7 +165,7 @@ window.FEATURING = [
  {
   "id": "starlight-kumapark",
   "title": "Starlight",
-  "artist": "Kumapark",
+  "artist": "쿠마파크",
   "album": "Starlight (feat. G2 & JUSTHIS)",
   "year": "2017",
   "cover": "assets/covers/feat/starlight-kumapark.jpg",
@@ -175,7 +175,7 @@ window.FEATURING = [
  {
   "id": "that-boi-illson",
   "title": "That Boi",
-  "artist": "ILLSON",
+  "artist": "아일슨",
   "album": "That Boi",
   "year": "2017",
   "cover": "assets/covers/feat/that-boi-illson.jpg",
@@ -185,7 +185,7 @@ window.FEATURING = [
  {
   "id": "too-cold-primeboi",
   "title": "Too Cold",
-  "artist": "Primeboi",
+  "artist": "프라임보이",
   "album": "예고편",
   "year": "2017",
   "cover": "assets/covers/feat/too-cold-primeboi.jpg",
@@ -313,16 +313,6 @@ window.FEATURING = [
   "src": "yt"
  },
  {
-  "id": "sorrow-with-justhis-hippy-was-gipsy",
-  "title": "Sorrow (with JUSTHIS)",
-  "artist": "히피는 집시였다",
-  "album": "Fire",
-  "year": "2019",
-  "cover": "assets/covers/feat/sorrow-with-justhis-hippy-was-gipsy.jpg",
-  "url": "https://music.apple.com/us/album/sorrow-with-justhis/1662295231?i=1662295240&uo=4",
-  "src": "am"
- },
- {
   "id": "sorrow-hippy-was-gipsy",
   "title": "상심 (Sorrow)",
   "artist": "히피는 집시였다",
@@ -415,7 +405,7 @@ window.FEATURING = [
  {
   "id": "war-avin",
   "title": "WAR",
-  "artist": "Avin",
+  "artist": "아빈",
   "album": "TRANCHE",
   "year": "2019",
   "cover": "assets/covers/feat/war-avin.jpg",
@@ -525,7 +515,7 @@ window.FEATURING = [
  {
   "id": "swim-taeo",
   "title": "Swim",
-  "artist": "TAEO",
+  "artist": "태오",
   "album": "Twinkle - EP",
   "year": "2020",
   "cover": "assets/covers/feat/swim-taeo.jpg",
@@ -605,7 +595,7 @@ window.FEATURING = [
  {
   "id": "ice-cold-wave-remix-dirty-diggs",
   "title": "Ice Cold Wave Remix",
-  "artist": "Dirty Diggs",
+  "artist": "더티 딕스",
   "album": "Ice Cold Wave Remix (feat. ILLSON, Kim Hyo Eun, Son Simba, ILLNIT, Snacky Chan, Homies, Born Kim, MC Meta, BLACK NINE, NUCK, JUSTHIS, Digiri, MAN1AC, Bizzy, Hangzoo, Chamane & Dok2)",
   "year": "2021",
   "cover": "assets/covers/feat/ice-cold-wave-remix-dirty-diggs.jpg",
@@ -865,7 +855,7 @@ window.FEATURING = [
  {
   "id": "mr-rocklee-prod-by-lil-moshpit-lil-moshpit",
   "title": "MR. ROCKLEE (Prod. by Lil Moshpit)",
-  "artist": "Lil Moshpit",
+  "artist": "릴 모시핏",
   "album": "Show Me The Money 12 Episode 2",
   "year": "2026",
   "cover": "assets/covers/feat/mr-rocklee-prod-by-lil-moshpit-lil-moshpit.jpg",
