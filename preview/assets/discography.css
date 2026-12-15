@@ -780,7 +780,7 @@ body[data-view="mobile"] .dg-stage {
   height: 372px;
 }
 /* 모바일 링 — 스포트 앨범은 위쪽에 크게, 링은 그 아래에서 돌도록 무대를 더 높인다 */
-body[data-view="mobile"] .dg-stage[data-mode="ring"] { height: 430px; }
+body[data-view="mobile"] .dg-stage[data-mode="ring"] { height: 396px; }
 /* v143 — 링 카드는 작아졌지만 스포트 앨범은 그대로 크다. 조명은 카드(—dgw)가 아니라
    v142의 스포트 크기(112px)를 기준으로 퍼지게 해서 빛무리가 작아지지 않게 한다. */
 body[data-view="mobile"] .dg-light { --dgw: 112px; }
