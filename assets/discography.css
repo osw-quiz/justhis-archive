@@ -414,7 +414,7 @@ body[data-theme="light"] .dg-shelf-shadow { background: radial-gradient(ellipse 
 /* 중앙에 떠 있는 한 장 — 기울지도, 흘러가지도 않는다 */
 .dg-pj-shot {
   position: absolute; left: 50%; top: 46%;
-  width: min(38%, 420px); aspect-ratio: 1 / 1;
+  width: min(27%, 300px); aspect-ratio: 1 / 1;
   transform: translate(-50%, -50%);
   z-index: 2;
   opacity: 0;
@@ -431,11 +431,12 @@ body[data-theme="light"] .dg-shelf-shadow { background: radial-gradient(ellipse 
 .dg-pj-type { position: absolute; inset: 0; z-index: 6; pointer-events: none; }
 .dg-pj-scrim {
   position: absolute; left: 50%; top: 46%;
-  width: min(94%, 980px); height: min(42%, 300px);
+  width: 100%; height: min(30%, 190px);
   transform: translate(-50%, -50%);
-  background: radial-gradient(ellipse 50% 50% at 50% 50%,
-    rgba(246, 250, 247, .78) 0%, rgba(246, 250, 247, .60) 44%, rgba(246, 250, 247, 0) 80%);
-  filter: blur(9px);
+  background: linear-gradient(180deg,
+    rgba(246, 250, 247, 0) 0%, rgba(246, 250, 247, .62) 22%,
+    rgba(246, 250, 247, .80) 50%, rgba(246, 250, 247, .62) 78%, rgba(246, 250, 247, 0) 100%);
+  filter: blur(6px);
   pointer-events: none;
 }
 .dg-pj-top {
@@ -771,7 +772,7 @@ body[data-view="mobile"] .dg-pj-sub { font-size: 7.5px; letter-spacing: .2em; to
 body[data-view="mobile"] .dg-pj-meta { bottom: 15px; padding: 0 14px; font-size: 7px; letter-spacing: .12em; }
 body[data-view="mobile"] .dg-pj-meta b { font-size: 8.5px; }
 body[data-view="mobile"] .dg-pj-cue { bottom: 46px; font-size: 7px; letter-spacing: .16em; }
-body[data-view="mobile"] .dg-pj-shot { width: min(58%, 210px); top: 46%; }
+body[data-view="mobile"] .dg-pj-shot { width: min(50%, 170px); top: 46%; }
 body[data-view="mobile"] .dg-grid { padding: 4px 0 26px; }
 body[data-view="mobile"] .dg-grid-in { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 12px; }
 body[data-view="mobile"] .dg-gcell-t { font-size: 11px; }
