@@ -352,17 +352,28 @@ body[data-theme="light"] .dg-light-spot {
 }
 /* 좌우 색 번짐 — v142 는 이 빛을 3D 앞면 카드의 box-shadow 로 걸었는데,
    preserve-3d 안에서 평면화되어 사각 판으로 번졌다. 같은 톤(좌 --l · 우 --r)을
-   스포트 앨범과 같은 크기의 2D 상자 그림자로 옮겨 사각 판 없이 그대로 낸다. */
+   스포트 앨범 좌우에 놓인 부드러운 타원 두 장으로 옮겼다 — 사각 판도, 그림자 상자의
+   빈 구멍도 생기지 않는다. */
 .dg-light-halo {
   position: absolute; left: 50%; top: 50%;
-  width: var(--lw, 124px); height: var(--lw, 124px);
-  margin: calc(var(--lw, 124px) / -2) 0 0 calc(var(--lw, 124px) / -2);
+  width: calc(var(--lw, 124px) * 2.1); height: calc(var(--lw, 124px) * 1.7);
+  margin: calc(var(--lw, 124px) * -.85) 0 0 calc(var(--lw, 124px) * -1.05);
   pointer-events: none;
-  box-shadow:
-    calc(var(--lw, 124px) * -.12) 0 calc(var(--lw, 124px) * .49) calc(var(--lw, 124px) * -.04) var(--l),
-    calc(var(--lw, 124px) * .12) 0 calc(var(--lw, 124px) * .49) calc(var(--lw, 124px) * -.04) var(--r);
+  background:
+    radial-gradient(ellipse 42% 50% at 12% 50%,
+      var(--l) 0%,
+      color-mix(in srgb, var(--l) 55%, transparent) 34%,
+      color-mix(in srgb, var(--l) 16%, transparent) 62%,
+      transparent 82%),
+    radial-gradient(ellipse 42% 50% at 88% 50%,
+      var(--r) 0%,
+      color-mix(in srgb, var(--r) 55%, transparent) 34%,
+      color-mix(in srgb, var(--r) 16%, transparent) 62%,
+      transparent 82%);
+  filter: blur(calc(var(--lw, 124px) * .17)) saturate(1.2);
+  mix-blend-mode: screen;
 }
-body[data-theme="light"] .dg-light-halo { opacity: .55; }
+body[data-theme="light"] .dg-light-halo { opacity: .5; }
 
 /* 바닥 웅덩이 — 아주 낮고 넓은 타원 */
 .dg-light-pool {
