@@ -8,6 +8,9 @@
    · 정면 스포트 앨범만 셸프처럼 위로 떠오르고 커지며 조명을 받는다 (나머지는 작게)
    · 세로 스크롤은 브라우저 기본(touch-action: pan-y)에 맡긴다 — JS가 페이지를 밀지 않는다
    · v145k — RING 모드를 완전히 걷어냈다 (PC·모바일 공통 SHELF · GRID 두 가지)
+   · v145l — 셸프 조명 튜닝: PC는 조금 더 진하고 좁게, 모바일은 라이브(v142)처럼
+     앨범 뒤에서 진하고 또렷하게(공기층 복원). 드래그·전환 중 조명이 옆으로 흘러가던
+     좌표 문제를 없애고, 좌표는 정지 후 한 번만 잰다
    ────────────────────────────────────────────────────────────── */
 (function () {
   'use strict';
@@ -379,8 +382,17 @@
      v145j — 조명은 앨범 카드(3D) 안이 아니라 무대 바깥(wrap)의 2D 레이어다.
      위치·크기는 포커스 앨범이 화면에 그려진 사각형에서 계산해 --lx/--ly/--lw/--lh 로
      넣는다. 그래서 리프트·확대·원근이 끝난 뒤에도 앨범 뒤에 정확히 앉고, 카드보다
-     뒤(z-index 0 < 무대 1)라 앞면을 덮지 않는다. */
+     뒤(z-index 0 < 무대 1)라 앞면을 덮지 않는다.
+     v145l — 좌표는 '멈춰서 전환(0.26s)까지 끝난' 순간에만 잰다(lightGeom 캐시).
+     드래그 중에는 스포트 카드가 옆으로 밀려 있고, 손을 뗀 직후에는 .dg-pop 이 아직
+     커지는 중이라 그 사각형을 재면 조명이 엉뚱한 자리·크기로 튀었다. 또 셸프의 스포트
+     앨범은 언제나 무대 정중앙에 서므로 x 는 아예 재지 않고 무대 중앙으로 고정한다. */
   var lightTimer = 0, lightFocus = -1, lightDirty = false, lightSettle = 0;
+  var lightGeom = null;   /* 정지 상태에서 한 번 잰 셸프 조명 기하 — 앨범이 바뀌어도 같다 */
+  var lightStill = false; /* 전환이 끝나 좌표를 믿어도 되는 순간인가 */
+  /* 빛의 넓이 — 앨범 실측 크기 대비 배율. v145l: PC 를 조금 좁혀 앨범 뒤에 응축,
+     모바일은 라이브 v142 셸프처럼 앨범 바로 뒤에서 진하고 또렷하게 */
+  var LMUL_PC = { w: 2.6, h: 2.1 }, LMUL_MOB = { w: 2.6, h: 2.15 };
 
   /* 조명의 색(--l/--r/--d)만 즉시 맞춘다 — 스포트 앨범이 바뀔 때만 부른다 */
   function tintLight() {
@@ -393,39 +405,80 @@
   }
 
   function placeLightSoon() {
-    tintLight();
+    /* 드래그 중에는 색도 위치도 그대로 둔다 — 지나가는 앨범마다 색이 튀고, 카드가
+       밀린 좌표를 따라가면 조명만 옆으로 흘러간다. 손을 뗀 뒤 한 번에 맞춘다 */
     if (state.drag) { lightDirty = true; return; }
+    tintLight();
     if (lightTimer) return;
     lightTimer = setTimeout(function () { lightTimer = 0; placeLight(); }, 0);
   }
 
+  /* 지금 그려진 스포트 앨범의 사각형을 잰다 — 정지 상태에서만 부른다 */
+  function measureLight() {
+    var el = focusEl(), wrap = stage.parentNode;
+    if (!el || !wrap) return null;
+    var card = el.querySelector('.dg-pop') || el;
+    var cr = card.getBoundingClientRect(), wr = wrap.getBoundingClientRect();
+    if (cr.width <= 4 || wr.width <= 4) return null;
+    return {
+      key: Math.round(wr.width) + (isMobileView() ? 'm' : 'p'),
+      x: wr.width / 2,                                  /* 셸프 스포트는 늘 무대 중앙 */
+      y: cr.top - wr.top + cr.height / 2,
+      w: cr.width, h: cr.height
+    };
+  }
+
+  function applyLight(g) {
+    if (!light || !g) return;
+    var m = isMobileView() ? LMUL_MOB : LMUL_PC;
+    /* 조명은 앨범보다 넉넉히 넓게 — 넓게 퍼지되 무대 위아래로 넘치지 않게 */
+    var lw = g.w * m.w;
+    var lh = Math.max(g.h * m.h, lw * 0.6);
+    light.style.setProperty('--lx', g.x.toFixed(1) + 'px');
+    light.style.setProperty('--ly', g.y.toFixed(1) + 'px');
+    light.style.setProperty('--lw', lw.toFixed(1) + 'px');
+    light.style.setProperty('--lh', lh.toFixed(1) + 'px');
+  }
+
   function placeLight() {
     if (!light) return;
-    if (state.mode === 'grid') { light.classList.remove('is-on'); return; }
+    if (state.mode === 'grid') { light.classList.remove('is-on'); lightGeom = null; return; }
     tintLight();
-    var el = focusEl(), wrap = stage.parentNode;
-    if (el && wrap) {
-      var card = el.querySelector('.dg-pop') || el;
-      var cr = card.getBoundingClientRect(), wr = wrap.getBoundingClientRect();
-      if (cr.width > 4 && wr.width > 4) {
-        var mob = isMobileView();
-        /* 조명은 앨범보다 넉넉히 넓게 — 넓게 퍼지되 무대 위아래로 넘치지 않게 */
-        var lw = cr.width * (mob ? 2.6 : 3.05);
-        var lh = Math.max(cr.height * (mob ? 2.15 : 2.35), lw * 0.6);
-        light.style.setProperty('--lx', (cr.left - wr.left + cr.width / 2).toFixed(1) + 'px');
-        light.style.setProperty('--ly', (cr.top - wr.top + cr.height / 2).toFixed(1) + 'px');
-        light.style.setProperty('--lw', lw.toFixed(1) + 'px');
-        light.style.setProperty('--lh', lh.toFixed(1) + 'px');
-      }
+    var wrap = stage.parentNode;
+    var wr = wrap ? wrap.getBoundingClientRect() : null;
+    if (!wr || wr.width < 5) { light.classList.add('is-on'); return; }
+    var key = Math.round(wr.width) + (isMobileView() ? 'm' : 'p');
+    if (lightStill) {
+      var g = measureLight();
+      if (g) lightGeom = g;
+    } else if (!lightGeom || lightGeom.key !== key || lightGeom.h < 5) {
+      /* 캐시가 없거나 폭·모드가 바뀐 첫 순간 — 어쩔 수 없이 한 번 재고,
+         정지한 뒤의 정확한 측정이 곧 덮어쓴다 */
+      var g2 = measureLight();
+      if (g2) lightGeom = g2;
     }
+    applyLight(lightGeom);
     light.classList.add('is-on');
   }
 
-  /* 모드·앨범이 바뀐 직후 — 전환(0.26s)이 끝난 자리에서 한 번 더 맞춘다 */
+  /* 모드·앨범이 바뀐 직후 — 캐시로 즉시 앉히고, 전환(0.26s)이 끝난 자리에서 다시 잰다 */
   function placeLightSettled() {
+    lightStill = false;
     placeLight();
-    if (lightSettle) clearTimeout(lightSettle);
-    lightSettle = setTimeout(function () { lightSettle = 0; placeLight(); }, 340);
+    if (lightSettle) { clearTimeout(lightSettle); lightSettle = 0; }
+    kick();
+  }
+
+  /* 조명을 다시 잴 시점 — 멈춘 자리에 앉은 뒤 .dg-pop 전환(.26s)까지 기다린다 */
+  function lightSettleSoon() {
+    if (lightSettle) return;
+    lightSettle = setTimeout(function () {
+      lightSettle = 0;
+      if (state.drag) return;
+      lightStill = true;
+      tintLight();
+      placeLight();
+    }, 300);
   }
 
   function hideTip() {
@@ -676,8 +729,13 @@
       } else if (shelf.spread !== shelf.spreadTo) {
         shelf.spread = shelf.spreadTo;
       }
-      /* 회전·드래그 중 미뤄 둔 조명을 멈춘 뒤 한 번만 앉힌다 */
-      if (resting && lightDirty) { lightDirty = false; placeLight(); }
+      /* 회전·드래그 중 미뤄 둔 조명 — 멈춘 자리에 앉고 전환까지 끝나야 정확히 잰다.
+         그 전에는 캐시한 좌표(무대 중앙)를 그대로 유지해 조명이 따라 흘러가지 않는다 */
+      var still = resting && Math.abs(shelf.goal - shelf.pos) < 0.002 &&
+                  Math.abs(shelf.spread - shelf.spreadTo) < 0.0008;
+      if (!still) lightStill = false;
+      if (still && lightDirty) { lightDirty = false; tintLight(); placeLight(); }
+      if (still) lightSettleSoon();
       applyShelf(false);
     }
 
@@ -770,6 +828,9 @@
     if (!d) return;
     try { if (stage.releasePointerCapture && d.id != null) stage.releasePointerCapture(d.id); } catch (err) {}
     state.moved = d.moved;
+    /* 드래그 동안은 색을 멈춰 두었으니, 손을 뗀 자리에서 지금 스포트 앨범 색으로 맞춘다
+       (위치는 캐시한 무대 중앙 그대로 — 여기서 좌표를 재지 않는다) */
+    placeLightSoon();
 
     if (cancelled) { shelf.goal = Math.round(shelf.pos); kick(); return; }
 
@@ -843,7 +904,9 @@
     measure();
     if (state.mode !== 'shelf') stage.style.height = '';
     layoutShelf();
+    lightStill = false;      /* 새 레이아웃 — 정지한 뒤 다시 잰다 */
     placeLight();
+    kick();
   }
 
   /* ── 초기화 ──────────────────────────────────────────── */

@@ -301,7 +301,7 @@ body[data-theme="light"] .dg-item.is-front .dg-front {
 body[data-theme="light"] .dg-light { display: none !important; }
 .dg-light > i { position: absolute; display: block; pointer-events: none; }
 
-/* 가장 큰 공기 — 아주 옅게 사방으로 넓게 */
+/* 가장 큰 공기 — 아주 옅게 사방으로 넓게 (v145l: 모바일에서도 다시 살린다) */
 .dg-l-air {
   inset: -26%;
   background: radial-gradient(closest-side,
@@ -316,32 +316,32 @@ body[data-theme="light"] .dg-light { display: none !important; }
 .dg-l-warm {
   left: -12%; right: 44%; top: -14%; bottom: -14%;
   background: radial-gradient(closest-side,
-    color-mix(in srgb, var(--l) 46%, transparent) 0%,
-    color-mix(in srgb, var(--l) 36%, transparent) 20%,
-    color-mix(in srgb, var(--l) 22%, transparent) 38%,
-    color-mix(in srgb, var(--l) 10%, transparent) 56%,
-    color-mix(in srgb, var(--l) 3%, transparent) 74%,
+    color-mix(in srgb, var(--l) 56%, transparent) 0%,
+    color-mix(in srgb, var(--l) 44%, transparent) 20%,
+    color-mix(in srgb, var(--l) 28%, transparent) 38%,
+    color-mix(in srgb, var(--l) 14%, transparent) 56%,
+    color-mix(in srgb, var(--l) 4%, transparent) 74%,
     transparent 92%);
 }
 .dg-l-cool {
   left: 44%; right: -12%; top: -14%; bottom: -14%;
   background: radial-gradient(closest-side,
-    color-mix(in srgb, var(--r) 44%, transparent) 0%,
-    color-mix(in srgb, var(--r) 34%, transparent) 20%,
-    color-mix(in srgb, var(--r) 20%, transparent) 38%,
-    color-mix(in srgb, var(--r) 9%, transparent) 56%,
-    color-mix(in srgb, var(--r) 3%, transparent) 74%,
+    color-mix(in srgb, var(--r) 54%, transparent) 0%,
+    color-mix(in srgb, var(--r) 42%, transparent) 20%,
+    color-mix(in srgb, var(--r) 26%, transparent) 38%,
+    color-mix(in srgb, var(--r) 13%, transparent) 56%,
+    color-mix(in srgb, var(--r) 4%, transparent) 74%,
     transparent 92%);
 }
 /* 앨범 바로 뒤에서 가장 진하게 — 앞면이 가운데를 덮어 테두리로만 번져 나온다 */
 .dg-l-core {
   inset: 8% 12%;
   background: radial-gradient(closest-side,
-    color-mix(in srgb, var(--d) 70%, #ffffff) 0%,
-    color-mix(in srgb, var(--d) 58%, transparent) 18%,
-    color-mix(in srgb, var(--d) 40%, transparent) 34%,
-    color-mix(in srgb, var(--l) 20%, transparent) 52%,
-    color-mix(in srgb, var(--l) 7%, transparent) 68%,
+    color-mix(in srgb, var(--d) 78%, #ffffff) 0%,
+    color-mix(in srgb, var(--d) 66%, transparent) 18%,
+    color-mix(in srgb, var(--d) 47%, transparent) 34%,
+    color-mix(in srgb, var(--l) 25%, transparent) 52%,
+    color-mix(in srgb, var(--l) 9%, transparent) 68%,
     transparent 88%);
 }
 
@@ -725,9 +725,10 @@ body[data-view="mobile"] .dg-tip em { display: none; }
 body[data-theme="light"] .dg-stage[data-perf="lite"] .dg-item.is-front .dg-front {
   box-shadow: 0 12px 24px rgba(0, 0, 0, .16), inset 0 0 0 1px rgba(0, 0, 0, .06);
 }
-/* 조명은 무대 밖 2D 레이어 — 모바일은 겹을 하나 줄여 더 가볍게 */
+/* 조명은 무대 밖 2D 레이어 — 모바일도 라이브 v142 처럼 공기층(.dg-l-air)을 그대로 쓴다 */
 body[data-view="mobile"] .dg-light { transition-duration: .36s, .36s; }
-body[data-view="mobile"] .dg-l-air { display: none; }
+/* 모바일은 빛이 무대 밖으로 너무 번지지 않게 공기층을 조금 당겨 앨범 뒤에 모은다 */
+body[data-view="mobile"] .dg-l-air { inset: -20%; }
 .dg-stage[data-perf="lite"] .dg-pop { transition-duration: .22s; }
 /* 떠 있는 말풍선의 backdrop-filter + 무한 바운스는 정지 상태에서도 매 프레임 비용을 낸다 */
 .dg-stage[data-perf="lite"] .dg-tip {
