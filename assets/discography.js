@@ -1,10 +1,12 @@
 /* ──────────────────────────────────────────────────────────────
-   02 / DISCOGRAPHY — 링 · 스파인 셀프 · 유년 프로젝션 · 전체 보기
+   02 / DISCOGRAPHY — 링 · 스파인 셀프 · 전체 보기
    · 01 RING   화면 밖으로 나가는 방사형 3D 링 (IMG_1682 · unveil)
    · 02 SHELF  대칭 커버플로우 스파인 선반 (IMG_1683)
-   · 03 PROJECTION  LIT Live Performance 〈유년〉 투사면
-   · 음반은 진짜 3D 박스 — 두께·스파인·개구부·상하 엣지
-   · 드래그 중에는 조명 없음 → 음반을 누르면 위로 튀어나오며 커버 색 조명이 켜진다
+   · 03 GRID   전체 보기
+   · 음반은 진짜 3D 박스 — 두께·스파인·개구부·상하 엣지, 뒷면도 커버
+   · 카드는 링 궤도에 정확히 수직으로 선다 (카드별 임의 회전 없음)
+   · 회전은 링 컨테이너 rotateY 하나로만 — 카드마다 매 프레임 스타일을 갈아 끼우지 않는다
+   · 모바일(data-perf="lite")에서는 필터·블러·그림자를 끄고 변환만 탄다
    ────────────────────────────────────────────────────────────── */
 (function () {
   'use strict';
@@ -18,6 +20,15 @@
   var REL = D.releases;
   var N = REL.length;
   var REDUCE = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+
+  /* 모바일이면 'lite' — 무거운 페인트를 CSS에서 끄고, JS도 카드별 갱신을 건너뛴다 */
+  var mobMq = window.matchMedia ? window.matchMedia('(max-width: 900px)') : null;
+  var MOB = false;
+  function setPerf() {
+    MOB = document.body.dataset.view === 'mobile' || !!(mobMq && mobMq.matches);
+    stage.setAttribute('data-perf', MOB ? 'lite' : 'full');
+  }
+  setPerf();
 
   var SHORT = {
     mvld: 'MVLD', nowon: '노원', twomh: '2MH41K', inst: '2MH41K INST', truerich: 'TRU RICH',
@@ -43,7 +54,7 @@
   };
   try {
     var saved = localStorage.getItem('ja_dg_mode');
-    if (saved && ['ring', 'shelf', 'proj', 'grid'].indexOf(saved) >= 0) state.mode = saved;
+    if (saved && ['ring', 'shelf', 'grid'].indexOf(saved) >= 0) state.mode = saved;
   } catch (e) {}
 
   var dgw = 200;
@@ -66,16 +77,16 @@
     return 0.2126 * r + 0.7152 * g + 0.0722 * b;
   }
 
-  /* 두께 — 실물 판본에 맞춘다 (2LP/트라이폴드 18, 1LP 11, CD 11, 디지털 4) */
+  /* 두께 — 실제 자켓 비율. 2LP 11~12, 1LP 7, CD 6, 디지털 4 */
   function thickness(r) {
     if (r.form === 'lp') {
       var d = (r.lp && r.lp.discs) || 1;
       var tf = r.lp && r.lp.sleeve === 'trifold';
-      if (d >= 2) return tf ? 23 : 21;
-      return 16;
+      if (d >= 2) return tf ? 12 : 11;
+      return 7;
     }
-    if (r.form === 'cd') return 14;
-    return 7;
+    if (r.form === 'cd') return 6;
+    return 4;
   }
 
   function formLabel(r) {
@@ -99,7 +110,9 @@
       ';--d:' + (pal.d || '#FF6B13') + ';--spine:' + spineCol + ';--disc:' + spineCol + ';--spineTx:' + tx + ';';
     var lbl = esc(r.artist) + ' <em>' + esc(SHORT[r.id] || r.title) + '</em>';
     var disc = r.form === 'lp' ? '<span class="dg-disc" aria-hidden="true"></span>' : '';
-    return '<span class="dg-obj" data-form="' + r.form + '"' + (th < 8 ? ' data-thin="1"' : '') + ' style="' + st + '">' +
+    var thin = r.form === 'digital' ? ' data-thin="1"' : '';
+    /* 뒷면도 같은 커버 — 링 반대편에서 음반 뒤가 카메라를 향할 때 커버가 그대로 보인다 */
+    return '<span class="dg-obj" data-form="' + r.form + '"' + thin + ' style="' + st + '">' +
       disc +
       '<span class="dg-f dg-back" style="background-image:url(\'' + r.cover + '\')" aria-hidden="true"></span>' +
       '<span class="dg-f dg-spine"><span class="dg-spine-tx">' + lbl + '</span></span>' +
@@ -107,14 +120,14 @@
       '<span class="dg-f dg-topf" aria-hidden="true"></span>' +
       '<span class="dg-f dg-botf" aria-hidden="true"></span>' +
       '<span class="dg-f dg-front"><img src="' + r.cover + '" alt="' + esc(r.title + ' — ' + r.artist) +
-      '" loading="lazy" decoding="async" width="900" height="900"></span>' +
+      '" loading="lazy" decoding="async" draggable="false" width="900" height="900"></span>' +
       '</span>';
   }
 
   /* ── DOM ─────────────────────────────────────────────── */
   var views = {};
   var light, detail, tracksBox;
-  var ringIn, ringItems = [], shelfItems = [], gridCells = [], shots = [], tipEl;
+  var ringIn, ringItems = [], shelfItems = [], gridCells = [], tipEl;
 
   function build() {
     stage.innerHTML =
@@ -124,7 +137,7 @@
       '<div class="dg-ring-floor" aria-hidden="true"></div><div class="dg-ring-orbit" aria-hidden="true"></div>' +
       REL.concat(REL).map(function (r, i) {
         return '<div class="dg-ritem dg-item" data-i="' + (i % N) + '" data-s="' + i + '" role="button" tabindex="0" aria-label="' +
-          esc(r.title + ', ' + r.year) + '"><div class="dg-yaw"><div class="dg-pop">' + objHTML(r) + '</div></div></div>';
+          esc(r.title + ', ' + r.year) + '"><div class="dg-pop">' + objHTML(r) + '</div></div>';
       }).join('') +
       '</div></div>' +
 
@@ -134,18 +147,6 @@
         return '<div class="dg-sitem dg-item" data-i="' + i + '" role="button" tabindex="0" aria-label="' +
           esc(r.title + ', ' + r.year) + '"><div class="dg-pop">' + objHTML(r) + '</div></div>';
       }).join('') +
-      '</div></div>' +
-
-      '<div class="dg-view dg-proj" id="dg-proj"><div class="dg-pj-wall">' +
-      '<figure class="dg-pj-shot" id="dg-shot-a"><img src="" alt=""></figure>' +
-      '<figure class="dg-pj-shot" id="dg-shot-b"><img src="" alt=""></figure>' +
-      '<div class="dg-pj-type"><div class="dg-pj-scrim" aria-hidden="true"></div>' +
-      '<p class="dg-pj-top">JUSTHIS · LIT LIVE PERFORMANCE — 유년</p>' +
-      '<p class="dg-pj-title" id="dg-pj-title"></p>' +
-      '<p class="dg-pj-sub" id="dg-pj-sub"></p>' +
-      '<p class="dg-pj-cue" id="dg-pj-cue">사진을 누르면 트랙리스트가 열립니다</p>' +
-      '<div class="dg-pj-meta"><span id="dg-pj-l"></span><span id="dg-pj-r"></span></div>' +
-      '</div>' +
       '</div></div>' +
 
       '<div class="dg-view dg-grid" id="dg-grid"><div class="dg-grid-in">' +
@@ -158,25 +159,25 @@
       }).join('') +
       '</div></div>' +
 
-      '<div class="dg-tip" id="dg-tip" role="status"><i aria-hidden="true">↓</i>음반을 눌러보세요!<em>한 번 더 누르면 트랙리스트</em></div>';
+      '<div class="dg-ringfade" aria-hidden="true"></div>' +
+
+      '<div class="dg-tip" id="dg-tip" role="status"><i aria-hidden="true">↓</i>음반을 눌러보세요!<em>바로 트랙리스트</em></div>';
 
     var wrap = stage.parentNode;
     if (!wrap.querySelector('.dg-hintline')) {
       var hintEl = document.createElement('div');
       hintEl.className = 'dg-hintline';
-      hintEl.innerHTML = '<span id="dg-hint"><b>DRAG</b> 또는 <b>휠</b>로 돌리기</span><span>한 번 누르면 선택 · 한 번 더 누르면 트랙</span>';
+      hintEl.innerHTML = '<span id="dg-hint"><b>DRAG</b> 또는 <b>휠</b>로 돌리기</span><span>앨범을 누르면 바로 트랙리스트</span>';
       wrap.insertBefore(hintEl, stage);
     }
 
     views.ring = $('#dg-ring');
     views.shelf = $('#dg-shelf');
-    views.proj = $('#dg-proj');
     views.grid = $('#dg-grid');
     ringIn = $('#dg-ring-in');
     ringItems = $$('.dg-ritem', views.ring);
     shelfItems = $$('.dg-sitem', views.shelf);
     gridCells = $$('.dg-gcell', views.grid);
-    shots = [$('#dg-shot-a'), $('#dg-shot-b')];
     light = document.getElementById('dg-light');
     tipEl = document.getElementById('dg-tip');
     detail = document.getElementById('dg-detail');
@@ -186,7 +187,8 @@
       light.innerHTML = '<div class="dg-light-photo"></div>' +
         '<div class="dg-light-beam" data-s="l"></div>' +
         '<div class="dg-light-beam" data-s="r"></div>' +
-        '<div class="dg-light-pool"></div>';
+        '<div class="dg-light-pool"></div>' +
+        '<div class="dg-light-spot"></div>';
     }
 
     measure();
@@ -202,7 +204,10 @@
   }
 
   /* ── 01 RING ─────────────────────────────────────────── */
-  var ring = { rot: 0, vel: 0, R: 900, rz: -270, ry: 0, slots: N * 2, step: 360 / (N * 2), slot: N - 1, lastRot: null, lastFocus: -1, idle: false };
+  var ring = {
+    rot: 0, vel: 0, R: 900, rz: -270, ry: 0, slots: N * 2, step: 360 / (N * 2),
+    slot: N - 1, lastRot: null, lastNear: -1, lastFocus: -1, frontIdx: -1, idle: false
+  };
 
   function layoutRing() {
     var W = stage.clientWidth || 1200;
@@ -218,6 +223,7 @@
       if (i < ring.slots) {
         el.style.display = '';
         el.style.setProperty('--ai', (i * ring.step).toFixed(3) + 'deg');
+        setSpot(el, false);
       } else {
         el.style.display = 'none';
       }
@@ -241,10 +247,14 @@
     stage.style.setProperty('--R', R.toFixed(1));
     stage.style.setProperty('--rz', ring.rz.toFixed(1) + 'px');
     stage.style.setProperty('--ry', ring.ry.toFixed(1) + 'px');
+    ring.lastRot = null;
+    ring.frontIdx = -1;
+    ring.lastNear = -1;
     applyRing(true);
   }
 
-  function applyRing(force, drag) {
+  /* 프레임마다 하는 일은 딱 두 가지: 컨테이너 각도 한 번, 정면 슬롯이 바뀔 때 클래스 한 번 */
+  function applyRing(force) {
     if (!ringIn) return;
     var near = clamp(Math.round(-ring.rot / ring.step), 0, ring.slots - 1);
     if (!force && ring.lastRot !== null && Math.abs(ring.rot - ring.lastRot) < 0.008 && near === ring.lastNear) return;
@@ -252,20 +262,26 @@
     ring.lastNear = near;
     ringIn.style.setProperty('--rot', ring.rot.toFixed(3) + 'deg');
 
-    var half = ring.slots / 2;
-    for (var i = 0; i < ringItems.length; i++) {
-      var el = ringItems[i];
-      if (i >= ring.slots) continue;
-      var a = ((i - near) * ring.step + 540) % 360 - 180;
-      var d = Math.abs(a);
-      if (!drag) {
-        var br = 1 - Math.min(d, 150) / 150 * 0.46;
-        var q = Math.round(br * 40) / 40;
+    if (ring.frontIdx !== near) {
+      var old = ringItems[ring.frontIdx];
+      if (old) { old.classList.remove('is-front'); setSpot(old, false); }
+      var cur = ringItems[near];
+      if (cur) { cur.classList.add('is-front'); setSpot(cur, true); }
+      ring.frontIdx = near;
+      placeLightSoon(state.drag ? 140 : 60);
+    }
+
+    /* 깊이감 — 데스크톱에서만, 값이 실제로 바뀔 때만 쓴다 (모바일은 정적 비네트가 대신한다) */
+    if (!MOB && !state.drag) {
+      for (var i = 0; i < ring.slots; i++) {
+        var el = ringItems[i];
+        if (!el) continue;
+        var a = ((i - near) * ring.step + 540) % 360 - 180;
+        var q = Math.round((1 - Math.min(Math.abs(a), 150) / 150 * 0.46) * 40) / 40;
         if (el.__br !== q) { el.__br = q; el.style.setProperty('--br', q.toFixed(3)); }
       }
-      var front = (i === near);
-      if (el.__front !== front) { el.__front = front; el.classList.toggle('is-front', front); }
     }
+
     if (near !== ring.lastFocus) {
       ring.lastFocus = near;
       setFocus(mod(near), false);
@@ -273,11 +289,25 @@
   }
 
   /* ── 02 SHELF ────────────────────────────────────────── */
-  var shelf = { pos: N - 1, vel: 0, gap: 124, last: null, gapStep: 0 };
+  var shelf = { pos: N - 1, vel: 0, gap: 124, hole: 160, lift: 90, last: null, gapStep: 0 };
+
+  /* 같은 값이면 DOM에 쓰지 않는다 — 스타일 재계산을 줄이는 핵심 */
+  function setProp(el, k, v) {
+    var c = el.__sv || (el.__sv = {});
+    if (c[k] === v) return;
+    c[k] = v;
+    el.style.setProperty(k, v);
+  }
 
   function layoutShelf() {
+    var W = stage.clientWidth || 1200;
     var sd = parseFloat(getComputedStyle(views.shelf).getPropertyValue('--dgw')) || dgw;
     shelf.gap = sd * 0.47;
+    /* 중앙 스포트 조명 앨범 바로 옆에 빈 칸 하나 — 양옆 앨범은 그 다음 칸부터 선다.
+       좁은 화면에서는 무대 폭에 맞춰 빈 칸을 줄인다. */
+    shelf.hole = Math.min(sd * 0.9, W * 0.24);
+    /* 중앙 앨범이 더 위로 뜨면서도 스테이지 상단에 닿지 않을 만큼만 */
+    shelf.lift = Math.min(sd * 0.44, (stage.clientHeight || 600) * 0.17);
     shelf.pos = clamp(shelf.pos, 0, N - 1);
     applyShelf(true);
   }
@@ -287,68 +317,35 @@
     var focusIdx = clamp(Math.round(shelf.pos), 0, N - 1);
     for (var i = 0; i < N; i++) {
       var el = shelfItems[i];
-      var d = i - shelf.pos;
-      var ad = Math.abs(d);
-      var xi = d * shelf.gap;
-      var zi = 152 - Math.min(ad, 5) * 30;
-      var ang;
-      if (ad <= 1) ang = -d * 54;
-      else ang = (d < 0 ? 1 : -1) * (54 + Math.min(ad - 1, 2) * 5);
-      var near = Math.max(0, 1 - ad);
-      var py = -58 * near;
-      var pz = 96 * near;
-      var ps = 1 + 0.055 * near;
-      var br = 1 - Math.min(ad, 5) * 0.09;
+      if (!el) continue;
       if (changed || force) {
-        el.style.setProperty('--xi', xi.toFixed(2) + 'px');
-        el.style.setProperty('--zi', zi.toFixed(1) + 'px');
-        el.style.setProperty('--ang', ang.toFixed(2) + 'deg');
-        el.style.setProperty('--br', br.toFixed(3));
-        el.style.setProperty('--py', py.toFixed(1) + 'px');
-        el.style.setProperty('--pz', pz.toFixed(1) + 'px');
-        el.style.setProperty('--ps', ps.toFixed(3));
+        var d = i - shelf.pos;
+        var ad = Math.abs(d);
+        var sign = d < 0 ? -1 : 1;
+        /* 빈 칸(hole) 하나를 건너뛰고 배치 — 중앙 앨범 양옆이 휑하게 트인다 */
+        var x = d === 0 ? 0 : sign * (shelf.gap + shelf.hole + (ad - 1) * shelf.gap * 0.92);
+        var ang = ad <= 1 ? -d * 52 : (d < 0 ? 1 : -1) * (52 + Math.min(ad - 1, 2) * 5);
+        var near = Math.max(0, 1 - ad);
+        setProp(el, '--xi', x.toFixed(2) + 'px');
+        setProp(el, '--zi', (112 - Math.min(ad, 5) * 26).toFixed(1) + 'px');
+        setProp(el, '--ang', ang.toFixed(2) + 'deg');
+        setProp(el, '--br', (1 - Math.min(ad, 5) * 0.09).toFixed(3));
+        /* 주연은 크게, 조연은 작게 — 스포트 받는 중앙만 확연히 뜬다 */
+        setProp(el, '--py', (-shelf.lift * near).toFixed(1) + 'px');
+        setProp(el, '--pz', (104 * near).toFixed(1) + 'px');
+        setProp(el, '--ps', (0.8 + 0.36 * near).toFixed(3));
       }
       var f = (i === focusIdx);
       if (el.__front !== f) { el.__front = f; el.classList.toggle('is-front', f); }
-      el.style.zIndex = f ? 12 : 1;
+      var z = f ? 12 : 1;
+      if (el.__z !== z) { el.__z = z; el.style.zIndex = z; }
     }
     if (changed) shelf.last = shelf.pos;
     if (focusIdx !== shelf.lastFocus) {
       shelf.lastFocus = focusIdx;
       setFocus(focusIdx, false);
-      placeLight();
-      requestAnimationFrame(placeLight);
+      placeLightSoon(state.drag ? 130 : 40);
     }
-  }
-
-  /* ── 03 PROJECTION ───────────────────────────────────── */
-  var proj = { which: 0, ready: false };
-
-  function renderProj(instant) {
-    var r = REL[state.focus];
-    var title = SHORT[r.id] || r.title;
-    var t = $('#dg-pj-title');
-    $('#dg-pj-sub').textContent = r.title;
-    $('#dg-pj-l').textContent = r.artist;
-    $('#dg-pj-r').innerHTML = '<b>' + String(state.focus + 1).padStart(2, '0') + '</b> / ' + N + ' · ' + r.year;
-    t.textContent = title;
-    var len = title.length;
-    t.style.fontSize = len > 14 ? 'clamp(24px, 3.9vw, 54px)' : (len > 9 ? 'clamp(30px, 5vw, 68px)' : '');
-    t.style.letterSpacing = len > 12 ? '.1em' : (len > 7 ? '.14em' : '.18em');
-
-    var cur = shots[proj.which], next = shots[proj.which ^ 1];
-    var img = next.querySelector('img');
-    img.src = r.cover;
-    img.alt = r.title + ' — ' + r.artist;
-    if (instant || !proj.ready || REDUCE) {
-      cur.classList.remove('is-on');
-      next.classList.add('is-on');
-    } else {
-      next.classList.add('is-on');
-      cur.classList.remove('is-on');
-    }
-    proj.which ^= 1;
-    proj.ready = true;
   }
 
   /* ── 선택(튀어나옴) ──────────────────────────────────── */
@@ -358,30 +355,24 @@
     return null;
   }
 
-  function setSel(on) {
-    on = !!on && state.mode !== 'grid' && state.mode !== 'proj';
-    if (state.sel === on) { if (on) placeLight(); return; }
-    state.sel = on;
-    $$('.dg-item', stage).forEach(function (el) { el.classList.remove('is-sel'); });
-    if (on) {
-      var el = focusEl();
-      if (el) el.classList.add('is-sel');
-      hideTip();
-      if (state.mode === 'shelf') {
-        setTimeout(function () { if (state.sel) placeLight(); }, 420);
-      }
-    }
-    placeLight();
+  /* 스포트는 따로 켜지 않는다 — 맨 앞 슬롯에 들어온 앨범이 곧 주인공이다 */
+  var lightTimer = 0;
+  function placeLightSoon(delay) {
+    if (lightTimer) return;
+    lightTimer = setTimeout(function () { lightTimer = 0; placeLight(); }, delay || 90);
+  }
+
+  /* 맨 앞 앨범만 크게·앞으로 — 뒤쪽 앨범은 작게 */
+  function setSpot(el, on) {
+    if (!el) return;
+    setProp(el, '--ps', on ? '1.17' : '1');
+    setProp(el, '--py', on ? (-dgw * 0.12).toFixed(1) + 'px' : '0px');
+    setProp(el, '--pz', on ? '22px' : '0px');
   }
 
   function placeLight() {
     if (!light) return;
-    var want = state.mode === 'shelf' || (state.sel && state.mode !== 'grid' && state.mode !== 'proj');
-    if (!want) {
-      light.classList.remove('is-on');
-      return;
-    }
-    if (state.mode === 'ring' && !ring.idle) { light.classList.remove('is-on'); return; }
+    if (state.mode === 'grid') { light.classList.remove('is-on'); return; }
     var r = REL[state.focus], pal = r.pal || {};
     light.style.setProperty('--l', pal.l || '#FF6B13');
     light.style.setProperty('--r', pal.r || '#0158B9');
@@ -406,21 +397,36 @@
   }
 
   /* ── 포커스 · 상세 ───────────────────────────────────── */
+  var detailTimer = 0, focusAt = 0;
+
+  function scheduleDetail(delay) {
+    if (detailTimer) return;
+    detailTimer = setTimeout(function () { detailTimer = 0; renderDetail(); }, delay || 120);
+  }
+  function flushDetail() {
+    if (detailTimer) { clearTimeout(detailTimer); detailTimer = 0; }
+    renderDetail();
+  }
+
   function setFocus(i, animate) {
     i = clamp(i, 0, N - 1);
     var changed = i !== state.focus;
+    var now = Date.now();
+    /* 링을 빠르게 돌리는 동안 상세 패널을 매 슬롯마다 다시 그리면 그 자리에서 끊긴다 */
+    var spinning = !!state.drag || (now - focusAt) < 80;
+    focusAt = now;
     state.focus = i;
     if (changed) {
       if (state.mode === 'ring') ring.lastFocus = clamp(Math.round(-ring.rot / ring.step), 0, ring.slots - 1);
       if (state.mode === 'shelf') shelf.lastFocus = clamp(Math.round(shelf.pos), 0, N - 1);
     }
-    renderDetail();
-    if (state.mode === 'proj') renderProj(!animate);
-    if (state.mode === 'grid') syncGrid();
-    gridCells.forEach(function (c, k) { c.classList.toggle('is-focus', k === i); });
+    if (spinning) scheduleDetail(130); else flushDetail();
+    if (state.mode === 'grid') {
+      syncGrid();
+      gridCells.forEach(function (c, k) { c.classList.toggle('is-focus', k === i); });
+    }
     var cnt = document.getElementById('dg-i');
     if (cnt) cnt.textContent = String(i + 1).padStart(2, '0');
-    if (state.sel) { setSel(false); }
     if (state.open) {
       renderTracks();
       requestAnimationFrame(function () {
@@ -525,21 +531,19 @@
     $$('.dg-mode', document).forEach(function (b) {
       b.setAttribute('aria-pressed', String(b.dataset.dgMode === m));
     });
-    [['ring', views.ring], ['shelf', views.shelf], ['proj', views.proj], ['grid', views.grid]].forEach(function (p) {
+    [['ring', views.ring], ['shelf', views.shelf], ['grid', views.grid]].forEach(function (p) {
       p[1].classList.toggle('is-on', p[0] === m);
     });
-    setSel(false);
+    hideTip();
     if (m === 'ring') { ring.slot = clamp(ring.slot, 0, ring.slots - 1); ring.rot = -ring.slot * ring.step; ring.vel = 0; applyRing(true); }
     if (m === 'shelf') { shelf.pos = state.focus; shelf.vel = 0; applyShelf(true); }
-    if (m === 'proj') { renderProj(true); }
     if (m === 'grid') { views.grid.classList.add('is-in'); syncGrid(); }
     placeLight();
     var hint = $('#dg-hint');
     if (hint) {
       hint.innerHTML = m === 'ring' ? '<b>DRAG</b> 또는 <b>휠</b>로 링 회전'
         : m === 'shelf' ? '<b>DRAG</b> · <b>휠</b> · <b>← →</b> 로 서가 넘기기'
-        : m === 'proj' ? '<b>DRAG</b> · <b>휠</b> 로 다음 사진'
-        : '<b>CLICK</b> 으로 선택 · 한 번 더 누르면 트랙';
+        : '<b>CLICK</b> 이면 바로 트랙리스트';
     }
     syncModeBar();
     kick();
@@ -586,7 +590,7 @@
     if (ring.idle === on) return;
     ring.idle = on;
     views.ring.classList.toggle('is-idle', on);
-    if (on && state.sel) placeLight();
+    if (on) placeLight();
   }
 
   function frame(t) {
@@ -632,103 +636,138 @@
     if (busy) kick();
   }
 
-  /* ── 입력 ────────────────────────────────────────────── */
+  /* ── 입력 ──────────────────────────────────────────────
+     touch-action: none + 포인터 캡처 + 3px 임계값.
+     세로 제스처는 페이지 스크롤을 JS가 대신한다(관성 포함). */
+  var scrollMomentum = { raf: 0 };
+
+  function scrollingEl() { return document.scrollingElement || document.documentElement; }
+
+  function startScrollMomentum(v) {
+    if (!v || Math.abs(v) < 0.7) return;
+    stopScrollMomentum();
+    var el = scrollingEl();
+    (function step() {
+      v *= 0.95;
+      if (Math.abs(v) < 0.45) { scrollMomentum.raf = 0; return; }
+      el.scrollTop -= v * 16;
+      scrollMomentum.raf = requestAnimationFrame(step);
+    })();
+  }
+  function stopScrollMomentum() {
+    if (scrollMomentum.raf) { cancelAnimationFrame(scrollMomentum.raf); scrollMomentum.raf = 0; }
+  }
+
   function onPointerDown(e) {
+    if (state.mode === 'grid') return;                 /* 전체 보기는 세로 스크롤 영역 */
     if (e.pointerType === 'mouse' && e.button != null && e.button !== 0) return;
+    stopScrollMomentum();
     state.moved = 0;
     var t = e.target.closest ? e.target.closest('.dg-item') : null;
     state.drag = {
+      id: e.pointerId,
       x0: e.clientX, y0: e.clientY, t0: Date.now(), moved: 0, axis: null,
-      touch: e.pointerType === 'touch' || e.pointerType === 'pen',
-      rot0: ring.rot, pos0: shelf.pos, item: t, last: e.clientX, lastT: Date.now(), vx: 0
+      touch: e.pointerType !== 'mouse',
+      rot0: ring.rot, pos0: shelf.pos, item: t,
+      last: e.clientX, lastY: e.clientY, lastT: Date.now(), vx: 0, vy: 0
     };
-    window.addEventListener('pointermove', onPointerMove, { passive: false });
-    window.addEventListener('pointerup', onPointerUp);
-    window.addEventListener('pointercancel', onPointerUp);
-    window.addEventListener('touchmove', onTouchMove, { passive: false });
+    if (views.ring) views.ring.classList.add('is-drag');
+    if (views.shelf) views.shelf.classList.add('is-drag');
+    /* 손가락이 무대 밖으로 나가도 move/up을 계속 받는다 */
+    try { if (stage.setPointerCapture && e.pointerId != null) stage.setPointerCapture(e.pointerId); } catch (err) {}
+    stage.addEventListener('pointermove', onPointerMove, { passive: false });
+    stage.addEventListener('pointerup', onPointerUp);
+    stage.addEventListener('pointercancel', onPointerUp);
+    stage.addEventListener('touchmove', onTouchMove, { passive: false });
+    if (e.pointerType !== 'mouse' && e.cancelable) e.preventDefault();
   }
 
-  /* iOS — 가로 스와이프 동안은 브라우저 스크롤을 확실히 막는다 */
   function onTouchMove(e) {
-    var d = state.drag;
-    if (!d || d.axis !== 'x') return;
+    if (!state.drag) return;
     if (e.cancelable) e.preventDefault();
+  }
+
+  function endDragListeners() {
+    stage.removeEventListener('pointermove', onPointerMove);
+    stage.removeEventListener('pointerup', onPointerUp);
+    stage.removeEventListener('pointercancel', onPointerUp);
+    stage.removeEventListener('touchmove', onTouchMove);
+    if (views.ring) views.ring.classList.remove('is-drag');
+    if (views.shelf) views.shelf.classList.remove('is-drag');
   }
 
   function onPointerMove(e) {
     var d = state.drag;
     if (!d) return;
-    var dx = e.clientX - d.x0, dy = e.clientY - d.y0;
-    d.moved = Math.max(d.moved, Math.abs(dx) + Math.abs(dy));
+    if (d.id != null && e.pointerId != null && e.pointerId !== d.id) return;
     var now = Date.now();
-    var dtm = Math.max(16, now - d.lastT);
-    var stepPx = e.clientX - d.last;
-    d.last = e.clientX;
-    d.lastT = now;
-    if (d.moved < 5) return;
+    var dx = e.clientX - d.x0, dy = e.clientY - d.y0;
+    var stepX = e.clientX - d.last, stepY = e.clientY - d.lastY;
+    var dtm = Math.max(8, now - d.lastT);
+    d.last = e.clientX; d.lastY = e.clientY; d.lastT = now;
+    d.moved = Math.max(d.moved, Math.abs(dx) + Math.abs(dy));
+
     if (!d.axis) {
-      d.axis = Math.abs(dx) > Math.abs(dy) * 1.15 ? 'x' : 'y';
-      if (d.axis === 'y') {           // 세로 제스처는 페이지 스크롤에 넘긴다
-        window.removeEventListener('pointermove', onPointerMove);
-        window.removeEventListener('pointerup', onPointerUp);
-        window.removeEventListener('pointercancel', onPointerUp);
-        window.removeEventListener('touchmove', onTouchMove);
-        state.drag = null;
-        return;
-      }
+      if (d.moved < 3) return;                          /* 3px만 움직여도 바로 방향을 잡는다 */
+      d.axis = Math.abs(dx) >= Math.abs(dy) ? 'x' : 'y';
+      if (d.axis === 'y') return;
+      hideTip();
     }
-    if (d.axis !== 'x') return;
-    if (state.sel) setSel(false);
-    var K = d.touch ? 0.46 : 0.28;
+
+    if (d.axis === 'y') {
+      /* 세로 제스처 — 브라우저 대신 페이지를 스크롤한다 */
+      d.vy = (stepY / dtm) * 16;
+      scrollingEl().scrollTop -= stepY;
+      if (e.cancelable) e.preventDefault();
+      return;
+    }
+
+    hideTip();
+    var K = d.touch ? 0.62 : 0.3;
     if (state.mode === 'ring') {
-      d.vx = (stepPx / dtm) * 16 * K;
+      d.vx = (stepX / dtm) * 16 * K;
       var r0 = d.rot0 + dx * K;
       var lo = -(ring.slots - 1) * ring.step;
       if (r0 > 0) r0 *= 0.32;
       else if (r0 < lo) r0 = lo + (r0 - lo) * 0.32;
       ring.rot = r0;
-      applyRing(false, true);
     } else if (state.mode === 'shelf') {
-      d.vx = (stepPx / dtm) * 16 / shelf.gap;
+      d.vx = (stepX / dtm) * 16 / shelf.gap;
       var p0 = d.pos0 - dx / shelf.gap;
       if (p0 < 0) p0 *= 0.34;
       else if (p0 > N - 1) p0 = (N - 1) + (p0 - (N - 1)) * 0.34;
       shelf.pos = p0;
-      applyShelf(false, true);
     }
+    /* 실제 스타일 쓰기는 rAF 루프 한 곳에서만 */
     if (e.cancelable) e.preventDefault();
     kick();
   }
 
-  function onPointerUp() {
-    window.removeEventListener('pointermove', onPointerMove);
-    window.removeEventListener('pointerup', onPointerUp);
-    window.removeEventListener('pointercancel', onPointerUp);
-    window.removeEventListener('touchmove', onTouchMove);
+  function onPointerUp(e) {
     var d = state.drag;
+    if (d && e && d.id != null && e.pointerId != null && e.pointerId !== d.id) return;
+    endDragListeners();
     state.drag = null;
     if (!d) return;
+    try { if (stage.releasePointerCapture && d.id != null) stage.releasePointerCapture(d.id); } catch (err) {}
     state.moved = d.moved;
-    var quick = Date.now() - d.t0 < 520;
-    if (d.moved < 8 && quick) {
+
+    if (d.axis === 'y') { startScrollMomentum(d.vy); return; }
+
+    var quick = Date.now() - d.t0 < 620;
+    if (d.moved < 9 && quick) {
       var it = d.item;
       if (it) handleItemTap(it);
       return;
     }
-    if (state.mode === 'proj') {
-      if (d.moved > 40) {
-        var ddx = d.last - d.x0;
-        go(state.focus + (ddx > 0 ? -1 : 1));
-      }
-      return;
-    }
+
     if (state.mode === 'ring') {
-      ring.vel = clamp(d.vx * (d.touch ? 1.35 : 1), -18, 18);
+      ring.vel = clamp(d.vx * (d.touch ? 1.7 : 1.1), -22, 22);
       var k = clamp(Math.round(-ring.rot / ring.step), 0, ring.slots - 1);
       ring.slot = k;
       setFocus(mod(k), true);
     } else if (state.mode === 'shelf') {
-      shelf.vel = clamp(d.vx * 9, -0.6, 0.6);
+      shelf.vel = clamp(d.vx * 9, -0.7, 0.7);
       var k2 = clamp(Math.round(shelf.pos), 0, N - 1);
       setFocus(k2, true);
     }
@@ -737,32 +776,27 @@
 
   function handleItemTap(it) {
     var i = +it.dataset.i;
-    var isFocus;
+    hideTip();
     if (state.mode === 'ring') {
-      isFocus = (+it.dataset.s === ring.slot);
-      if (!isFocus) {
+      /* 뒤쪽 앨범을 누르면 그 자리로 스냅 — 맨 앞에 오는 순간 스포트가 켜진다.
+         맨 앞 앨범을 누르면 기다림 없이 바로 트랙리스트. */
+      if (+it.dataset.s !== ring.slot) {
         ring.slot = clamp(+it.dataset.s, 0, ring.slots - 1);
         ring.vel = 0;
         setFocus(i, true);
-        setSel(true);
         kick();
         return;
       }
-    } else if (state.mode === 'shelf') {
-      isFocus = Math.round(shelf.pos) === i;
-      if (!isFocus) { shelf.vel = 0; setFocus(i, true); kick(); return; }
-      toggleTracks(!state.open);
-      return;
-    } else if (state.mode === 'grid') {
-      if (state.focus !== i) { setFocus(i, true); return; }
-      toggleTracks(!state.open);
-      return;
-    } else {
       toggleTracks(!state.open);
       return;
     }
-    if (!state.sel) { setSel(true); }
-    else { toggleTracks(!state.open); }
+    if (state.mode === 'shelf') {
+      if (Math.round(shelf.pos) !== i) { shelf.vel = 0; setFocus(i, true); kick(); return; }
+      toggleTracks(!state.open);
+      return;
+    }
+    if (state.focus !== i) { setFocus(i, true); return; }
+    toggleTracks(!state.open);
   }
 
   function onWheel(e) {
@@ -771,12 +805,6 @@
     var dv = horizontal ? e.deltaX : e.deltaY;
     if (!dv) return;
     e.preventDefault();
-    if (state.mode === 'proj') {
-      if (Math.abs(dv) < 12) return;
-      go(state.focus + (dv > 0 ? 1 : -1));
-      return;
-    }
-    if (state.sel) setSel(false);
     if (state.mode === 'ring') {
       ring.rot = clamp(ring.rot - dv * 0.06, -(ring.slots - 1) * ring.step, 0);
       ring.vel = 0;
@@ -808,6 +836,19 @@
     }
   }
 
+  /* ── 레이아웃 갱신 (iOS 주소창 높이 변화 같은 잦은 resize는 건너뛴다) ── */
+  var lastW = 0, lastH = 0;
+
+  function relayout(force) {
+    var w = stage.clientWidth, h = stage.clientHeight;
+    if (!force && w === lastW && Math.abs(h - lastH) < 96) return;
+    lastW = w; lastH = h;
+    setPerf();
+    measure();
+    layoutRing();
+    layoutShelf();
+  }
+
   /* ── 초기화 ──────────────────────────────────────────── */
   function init() {
     build();
@@ -828,19 +869,17 @@
     stage.setAttribute('tabindex', '0');
     stage.addEventListener('keydown', onKey);
 
-    var gate = $('#dg-proj');
-    if (gate) gate.addEventListener('click', function () {
-      if (state.moved > 8) return;
-      hideTip();
-      toggleTracks(!state.open);
-    });
-
-    var ro;
     if ('ResizeObserver' in window) {
-      ro = new ResizeObserver(function () { measure(); layoutRing(); layoutShelf(); });
+      var ro = new ResizeObserver(function () { relayout(false); });
       ro.observe(stage);
     }
-    window.addEventListener('resize', function () { measure(); layoutRing(); layoutShelf(); });
+    window.addEventListener('resize', function () { relayout(false); });
+
+    /* PC ↔ 모바일 전환은 창 크기가 그대로여도 레이아웃·페인트 등급이 바뀐다 */
+    if (window.MutationObserver) {
+      new MutationObserver(function () { relayout(true); })
+        .observe(document.body, { attributes: true, attributeFilter: ['data-view'] });
+    }
 
     if ('IntersectionObserver' in window) {
       new IntersectionObserver(function (es) {
