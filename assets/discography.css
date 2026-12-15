@@ -45,6 +45,7 @@
 .dg-mode[aria-pressed="true"]::after { transform: scaleX(1); }
 
 .dg-nav { display: flex; align-items: center; gap: 14px; padding: 0 2px; }
+.dg-nav[hidden] { display: none !important; }
 .dg-arrow {
   width: 30px; height: 30px; display: grid; place-items: center;
   border: 1px solid var(--hair-2);
@@ -393,31 +394,175 @@ body[data-theme="light"] .dg-light { display: none !important; }
 }
 body[data-theme="light"] .dg-shelf-shadow { background: radial-gradient(ellipse 44% 100% at 50% 0%, rgba(0,0,0,.11), transparent 72%); }
 
-/* 처음으로·끝으로 — 무대 양옆에 붙은 작은 점프 버튼 (셸프 모드에서만 보인다) */
+/* 처음으로·끝으로 — 무대 위쪽 여백에 놓는다. 박스 없이 텍스트 + 밑줄만 (셸프 모드에서만 보인다) */
 .dg-jumps { position: absolute; inset: 0; pointer-events: none; z-index: 30; }
 .dg-jump {
-  position: absolute; top: 50%; transform: translateY(-50%);
+  position: absolute; top: 2px;
   pointer-events: auto; cursor: pointer;
-  display: inline-flex; align-items: center; gap: 9px;
-  padding: 10px 13px 9px;
-  border: 1px solid var(--hair-2);
-  background: color-mix(in srgb, var(--bg) 72%, transparent);
-  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+  display: inline-flex; align-items: center; gap: 7px;
+  padding: 1px 1px 4px;
+  border: 0; background: none; box-shadow: none;
+  border-bottom: 1px solid var(--hair-2);
   color: var(--dim);
-  transition: border-color .25s ease, color .25s ease, background .25s ease, transform .18s ease,
+  transition: border-color .25s ease, color .25s ease, transform .18s ease,
               opacity .28s ease, visibility .28s;
   -webkit-tap-highlight-color: transparent;
 }
 .dg-jump.is-first { left: calc(var(--gut) + 2px); }
 .dg-jump.is-last { right: calc(var(--gut) + 2px); }
-.dg-jump-g { font-family: var(--mono); font-size: 12px; letter-spacing: .02em; line-height: 1; }
+.dg-jump-g { font-family: var(--mono); font-size: 11px; letter-spacing: .02em; line-height: 1; }
 .dg-jump em { font-style: normal; font-family: var(--sans); font-size: 10.5px; letter-spacing: .04em; line-height: 1; }
-.dg-jump:hover { border-color: var(--accent); color: var(--ink); }
-.dg-jump:active { transform: translateY(-50%) scale(.95); }
-.dg-jump:focus-visible { outline: 1px solid var(--accent); outline-offset: 2px; }
+.dg-jump:hover, .dg-jump:focus-visible { color: var(--ink); border-bottom-color: var(--accent); }
+.dg-jump:hover .dg-jump-g, .dg-jump:focus-visible .dg-jump-g { color: var(--accent-ink); }
+.dg-jump:active { transform: translateY(1px); }
+.dg-jump:focus-visible { outline: 1px solid var(--accent); outline-offset: 3px; }
 .dg-stage[data-perf="lite"] .dg-jump { -webkit-backdrop-filter: none; backdrop-filter: none; }
+/* 셸프 모드에서만 — 전체 보기·피처링에서는 점프 버튼을 걷어낸다 */
+.dg-stage[data-mode="grid"] .dg-jumps,
+.dg-stage[data-mode="feat"] .dg-jumps { display: none; }
 
-/* 03 PROJECTION(유년) 모드와 RING 모드는 삭제됐다 — SHELF · GRID 두 가지 모드만 남는다 */
+/* 03 PROJECTION(유년) 모드와 RING 모드는 삭제됐다 — SHELF · GRID · FEATURING 세 가지 모드만 남는다 */
+
+/* ── 03 FEATURING — 작은 커버 아이콘 리스트 ────────────── */
+/* 무대 높이는 내용에 맞춘다 (그리드와 같은 취급)
+   v149 — 모바일 선택자를 함께 걸어야 한다. `body[data-view="mobile"] .dg-stage`
+   (특이도 0,2,1 · height 372px)가 모드 규칙(0,2,0)을 이겨서, 폰에서는 무대가 372px 에
+   갇힌 채 86곡 목록이 그 밖으로 흘러 03/아카이브 위를 덮었다(IMG_1703). */
+.dg-stage[data-mode="feat"],
+body[data-view="mobile"] .dg-stage[data-mode="feat"] {
+  height: auto; min-height: 0;
+  overflow: visible;
+  touch-action: pan-y;
+  -webkit-user-select: auto; user-select: auto;
+}
+.dg-feat {
+  z-index: 6;
+  overflow: visible;
+  opacity: 0; visibility: hidden; pointer-events: none;
+  transition: opacity .45s ease, visibility .45s;
+}
+/* v150 — 피처링 목록은 '켜져 있을 때만' 흐름에 놓는다. 전에는 늘 position:relative 라
+   꺼진 뒤에도 펼쳐 둔 86곡 목록(모바일 약 4,900px)이 무대 높이로 남아, FEATURING 을
+   펼쳤다가 GRID 로 돌아오면 02 와 03/아카이브 사이에 빈 여백이 그대로 생겼다.
+   꺼지면 .dg-view 기본값(absolute)으로 빠져 페이드아웃만 하고 높이는 0 이 된다. */
+.dg-feat.is-on {
+  position: relative; inset: auto;
+  opacity: 1; visibility: visible; pointer-events: auto;
+}
+.dg-feat-in {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  /* v153 — 행 우선(v148 방식): 왼쪽→오른쪽, 위→아래. 86곡이면 43행 × 2열,
+     접힌 5줄일 때는 1·2 / 3·4 / … / 9·10 이 위에서 아래로 채워진다 */
+  grid-auto-flow: row;
+  grid-auto-rows: auto;
+  gap: 0 30px;
+  max-width: calc(var(--maxw) - var(--gut) * 2);
+  margin: 0 auto;
+  width: 100%;
+  padding: 2px calc(var(--gut) + 2px) 26px;
+}
+/* 접힌 상태 — 5줄만 남긴다 (PC 5줄 = 10곡, 모바일 5곡). 남은 줄은 display:none 이라
+   그리드가 다시 흐르므로 펼칠 때와 접힐 때 모두 위에서부터 순서대로 채워진다 */
+.dg-feat[data-collapsed="true"] .dg-frow:nth-child(n+11) { display: none; }
+body[data-view="mobile"] .dg-feat[data-collapsed="true"] .dg-frow:nth-child(n+6) { display: none; }
+/* 펼치기 버튼 줄 — 03/아카이브·04/원문 링크와 같은 .more 규격을 그대로 쓰고
+   폭만 피처링 목록(=.dg-feat-in)에 맞춘다 */
+.dg-feat-morewrap {
+  max-width: calc(var(--maxw) - var(--gut) * 2);
+  margin: 0 auto;
+  width: 100%;
+  padding: 0 calc(var(--gut) + 2px);
+}
+.dg-feat-morewrap .more { padding: 22px 0 30px; border-bottom: 0; }
+/* 버튼 글자가 두 줄로 꺾이지 않게 — 한 줄짜리 라벨이다 */
+.dg-feat-morewrap .more-btns > button { white-space: nowrap; }
+/* .more-more/.more-all 은 display 가 지정되어 있어 [hidden] 만으로는 숨지 않는다 */
+.dg-feat-morewrap .more-btns > [hidden] { display: none !important; }
+/* 플로팅 접기 — 목록을 내리는 동안 화면 아래에 따라다닌다 (03/아카이브와 같은 방식).
+   부모(.dg-feat)가 목록 전체 높이를 가지므로 그 안에서만 붙어 있는다 */
+.dg-feat-fl {
+  position: sticky;
+  top: calc(100vh - 96px);
+  z-index: 45;
+  height: 0;
+  overflow: visible;
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+}
+.dg-feat-fl[hidden] { display: none; }
+.dg-feat-fl-in {
+  width: 100%;
+  max-width: calc(var(--maxw) - var(--gut) * 2);
+  margin: 0 auto;
+  padding: 0 calc(var(--gut) + 2px);
+  display: flex;
+  justify-content: flex-end;
+}
+body[data-view="mobile"] .dg-feat-fl { top: calc(100vh - 84px); }
+body[data-view="mobile"] .dg-feat-fl-in { padding: 0 var(--gut); }
+.dg-frow {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr) auto 14px;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 2px;
+  border-bottom: 1px solid var(--hair);
+  color: inherit;
+  text-decoration: none;
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity .45s ease, transform .45s cubic-bezier(.16, 1, .3, 1), background .25s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+.dg-feat.is-in .dg-frow { opacity: 1; transform: none; }
+.dg-frow-art {
+  display: block; width: 44px; height: 44px;
+  background: var(--bg-2);
+  border: 1px solid var(--hair-2);
+  overflow: hidden;
+  transition: border-color .3s ease, filter .3s ease;
+}
+.dg-frow-art img {
+  width: 100%; height: 100%; object-fit: cover; display: block;
+  filter: saturate(.92) brightness(.95);
+  opacity: 1; transition: opacity .5s ease, transform .45s cubic-bezier(.16, 1, .3, 1), filter .3s ease;
+}
+.dg-frow-art img.is-loaded { opacity: 1; }
+.dg-frow-tx { min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.dg-frow-t {
+  font-size: 13px; line-height: 1.28; font-weight: 600; letter-spacing: -.01em; color: var(--ink-2);
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  transition: color .25s ease;
+}
+.dg-frow-a {
+  font-size: 10.5px; line-height: 1.2; color: var(--dim); letter-spacing: .01em;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.dg-frow-y {
+  font-family: var(--mono); font-size: 9.5px; letter-spacing: .1em; color: var(--dim); opacity: .82;
+  font-variant-numeric: tabular-nums;
+  transition: color .25s ease, opacity .25s ease;
+}
+.dg-frow-o {
+  font-family: var(--mono); font-size: 9px; color: var(--hair-2); text-align: right;
+  opacity: 0; transform: translateX(-2px);
+  transition: opacity .25s ease, transform .25s ease, color .25s ease;
+}
+.dg-frow:hover .dg-frow-t,
+.dg-frow:focus-visible .dg-frow-t { color: var(--ink); }
+.dg-frow:hover .dg-frow-art,
+.dg-frow:focus-visible .dg-frow-art { border-color: var(--accent); }
+.dg-frow:hover .dg-frow-art img,
+.dg-frow:focus-visible .dg-frow-art img { filter: saturate(1.04) brightness(1); transform: scale(1.04); }
+.dg-frow:hover .dg-frow-y { opacity: 1; color: var(--ink-2); }
+.dg-frow:hover .dg-frow-o,
+.dg-frow:focus-visible .dg-frow-o { opacity: 1; transform: none; color: var(--accent-ink); }
+.dg-frow:focus-visible { outline: 1px solid var(--accent); outline-offset: 2px; }
+.dg-feat-empty { font-family: var(--mono); font-size: 11px; color: var(--dim); padding: 20px 0; }
+/* 피처링 모드에서는 앨범 상세·카운터가 의미 없다 */
+body.dg-feat-on .dg-detail, body.dg-feat-on .dg-tracks, body.dg-feat-on .dg-tip { display: none !important; }
 
 /* ── 04 GRID ─────────────────────────────────────────── */
 .dg-grid {
@@ -535,18 +680,26 @@ body[data-theme="light"] .dg-gform { background: rgba(255, 255, 255, .9); color:
   min-height: 4.86em;   /* line-height 1.62 × 3줄 */
 }
 .dg-d-spec {
-  display: grid; grid-template-columns: 84px minmax(0, 1fr);
+  display: grid; grid-template-columns: max-content minmax(0, 1fr);
   gap: 6px 14px;
   font-size: 11.5px;
   align-items: start;
-  /* 줄바꿈이 생기는 음반(수록·발매 판본이 긴 경우)에서도 아래 버튼 줄이 밀리지 않게 */
+  /* 값의 오른쪽 끝을 아래 '다음 →' 버튼 박스의 오른쪽 세로줄에 맞춘다 —
+     그만큼을 여백으로 비워 두고(JS 가 잼) 값을 오른쪽 정렬한다 */
+  padding-right: var(--dg-spec-pad, 0px);
+  /* 값이 두 줄로 늘어나도 아래 버튼 줄이 밀리지 않게 */
   min-height: 65px;
 }
 .dg-d-spec dt {
   font-family: var(--mono); font-size: 8px; letter-spacing: .2em; color: var(--dim);
   text-transform: uppercase; padding-top: 3px;
 }
-.dg-d-spec dd { color: var(--ink-2); line-height: 1.55; }
+.dg-d-spec dd {
+  color: var(--ink-2); line-height: 1.55;
+  /* 발매 · 수록 · 판본 값은 오른쪽 정렬 — 세 줄의 오른쪽 끝이 한 세로줄에 선다 */
+  text-align: right;
+  word-break: keep-all; overflow-wrap: break-word;
+}
 .dg-d-spec dd + dd { margin-top: 0; }
 .dg-d-acts { display: flex; gap: 10px; flex-wrap: wrap; margin-top: auto; align-items: center; }
 .dg-cta {
@@ -718,11 +871,25 @@ body[data-view="mobile"] .dg-stage {
    v142의 스포트 크기(112px)를 기준으로 퍼지게 해서 빛무리가 작아지지 않게 한다. */
 /* 모바일 셸프 — 좁은 화면에 양옆 앨범까지 보이도록 조금 작게 */
 body[data-view="mobile"] .dg-shelf { --dgw: 154px; perspective: 1400px; }
-body[data-view="mobile"] .dg-jump { padding: 11px 10px 10px; gap: 5px; }
+body[data-view="mobile"] .dg-jump { padding: 0 0 4px; gap: 5px; top: 1px; }
 body[data-view="mobile"] .dg-jump.is-first { left: 2px; }
 body[data-view="mobile"] .dg-jump.is-last { right: 2px; }
 body[data-view="mobile"] .dg-jump em { font-size: 9px; letter-spacing: 0; }
-body[data-view="mobile"] .dg-jump-g { font-size: 12px; }
+body[data-view="mobile"] .dg-jump-g { font-size: 10px; }
+body[data-view="mobile"] .dg-feat-in {
+  grid-template-columns: minmax(0, 1fr); gap: 0; padding: 0 var(--gut) 20px;
+  /* 한 열 — 행 방향으로 흐르고, --frows(43)가 둘째 열을 만들어 내지 않게 행 템플릿은 비운다 */
+  grid-auto-flow: row; grid-template-rows: none;
+}
+body[data-view="mobile"] .dg-feat-morewrap { padding: 0 var(--gut); }
+body[data-view="mobile"] .dg-feat-morewrap .more { padding: 16px 0 22px; }
+/* 모바일은 버튼이 하나뿐 — 두 칸 그리드를 그대로 두면 반쪽 폭에 갇힌다 */
+body[data-view="mobile"] .dg-feat-morewrap .more-btns { grid-template-columns: minmax(0, 1fr); }
+body[data-view="mobile"] .dg-frow { grid-template-columns: 40px minmax(0, 1fr) auto 12px; gap: 10px; padding: 7px 0; }
+body[data-view="mobile"] .dg-frow-art { width: 40px; height: 40px; }
+body[data-view="mobile"] .dg-frow-t { font-size: 12.5px; }
+body[data-view="mobile"] .dg-frow-a { font-size: 10px; }
+body[data-view="mobile"] .dg-frow-o { opacity: .5; transform: none; }
 /* 모바일 — 처음·끝 점프는 한 덱의 끝에 섰을 때만 앨범 옆에 뜬다(중간 구간은 숨김).
    첫 앨범 01 → '끝으로 →|', 마지막 앨범 13 → '|← 처음으로' */
 body[data-view="mobile"] .dg-jump { opacity: 0; visibility: hidden; pointer-events: none; }
@@ -733,7 +900,8 @@ body[data-view="mobile"] .dg-gcell-t { font-size: 11px; }
 body[data-view="mobile"] .dg-detail { margin-top: 16px; padding-top: 14px; min-height: 0; }
 body[data-view="mobile"] .dg-d-tt { font-size: 20px; }
 body[data-view="mobile"] .dg-d-note { font-size: 12.5px; line-height: 1.68; min-height: 6.72em; }
-body[data-view="mobile"] .dg-d-spec { grid-template-columns: 62px minmax(0, 1fr); gap: 6px 10px; font-size: 10.5px; min-height: 78px; }
+body[data-view="mobile"] .dg-d-spec { grid-template-columns: max-content minmax(0, 1fr); gap: 6px 10px; font-size: 10.5px; min-height: 78px; }
+body[data-view="mobile"] .dg-d-spec dd { text-align: right; }
 body[data-view="mobile"] .dg-cta, body[data-view="mobile"] .dg-ghost { padding: 9px 12px; font-size: 8.5px; letter-spacing: .12em; }
 body[data-view="mobile"] .dg-tr { grid-template-columns: 20px minmax(0, 1fr) auto auto; gap: 8px; font-size: 12px; padding: 8px 0; }
 body[data-view="mobile"] .dg-tr-list { padding: 6px 0 12px; }

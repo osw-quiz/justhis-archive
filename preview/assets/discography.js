@@ -110,7 +110,9 @@
     var left = Math.max(0, FEAT.length - shown);
     box.setAttribute('data-collapsed', featOpen ? 'false' : 'true');
     var gin = document.getElementById('dg-feat-in');
-    /* PC 는 컬럼 우선 — 접힌 5줄이면 행 5개(왼5·오5), 펼치면 43행(왼43·오43) */
+    /* v153 — 배치는 행 우선(v148)이다. --frows 는 예전 컬럼 우선 시절 값이라
+       지금은 쓰이지 않지만, 남겨 두면 모바일 규칙(grid-template-rows: none)과
+       함께 접힌 줄 수를 그대로 알려 준다 */
     if (gin) gin.style.setProperty('--frows', String(featOpen ? featHalf() : FEAT_ROWS));
     var nEl = document.getElementById('dg-feat-n');
     if (nEl) nEl.innerHTML = '<b>' + shown + '</b> / ' + FEAT.length + '곡 표시';
@@ -687,7 +689,7 @@
         '<dl class="dg-d-spec">' +
           '<dt>발매</dt><dd>' + r.date.replace(/-/g, '.') + ' · ' + esc(r.label) + '</dd>' +
           '<dt>수록</dt><dd>' + r.tracks.length + '곡 · ' + runtime(r) + (lk ? ' · 유튜브 ' + lk + '곡 연결' : '') + '</dd>' +
-          '<dt>발매 판본</dt><dd>' + esc(r.edShort || (r.editions || []).join(' · ')) + '</dd>' +
+          '<dt>판본</dt><dd>' + esc(r.edShort || (r.editions || []).join(' · ')) + '</dd>' +
         '</dl>' +
         '<div class="dg-d-acts">' +
           '<button class="dg-cta" type="button" id="dg-open">트랙 ' + r.tracks.length + '곡 보기 <span aria-hidden="true">→</span></button>' +
@@ -699,6 +701,49 @@
     if (o) o.addEventListener('click', function () { toggleTracks(!state.open); });
     $('#dg-prev2').addEventListener('click', function () { go(state.focus - 1); });
     $('#dg-next2').addEventListener('click', function () { go(state.focus + 1); });
+    alignSpec();
+  }
+
+  /* ── 스펙 값(dd) 정렬 ─────────────────────────────────
+     발매 · 수록 · 판본 세 줄의 값은 오른쪽 정렬로, 셋이 하나의 보이지 않는 세로선에
+     선다. 기본 기준선은 바로 아래 '다음 →' 버튼 박스의 오른쪽 끝선(PC)이고, 모바일은
+     패널 오른쪽 끝이다. '트랙 N곡 보기' 버튼 폭이 곡 수마다 달라서 그 선도 음반마다
+     조금씩 움직인다 — 그릴 때마다, 리사이즈·글꼴 로드 뒤에 다시 잰다.
+     세 줄 중 가장 긴 값이 그 폭에 안 들어가면(긴 판본) 접거나 라벨 쪽으로 파고들지
+     않고, 기준선 자체를 패널 오른쪽 끝 한도 안에서 필요한 만큼 오른쪽으로 옮긴다 —
+     세 줄은 여전히 한 선에 서고, 그 선은 화면에 그리지 않는다(테두리·배경 없음). */
+  function alignSpec() {
+    var spec = detail && $('.dg-d-spec', detail);
+    if (!spec) return;
+    spec.style.removeProperty('--dg-spec-pad');
+    var dds = $$('dd', spec);
+    var box = $('.dg-d-r', detail);
+    if (!box) return;
+    var bb = box.getBoundingClientRect();
+    if (!bb.width) return;                  /* 피처링 모드에서 숨은 동안은 재지 않는다 */
+    /* 1) 여백 0 상태의 칸 폭과, 값이 한 줄로 앉는 실제 글자 폭(레인지)을 잰다 */
+    var avail0 = 0, need = 0;
+    dds.forEach(function (dd) {
+      avail0 = Math.max(avail0, dd.clientWidth);
+      var ws = dd.style.whiteSpace;
+      dd.style.whiteSpace = 'nowrap';
+      var rg = document.createRange();
+      rg.selectNodeContents(dd);
+      var tw = rg.getBoundingClientRect().width;
+      dd.style.whiteSpace = ws;
+      need = Math.max(need, tw);
+    });
+    /* 2) 기준선 — '다음 →' 오른쪽 끝. 넘치면 그만큼 오른쪽으로(패널 끝까지) */
+    var base = bb.right;
+    if (!isMobileView()) {
+      var next = document.getElementById('dg-next2');
+      if (next) base = next.getBoundingClientRect().right;
+    }
+    var availAtBase = avail0 - (bb.right - base);
+    var over = Math.max(0, need - availAtBase + 1);   /* 1px 여유 — 반올림으로 접히지 않게 */
+    var anchor = Math.min(bb.right, base + over);
+    var pad = bb.right - anchor;
+    if (pad > 0.5) spec.style.setProperty('--dg-spec-pad', pad.toFixed(1) + 'px');
   }
 
   function renderTracks() {
@@ -1111,6 +1156,7 @@
     if (state.mode !== 'shelf') stage.style.height = '';
     layoutShelf();
     if (state.mode === 'feat') applyFeatChrome();   /* PC↔모바일 전환 — 접힌 줄 수가 달라진다 */
+    alignSpec();            /* 상세 값 오른쪽 세로줄 — 폭이 바뀌면 다시 잰다 */
     lightStill = false;      /* 새 레이아웃 — 정지한 뒤 다시 잰다 */
     placeLight();
     kick();
@@ -1171,6 +1217,10 @@
       ro.observe(stage);
     }
     window.addEventListener('resize', function () { relayout(false); });
+    /* 웹폰트가 늦게 앉으면 버튼 폭이 달라진다 — 글꼴 준비 뒤 한 번 더 맞춘다 */
+    if (document.fonts && document.fonts.ready && document.fonts.ready.then) {
+      document.fonts.ready.then(function () { alignSpec(); }).catch(function () {});
+    }
 
     /* PC ↔ 모바일 전환은 창 크기가 그대로여도 레이아웃·페인트 등급이 바뀐다 */
     if (window.MutationObserver) {

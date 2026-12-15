@@ -1414,7 +1414,7 @@
   wire();
 
   /* 자동 버전 체크 — 새 버전 배포 시 스크롤 위치 유지하며 자동 새로고침 */
-  var SITE_VER = '147';
+  var SITE_VER = '153';
   (function restoreScrollAfterReload() {
     try {
       var savedY = sessionStorage.getItem('wthp_scroll_y');
@@ -1514,7 +1514,9 @@
 
   var tlBtn = document.getElementById('tl-toggle');
   if (tlBtn) {
-    var openByDefault = document.body.dataset.view !== 'mobile';
+    /* v150 — PC·모바일 모두 처음에는 접힌 상태로 통일 (#timeline 해시 진입 시에만 펼침) */
+    var openByDefault = false;
+    if (location.hash === '#timeline') openByDefault = true;
     tlBtn.setAttribute('aria-expanded', String(openByDefault));
     document.getElementById('tl-body').hidden = !openByDefault;
     document.getElementById('tl-collapsed').hidden = openByDefault;

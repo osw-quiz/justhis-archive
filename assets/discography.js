@@ -28,6 +28,7 @@
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   var REL = D.releases;
   var N = REL.length;
+  var FEAT = window.FEATURING || [];
   var REDUCE = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
 
   /* 모바일이면 'lite' — 무거운 페인트를 CSS에서 끄고, JS도 카드별 갱신을 건너뛴다 */
@@ -59,19 +60,84 @@
     visible: false,
     sel: false,
     moved: 0,
-    tip: true
+    tip: true,
+    tab: 'rel'
   };
   /* v145k — 모드는 SHELF · GRID 둘뿐이다. 예전에 저장된 'ring' 이나 모르는 값은
      SHELF 로 열고, 저장값도 SHELF 로 고쳐 다음 방문부터 그대로 열리게 한다 */
   try {
     var saved = localStorage.getItem('ja_dg_mode');
-    state.mode = saved === 'grid' ? 'grid' : 'shelf';
-    if (saved && saved !== state.mode) localStorage.setItem('ja_dg_mode', state.mode);
+    state.mode = (saved === 'grid' || saved === 'feat') ? saved : 'shelf';
   } catch (e) {}
 
   var dgw = 200;
   var tilt = 13;
   var persp = 2600;
+
+  /* ── 03 FEATURING ─────────────────────────────────────── */
+  function featRow(f, i) {
+    var yt = /youtube\.com/.test(f.url || '');
+    return '<a class="dg-frow" href="' + esc(f.url) + '" target="_blank" rel="noopener noreferrer"' +
+      ' data-src="' + (yt ? 'yt' : 'am') + '" aria-label="' + esc(f.title + ', ' + f.artist + ', ' + f.year + ' — 새 창에서 열기') + '"' +
+      ' title="' + esc(f.album + ' · ' + f.year + (yt ? ' · YouTube' : ' · Apple Music')) + '">' +
+      '<span class="dg-frow-art">' +
+        (f.cover ? '<img src="' + f.cover + '" alt="" width="44" height="44" loading="lazy" decoding="async"' +
+          ' style="transition-delay:' + ((i % 24) * 12) + 'ms">' : '') +
+      '</span>' +
+      '<span class="dg-frow-tx"><span class="dg-frow-t">' + esc(f.title) + '</span>' +
+        '<span class="dg-frow-a">' + esc(f.artist) + '</span></span>' +
+      '<span class="dg-frow-y">' + esc(f.year) + '</span>' +
+      '<span class="dg-frow-o" aria-hidden="true">' + (yt ? '▶' : '↗') + '</span>' +
+    '</a>';
+  }
+
+  /* ── 03 FEATURING — 접기/펼치기 (v149) ─────────────────
+     처음에는 5줄(PC 10곡 · 모바일 5곡)만, 펼치면 86곡 전체. 펼친 동안에는
+     하단 '접기'와 함께 화면 아래에 플로팅 '접기 ↑'가 따라다닌다(03/아카이브와 같은 방식). */
+  var FEAT_ROWS = 5;          /* 접힌 상태에서 남기는 줄 수 */
+  var featOpen = false;
+
+  function featHalf() { return Math.max(1, Math.ceil(FEAT.length / 2)); }
+  function featShown() {
+    if (featOpen) return FEAT.length;
+    return isMobileView() ? FEAT_ROWS : FEAT_ROWS * 2;
+  }
+  /* 접힘·펼침에 따라 목록 규격(--frows)과 버튼·카운터·플로팅 접기를 한 번에 맞춘다 */
+  function applyFeatChrome() {
+    var box = document.getElementById('dg-feat');
+    if (!box) return;
+    var shown = featShown();
+    var left = Math.max(0, FEAT.length - shown);
+    box.setAttribute('data-collapsed', featOpen ? 'false' : 'true');
+    var gin = document.getElementById('dg-feat-in');
+    /* v153 — 배치는 행 우선(v148)이다. --frows 는 예전 컬럼 우선 시절 값이라
+       지금은 쓰이지 않지만, 남겨 두면 모바일 규칙(grid-template-rows: none)과
+       함께 접힌 줄 수를 그대로 알려 준다 */
+    if (gin) gin.style.setProperty('--frows', String(featOpen ? featHalf() : FEAT_ROWS));
+    var nEl = document.getElementById('dg-feat-n');
+    if (nEl) nEl.innerHTML = '<b>' + shown + '</b> / ' + FEAT.length + '곡 표시';
+    var moreBtn = document.getElementById('dg-feat-more');
+    if (moreBtn) {
+      moreBtn.hidden = featOpen || left <= 0;
+      moreBtn.setAttribute('aria-expanded', String(!!featOpen));
+      moreBtn.setAttribute('aria-controls', 'dg-feat-in');
+      moreBtn.innerHTML = '나머지 ' + left + '곡 더 보기 <span aria-hidden="true">+' + left + '</span>';
+    }
+    var fl = document.getElementById('dg-feat-fl');
+    if (fl) fl.hidden = !featOpen;
+    var bf = document.getElementById('dg-feat-fold2');
+    if (bf) bf.hidden = !featOpen;
+  }
+  function setFeatOpen(open, scrollBack) {
+    featOpen = !!open;
+    applyFeatChrome();
+    /* 접을 때는 목록 끝에 남지 않게 디스코그래피 머리로 돌려준다 */
+    if (!featOpen && scrollBack) {
+      var sec = document.getElementById('discography');
+      if (sec) sec.scrollIntoView({ behavior: REDUCE ? 'auto' : 'smooth', block: 'start' });
+    }
+    kick();
+  }
 
   /* ── 공통 ────────────────────────────────────────────── */
   function esc(s) {
@@ -189,18 +255,39 @@
       }).join('') +
       '</div></div>' +
 
+      /* 03 FEATURING — 작은 커버 아이콘 + 곡명·아티스트·연도, 누르면 원문(유튜브)으로
+         v149 — 처음에는 5줄만. 그 아래 03/아카이브와 같은 규격의 펼치기 줄,
+         펼치면 하단 접기 + 따라다니는 플로팅 접기 */
+      '<div class="dg-view dg-feat" id="dg-feat" data-collapsed="true">' +
+      '<div class="dg-feat-fl" id="dg-feat-fl" hidden><div class="dg-feat-fl-in">' +
+        '<button class="ar-float-fold" id="dg-feat-fold" type="button">접기 ↑</button>' +
+      '</div></div>' +
+      '<div class="dg-feat-in" id="dg-feat-in">' +
+        (FEAT.length ? FEAT.map(featRow).join('') : '<p class="dg-feat-empty">피처링 목록을 불러오지 못했습니다.</p>') +
+      '</div>' +
+      '<div class="dg-feat-morewrap" id="dg-feat-morewrap">' +
+        '<div class="more" id="dg-feat-more-box">' +
+          '<p class="more-n" id="dg-feat-n">—</p>' +
+          '<div class="more-btns">' +
+            '<button class="more-more" id="dg-feat-more" type="button">나머지 곡 더 보기 <span aria-hidden="true">+</span></button>' +
+            '<button class="more-all" id="dg-feat-fold2" type="button" hidden>접기 ↑</button>' +
+          '</div>' +
+        '</div>' +
+      '</div></div>' +
+
       '<div class="dg-tip" id="dg-tip" role="status">CLICK FOR TRACKS<em>누르면 수록곡</em></div>';
 
     var wrap = stage.parentNode;
     if (!wrap.querySelector('.dg-hintline')) {
       var hintEl = document.createElement('div');
       hintEl.className = 'dg-hintline';
-      hintEl.innerHTML = '<span id="dg-hint"><b>DRAG</b> · <b>휠</b> · <b>← →</b> 로 서가 넘기기</span><span>앨범을 누르면 바로 트랙리스트</span>';
+      hintEl.innerHTML = '<span id="dg-hint"><b>DRAG</b> · <b>휠</b> · <b>← →</b> 로 서가 넘기기</span><span id="dg-hint2">앨범을 누르면 바로 트랙리스트</span>';
       wrap.insertBefore(hintEl, stage);
     }
 
     views.shelf = $('#dg-shelf');
     views.grid = $('#dg-grid');
+    views.feat = $('#dg-feat');
     views.shelfIn = $('#dg-shelf-in');
     shelfItems = $$('.dg-sitem', views.shelf);
     gridCells = $$('.dg-gcell', views.grid);
@@ -489,7 +576,7 @@
 
   function placeLight() {
     if (!light) return;
-    if (state.mode === 'grid') { light.classList.remove('is-on'); lightGeom = null; return; }
+    if (state.mode !== 'shelf') { light.classList.remove('is-on'); lightGeom = null; return; }
     tintLight();
     var wrap = stage.parentNode;
     var wr = wrap ? wrap.getBoundingClientRect() : null;
@@ -602,7 +689,7 @@
         '<dl class="dg-d-spec">' +
           '<dt>발매</dt><dd>' + r.date.replace(/-/g, '.') + ' · ' + esc(r.label) + '</dd>' +
           '<dt>수록</dt><dd>' + r.tracks.length + '곡 · ' + runtime(r) + (lk ? ' · 유튜브 ' + lk + '곡 연결' : '') + '</dd>' +
-          '<dt>발매 판본</dt><dd>' + esc(r.edShort || (r.editions || []).join(' · ')) + '</dd>' +
+          '<dt>판본</dt><dd>' + esc(r.edShort || (r.editions || []).join(' · ')) + '</dd>' +
         '</dl>' +
         '<div class="dg-d-acts">' +
           '<button class="dg-cta" type="button" id="dg-open">트랙 ' + r.tracks.length + '곡 보기 <span aria-hidden="true">→</span></button>' +
@@ -614,6 +701,49 @@
     if (o) o.addEventListener('click', function () { toggleTracks(!state.open); });
     $('#dg-prev2').addEventListener('click', function () { go(state.focus - 1); });
     $('#dg-next2').addEventListener('click', function () { go(state.focus + 1); });
+    alignSpec();
+  }
+
+  /* ── 스펙 값(dd) 정렬 ─────────────────────────────────
+     발매 · 수록 · 판본 세 줄의 값은 오른쪽 정렬로, 셋이 하나의 보이지 않는 세로선에
+     선다. 기본 기준선은 바로 아래 '다음 →' 버튼 박스의 오른쪽 끝선(PC)이고, 모바일은
+     패널 오른쪽 끝이다. '트랙 N곡 보기' 버튼 폭이 곡 수마다 달라서 그 선도 음반마다
+     조금씩 움직인다 — 그릴 때마다, 리사이즈·글꼴 로드 뒤에 다시 잰다.
+     세 줄 중 가장 긴 값이 그 폭에 안 들어가면(긴 판본) 접거나 라벨 쪽으로 파고들지
+     않고, 기준선 자체를 패널 오른쪽 끝 한도 안에서 필요한 만큼 오른쪽으로 옮긴다 —
+     세 줄은 여전히 한 선에 서고, 그 선은 화면에 그리지 않는다(테두리·배경 없음). */
+  function alignSpec() {
+    var spec = detail && $('.dg-d-spec', detail);
+    if (!spec) return;
+    spec.style.removeProperty('--dg-spec-pad');
+    var dds = $$('dd', spec);
+    var box = $('.dg-d-r', detail);
+    if (!box) return;
+    var bb = box.getBoundingClientRect();
+    if (!bb.width) return;                  /* 피처링 모드에서 숨은 동안은 재지 않는다 */
+    /* 1) 여백 0 상태의 칸 폭과, 값이 한 줄로 앉는 실제 글자 폭(레인지)을 잰다 */
+    var avail0 = 0, need = 0;
+    dds.forEach(function (dd) {
+      avail0 = Math.max(avail0, dd.clientWidth);
+      var ws = dd.style.whiteSpace;
+      dd.style.whiteSpace = 'nowrap';
+      var rg = document.createRange();
+      rg.selectNodeContents(dd);
+      var tw = rg.getBoundingClientRect().width;
+      dd.style.whiteSpace = ws;
+      need = Math.max(need, tw);
+    });
+    /* 2) 기준선 — '다음 →' 오른쪽 끝. 넘치면 그만큼 오른쪽으로(패널 끝까지) */
+    var base = bb.right;
+    if (!isMobileView()) {
+      var next = document.getElementById('dg-next2');
+      if (next) base = next.getBoundingClientRect().right;
+    }
+    var availAtBase = avail0 - (bb.right - base);
+    var over = Math.max(0, need - availAtBase + 1);   /* 1px 여유 — 반올림으로 접히지 않게 */
+    var anchor = Math.min(bb.right, base + over);
+    var pad = bb.right - anchor;
+    if (pad > 0.5) spec.style.setProperty('--dg-spec-pad', pad.toFixed(1) + 'px');
   }
 
   function renderTracks() {
@@ -668,18 +798,18 @@
   function isMobileView() { return document.body.dataset.view === 'mobile'; }
 
   function setMode(m, instant) {
-    /* v145k — 모드는 SHELF · GRID 둘뿐이다. 'ring' 이나 모르는 값은 SHELF 로 모인다 */
-    if (m !== 'grid') m = 'shelf';
+    /* v148 — 모드는 SHELF · GRID · FEATURING 세 가지. 모르는 값은 SHELF 로 모인다 */
+    if (m !== 'grid' && m !== 'feat') m = 'shelf';
     if (m === state.mode && !instant) return;
     state.mode = m;
     stage.dataset.mode = m;
-    if (m === 'grid') { endDrag(); state.drag = null; }
+    if (m !== 'shelf') { endDrag(); state.drag = null; }
     try { localStorage.setItem('ja_dg_mode', m); } catch (e) {}
     $$('.dg-mode', document).forEach(function (b) {
       b.setAttribute('aria-pressed', String(b.dataset.dgMode === m));
     });
-    [['shelf', views.shelf], ['grid', views.grid]].forEach(function (p) {
-      p[1].classList.toggle('is-on', p[0] === m);
+    [['shelf', views.shelf], ['grid', views.grid], ['feat', views.feat]].forEach(function (p) {
+      if (p[1]) p[1].classList.toggle('is-on', p[0] === m);
     });
     hideTip();
     if (m === 'shelf') {
@@ -690,20 +820,58 @@
       shelf.spreadTo = 1;
     }
     shelf.vel = 0;
-    /* 그리드는 무대 높이가 내용에 맞게 바뀌고, 돌아올 때는 다시 고정 높이 기준으로 잰다 */
+    /* 그리드·피처링은 무대 높이가 내용에 맞게 바뀌고, 돌아올 때는 다시 고정 높이 기준으로 잰다 */
     relayout(true);
+    /* v150 — 피처링을 떠날 때는 펼침도 함께 접는다. 펼친 채 GRID 로 오가도
+       .dg-feat 이 흐름에서 빠져(CSS) 여백이 남지 않고, 다시 FEATURING 으로
+       돌아오면 늘 접힌 5줄에서 시작한다 */
+    if (m !== 'feat' && featOpen) setFeatOpen(false, false);
     if (m === 'grid') { views.grid.classList.add('is-in'); syncGrid(); }
+    if (m === 'feat') { views.feat.classList.add('is-in'); setFeatOpen(false, false); }
+    /* 피처링 모드에서는 앨범용 상세 패널·트랙리스트를 걷어낸다 */
+    if (m === 'feat' && state.open) { toggleTracks(false); }
     placeLightSettled();
-    var hint = $('#dg-hint');
+    var hint = $('#dg-hint'), hint2 = $('#dg-hint2');
     if (hint) {
       hint.innerHTML = m === 'shelf' ? '<b>DRAG</b> · <b>휠</b> · <b>← →</b> 로 서가 넘기기'
-        : '<b>CLICK</b> 이면 바로 트랙리스트';
+        : (m === 'grid' ? '<b>CLICK</b> 이면 바로 트랙리스트' : '<b>CLICK</b> 이면 원문이 열립니다');
+    }
+    if (hint2) {
+      hint2.textContent = m === 'feat' ? (FEAT.length + ' TRACKS · 2014—2026') : '앨범을 누르면 바로 트랙리스트';
     }
     syncModeBar();
+    syncFeatChrome();
     kick();
   }
 
-  /* 모드 버튼 — SHELF · GRID 두 개뿐이라 번호(01·02)는 HTML 그대로 둔다 */
+  /* 섹션 머리말 — 모드에 따라 '음반' ↔ '피처링' 으로 바뀐다 */
+  var secTxt = null;
+  function cacheSecText() {
+    var tn = $('.dg .sec-title .t-num'), pc = $('.dg .sec-sub .sub-pc'), mb = $('.dg .sec-sub .sub-mb');
+    secTxt = {
+      tn: tn, pc: pc, mb: mb,
+      tn0: tn ? tn.textContent : '', pc0: pc ? pc.innerHTML : '', mb0: mb ? mb.innerHTML : ''
+    };
+  }
+  var FEAT_PC = '저스디스가 다른 아티스트의 앨범에 피처링으로 참여한 곡만 모았습니다.<br>' +
+    '작은 커버 아이콘을 누르면 원문 — 대개 유튜브 공식 영상 — 이 새 창에서 열립니다.<br>' +
+    '앨범·발매일·커버는 실제 발매 정보로 하나씩 확인했습니다.';
+  var FEAT_MB = '다른 아티스트의 앨범에 피처링으로 참여한 곡만 모았습니다. 커버를 누르면 원문이 새 창에서 열립니다.';
+
+  /* 피처링 모드에서는 좌우 화살표·카운터가 의미가 없다 — 감추고 머리말 숫자를 바꿔 단다 */
+  function syncFeatChrome() {
+    var feat = state.mode === 'feat';
+    var nav = $('.dg-nav');
+    if (nav) nav.hidden = feat;
+    var meta = document.getElementById('dg-meta');
+    if (meta) meta.textContent = feat ? (FEAT.length + ' FEATURING TRACKS') : (N + ' RELEASES');
+    if (secTxt && secTxt.tn) secTxt.tn.textContent = feat ? '피처링' : secTxt.tn0;
+    if (secTxt && secTxt.pc) secTxt.pc.innerHTML = feat ? FEAT_PC : secTxt.pc0;
+    if (secTxt && secTxt.mb) secTxt.mb.innerHTML = feat ? FEAT_MB : secTxt.mb0;
+    document.body.classList.toggle('dg-feat-on', feat);
+  }
+
+  /* 모드 버튼 — SHELF · GRID · FEATURING 세 개, 번호(01·02·03)는 HTML 그대로 둔다 */
   function syncModeBar() {
     var rock = document.querySelector('.dg-mode[data-dg-mode="' + state.mode + '"]');
     if (rock) rock.setAttribute('aria-pressed', 'true');
@@ -721,6 +889,7 @@
   }
 
   function go(i) {
+    if (state.mode === 'feat') return;
     if (state.mode === 'shelf') {
       /* 한 덱 — 0..N-1 사이에서만 움직이고 양 끝은 막힌다 */
       var step = shelfStep(i);
@@ -735,6 +904,7 @@
 
   /* 처음(01) · 끝(13) 으로 바로 건너뛰기 — 셸프는 부드럽게 미끄러진다 */
   function jumpTo(which) {
+    if (state.mode === 'feat') return;
     var target = which === 'first' ? 0 : N - 1;
     if (state.mode === 'shelf') {
       if (target === shelfAlbum() && Math.abs(shelf.pos - target) < 0.02) return;
@@ -826,7 +996,7 @@
      JS가 scrollTop/scrollBy 로 페이지를 밀지 않는다 — 급발진 없음.
      가로 드래그만 우리가 받는다. */
   function onPointerDown(e) {
-    if (state.mode === 'grid') return;                 /* 전체 보기는 세로 스크롤 영역 */
+    if (state.mode !== 'shelf') return;                /* 전체 보기·피처링은 세로 스크롤 영역 */
     /* 처음으로·끝으로 버튼은 드래그 시작이 아니다 */
     if (e.target.closest && e.target.closest('.dg-jump')) return;
     if (e.pointerType === 'mouse' && e.button != null && e.button !== 0) return;
@@ -943,7 +1113,7 @@
   }
 
   function onWheel(e) {
-    if (state.mode === 'grid') return;                 /* 그리드 스크롤은 브라우저에 맡긴다 */
+    if (state.mode !== 'shelf') return;                /* 그리드·피처링 스크롤은 브라우저에 맡긴다 */
     var horizontal = Math.abs(e.deltaX) > Math.abs(e.deltaY);
     if (!horizontal && !e.shiftKey) return;
     var dv = horizontal ? e.deltaX : e.deltaY;
@@ -985,6 +1155,8 @@
     measure();
     if (state.mode !== 'shelf') stage.style.height = '';
     layoutShelf();
+    if (state.mode === 'feat') applyFeatChrome();   /* PC↔모바일 전환 — 접힌 줄 수가 달라진다 */
+    alignSpec();            /* 상세 값 오른쪽 세로줄 — 폭이 바뀌면 다시 잰다 */
     lightStill = false;      /* 새 레이아웃 — 정지한 뒤 다시 잰다 */
     placeLight();
     kick();
@@ -994,6 +1166,7 @@
   function init() {
     warmCovers();   /* 커버 13장 프리로드·디코드 — 링을 빨리 돌려도 빈 카드가 없다 */
     build();
+    cacheSecText();
     var meta = document.getElementById('dg-meta');
     if (meta) meta.textContent = N + ' RELEASES';
     var nn = document.getElementById('dg-n');
@@ -1025,6 +1198,15 @@
       });
     }
 
+    /* 피처링 접기/펼치기 — 펼치기(하단) · 접기(하단·플로팅) */
+    var featMoreBtn = document.getElementById('dg-feat-more');
+    if (featMoreBtn) featMoreBtn.addEventListener('click', function () { setFeatOpen(true, false); });
+    var featFoldBtn = document.getElementById('dg-feat-fold');
+    if (featFoldBtn) featFoldBtn.addEventListener('click', function () { setFeatOpen(false, true); });
+    var featFold2Btn = document.getElementById('dg-feat-fold2');
+    if (featFold2Btn) featFold2Btn.addEventListener('click', function () { setFeatOpen(false, true); });
+    applyFeatChrome();
+
     stage.addEventListener('pointerdown', onPointerDown);
     stage.addEventListener('wheel', onWheel, { passive: false });
     stage.setAttribute('tabindex', '0');
@@ -1035,6 +1217,10 @@
       ro.observe(stage);
     }
     window.addEventListener('resize', function () { relayout(false); });
+    /* 웹폰트가 늦게 앉으면 버튼 폭이 달라진다 — 글꼴 준비 뒤 한 번 더 맞춘다 */
+    if (document.fonts && document.fonts.ready && document.fonts.ready.then) {
+      document.fonts.ready.then(function () { alignSpec(); }).catch(function () {});
+    }
 
     /* PC ↔ 모바일 전환은 창 크기가 그대로여도 레이아웃·페인트 등급이 바뀐다 */
     if (window.MutationObserver) {

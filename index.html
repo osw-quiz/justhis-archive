@@ -24,8 +24,8 @@
 <meta name="twitter:title" content="Welcome to My HOME.page">
 <meta name="twitter:description" content="1991년 출생부터 2026년까지 — 저스디스 발언·인터뷰·생애 165건(샘플링 61곡 포함)과 연도별 시간축을 원문 영상 링크·타임코드와 함께 정리한 팬 아카이브.">
 <meta name="twitter:image" content="https://osw-quiz.github.io/welcometomyhomepage/og-image.png?v=20261214v113">
-<link rel="stylesheet" href="assets/styles.css?v=147">
-<link rel="stylesheet" href="assets/discography.css?v=147">
+<link rel="stylesheet" href="assets/styles.css?v=153">
+<link rel="stylesheet" href="assets/discography.css?v=153">
 </head>
 <body data-view="pc" data-theme="dark">
 <script>
@@ -146,13 +146,13 @@ if ('IntersectionObserver' in window && !(window.matchMedia && window.matchMedia
         <h2 class="sec-title" id="tl-h"><span class="t-ko">시간축</span></h2>
         <p class="sec-sub"><span class="sub-pc">출생부터 지금까지 — 생애·음악·수상 세 갈래가 어느 해에 움직였는지.<br>점이나 오른쪽 ＋ 가 붙은 연대기 행을 누르면 그때의 영상·사진이 아래로 펼쳐집니다.</span><span class="sub-mb">출생부터 지금까지 — 생애·음악·수상의 주요 장면들을 연도순으로 모았습니다. 오른쪽 ＋ 가 붙은 행을 누르면 그때의 영상·사진이 아래로 펼쳐집니다.</span></p>
         <p class="tl-lede">“<b>니가 처음 저스디스를 듣는 사람이라면.</b>”<span class="tl-lede-song">— Motherfucker —</span></p>
-        <button class="tl-toggle" id="tl-toggle" type="button" aria-expanded="true" aria-controls="tl-body">
+        <button class="tl-toggle" id="tl-toggle" type="button" aria-expanded="false" aria-controls="tl-body">
           <span class="tt-tx" id="tt-tx">핵심 타임라인 펼치기</span>
           <span class="tt-glyph" aria-hidden="true">+</span>
         </button>
       </div>
 
-      <div class="tl-body" id="tl-body">
+      <div class="tl-body" id="tl-body" hidden>
         <div class="tl-topbar">
           <div class="tl-legend">
             <span class="lg"><i class="lg-t lg-life"></i>생애</span>
@@ -190,7 +190,7 @@ if ('IntersectionObserver' in window && !(window.matchMedia && window.matchMedia
         </div>
       </div>
 
-      <div class="tl-collapsed" id="tl-collapsed" hidden>
+      <div class="tl-collapsed" id="tl-collapsed">
         <p class="tlc-hd">3 TRACKS · <span id="tlc-scenes">18</span> SCENES</p>
         <div class="tlc-row"><span class="tlc-y">1991</span><span class="tlc-l">출생 · 서울 상계동 — 본명 허승</span></div>
         <div class="tlc-row"><span class="tlc-y">2014</span><span class="tlc-l">첫 수상 — 《MVLD》 올해의 믹스테입</span></div>
@@ -214,6 +214,7 @@ if ('IntersectionObserver' in window && !(window.matchMedia && window.matchMedia
         <div class="dg-modes" id="dg-modes" role="group" aria-label="보기 모드">
           <button class="dg-mode" type="button" data-dg-mode="shelf" aria-pressed="false"><i>01</i><span>SHELF</span><em>스파인</em></button>
           <button class="dg-mode" type="button" data-dg-mode="grid" aria-pressed="false"><i>02</i><span>GRID</span><em>전체</em></button>
+          <button class="dg-mode" type="button" data-dg-mode="feat" aria-pressed="false"><i>03</i><span>FEATURING</span><em>피처링</em></button>
         </div>
         <div class="dg-nav">
           <button class="dg-arrow" id="dg-prev" type="button" aria-label="이전 음반">←</button>
@@ -243,12 +244,6 @@ if ('IntersectionObserver' in window && !(window.matchMedia && window.matchMedia
         <p class="sec-sub">인스타그램 라이브 다시보기, 유튜브·지면 인터뷰, 팟캐스트에서 <b>본인이 직접 한 발언</b>만 골라 카드로 세웠습니다.<br>카드마다 원문 링크와 발언이 나온 <b>타임코드</b>가 붙어 있어, 말이 나온 자리로 바로 갈 수 있습니다.<br>확인되지 않은 이야기는 넣지 않았습니다.</p>
       </div>
 
-      <ul class="ar-spec" aria-label="아카이브 수록 규모">
-        <li><span>RECORDS</span><b class="num" id="m-count">165</b></li>
-        <li><span>SOURCES</span><b class="num" id="m-src">45</b></li>
-        <li><span>CATEGORIES</span><b class="num" id="m-cats">7</b></li>
-      </ul>
-
       <div class="toolbar">
         <div class="tabs" id="tabs" role="tablist" aria-label="카테고리"></div>
         <div class="tools">
@@ -276,6 +271,12 @@ if ('IntersectionObserver' in window && !(window.matchMedia && window.matchMedia
           <button class="more-all" id="more-all" type="button">전체 104건 펼치기</button>
         </div>
       </div>
+
+      <ul class="ar-spec" aria-label="아카이브 수록 규모">
+        <li><span>RECORDS</span><b class="num" id="m-count">165</b></li>
+        <li><span>SOURCES</span><b class="num" id="m-src">45</b></li>
+        <li><span>CATEGORIES</span><b class="num" id="m-cats">7</b></li>
+      </ul>
     </div>
   </section>
 
@@ -408,8 +409,9 @@ if ('IntersectionObserver' in window && !(window.matchMedia && window.matchMedia
 
 <script src="assets/data.js?v=126"></script>
 <script src="assets/media.js?v=125"></script>
-<script src="assets/discography-data.js?v=147"></script>
-<script src="assets/discography.js?v=147"></script>
-<script src="assets/app.js?v=147"></script>
+<script src="assets/discography-data.js?v=153"></script>
+<script src="assets/featuring-data.js?v=153"></script>
+<script src="assets/discography.js?v=153"></script>
+<script src="assets/app.js?v=153"></script>
 </body>
 </html>
