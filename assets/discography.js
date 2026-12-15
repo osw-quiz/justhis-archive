@@ -535,8 +535,10 @@
       p[1].classList.toggle('is-on', p[0] === m);
     });
     hideTip();
-    if (m === 'ring') { ring.slot = clamp(ring.slot, 0, ring.slots - 1); ring.rot = -ring.slot * ring.step; ring.vel = 0; applyRing(true); }
-    if (m === 'shelf') { shelf.pos = state.focus; shelf.vel = 0; applyShelf(true); }
+    if (m === 'shelf') shelf.pos = state.focus;
+    ring.vel = 0; shelf.vel = 0;
+    /* 그리드는 무대 높이가 내용에 맞게 바뀌고, 돌아올 때는 다시 고정 높이 기준으로 잰다 */
+    relayout(true);
     if (m === 'grid') { views.grid.classList.add('is-in'); syncGrid(); }
     placeLight();
     var hint = $('#dg-hint');
