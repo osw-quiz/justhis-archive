@@ -206,7 +206,7 @@
   var ring = {
     rot: 0, vel: 0, target: 0, R: 900, rz: -270, ry: 0,
     slots: N * 2, step: 360 / (N * 2), dgw: 200,
-    front: -1, lastRot: null, lastNear: -1, idle: false, degPerPx: 0.1
+    front: -1, frontEl: null, lastRot: null, lastNear: -1, idle: false, degPerPx: 0.1
   };
 
   function ringPos() { return -ring.rot / ring.step; }
@@ -262,6 +262,7 @@
     /* 이전 레이아웃의 스포트 클래스를 먼저 닦는다 — 두 장이 동시에 정면이 되면 안 된다 */
     ringItems.forEach(function (el) { el.classList.remove('is-front'); });
     ring.front = -1;
+    ring.frontEl = null;
 
     ringItems.forEach(function (el, i) {
       if (i < ring.slots) {
@@ -318,6 +319,8 @@
     ring.lastRot = null;
     ring.lastNear = -1;
     ring.front = -1;
+    ring.frontEl = null;
+    ringItems.forEach(function (el) { el.classList.remove('is-front'); });
     spotRing();
     applyRing(true);
     flushDetail();
@@ -358,10 +361,10 @@
     ringIn.style.setProperty('--rot', ring.rot.toFixed(3) + 'deg');
 
     if (ring.front !== near) {
-      var old = ringItems[ring.front];
-      if (old) old.classList.remove('is-front');
       var cur = ringItems[near];
+      if (ring.frontEl && ring.frontEl !== cur) ring.frontEl.classList.remove('is-front');
       if (cur) cur.classList.add('is-front');
+      ring.frontEl = cur;
       ring.front = near;
       spotRing();
       placeLightSoon();

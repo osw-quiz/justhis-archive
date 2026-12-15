@@ -763,8 +763,16 @@ body[data-theme="light"] .dg-stage[data-perf="lite"] .dg-item.is-front .dg-front
    그래도 스포트 앨범 뒤에서 또렷하게 보이도록 */
 .dg-stage[data-perf="lite"] .dg-light { transition-duration: .18s, .16s; }
 .dg-stage[data-perf="lite"] .dg-light-photo { filter: blur(20px) saturate(1.7); opacity: .44; }
-.dg-stage[data-perf="lite"] .dg-light-spot { opacity: 1; }
-.dg-stage[data-perf="lite"] .dg-light-pool { mix-blend-mode: screen; }
+.dg-stage[data-perf="lite"] .dg-light-spot {
+  width: calc(var(--dgw) * 1.34); height: calc(var(--dgw) * 1.34);
+  margin-left: calc(var(--dgw) * -0.67); margin-top: calc(var(--dgw) * -0.67);
+  opacity: 1;
+}
+.dg-stage[data-perf="lite"] .dg-light-pool {
+  width: calc(var(--dgw) * 1.8); height: calc(var(--dgw) * 0.9);
+  margin-left: calc(var(--dgw) * -0.9); margin-top: calc(var(--dgw) * -0.45);
+  mix-blend-mode: screen;
+}
 .dg-stage[data-perf="lite"] .dg-pop { transition-duration: .22s; }
 /* 떠 있는 말풍선의 backdrop-filter + 무한 바운스는 정지 상태에서도 매 프레임 비용을 낸다 */
 .dg-stage[data-perf="lite"] .dg-tip {
