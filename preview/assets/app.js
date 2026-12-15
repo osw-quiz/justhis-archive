@@ -1433,7 +1433,7 @@
   wire();
 
   /* 자동 버전 체크 — 새 버전 배포 시 스크롤 위치 유지하며 자동 새로고침 */
-  var SITE_VER = '160';
+  var SITE_VER = '161';
   (function restoreScrollAfterReload() {
     try {
       var savedY = sessionStorage.getItem('wthp_scroll_y');
@@ -1635,4 +1635,239 @@
       });
     }
   })();
+})();
+
+/* ──────────────────────────────────────────────────────────────
+   v161 · 04 / 라이브러리 — 영상 대사 타임스탬프 검색
+   transcripts.json 은 첫 검색 시도 때 비동기로 한 번만 받는다.
+   (초기 페이지 로드를 막지 않기 위해 DOMContentLoaded 뒤 유휴 시간에 미리 받아 둔다)
+   ────────────────────────────────────────────────────────────── */
+(function () {
+  var qEl = document.getElementById('lib-q');
+  if (!qEl) return;
+
+  var resEl = document.getElementById('lib-res');
+  var emptyEl = document.getElementById('lib-empty');
+  var countEl = document.getElementById('lib-count');
+  var chipsEl = document.getElementById('lib-chips');
+  var moreEl = document.getElementById('lib-more');
+  var moreBtn = document.getElementById('lib-more-btn');
+  var moreNEl = document.getElementById('lib-more-n');
+  var metaEl = document.getElementById('lib-meta');
+  var stVid = document.getElementById('lib-n-vid');
+  var stSeg = document.getElementById('lib-n-seg');
+
+  var DATA = null, LOADING = false, FAILED = false;
+  var HITS = [], Q = '', LIMIT = 0, T0 = 0;
+
+  function isPC() { return document.body.getAttribute('data-view') !== 'mobile'; }
+  function pageSize() { return isPC() ? 12 : 8; }
+  function nfmt(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+  function esc(s) {
+    return String(s).replace(/[&<>"]/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c];
+    });
+  }
+  function mmss(sec) {
+    sec = Math.max(0, Math.round(sec));
+    var m = Math.floor(sec / 60), s = sec % 60;
+    return m + ':' + (s < 10 ? '0' + s : s);
+  }
+
+  /* ── 데이터 로드 ───────────────────────────────────────── */
+  function load() {
+    if (DATA || LOADING || FAILED) return;
+    LOADING = true;
+    setState('자막 색인을 불러오는 중…');
+    fetch('assets/transcripts.json?v=161', { cache: 'no-cache' })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (d) {
+        LOADING = false;
+        if (!d || !d.videos) throw new Error('empty');
+        DATA = d;
+        paintMeta();
+        if (Q) run(Q, true);
+      })
+      .catch(function () {
+        LOADING = false; FAILED = true;
+        setState('자막 색인을 불러오지 못했습니다 — 잠시 뒤 새로고침해 주세요.');
+      });
+  }
+
+  function setState(html) {
+    var el = document.getElementById('lib-state');
+    if (el) el.innerHTML = html;
+  }
+
+  function paintMeta() {
+    var m = DATA.meta || {};
+    if (stVid) stVid.textContent = nfmt(m.indexedVideos || 0);
+    if (stSeg) stSeg.textContent = nfmt(m.segments || 0);
+    if (metaEl) metaEl.textContent = nfmt(m.indexedVideos || 0) + ' VIDEOS / ' + nfmt(m.segments || 0) + ' CUTS';
+    var pending = m.pendingVideos || 0;
+    setState('자막 색인 <b>' + nfmt(m.indexedVideos || 0) + '</b>편 · 구간 <b>' + nfmt(m.segments || 0) + '</b>개' +
+      (pending ? ' <em>· 색인 전 ' + nfmt(pending) + '편</em>' : ' <em>· 아카이브 영상 전체</em>'));
+  }
+
+  /* ── 검색 ──────────────────────────────────────────────── */
+  function norm(s) { return String(s || '').toLowerCase(); }
+
+  function run(query, keepLimit) {
+    Q = String(query || '').trim();
+    if (!DATA) { load(); return; }
+    var tokens = Q.split(/\s+/).filter(Boolean).map(norm);
+    var hits = [];
+    if (tokens.length) {
+      var vids = DATA.videos;
+      for (var vid in vids) {
+        var v = vids[vid], segs = v.segs || [];
+        for (var i = 0; i < segs.length; i++) {
+          var t = segs[i][1], tl = norm(t), ok = true, score = 0;
+          for (var k = 0; k < tokens.length; k++) {
+            if (tl.indexOf(tokens[k]) < 0) { ok = false; break; }
+          }
+          if (!ok) continue;
+          score = tokens.reduce(function (a, tk) {
+            var n = 0, p = 0;
+            while ((p = tl.indexOf(tk, p)) >= 0) { n++; p += tk.length; }
+            return a + n;
+          }, 0);
+          hits.push({ vid: vid, v: v, sec: segs[i][0], text: t, score: score });
+        }
+      }
+      hits.sort(function (a, b) {
+        if (b.score !== a.score) return b.score - a.score;
+        var da = a.v.date || '', db = b.v.date || '';
+        if (da !== db) return db < da ? -1 : 1;
+        return a.sec - b.sec;
+      });
+    }
+    HITS = hits;
+    if (!keepLimit) LIMIT = pageSize();
+    else LIMIT = Math.max(LIMIT, pageSize());
+    T0 = Date.now();
+    render(tokens);
+  }
+
+  function hi(text, tokens) {
+    var out = esc(text);
+    if (!tokens.length) return out;
+    tokens.forEach(function (tk) {
+      if (!tk) return;
+      var re = new RegExp('(' + tk.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')', 'gi');
+      out = out.replace(re, '<mark>$1</mark>');
+    });
+    return out;
+  }
+
+  function render(tokens) {
+    if (!Q) {
+      resEl.innerHTML = '';
+      countEl.hidden = true;
+      emptyEl.hidden = true;
+      moreEl.hidden = true;
+      renderChips([]);
+      return;
+    }
+    var vids = {}, i;
+    for (i = 0; i < HITS.length; i++) vids[HITS[i].vid] = 1;
+    var nv = Object.keys(vids).length;
+    countEl.hidden = false;
+    countEl.innerHTML = '“<b>' + esc(Q) + '</b>” — 영상 <b>' + nv + '</b>편 · 순간 <b>' + HITS.length + '</b>곳' +
+      (HITS.length ? ' <span style="opacity:.7">(' + (Date.now() - T0) + 'ms)</span>' : '');
+
+    if (!HITS.length) {
+      resEl.innerHTML = '';
+      emptyEl.hidden = false;
+      moreEl.hidden = true;
+      return;
+    }
+    emptyEl.hidden = true;
+
+    var show = HITS.slice(0, LIMIT), html = '';
+    for (i = 0; i < show.length; i++) {
+      var h = show[i], link = 'https://youtu.be/' + h.vid + '?t=' + h.sec;
+      var date = h.v.date ? String(h.v.date).replace(/-/g, '.') : '';
+      html += '<article class="libr">' +
+        '<div class="libr-time">' +
+          '<a href="' + link + '" target="_blank" rel="noopener" aria-label="' + mmss(h.sec) + '부터 재생">' + mmss(h.sec) + '</a>' +
+        '</div>' +
+        '<div class="libr-body">' +
+          '<div class="libr-top">' +
+            '<span class="lib-cat" data-cat="' + esc(h.v.catKo || '') + '">' + esc(h.v.catKo || '영상') + '</span>' +
+            '<h3 class="libr-t">' + esc(h.v.title || '') + '</h3>' +
+          '</div>' +
+          '<p class="libr-meta">' + (h.v.channel ? '<span>' + esc(h.v.channel) + '</span>' : '') +
+            (date ? '<i>·</i><span>' + date + '</span>' : '') + '</p>' +
+          '<p class="libr-say">' + hi(h.text, tokens) + '</p>' +
+          '<a class="libr-go" href="' + link + '" target="_blank" rel="noopener">▶ ' + mmss(h.sec) + ' 바로 보기 <span aria-hidden="true">↗</span></a>' +
+        '</div>' +
+      '</article>';
+    }
+    resEl.innerHTML = html;
+
+    if (HITS.length > LIMIT) {
+      moreEl.hidden = false;
+      moreNEl.textContent = show.length + ' / ' + HITS.length;
+      moreBtn.querySelector('span').textContent = '+' + Math.min(pageSize(), HITS.length - LIMIT);
+    } else {
+      moreEl.hidden = true;
+    }
+  }
+
+  function renderChips(active) {
+    var chips = (DATA && DATA.meta && DATA.meta.chips) || [];
+    var html = '';
+    for (var i = 0; i < chips.length; i++) {
+      var c = chips[i];
+      html += '<button class="lib-chip" type="button" data-chip="' + esc(c) + '" aria-pressed="' +
+        (Q === c ? 'true' : 'false') + '">' + esc(c) + '</button>';
+    }
+    chipsEl.innerHTML = html;
+  }
+
+  /* ── 이벤트 ────────────────────────────────────────────── */
+  var tmr = null;
+  qEl.addEventListener('input', function () {
+    clearTimeout(tmr);
+    var v = qEl.value;
+    tmr = setTimeout(function () { run(v); }, 120);
+  });
+  qEl.addEventListener('focus', load);
+  qEl.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter') { clearTimeout(tmr); run(qEl.value); }
+  });
+
+  chipsEl.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-chip]');
+    if (!b) return;
+    var c = b.getAttribute('data-chip');
+    if (Q === c && qEl.value === c) { qEl.value = ''; run(''); }
+    else { qEl.value = c; run(c); }
+    qEl.focus();
+  });
+
+  moreBtn.addEventListener('click', function () {
+    LIMIT += pageSize();
+    render(Q.split(/\s+/).filter(Boolean).map(norm));
+  });
+
+  window.addEventListener('resize', function () {
+    if (Q) render(Q.split(/\s+/).filter(Boolean).map(norm));
+  });
+
+  /* 초기 상태 — 대표 검색어를 그리려면 meta 가 필요하므로 유휴 시간에 미리 받는다 */
+  function idle(fn) {
+    if ('requestIdleCallback' in window) requestIdleCallback(fn, { timeout: 2200 });
+    else setTimeout(fn, 1200);
+  }
+  function boot() {
+    load();
+    var t = setInterval(function () {
+      if (DATA) { clearInterval(t); renderChips([]); }
+      if (FAILED) clearInterval(t);
+    }, 200);
+  }
+  if (document.readyState === 'complete') idle(boot);
+  else window.addEventListener('load', function () { idle(boot); });
 })();
