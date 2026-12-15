@@ -45,6 +45,7 @@
 .dg-mode[aria-pressed="true"]::after { transform: scaleX(1); }
 
 .dg-nav { display: flex; align-items: center; gap: 14px; padding: 0 2px; }
+.dg-nav[hidden] { display: none !important; }
 .dg-arrow {
   width: 30px; height: 30px; display: grid; place-items: center;
   border: 1px solid var(--hair-2);
@@ -393,31 +394,118 @@ body[data-theme="light"] .dg-light { display: none !important; }
 }
 body[data-theme="light"] .dg-shelf-shadow { background: radial-gradient(ellipse 44% 100% at 50% 0%, rgba(0,0,0,.11), transparent 72%); }
 
-/* 처음으로·끝으로 — 무대 양옆에 붙은 작은 점프 버튼 (셸프 모드에서만 보인다) */
+/* 처음으로·끝으로 — 무대 위쪽 여백에 놓는다. 박스 없이 텍스트 + 밑줄만 (셸프 모드에서만 보인다) */
 .dg-jumps { position: absolute; inset: 0; pointer-events: none; z-index: 30; }
 .dg-jump {
-  position: absolute; top: 50%; transform: translateY(-50%);
+  position: absolute; top: 6px;
   pointer-events: auto; cursor: pointer;
-  display: inline-flex; align-items: center; gap: 9px;
-  padding: 10px 13px 9px;
-  border: 1px solid var(--hair-2);
-  background: color-mix(in srgb, var(--bg) 72%, transparent);
-  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+  display: inline-flex; align-items: center; gap: 7px;
+  padding: 2px 1px 5px;
+  border: 0; background: none; box-shadow: none;
+  border-bottom: 1px solid var(--hair-2);
   color: var(--dim);
-  transition: border-color .25s ease, color .25s ease, background .25s ease, transform .18s ease,
+  transition: border-color .25s ease, color .25s ease, transform .18s ease,
               opacity .28s ease, visibility .28s;
   -webkit-tap-highlight-color: transparent;
 }
 .dg-jump.is-first { left: calc(var(--gut) + 2px); }
 .dg-jump.is-last { right: calc(var(--gut) + 2px); }
-.dg-jump-g { font-family: var(--mono); font-size: 12px; letter-spacing: .02em; line-height: 1; }
+.dg-jump-g { font-family: var(--mono); font-size: 11px; letter-spacing: .02em; line-height: 1; }
 .dg-jump em { font-style: normal; font-family: var(--sans); font-size: 10.5px; letter-spacing: .04em; line-height: 1; }
-.dg-jump:hover { border-color: var(--accent); color: var(--ink); }
-.dg-jump:active { transform: translateY(-50%) scale(.95); }
-.dg-jump:focus-visible { outline: 1px solid var(--accent); outline-offset: 2px; }
+.dg-jump:hover, .dg-jump:focus-visible { color: var(--ink); border-bottom-color: var(--accent); }
+.dg-jump:hover .dg-jump-g, .dg-jump:focus-visible .dg-jump-g { color: var(--accent-ink); }
+.dg-jump:active { transform: translateY(1px); }
+.dg-jump:focus-visible { outline: 1px solid var(--accent); outline-offset: 3px; }
 .dg-stage[data-perf="lite"] .dg-jump { -webkit-backdrop-filter: none; backdrop-filter: none; }
 
-/* 03 PROJECTION(유년) 모드와 RING 모드는 삭제됐다 — SHELF · GRID 두 가지 모드만 남는다 */
+/* 03 PROJECTION(유년) 모드와 RING 모드는 삭제됐다 — SHELF · GRID · FEATURING 세 가지 모드만 남는다 */
+
+/* ── 03 FEATURING — 작은 커버 아이콘 리스트 ────────────── */
+/* 무대 높이는 내용에 맞춘다 (그리드와 같은 취급) */
+.dg-stage[data-mode="feat"] {
+  height: auto; min-height: 0;
+  overflow: visible;
+  touch-action: pan-y;
+  -webkit-user-select: auto; user-select: auto;
+}
+.dg-feat {
+  position: relative; inset: auto;
+  z-index: 6;
+  overflow: visible;
+  opacity: 0; visibility: hidden; pointer-events: none;
+  transition: opacity .45s ease, visibility .45s;
+}
+.dg-feat.is-on { opacity: 1; visibility: visible; pointer-events: auto; }
+.dg-feat-in {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 30px;
+  max-width: calc(var(--maxw) - var(--gut) * 2);
+  margin: 0 auto;
+  width: 100%;
+  padding: 2px calc(var(--gut) + 2px) 26px;
+}
+.dg-frow {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr) auto 14px;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 2px;
+  border-bottom: 1px solid var(--hair);
+  color: inherit;
+  text-decoration: none;
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity .45s ease, transform .45s cubic-bezier(.16, 1, .3, 1), background .25s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+.dg-feat.is-in .dg-frow { opacity: 1; transform: none; }
+.dg-frow-art {
+  display: block; width: 44px; height: 44px;
+  background: var(--bg-2);
+  border: 1px solid var(--hair-2);
+  overflow: hidden;
+  transition: border-color .3s ease, filter .3s ease;
+}
+.dg-frow-art img {
+  width: 100%; height: 100%; object-fit: cover; display: block;
+  filter: saturate(.92) brightness(.95);
+  opacity: 1; transition: opacity .5s ease, transform .45s cubic-bezier(.16, 1, .3, 1), filter .3s ease;
+}
+.dg-frow-art img.is-loaded { opacity: 1; }
+.dg-frow-tx { min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.dg-frow-t {
+  font-size: 13px; line-height: 1.28; font-weight: 600; letter-spacing: -.01em; color: var(--ink-2);
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  transition: color .25s ease;
+}
+.dg-frow-a {
+  font-size: 10.5px; line-height: 1.2; color: var(--dim); letter-spacing: .01em;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.dg-frow-y {
+  font-family: var(--mono); font-size: 9.5px; letter-spacing: .1em; color: var(--hair-2);
+  font-variant-numeric: tabular-nums;
+  transition: color .25s ease;
+}
+.dg-frow-o {
+  font-family: var(--mono); font-size: 9px; color: var(--hair-2); text-align: right;
+  opacity: 0; transform: translateX(-2px);
+  transition: opacity .25s ease, transform .25s ease, color .25s ease;
+}
+.dg-frow:hover .dg-frow-t,
+.dg-frow:focus-visible .dg-frow-t { color: var(--ink); }
+.dg-frow:hover .dg-frow-art,
+.dg-frow:focus-visible .dg-frow-art { border-color: var(--accent); }
+.dg-frow:hover .dg-frow-art img,
+.dg-frow:focus-visible .dg-frow-art img { filter: saturate(1.04) brightness(1); transform: scale(1.04); }
+.dg-frow:hover .dg-frow-y { color: var(--dim); }
+.dg-frow:hover .dg-frow-o,
+.dg-frow:focus-visible .dg-frow-o { opacity: 1; transform: none; color: var(--accent-ink); }
+.dg-frow:focus-visible { outline: 1px solid var(--accent); outline-offset: 2px; }
+.dg-feat-empty { font-family: var(--mono); font-size: 11px; color: var(--dim); padding: 20px 0; }
+/* 피처링 모드에서는 앨범 상세·카운터가 의미 없다 */
+body.dg-feat-on .dg-detail, body.dg-feat-on .dg-tracks, body.dg-feat-on .dg-tip { display: none !important; }
 
 /* ── 04 GRID ─────────────────────────────────────────── */
 .dg-grid {
@@ -718,11 +806,17 @@ body[data-view="mobile"] .dg-stage {
    v142의 스포트 크기(112px)를 기준으로 퍼지게 해서 빛무리가 작아지지 않게 한다. */
 /* 모바일 셸프 — 좁은 화면에 양옆 앨범까지 보이도록 조금 작게 */
 body[data-view="mobile"] .dg-shelf { --dgw: 154px; perspective: 1400px; }
-body[data-view="mobile"] .dg-jump { padding: 11px 10px 10px; gap: 5px; }
+body[data-view="mobile"] .dg-jump { padding: 1px 0 4px; gap: 5px; top: 4px; }
 body[data-view="mobile"] .dg-jump.is-first { left: 2px; }
 body[data-view="mobile"] .dg-jump.is-last { right: 2px; }
 body[data-view="mobile"] .dg-jump em { font-size: 9px; letter-spacing: 0; }
-body[data-view="mobile"] .dg-jump-g { font-size: 12px; }
+body[data-view="mobile"] .dg-jump-g { font-size: 10px; }
+body[data-view="mobile"] .dg-feat-in { grid-template-columns: minmax(0, 1fr); gap: 0; padding: 0 var(--gut) 20px; }
+body[data-view="mobile"] .dg-frow { grid-template-columns: 40px minmax(0, 1fr) auto 12px; gap: 10px; padding: 7px 0; }
+body[data-view="mobile"] .dg-frow-art { width: 40px; height: 40px; }
+body[data-view="mobile"] .dg-frow-t { font-size: 12.5px; }
+body[data-view="mobile"] .dg-frow-a { font-size: 10px; }
+body[data-view="mobile"] .dg-frow-o { opacity: .5; transform: none; }
 /* 모바일 — 처음·끝 점프는 한 덱의 끝에 섰을 때만 앨범 옆에 뜬다(중간 구간은 숨김).
    첫 앨범 01 → '끝으로 →|', 마지막 앨범 13 → '|← 처음으로' */
 body[data-view="mobile"] .dg-jump { opacity: 0; visibility: hidden; pointer-events: none; }

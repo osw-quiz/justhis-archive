@@ -28,6 +28,7 @@
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   var REL = D.releases;
   var N = REL.length;
+  var FEAT = window.FEATURING || [];
   var REDUCE = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
 
   /* 모바일이면 'lite' — 무거운 페인트를 CSS에서 끄고, JS도 카드별 갱신을 건너뛴다 */
@@ -59,19 +60,36 @@
     visible: false,
     sel: false,
     moved: 0,
-    tip: true
+    tip: true,
+    tab: 'rel'
   };
   /* v145k — 모드는 SHELF · GRID 둘뿐이다. 예전에 저장된 'ring' 이나 모르는 값은
      SHELF 로 열고, 저장값도 SHELF 로 고쳐 다음 방문부터 그대로 열리게 한다 */
   try {
     var saved = localStorage.getItem('ja_dg_mode');
-    state.mode = saved === 'grid' ? 'grid' : 'shelf';
-    if (saved && saved !== state.mode) localStorage.setItem('ja_dg_mode', state.mode);
+    state.mode = (saved === 'grid' || saved === 'feat') ? saved : 'shelf';
   } catch (e) {}
 
   var dgw = 200;
   var tilt = 13;
   var persp = 2600;
+
+  /* ── 03 FEATURING ─────────────────────────────────────── */
+  function featRow(f, i) {
+    var yt = /youtube\.com/.test(f.url || '');
+    return '<a class="dg-frow" href="' + esc(f.url) + '" target="_blank" rel="noopener noreferrer"' +
+      ' data-src="' + (yt ? 'yt' : 'am') + '" aria-label="' + esc(f.title + ', ' + f.artist + ', ' + f.year + ' — 새 창에서 열기') + '"' +
+      ' title="' + esc(f.album + ' · ' + f.year + (yt ? ' · YouTube' : ' · Apple Music')) + '">' +
+      '<span class="dg-frow-art">' +
+        (f.cover ? '<img src="' + f.cover + '" alt="" width="44" height="44" loading="lazy" decoding="async"' +
+          ' style="transition-delay:' + ((i % 24) * 12) + 'ms">' : '') +
+      '</span>' +
+      '<span class="dg-frow-tx"><span class="dg-frow-t">' + esc(f.title) + '</span>' +
+        '<span class="dg-frow-a">' + esc(f.artist) + '</span></span>' +
+      '<span class="dg-frow-y">' + esc(f.year) + '</span>' +
+      '<span class="dg-frow-o" aria-hidden="true">' + (yt ? '▶' : '↗') + '</span>' +
+    '</a>';
+  }
 
   /* ── 공통 ────────────────────────────────────────────── */
   function esc(s) {
@@ -189,6 +207,12 @@
       }).join('') +
       '</div></div>' +
 
+      /* 03 FEATURING — 작은 커버 아이콘 + 곡명·아티스트·연도, 누르면 원문(유튜브)으로 */
+      '<div class="dg-view dg-feat" id="dg-feat">' +
+      '<div class="dg-feat-in">' +
+        (FEAT.length ? FEAT.map(featRow).join('') : '<p class="dg-feat-empty">피처링 목록을 불러오지 못했습니다.</p>') +
+      '</div></div>' +
+
       '<div class="dg-tip" id="dg-tip" role="status">CLICK FOR TRACKS<em>누르면 수록곡</em></div>';
 
     var wrap = stage.parentNode;
@@ -201,6 +225,7 @@
 
     views.shelf = $('#dg-shelf');
     views.grid = $('#dg-grid');
+    views.feat = $('#dg-feat');
     views.shelfIn = $('#dg-shelf-in');
     shelfItems = $$('.dg-sitem', views.shelf);
     gridCells = $$('.dg-gcell', views.grid);
@@ -489,7 +514,7 @@
 
   function placeLight() {
     if (!light) return;
-    if (state.mode === 'grid') { light.classList.remove('is-on'); lightGeom = null; return; }
+    if (state.mode !== 'shelf') { light.classList.remove('is-on'); lightGeom = null; return; }
     tintLight();
     var wrap = stage.parentNode;
     var wr = wrap ? wrap.getBoundingClientRect() : null;
@@ -668,18 +693,18 @@
   function isMobileView() { return document.body.dataset.view === 'mobile'; }
 
   function setMode(m, instant) {
-    /* v145k — 모드는 SHELF · GRID 둘뿐이다. 'ring' 이나 모르는 값은 SHELF 로 모인다 */
-    if (m !== 'grid') m = 'shelf';
+    /* v148 — 모드는 SHELF · GRID · FEATURING 세 가지. 모르는 값은 SHELF 로 모인다 */
+    if (m !== 'grid' && m !== 'feat') m = 'shelf';
     if (m === state.mode && !instant) return;
     state.mode = m;
     stage.dataset.mode = m;
-    if (m === 'grid') { endDrag(); state.drag = null; }
+    if (m !== 'shelf') { endDrag(); state.drag = null; }
     try { localStorage.setItem('ja_dg_mode', m); } catch (e) {}
     $$('.dg-mode', document).forEach(function (b) {
       b.setAttribute('aria-pressed', String(b.dataset.dgMode === m));
     });
-    [['shelf', views.shelf], ['grid', views.grid]].forEach(function (p) {
-      p[1].classList.toggle('is-on', p[0] === m);
+    [['shelf', views.shelf], ['grid', views.grid], ['feat', views.feat]].forEach(function (p) {
+      if (p[1]) p[1].classList.toggle('is-on', p[0] === m);
     });
     hideTip();
     if (m === 'shelf') {
@@ -690,20 +715,34 @@
       shelf.spreadTo = 1;
     }
     shelf.vel = 0;
-    /* 그리드는 무대 높이가 내용에 맞게 바뀌고, 돌아올 때는 다시 고정 높이 기준으로 잰다 */
+    /* 그리드·피처링은 무대 높이가 내용에 맞게 바뀌고, 돌아올 때는 다시 고정 높이 기준으로 잰다 */
     relayout(true);
     if (m === 'grid') { views.grid.classList.add('is-in'); syncGrid(); }
+    if (m === 'feat') views.feat.classList.add('is-in');
+    /* 피처링 모드에서는 앨범용 상세 패널·트랙리스트를 걷어낸다 */
+    if (m === 'feat' && state.open) { toggleTracks(false); }
     placeLightSettled();
     var hint = $('#dg-hint');
     if (hint) {
       hint.innerHTML = m === 'shelf' ? '<b>DRAG</b> · <b>휠</b> · <b>← →</b> 로 서가 넘기기'
-        : '<b>CLICK</b> 이면 바로 트랙리스트';
+        : (m === 'grid' ? '<b>CLICK</b> 이면 바로 트랙리스트' : '<b>CLICK</b> 이면 원문(유튜브)으로');
     }
     syncModeBar();
+    syncFeatChrome();
     kick();
   }
 
-  /* 모드 버튼 — SHELF · GRID 두 개뿐이라 번호(01·02)는 HTML 그대로 둔다 */
+  /* 피처링 모드에서는 좌우 화살표·카운터가 의미가 없다 — 감추고 머리말 숫자를 바꿔 단다 */
+  function syncFeatChrome() {
+    var feat = state.mode === 'feat';
+    var nav = $('.dg-nav');
+    if (nav) nav.hidden = feat;
+    var meta = document.getElementById('dg-meta');
+    if (meta) meta.textContent = feat ? (FEAT.length + ' FEATURING TRACKS') : (N + ' RELEASES');
+    document.body.classList.toggle('dg-feat-on', feat);
+  }
+
+  /* 모드 버튼 — SHELF · GRID · FEATURING 세 개, 번호(01·02·03)는 HTML 그대로 둔다 */
   function syncModeBar() {
     var rock = document.querySelector('.dg-mode[data-dg-mode="' + state.mode + '"]');
     if (rock) rock.setAttribute('aria-pressed', 'true');
@@ -721,6 +760,7 @@
   }
 
   function go(i) {
+    if (state.mode === 'feat') return;
     if (state.mode === 'shelf') {
       /* 한 덱 — 0..N-1 사이에서만 움직이고 양 끝은 막힌다 */
       var step = shelfStep(i);
@@ -735,6 +775,7 @@
 
   /* 처음(01) · 끝(13) 으로 바로 건너뛰기 — 셸프는 부드럽게 미끄러진다 */
   function jumpTo(which) {
+    if (state.mode === 'feat') return;
     var target = which === 'first' ? 0 : N - 1;
     if (state.mode === 'shelf') {
       if (target === shelfAlbum() && Math.abs(shelf.pos - target) < 0.02) return;
@@ -826,7 +867,7 @@
      JS가 scrollTop/scrollBy 로 페이지를 밀지 않는다 — 급발진 없음.
      가로 드래그만 우리가 받는다. */
   function onPointerDown(e) {
-    if (state.mode === 'grid') return;                 /* 전체 보기는 세로 스크롤 영역 */
+    if (state.mode !== 'shelf') return;                /* 전체 보기·피처링은 세로 스크롤 영역 */
     /* 처음으로·끝으로 버튼은 드래그 시작이 아니다 */
     if (e.target.closest && e.target.closest('.dg-jump')) return;
     if (e.pointerType === 'mouse' && e.button != null && e.button !== 0) return;
@@ -943,7 +984,7 @@
   }
 
   function onWheel(e) {
-    if (state.mode === 'grid') return;                 /* 그리드 스크롤은 브라우저에 맡긴다 */
+    if (state.mode !== 'shelf') return;                /* 그리드·피처링 스크롤은 브라우저에 맡긴다 */
     var horizontal = Math.abs(e.deltaX) > Math.abs(e.deltaY);
     if (!horizontal && !e.shiftKey) return;
     var dv = horizontal ? e.deltaX : e.deltaY;
