@@ -651,8 +651,10 @@ body[data-theme="light"] .dg-gform { background: rgba(255, 255, 255, .9); color:
   /* 조명(.dg-light, z-index 0)보다 위 — 상세 글자가 조명에 잠기지 않게 */
   position: relative; z-index: 1;
   display: grid;
-  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.25fr);
-  gap: 0 54px;
+  /* v154 — 두 칸을 정확히 반반(1:1)으로 나눠 세로 경계선이 컨테이너 정중앙에 선다.
+     칸 사이 gap 은 0 — 대신 안쪽 여백으로 숨통을 트고, 그래야 경계선이 50%에 온다 */
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 0;
   border-top: 1px solid var(--ink);
   margin-top: 10px;
   padding-top: 10px;
@@ -671,10 +673,12 @@ body[data-theme="light"] .dg-gform { background: rgba(255, 255, 255, .9); color:
   word-break: keep-all;
   text-wrap: balance;
 }
-.dg-d-r { display: flex; flex-direction: column; gap: 14px; }
+.dg-d-r { display: flex; flex-direction: column; gap: 14px; padding-left: 44px; }
 .dg-d-note {
   font-size: 13.5px; line-height: 1.62; color: var(--ink-2);
   max-width: 58ch;
+  /* v154 — 오른쪽 컬럼은 통째로 오른쪽 정렬: 설명글의 오른쪽 끝도 컬럼 끝선에 */
+  margin-left: auto; text-align: right;
   word-break: keep-all;
   /* 소개가 1~3줄로 달라도 아래 스펙·버튼 줄이 움직이지 않게 — 가장 긴 소개(3줄) 기준 */
   min-height: 4.86em;   /* line-height 1.62 × 3줄 */
@@ -684,9 +688,7 @@ body[data-theme="light"] .dg-gform { background: rgba(255, 255, 255, .9); color:
   gap: 6px 14px;
   font-size: 11.5px;
   align-items: start;
-  /* 값의 오른쪽 끝을 아래 '다음 →' 버튼 박스의 오른쪽 세로줄에 맞춘다 —
-     그만큼을 여백으로 비워 두고(JS 가 잼) 값을 오른쪽 정렬한다 */
-  padding-right: var(--dg-spec-pad, 0px);
+  /* 값(dd)은 오른쪽 정렬 — 설명글·버튼 줄과 같은 컬럼 오른쪽 끝선에 선다 */
   /* 값이 두 줄로 늘어나도 아래 버튼 줄이 밀리지 않게 */
   min-height: 65px;
 }
@@ -701,7 +703,7 @@ body[data-theme="light"] .dg-gform { background: rgba(255, 255, 255, .9); color:
   word-break: keep-all; overflow-wrap: break-word;
 }
 .dg-d-spec dd + dd { margin-top: 0; }
-.dg-d-acts { display: flex; gap: 10px; flex-wrap: wrap; margin-top: auto; align-items: center; }
+.dg-d-acts { display: flex; gap: 10px; flex-wrap: wrap; margin-top: auto; align-items: center; justify-content: flex-end; }
 .dg-cta {
   display: inline-flex; align-items: center; gap: 12px;
   padding: 11px 16px;
@@ -814,8 +816,9 @@ body[data-theme="light"] .dg-mode[aria-pressed="true"] { background: var(--panel
 /* ── 반응형 ─────────────────────────────────────────── */
 @media (max-width: 1180px) {
   .dg-stage { --dgw: 100px; height: 380px; }
-  .dg-detail { grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 0 34px; }
+  .dg-detail { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0; }
   .dg-d-l { padding-right: 30px; }
+  .dg-d-r { padding-left: 30px; }
 }
 @media (max-width: 980px) {
   .dg-stage { --dgw: 96px; height: 366px; }
@@ -828,6 +831,7 @@ body[data-theme="light"] .dg-mode[aria-pressed="true"] { background: var(--panel
   .dg-nav { margin-left: auto; }
   .dg-detail { grid-template-columns: minmax(0, 1fr); gap: 18px 0; }
   .dg-d-l { border-right: 0; padding-right: 0; padding-bottom: 16px; border-bottom: 1px solid var(--hair); }
+  .dg-d-r { padding-left: 0; }
   .dg-tr-list { grid-template-columns: minmax(0, 1fr); grid-auto-flow: row; grid-template-rows: none; }
 }
 
@@ -835,6 +839,9 @@ body[data-theme="light"] .dg-mode[aria-pressed="true"] { background: var(--panel
 body[data-view="mobile"] .dg { padding-bottom: 74px; }
 body[data-view="mobile"] .dg-detail { grid-template-columns: minmax(0, 1fr); gap: 16px 0; }
 body[data-view="mobile"] .dg-d-l { border-right: 0; padding-right: 0; padding-bottom: 14px; border-bottom: 1px solid var(--hair); /* 제목이 두 줄로 접히는 음반(10·11)에서도 아래 설명·버튼이 밀리지 않게 */ min-height: 116px; }
+body[data-view="mobile"] .dg-d-r { padding-left: 0; }
+body[data-view="mobile"] .dg-d-note { margin-left: 0; text-align: left; }
+body[data-view="mobile"] .dg-d-acts { justify-content: flex-start; }
 body[data-view="mobile"] .dg-tr-list { grid-template-columns: minmax(0, 1fr); grid-auto-flow: row; grid-template-rows: none; }
 body[data-view="mobile"] .dg-d-note { max-width: none; }
 body[data-view="mobile"] .dg .sec-head { padding-top: 32px; }
