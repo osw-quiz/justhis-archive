@@ -451,6 +451,7 @@
     if (cat === 'works' || it.isSource) {
       if (/롤아웃|티저|리스닝 세션|리스닝 파티|발매 ?\d*분 ?전|발매\s*\d+분|아트워크|트랙리스트|언박싱/.test(title)) return '롤아웃';
     }
+    if (t === 'show') return '예능';
     if (t === 'live' || /JUSTHIS Archive/.test(ch) || /라이브방송|라이브 다시보기/.test(title)) return '라방';
     if (t === 'documentary') return '영상';
     if (t === 'playlist') return '재생목록';
@@ -1433,7 +1434,7 @@
   wire();
 
   /* 자동 버전 체크 — 새 버전 배포 시 스크롤 위치 유지하며 자동 새로고침 */
-  var SITE_VER = '161';
+  var SITE_VER = '162';
   (function restoreScrollAfterReload() {
     try {
       var savedY = sessionStorage.getItem('wthp_scroll_y');
