@@ -8,8 +8,9 @@
    모바일(data-perf="lite")에서는 필터·블러·그림자를 끄고 transform만 탄다.
    ────────────────────────────────────────────────────────────── */
 
-.dg { padding-bottom: 100px; position: relative; }
-.dg .sec-head { padding-top: 96px; }
+.dg { padding-bottom: 84px; position: relative; }
+/* 링 · 앨범 정보가 한 화면에 함께 들어오도록 위 여백을 줄인다 */
+.dg .sec-head { padding-top: 64px; }
 
 /* ── 모드 바 ─────────────────────────────────────────── */
 .dg-bar {
@@ -59,7 +60,7 @@
 .dg-count span { color: var(--hair-2); }
 
 /* ── 무대 (화면 폭 전체를 쓴다 — 링이 화면 밖으로 나간다) ── */
-.dg-stagewrap { position: relative; margin-top: 26px; }
+.dg-stagewrap { position: relative; margin-top: 18px; }
 .dg-hintline {
   display: flex; justify-content: space-between; gap: 16px;
   max-width: var(--maxw); margin: 0 auto;
@@ -72,11 +73,11 @@
 .dg-stage {
   position: relative;
   width: 100%;
-  height: 680px;
+  height: 470px;
   overflow: clip;
   isolation: isolate;
-  --dgw: 170px;          /* 음반 앞면 한 변 */
-  --tilt: 18deg;         /* 링을 내려다보는 각 */
+  --dgw: 132px;          /* 음반 앞면 한 변 */
+  --tilt: 13deg;         /* 링을 내려다보는 각 */
   --persp: 2000px;       /* 깊은 원근 */
   --po: 50%;             /* 소실점 높이 */
   /* 스테이지 위의 터치는 전부 JS가 받는다 — 브라우저 스크롤이 제스처를 가로쳘하면
@@ -567,9 +568,9 @@ body[data-theme="dark"] .dg-tip { background: rgba(16,17,16,.86); color: #f3f4f2
   grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.25fr);
   gap: 0 54px;
   border-top: 1px solid var(--ink);
-  margin-top: 26px;
-  padding-top: 20px;
-  min-height: 168px;
+  margin-top: 18px;
+  padding-top: 16px;
+  min-height: 150px;
 }
 .dg-d-l { border-right: 1px solid var(--hair); padding-right: 44px; }
 .dg-d-ix {
@@ -691,12 +692,12 @@ body[data-theme="light"] .dg-light-photo { opacity: .48; }
 
 /* ── 반응형 ─────────────────────────────────────────── */
 @media (max-width: 1180px) {
-  .dg-stage { --dgw: 162px; height: 600px; }
+  .dg-stage { --dgw: 126px; height: 440px; }
   .dg-detail { grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 0 34px; }
   .dg-d-l { padding-right: 30px; }
 }
 @media (max-width: 980px) {
-  .dg-stage { --dgw: 152px; height: 540px; }
+  .dg-stage { --dgw: 118px; height: 420px; }
 }
 @media (max-width: 900px) {
   .dg-bar { flex-wrap: wrap; }
