@@ -303,7 +303,7 @@ body[data-theme="light"] .dg-light-photo { opacity: .52; filter: blur(52px) satu
   position: absolute; inset: 0;
   transform-style: preserve-3d;
   transform: translateY(var(--ry, 0px)) translateZ(var(--rz, 0px))
-             rotateX(var(--tilt)) rotateY(var(--rot, 0deg));
+             rotateX(calc(var(--tilt) * -1)) rotateY(var(--rot, 0deg));
   will-change: transform;
 }
 .dg-ritem {
