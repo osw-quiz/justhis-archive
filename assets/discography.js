@@ -109,11 +109,9 @@
     var st = '--th:' + th + 'px;--l:' + (pal.l || '#FF6B13') + ';--r:' + (pal.r || '#0158B9') +
       ';--d:' + (pal.d || '#FF6B13') + ';--spine:' + spineCol + ';--disc:' + spineCol + ';--spineTx:' + tx + ';';
     var lbl = esc(r.artist) + ' <em>' + esc(SHORT[r.id] || r.title) + '</em>';
-    var disc = r.form === 'lp' ? '<span class="dg-disc" aria-hidden="true"></span>' : '';
     var thin = r.form === 'digital' ? ' data-thin="1"' : '';
     /* 뒷면도 같은 커버 — 링 반대편에서 음반 뒤가 카메라를 향할 때 커버가 그대로 보인다 */
     return '<span class="dg-obj" data-form="' + r.form + '"' + thin + ' style="' + st + '">' +
-      disc +
       '<span class="dg-f dg-back" style="background-image:url(\'' + r.cover + '\')" aria-hidden="true"></span>' +
       '<span class="dg-f dg-spine"><span class="dg-spine-tx">' + lbl + '</span></span>' +
       '<span class="dg-f dg-mouth" aria-hidden="true"></span>' +
