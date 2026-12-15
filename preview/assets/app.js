@@ -945,7 +945,16 @@
       } catch (e) {}
       if (cachedToday) vToday.textContent = cachedToday;
       if (cachedTotal) vTotal.textContent = cachedTotal;
-      var op = counted ? 'get' : 'hit';
+      /* 자동 검증(헤드리스·webdriver·?nocheck=1)은 방문자수를 올리지 않고 조회만 한다 */
+      var AUTO = false;
+      try { if (navigator.webdriver === true) AUTO = true; } catch (e) {}
+      try {
+        if (/[?&#]nocheck=1(?:&|$)/.test((location.search || '') + (location.hash || ''))) AUTO = true;
+      } catch (e) {}
+      /* 2026-12-14~15 배포·검증 자동화로 올라간 테스트 히트 보정 (실제 방문자만 표시) */
+      var VISIT_OFFSET_TOTAL = 260;                        /* 12-14 + 12-15 자동화 히트 합계 */
+      var VISIT_OFFSET_DAY = { 'd-20261215': 200 };        /* 12-15 자동화 히트 */
+      var op = (AUTO || counted) ? 'get' : 'hit';
       var base = 'https://abacus.jasoncameron.dev/' + op + '/osw-quiz-wthp/';
 
       Promise.all([
@@ -959,8 +968,9 @@
           } catch (e) {}
         }
         if (res[0] && typeof res[0].value === 'number') {
-          var tv = String(res[0].value);
-          var fmtToday = tv.length < 3 ? ('000' + tv).slice(-3) : Number(res[0].value).toLocaleString('en-US');
+          var realToday = Math.max(0, res[0].value - (VISIT_OFFSET_DAY[dayKey] || 0));
+          var tv = String(realToday);
+          var fmtToday = tv.length < 3 ? ('000' + tv).slice(-3) : Number(realToday).toLocaleString('en-US');
           vToday.textContent = fmtToday;
           try {
             localStorage.setItem('wthp_cache_day', dayKey);
@@ -970,7 +980,8 @@
           vToday.textContent = '—';
         }
         if (res[1] && typeof res[1].value === 'number') {
-          var fmtTotal = Number(res[1].value).toLocaleString('en-US');
+          var realTotal = Math.max(0, res[1].value - VISIT_OFFSET_TOTAL);
+          var fmtTotal = Number(realTotal).toLocaleString('en-US');
           vTotal.textContent = fmtTotal;
           try { localStorage.setItem('wthp_cache_total', fmtTotal); } catch (e) {}
         } else if (!cachedTotal) {
@@ -1530,6 +1541,11 @@
   (function initAnalytics() {
     var NS = 'osw-quiz-wthp';
     function track(key) {
+      /* 자동 검증 트래픽은 클릭·유입 통계도 오염시키지 않는다 */
+      try { if (navigator.webdriver === true) return; } catch (e) {}
+      try {
+        if (/[?&#]nocheck=1(?:&|$)/.test((location.search || '') + (location.hash || ''))) return;
+      } catch (e) {}
       var clean = String(key || '').replace(/[^a-zA-Z0-9_-]/g, '-').slice(0, 64);
       if (!clean) return;
       try {
