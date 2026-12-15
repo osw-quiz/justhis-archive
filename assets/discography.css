@@ -671,8 +671,12 @@ body[data-theme="light"] .dg-light-photo { opacity: .5; }
 
 /* 모바일 뷰 — data-view="mobile" (사이트의 폰 레이아웃) */
 body[data-view="mobile"] .dg { padding-bottom: 74px; }
+body[data-view="mobile"] .dg-detail { grid-template-columns: minmax(0, 1fr); gap: 16px 0; }
+body[data-view="mobile"] .dg-d-l { border-right: 0; padding-right: 0; padding-bottom: 14px; border-bottom: 1px solid var(--hair); }
+body[data-view="mobile"] .dg-tr-list { grid-template-columns: minmax(0, 1fr); }
+body[data-view="mobile"] .dg-d-note { max-width: none; }
 body[data-view="mobile"] .dg .sec-head { padding-top: 64px; }
-body[data-view="mobile"] .dg-bar { margin-top: 18px; gap: 0; }
+body[data-view="mobile"] .dg-bar { margin-top: 18px; gap: 0; flex-wrap: wrap; }
 body[data-view="mobile"] .dg-modes {
   width: 100%;
   border-bottom: 1px solid var(--hair);
@@ -687,7 +691,7 @@ body[data-view="mobile"] .dg-mode:last-child { border-right: 0; }
 body[data-view="mobile"] .dg-mode i { display: none; }
 body[data-view="mobile"] .dg-mode em { display: none; }
 body[data-view="mobile"] .dg-nav {
-  width: 100%; justify-content: space-between; padding: 8px 0 0;
+  width: 100%; justify-content: space-between; padding: 9px 0 0;
 }
 body[data-view="mobile"] .dg-arrow { width: 26px; height: 26px; font-size: 10px; }
 body[data-view="mobile"] .dg-count { font-size: 8.5px; min-width: 46px; }

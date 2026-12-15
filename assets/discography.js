@@ -188,7 +188,8 @@
 
   function layoutRing() {
     ring.step = 360 / N;
-    ring.R = Math.max(180, (dgw * ringGapRatio * N) / (2 * Math.PI));
+    var wMax = (stage.clientWidth || 1096) * 0.44;
+    ring.R = Math.max(150, Math.min((dgw * ringGapRatio * N) / (2 * Math.PI), wMax));
     stage.style.setProperty('--R', ring.R.toFixed(1));
     if (ringIn) ringIn.style.setProperty('--lift', (-ring.R * Math.sin(tilt * Math.PI / 180)).toFixed(1) + 'px');
     ringItems.forEach(function (el, i) {
