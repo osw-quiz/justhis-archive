@@ -417,6 +417,9 @@ body[data-theme="light"] .dg-shelf-shadow { background: radial-gradient(ellipse 
 .dg-jump:active { transform: translateY(1px); }
 .dg-jump:focus-visible { outline: 1px solid var(--accent); outline-offset: 3px; }
 .dg-stage[data-perf="lite"] .dg-jump { -webkit-backdrop-filter: none; backdrop-filter: none; }
+/* 셸프 모드에서만 — 전체 보기·피처링에서는 점프 버튼을 걷어낸다 */
+.dg-stage[data-mode="grid"] .dg-jumps,
+.dg-stage[data-mode="feat"] .dg-jumps { display: none; }
 
 /* 03 PROJECTION(유년) 모드와 RING 모드는 삭제됐다 — SHELF · GRID · FEATURING 세 가지 모드만 남는다 */
 
