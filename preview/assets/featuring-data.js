@@ -5,7 +5,7 @@ window.FEATURING = [
  {
   "id": "kill-em-prizmoliq",
   "title": "Kill'em",
-  "artist": "PRIZMOLIQ",
+  "artist": "프리즈몰릭",
   "album": "Life’s a Flower",
   "year": "2014",
   "cover": "assets/covers/feat/kill-em-prizmoliq.jpg",
@@ -675,7 +675,7 @@ window.FEATURING = [
  {
   "id": "d-i-m-e-p-cassady",
   "title": "D.I.M.E",
-  "artist": "P. Cassady",
+  "artist": "피캐시디",
   "album": "D.I.M.E (feat. JUSTHIS)",
   "year": "2022",
   "cover": "assets/covers/feat/d-i-m-e-p-cassady.jpg",
@@ -685,7 +685,7 @@ window.FEATURING = [
  {
   "id": "e-minor-freestyle-d-ark",
   "title": "E MINOR FREESTYLE",
-  "artist": "D.Ark",
+  "artist": "디아크",
   "album": "END OF PUBERTY",
   "year": "2022",
   "cover": "assets/covers/feat/e-minor-freestyle-d-ark.jpg",
@@ -785,7 +785,7 @@ window.FEATURING = [
  {
   "id": "hercules-bobby",
   "title": "hercules!",
-  "artist": "BOBBY",
+  "artist": "바비",
   "album": "ROBERT - EP",
   "year": "2023",
   "cover": "assets/covers/feat/hercules-bobby.jpg",
