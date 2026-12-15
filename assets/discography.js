@@ -77,16 +77,9 @@
     return 0.2126 * r + 0.7152 * g + 0.0722 * b;
   }
 
-  /* 두께 — 실제 자켓 비율. 2LP 11~12, 1LP 7, CD 6, 디지털 4 */
+  /* 두께 — 전 음반 공통 6px. CD 자켓 두께로 통일해 슬림하게 세운다 */
   function thickness(r) {
-    if (r.form === 'lp') {
-      var d = (r.lp && r.lp.discs) || 1;
-      var tf = r.lp && r.lp.sleeve === 'trifold';
-      if (d >= 2) return tf ? 12 : 11;
-      return 7;
-    }
-    if (r.form === 'cd') return 6;
-    return 4;
+    return 6;
   }
 
   function formLabel(r) {
