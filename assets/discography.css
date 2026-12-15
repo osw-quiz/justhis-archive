@@ -76,8 +76,8 @@
   height: 370px;
   overflow: clip;
   isolation: isolate;
-  --dgw: 106px;          /* 음반 앞면 한 변 */
-  --tilt: 13deg;         /* 링을 내려다보는 각 */
+  --dgw: 112px;          /* 음반 앞면 한 변 */
+  --tilt: 10deg;         /* 링을 내려다보는 각 */
   --persp: 2000px;       /* 깊은 원근 */
   --po: 50%;             /* 소실점 높이 */
   /* 스테이지 위의 터치는 전부 JS가 받는다 — 브라우저 스크롤이 제스처를 가로쳘하면
@@ -87,6 +87,8 @@
 }
 /* 전체 보기는 세로 스크롤 영역 — 무대도 손을 뗀다 (touch-action은 자손과 교차 적용된다)
    그리고 무대 높이를 링 고정값에서 풀어 카드 높이에 딱 맞춘다 */
+/* 셸프 — 중앙 앨범이 떠오르고 커지므로 위 공간을 더 주고 자르지 않는다 */
+.dg-stage[data-mode="shelf"] { height: 440px; overflow: visible; }
 .dg-stage[data-mode="grid"] {
   touch-action: pan-y;
   height: auto; min-height: 0;
@@ -394,7 +396,7 @@ body[data-theme="light"] .dg-ringfade {
 /* ── 02 SHELF ─────────────────────────────────────────── */
 .dg-shelf {
   position: absolute; inset: 0;
-  --dgw: 258px;
+  --dgw: 220px;
   perspective: 1700px;
   perspective-origin: 50% 44%;
   cursor: grab;

@@ -212,7 +212,8 @@
     var k = W >= 820 ? 2 : 1;
     ring.slots = N * k;
     ring.step = 360 / ring.slots;
-    var R = dgw * 1.06 * ring.slots / (2 * Math.PI);
+    /* 카드가 서로 살짝 겹칠 만큼 촘촘하게 — 부채처럼 둘러선다 (IMG_1682) */
+    var R = dgw * 0.96 * ring.slots / (2 * Math.PI);
     ring.R = R;
     ring.rz = -R * 0.34;
 
