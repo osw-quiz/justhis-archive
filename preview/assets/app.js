@@ -1679,7 +1679,7 @@
     if (DATA || LOADING || FAILED) return;
     LOADING = true;
     setState('자막 색인을 불러오는 중…');
-    fetch('assets/transcripts.json?v=161', { cache: 'no-cache' })
+    fetch('assets/transcripts.json?v=161a', { cache: 'no-cache' })
       .then(function (r) { return r.ok ? r.json() : null; })
       .then(function (d) {
         LOADING = false;
