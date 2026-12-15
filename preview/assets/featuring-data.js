@@ -909,7 +909,7 @@ window.FEATURING = [
   "album": "Twinkle - EP",
   "year": "2020",
   "cover": "assets/covers/feat/swim-taeo.jpg",
-  "url": "https://www.youtube.com/watch?v=442Q61aphVs",
+  "url": "https://www.youtube.com/watch?v=fyiuY2ta8b0",
   "src": "yt"
  },
  {
