@@ -152,9 +152,7 @@
           esc(FORM[r.form]) + '</span></span><span class="dg-gcell-meta"><span>' + r.year + '</span><span>' +
           esc(TYPE[r.kind] || r.kind) + '</span></span><span class="dg-gcell-t">' + esc(r.title) + '</span></div>';
       }).join('') +
-      '</div>' +
-
-;
+      '</div>';
 
     var hintEl = document.createElement('div');
     hintEl.className = 'dg-hintline';
