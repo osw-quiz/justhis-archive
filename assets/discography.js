@@ -25,6 +25,10 @@
     dng1: 'DNGIITGN', dng2: 'DNGIITGN II', vivid: 'VIVID', lit: 'LIT'
   };
   var TYPE = { album: '정규', ep: 'EP', mixtape: '믹스테입', single: '싱글', remix: '리믹스' };
+  function typeLabel(r) {
+    if (r.kind === 'album' && /&/.test(r.artist || '')) return '합작 정규';
+    return TYPE[r.kind] || r.kind;
+  }
   var FORM = { lp: 'LP', cd: 'CD', digital: 'DIGITAL' };
 
   var state = {
