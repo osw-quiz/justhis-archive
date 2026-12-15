@@ -867,6 +867,15 @@
     if (prev) prev.addEventListener('click', function () { go(state.focus - 1); });
     if (next) next.addEventListener('click', function () { go(state.focus + 1); });
 
+    /* 그리드는 드래그 대신 클릭 — 카드를 누르면 바로 상세·트랙리스트 */
+    if (views.grid) {
+      views.grid.addEventListener('click', function (e) {
+        if (state.mode !== 'grid') return;
+        var cell = e.target.closest ? e.target.closest('.dg-gcell') : null;
+        if (cell) handleItemTap(cell);
+      });
+    }
+
     stage.addEventListener('pointerdown', onPointerDown);
     stage.addEventListener('wheel', onWheel, { passive: false });
     stage.setAttribute('tabindex', '0');

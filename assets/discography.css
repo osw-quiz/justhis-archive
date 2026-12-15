@@ -449,9 +449,9 @@ body[data-theme="light"] .dg-shelf-shadow { background: radial-gradient(ellipse 
 }
 .dg-grid-in {
   display: grid;
-  /* 카드 크기는 링(--dgw)과 무관하게 고정 — PC는 5열로 넉넉하게 */
-  grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
-  gap: 26px 20px;
+  /* 카드 크기는 링(--dgw)과 무관하게 고정 — PC는 13장이 딱 두 줄(7열)로 */
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 22px 18px;
   align-content: start;
   max-width: calc(var(--maxw) - var(--gut) * 2);
   margin: 0 auto;
