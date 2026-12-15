@@ -128,11 +128,13 @@
 
   /* ── DOM ─────────────────────────────────────────────── */
   var views = {};
-  var halo, detail, tracksBox;
+  var light, detail, tracksBox;
   var ringIn, ringItems = [], shelfItems = [], gridCells = [], tipEl;
 
   function build() {
     stage.innerHTML =
+      '<div class="dg-light" id="dg-light" aria-hidden="true"></div>' +
+
       '<div class="dg-view dg-ring" id="dg-ring"><div class="dg-ring-in" id="dg-ring-in">' +
       '<div class="dg-ring-floor" aria-hidden="true"></div><div class="dg-ring-orbit" aria-hidden="true"></div>' +
       ringPool().map(function (r, i) {
@@ -159,8 +161,6 @@
       }).join('') +
       '</div></div>' +
 
-      '<div class="dg-halo" id="dg-halo" aria-hidden="true"></div>' +
-
       '<div class="dg-ringfade" aria-hidden="true"></div>' +
 
       '<div class="dg-tip" id="dg-tip" role="status">CLICK FOR TRACKS<em>누르면 수록곡</em></div>';
@@ -181,10 +181,17 @@
     ringItems = $$('.dg-ritem', views.ring);
     shelfItems = $$('.dg-sitem', views.shelf);
     gridCells = $$('.dg-gcell', views.grid);
-    halo = document.getElementById('dg-halo');
+    light = document.getElementById('dg-light');
     tipEl = document.getElementById('dg-tip');
     detail = document.getElementById('dg-detail');
     tracksBox = document.getElementById('dg-tracks');
+
+    if (light) {
+      /* 커버 밑광(blurred cover) + 핀포인트 스포트 + 바닥 웅덩이 — 빔은 쓰지 않는다 */
+      light.innerHTML = '<div class="dg-light-photo"></div>' +
+        '<div class="dg-light-pool"></div>' +
+        '<div class="dg-light-spot"></div>';
+    }
 
     measure();
     layoutRing();
@@ -200,10 +207,10 @@
 
   /* ── 01 RING ─────────────────────────────────────────── */
   /* 정면 스포트: 셸프처럼 위로 떠오르고 커진다 / 나머지는 작게 */
-  var SPOT_PS_PC = 1.78;   /* 정면 앨범 확대 배율 — PC */
-  var SPOT_PS_MOB = 1.66;  /* 모바일은 화면이 좁아 조금 작게 */
-  var SPOT_Y_PC = 0.5;     /* 스포트 앨범 중심이 놓일 무대 높이 비율 */
-  var SPOT_Y_MOB = 0.34;
+  var SPOT_PS_PC = 1.92;   /* 정면 앨범 확대 배율 — PC */
+  var SPOT_PS_MOB = 1.6;   /* 모바일은 화면이 좁아 조금 작게 */
+  var SPOT_Y_PC = 0.47;    /* 스포트 앨범 중심이 놓일 무대 높이 비율 (무대 정가운데보다 살짝 위) */
+  var SPOT_Y_MOB = 0.31;
   var FRONT_LIFT = 0.56;   /* dgw 대비 위로 뜨는 높이 (여기에 정렬 보정이 더해진다) */
   var FRONT_PUSH = 0.88;   /* dgw 대비 앞으로 나오는 깊이 — 옆 카드가 관통하지 못하는 거리 */
   var NEAR_PS = 0.9;       /* 정면 바로 옆 */
@@ -325,7 +332,7 @@
        (스포트 앨범은 위쪽 정중앙에 크게 뜨고, 링은 그 아래에서 돈다).
        내린 만큼은 아래 alignSpot() 이 스포트 앨범을 다시 제자리에 올린다. */
     if (MOB) {
-      ring.ry += H * 0.1;
+      ring.ry += H * 0.17;
       stage.style.setProperty('--ry', ring.ry.toFixed(1) + 'px');
     }
 
@@ -606,45 +613,45 @@
     return null;
   }
 
-  /* ── 조명 (halo) ─────────────────────────────────────
-     3D 안의 조명 레이어는 모바일에서 평면화 버그로 사각형으로 그려지므로,
-     무대 위 2D 겹(.dg-halo)이 스포트 앨범의 화면 좌표를 따라다닌다.
-     앨범이 움직이는 동안엔 매 프레임 좌표를 다시 읽는다(요소 하나 읽기라 값싸다). */
-  var haloRaf = 0, haloFollowN = 0;
+  /* ── 조명 ─────────────────────────────────────────────
+     조명은 좌표로 띄우지 않고 포커스 앨범의 .dg-pop 안으로 옮겨 심는다.
+     그러면 앨범이 어디로 뜨든(리프트·확대·원근) 조명이 그 앨범 정중앙 뒤에 정확히 붙고,
+     앨범 앞면·옆 카드를 덮는 일이 없다. 앨범 뒤쪽 z에서 은은하게 퍼지는 타원 확산광. */
+  var lightTimer = 0, lightFocus = -1;
 
-  function placeLightSoon() {
-    haloFollowN = Math.max(haloFollowN, 8);
-    if (!haloRaf) haloRaf = requestAnimationFrame(haloStep);
+  function lightHost() {
+    var el = focusEl();
+    return el ? el.querySelector('.dg-pop') : null;
   }
 
-  function haloStep() {
-    haloRaf = 0;
-    placeLight();
-    if (haloFollowN > 0) {
-      haloFollowN--;
-      haloRaf = requestAnimationFrame(haloStep);
+  function anchorLight() {
+    if (!light) return;
+    var host = lightHost() || stage;
+    if (light.parentNode !== host) {
+      host.appendChild(light);
+      light.classList.toggle('is-in-card', host !== stage);
     }
   }
 
+  function placeLightSoon() {
+    if (lightTimer) return;
+    lightTimer = setTimeout(function () { lightTimer = 0; placeLight(); }, 0);
+  }
+
   function placeLight() {
-    if (!halo) return;
-    if (state.mode === 'grid') { halo.classList.remove('is-on'); return; }
-    var el = focusEl();
-    if (!el) { halo.classList.remove('is-on'); return; }
-    var card = el.querySelector('.dg-pop') || el;
-    var sr = stage.getBoundingClientRect();
-    var b = card.getBoundingClientRect();
-    if (!b.width || !b.height) { halo.classList.remove('is-on'); return; }
+    if (!light) return;
+    if (state.mode === 'grid') { light.classList.remove('is-on'); return; }
     var r = REL[state.focus], pal = r.pal || {};
-    halo.style.setProperty('--l', pal.l || '#FF6B13');
-    halo.style.setProperty('--r', pal.r || '#0158B9');
-    halo.style.setProperty('--d', pal.d || '#FF6B13');
-    var size = Math.max(b.width, b.height) * 3.1;
-    halo.style.width = size.toFixed(1) + 'px';
-    halo.style.height = size.toFixed(1) + 'px';
-    halo.style.transform = 'translate3d(' + (b.x - sr.x + b.width / 2).toFixed(1) + 'px,'
-      + (b.y - sr.y + b.height / 2).toFixed(1) + 'px,0) translate(-50%,-50%)';
-    halo.classList.add('is-on');
+    light.style.setProperty('--l', pal.l || '#FF6B13');
+    light.style.setProperty('--r', pal.r || '#0158B9');
+    light.style.setProperty('--d', pal.d || '#FF6B13');
+    var ph = $('.dg-light-photo', light);
+    if (ph && lightFocus !== state.focus) {
+      ph.style.backgroundImage = 'url("' + r.cover + '")';
+      lightFocus = state.focus;
+    }
+    anchorLight();
+    light.classList.add('is-on');
   }
 
   function hideTip() {
@@ -928,8 +935,7 @@
       applyShelf(false);
     }
 
-    /* 스포트 halo 가 앨범을 따라다닌다 — 드래그·관성 중에도 */
-    if (state.drag || busy) placeLightSoon();
+    /* 조명은 카드 안에 심겨 있으므로 이동 중엔 다시 배치할 필요가 없다 */
 
     if (busy) kick();
   }
