@@ -1694,8 +1694,8 @@
     BUSY = true; TRIES++;
     if (!T || !L) setState('색인을 불러오는 중…');
     Promise.all([
-      T ? Promise.resolve(T) : getJSON('assets/transcripts.json?v=166c'),
-      L ? Promise.resolve(L) : getJSON('assets/lyrics.json?v=166c')
+      T ? Promise.resolve(T) : getJSON('assets/transcripts.json?v=166d'),
+      L ? Promise.resolve(L) : getJSON('assets/lyrics.json?v=166d')
     ]).then(function (res) {
       BUSY = false;
       if (res[0] && res[0].videos) T = res[0];
