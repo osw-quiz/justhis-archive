@@ -273,7 +273,8 @@
       }
     }
 
-    if (near !== ring.lastFocus) {
+    /* 맨 앞 슬롯과 상세 패널이 어긋나지 않게 — 항상 상태의 포커스를 따라간다 */
+    if (mod(near) !== state.focus) {
       ring.lastFocus = near;
       setFocus(mod(near), false);
     }
@@ -529,6 +530,7 @@
     });
     hideTip();
     if (m === 'shelf') shelf.pos = state.focus;
+    if (m === 'ring') ring.slot = clamp(state.focus, 0, ring.slots - 1);
     ring.vel = 0; shelf.vel = 0;
     /* 그리드는 무대 높이가 내용에 맞게 바뀌고, 돌아올 때는 다시 고정 높이 기준으로 잰다 */
     relayout(true);
