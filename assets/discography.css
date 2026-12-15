@@ -88,7 +88,7 @@
 /* 전체 보기는 세로 스크롤 영역 — 무대도 손을 뗀다 (touch-action은 자손과 교차 적용된다)
    그리고 무대 높이를 링 고정값에서 풀어 카드 높이에 딱 맞춘다 */
 /* 셸프 — 중앙 앨범이 떠오르고 커지므로 위 공간을 더 주고 자르지 않는다 */
-.dg-stage[data-mode="shelf"] { height: 440px; overflow: visible; }
+.dg-stage[data-mode="shelf"] { height: 440px; overflow-x: clip; overflow-y: visible; }
 .dg-stage[data-mode="grid"] {
   touch-action: pan-y;
   height: auto; min-height: 0;
