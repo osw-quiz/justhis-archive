@@ -10,7 +10,7 @@
 
 .dg { padding-bottom: 84px; position: relative; }
 /* 링 · 앨범 정보가 한 화면에 함께 들어오도록 위 여백을 줄인다 */
-.dg .sec-head { padding-top: 64px; }
+.dg .sec-head { padding-top: 40px; }
 
 /* ── 모드 바 ─────────────────────────────────────────── */
 .dg-bar {
@@ -60,11 +60,11 @@
 .dg-count span { color: var(--hair-2); }
 
 /* ── 무대 (화면 폭 전체를 쓴다 — 링이 화면 밖으로 나간다) ── */
-.dg-stagewrap { position: relative; margin-top: 18px; }
+.dg-stagewrap { position: relative; margin-top: 12px; }
 .dg-hintline {
   display: flex; justify-content: space-between; gap: 16px;
   max-width: var(--maxw); margin: 0 auto;
-  padding: 10px calc(var(--gut) + 2px) 8px;
+  padding: 8px calc(var(--gut) + 2px) 6px;
   font-family: var(--mono); font-size: 8.5px; letter-spacing: .2em;
   color: var(--dim); text-transform: uppercase;
   pointer-events: none;
@@ -73,10 +73,10 @@
 .dg-stage {
   position: relative;
   width: 100%;
-  height: 470px;
+  height: 400px;
   overflow: clip;
   isolation: isolate;
-  --dgw: 132px;          /* 음반 앞면 한 변 */
+  --dgw: 126px;          /* 음반 앞면 한 변 */
   --tilt: 13deg;         /* 링을 내려다보는 각 */
   --persp: 2000px;       /* 깊은 원근 */
   --po: 50%;             /* 소실점 높이 */
@@ -562,9 +562,9 @@ body[data-theme="dark"] .dg-tip { background: rgba(16,17,16,.86); color: #f3f4f2
   grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.25fr);
   gap: 0 54px;
   border-top: 1px solid var(--ink);
-  margin-top: 18px;
-  padding-top: 16px;
-  min-height: 150px;
+  margin-top: 14px;
+  padding-top: 14px;
+  min-height: 0;
 }
 .dg-d-l { border-right: 1px solid var(--hair); padding-right: 44px; }
 .dg-d-ix {
@@ -574,20 +574,20 @@ body[data-theme="dark"] .dg-tip { background: rgba(16,17,16,.86); color: #f3f4f2
 .dg-d-ix b { color: var(--accent-ink); font-size: 13px; }
 .dg-d-tt {
   margin-top: 10px;
-  font-size: clamp(23px, 2.4vw, 33px); line-height: 1.12; letter-spacing: -.025em;
+  font-size: clamp(21px, 2.1vw, 29px); line-height: 1.12; letter-spacing: -.025em;
   font-weight: 700;
   word-break: keep-all;
   text-wrap: balance;
 }
 .dg-d-r { display: flex; flex-direction: column; gap: 14px; }
 .dg-d-note {
-  font-size: 14px; line-height: 1.72; color: var(--ink-2);
+  font-size: 13.5px; line-height: 1.62; color: var(--ink-2);
   max-width: 58ch;
   word-break: keep-all;
 }
 .dg-d-spec {
   display: grid; grid-template-columns: 84px minmax(0, 1fr);
-  gap: 7px 14px;
+  gap: 6px 14px;
   font-size: 11.5px;
   align-items: start;
 }
@@ -686,12 +686,12 @@ body[data-theme="light"] .dg-light-photo { opacity: .48; }
 
 /* ── 반응형 ─────────────────────────────────────────── */
 @media (max-width: 1180px) {
-  .dg-stage { --dgw: 126px; height: 440px; }
+  .dg-stage { --dgw: 118px; height: 380px; }
   .dg-detail { grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 0 34px; }
   .dg-d-l { padding-right: 30px; }
 }
 @media (max-width: 980px) {
-  .dg-stage { --dgw: 118px; height: 420px; }
+  .dg-stage { --dgw: 110px; height: 356px; }
 }
 @media (max-width: 900px) {
   .dg-bar { flex-wrap: wrap; }
@@ -710,7 +710,7 @@ body[data-view="mobile"] .dg-detail { grid-template-columns: minmax(0, 1fr); gap
 body[data-view="mobile"] .dg-d-l { border-right: 0; padding-right: 0; padding-bottom: 14px; border-bottom: 1px solid var(--hair); }
 body[data-view="mobile"] .dg-tr-list { grid-template-columns: minmax(0, 1fr); grid-auto-flow: row; grid-template-rows: none; }
 body[data-view="mobile"] .dg-d-note { max-width: none; }
-body[data-view="mobile"] .dg .sec-head { padding-top: 64px; }
+body[data-view="mobile"] .dg .sec-head { padding-top: 40px; }
 body[data-view="mobile"] .dg-bar { margin-top: 18px; gap: 0; flex-wrap: wrap; }
 body[data-view="mobile"] .dg-modes {
   width: 100%;
