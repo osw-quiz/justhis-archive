@@ -783,12 +783,14 @@
       });
       var o = $('#dg-open', detail);
       if (o) o.textContent = '트랙 접기 ↑';
+      alignSpec();       /* 버튼 글자가 짧아져 '다음 →' 줄이 움직인다 — 값도 따라 붙인다 */
     } else {
       tracksBox.style.maxHeight = '0px';
       tracksBox.classList.remove('is-open');
       var b = $('#dg-open', detail);
       if (b) b.innerHTML = '트랙 ' + REL[state.focus].tracks.length + '곡 보기 <span aria-hidden="true">→</span>';
       setTimeout(function () { if (!state.open) tracksBox.hidden = true; }, 640);
+      alignSpec();
     }
     syncModeBar();
   }
