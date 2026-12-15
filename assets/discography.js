@@ -199,7 +199,7 @@
   /* ── 01 RING ─────────────────────────────────────────── */
   /* 정면 스포트: 셸프처럼 위로 떠오르고 커진다 / 나머지는 작게 */
   var FRONT_PS = 1.5;      /* 정면 앨범 확대 배율 */
-  var FRONT_LIFT = 0.46;   /* dgw 대비 위로 뜨는 높이 */
+  var FRONT_LIFT = 0.8;    /* dgw 대비 위로 뜨는 높이 — 셸프처럼 툭 튀어나온다 */
   var NEAR_PS = 0.9;       /* 정면 바로 옆 */
   var FAR_PS = 0.72;       /* 뒤쪽 */
 
@@ -256,6 +256,10 @@
 
     ring.slots = N * k;
     ring.step = 360 / ring.slots;
+
+    /* 이전 레이아웃의 스포트 클래스를 먼저 닦는다 — 두 장이 동시에 정면이 되면 안 된다 */
+    ringItems.forEach(function (el) { el.classList.remove('is-front'); });
+    ring.front = -1;
 
     ringItems.forEach(function (el, i) {
       if (i < ring.slots) {
