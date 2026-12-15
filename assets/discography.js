@@ -272,6 +272,7 @@
     proj.chips = chips.map(function (el, i) {
       var seed = (i * 137.5) % 100 / 100;
       var cw = parseFloat(el.style.getPropertyValue('--cw')) || 52;
+      el.style.setProperty('--cr', (((i * 37) % 15) - 7) + 'deg');
       return {
         el: el, x: (seed * 0.82 + 0.08) * W, y: ((i * 47) % 100) / 100 * (H - 90) + 40,
         vx: (REDUCE ? 0 : (seed - 0.5) * 9), vy: (REDUCE ? 0 : ((i % 5) - 2) * 3.2),
@@ -317,8 +318,8 @@
   function renderProj(instant) {
     var r = REL[state.focus];
     var pal = r.pal || {};
-    views.proj.style.background = mixHex(pal.d, '#cbd8cf', 0.90);
-    views.proj.style.setProperty('--tint', mixHex(pal.d, '#dfe8e1', 0.86));
+    views.proj.style.background = '#cbd8cf';
+    views.proj.style.setProperty('--tint', mixHex(pal.d, '#dfe8e1', 0.90));
     var next = washes[proj.washed ^ 1];
     next.style.backgroundImage = 'url("' + r.cover + '")';
     next.classList.add('is-on');

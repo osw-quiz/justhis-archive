@@ -340,15 +340,15 @@ body[data-theme="light"] .dg-shelf-shadow { background: linear-gradient(180deg, 
   opacity: 0;
   transition: opacity 1.5s cubic-bezier(.22, 1, .36, 1);
   background-size: cover; background-position: center;
-  filter: blur(22px) saturate(.35) contrast(.86) brightness(1.06);
-  transform: scale(1.22);
+  filter: blur(40px) saturate(.30) contrast(.9) brightness(1.05);
+  transform: scale(1.16);
   mix-blend-mode: luminosity;
 }
-.dg-proj-wash.is-on { opacity: .34; }
+.dg-proj-wash.is-on { opacity: .22; }
 .dg-proj-tint {
   position: absolute; inset: 0; z-index: 1;
   background: var(--tint, #cfdbd2);
-  opacity: .30;
+  opacity: .22;
   pointer-events: none;
 }
 .dg-proj-grain {
@@ -371,7 +371,7 @@ body[data-theme="light"] .dg-shelf-shadow { background: linear-gradient(180deg, 
   padding: 0; border: 0;
   background: none;
   cursor: pointer;
-  transform: translate3d(var(--cx, 0px), var(--cy, 0px), 0) scale(var(--cs, 1));
+  transform: translate3d(var(--cx, 0px), var(--cy, 0px), 0) scale(var(--cs, 1)) rotate(var(--cr, 0deg));
   transition: filter .4s ease;
   will-change: transform;
   -webkit-tap-highlight-color: transparent;
