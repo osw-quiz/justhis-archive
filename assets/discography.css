@@ -76,8 +76,8 @@
   height: 370px;
   overflow: clip;
   isolation: isolate;
-  --dgw: 112px;          /* 음반 앞면 한 변 */
-  --tilt: 10deg;         /* 링을 내려다보는 각 */
+  --dgw: 124px;          /* 음반 앞면 한 변 */
+  --tilt: 17deg;         /* 링을 내려다보는 각 */
   --persp: 2000px;       /* 깊은 원근 */
   --po: 50%;             /* 소실점 높이 */
   /* 스테이지 위의 터치는 전부 JS가 받는다 — 브라우저 스크롤이 제스처를 가로쳘하면
@@ -352,6 +352,16 @@ body[data-theme="light"] .dg-light-photo { opacity: .52; filter: blur(52px) satu
   -webkit-tap-highlight-color: transparent;
 }
 .dg-ritem.is-front .dg-front { border-color: var(--hair-2); }
+/* 카드는 링의 접선 방향으로 선다 — 기울이지 않고 수직으로 반듯하게 */
+.dg-yaw {
+  position: absolute; inset: 0;
+  transform-style: preserve-3d;
+  -webkit-transform-style: preserve-3d;
+  transform: rotateY(90deg);
+  transition: transform .6s cubic-bezier(.22, 1, .36, 1);
+}
+/* 링이 멈추면 맨 앞 앨범만 카메라 쪽으로 돌아와 커버를 보여준다 */
+.dg-ring.is-idle .dg-ritem.is-front .dg-yaw { transform: rotateY(0deg); }
 
 /* 회전 중(드래그)에만 승격 — 평소엔 레이어를 만들지 않는다 */
 .dg-ring.is-drag .dg-ritem,
@@ -497,43 +507,26 @@ body[data-theme="light"] .dg-shelf-shadow { background: radial-gradient(ellipse 
 }
 body[data-theme="light"] .dg-gform { background: rgba(255, 255, 255, .82); color: #050505; border: 1px solid var(--hair); }
 
-/* ── 안내 — 통통 튀는 말풍선 ─────────────────────────── */
+/* ── 안내 — 아주 옅은 모노 한 줄 (박스 없음) ────────── */
 .dg-tip {
-  position: absolute; left: 50%; bottom: 47%; z-index: 30;
-  display: flex; align-items: center; gap: 10px;
-  padding: 10px 16px 9px;
-  background: rgba(255, 255, 255, .92); color: #0a0b0a;
-  border: 1px solid rgba(10, 12, 10, .16);
-  backdrop-filter: blur(10px) saturate(1.2);
-  font-family: var(--sans); font-size: 12px; font-weight: 600; letter-spacing: .01em;
-  box-shadow: 0 10px 26px rgba(0, 0, 0, .10), 0 1px 0 rgba(255,255,255,.6) inset;
+  position: absolute; left: 50%; bottom: 22px; z-index: 30;
+  padding: 0; margin: 0;
+  background: none; border: 0; box-shadow: none;
+  font-family: var(--mono); font-size: 8.5px; letter-spacing: .24em;
+  color: var(--dim); text-transform: uppercase; opacity: .62;
+  white-space: nowrap;
   transform: translate(-50%, 0);
-  animation: dg-tip-bounce 1.5s cubic-bezier(.5, 0, .5, 1) infinite;
-  cursor: pointer;
+  animation: dg-tip-float 5s ease-in-out infinite;
   pointer-events: none;
   transition: opacity .5s ease, transform .5s ease;
 }
-.dg-tip i {
-  font-style: normal; font-size: 13px; line-height: 1; color: var(--accent-ink);
-  animation: dg-tip-arrow 1.5s ease-in-out infinite;
-}
-.dg-tip em {
-  font-style: normal; font-weight: 500; opacity: .68; font-size: 11px;
-  letter-spacing: .01em;
-}
-.dg-stage[data-mode="shelf"] .dg-tip { bottom: 9%; }
-.dg-stage[data-mode="grid"] .dg-tip { display: none; }
-body[data-theme="dark"] .dg-tip { background: rgba(16,17,16,.86); color: #f3f4f2; border-color: rgba(255,255,255,.14); }
-.dg-tip.is-off { opacity: 0; transform: translate(-50%, 8px) scale(.9); animation: none; }
-@keyframes dg-tip-bounce {
+.dg-tip em { font-style: normal; letter-spacing: .12em; opacity: .72; margin-left: 9px; text-transform: none; }
+.dg-tip i { display: none; }
+.dg-stage[data-mode="shelf"] .dg-tip { bottom: 7%; }
+.dg-tip.is-off { opacity: 0; animation: none; transform: translate(-50%, 6px); }
+@keyframes dg-tip-float {
   0%, 100% { transform: translate(-50%, 0); }
-  46% { transform: translate(-50%, -11px); }
-  62% { transform: translate(-50%, -5px); }
-  74% { transform: translate(-50%, -9px); }
-}
-@keyframes dg-tip-arrow {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-3px); }
+  50% { transform: translate(-50%, -3px); }
 }
 
 /* ── 상세 패널 ───────────────────────────────────────── */

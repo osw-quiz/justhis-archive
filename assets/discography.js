@@ -135,7 +135,7 @@
       '<div class="dg-ring-floor" aria-hidden="true"></div><div class="dg-ring-orbit" aria-hidden="true"></div>' +
       REL.concat(REL).map(function (r, i) {
         return '<div class="dg-ritem dg-item" data-i="' + (i % N) + '" data-s="' + i + '" role="button" tabindex="0" aria-label="' +
-          esc(r.title + ', ' + r.year) + '"><div class="dg-pop">' + objHTML(r) + '</div></div>';
+          esc(r.title + ', ' + r.year) + '"><div class="dg-yaw"><div class="dg-pop">' + objHTML(r) + '</div></div></div>';
       }).join('') +
       '</div></div>' +
 
@@ -159,7 +159,7 @@
 
       '<div class="dg-ringfade" aria-hidden="true"></div>' +
 
-      '<div class="dg-tip" id="dg-tip" role="status"><i aria-hidden="true">↓</i>음반을 눌러보세요!<em>바로 트랙리스트</em></div>';
+      '<div class="dg-tip" id="dg-tip" role="status">CLICK FOR TRACKS<em>누르면 수록곡</em></div>';
 
     var wrap = stage.parentNode;
     if (!wrap.querySelector('.dg-hintline')) {
@@ -212,8 +212,7 @@
     var k = W >= 820 ? 2 : 1;
     ring.slots = N * k;
     ring.step = 360 / ring.slots;
-    /* 카드가 서로 살짝 겹칠 만큼 촘촘하게 — 부채처럼 둘러선다 (IMG_1682) */
-    var R = dgw * 0.96 * ring.slots / (2 * Math.PI);
+    var R = dgw * 1.06 * ring.slots / (2 * Math.PI);
     ring.R = R;
     ring.rz = -R * 0.34;
 
