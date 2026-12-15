@@ -210,9 +210,12 @@
   var SPOT_PS_PC = 1.92;   /* 정면 앨범 확대 배율 — PC */
   /* v143 — 모바일 링은 카드·궤도를 함께 줄이고, 스포트 앨범은 화면상 크기를 v142와
      똑같이(약 232px) 유지한다. 카드가 88px 이므로 배율을 그만큼 올려 상쇄한다. */
-  var SPOT_PS_MOB = 2.15;
   var RING_MOB_LAPS = 3;   /* 모바일 링 바퀴 수 — v142와 같은 39장 밀도 유지 */
-  var RING_MOB_DGW = 88;   /* 모바일 링 카드 한 변 (v142: 112) */
+  /* 링 카드 한 변은 화면 폭에 맞춘다 — 430 무대에서 88px, 393 폰에서 약 81px.
+     이러면 어떤 폰 폭에서도 링 좌우 양끝이 화면 안에 들어온다(여백 약 10px). */
+  var RING_MOB_FIT = 0.206;
+  var SPOT_PX_MOB = 232;   /* 스포트 앨범의 화면상 한 변 — v142와 같게 유지 */
+  var spotFixMob = 1;      /* 실측으로 한 번 보정하는 배율 */
   var RING_MOB_R = 0.92;   /* 모바일 궤도 반경 배율 — 좌우 가장자리에서 잘리지 않게 */
   /* PC 스포트 배율 확인용(미리보기 전용) — ?spotl=1.6 처럼 넘기면 그 값으로 그린다 */
   (function () {
@@ -303,7 +306,8 @@
       }
     });
 
-    var base = MOB ? RING_MOB_DGW : (parseFloat(getComputedStyle(stage).getPropertyValue('--dgw')) || 200);
+    var base = MOB ? clamp(Math.round(W * RING_MOB_FIT), 56, 104)
+                   : (parseFloat(getComputedStyle(stage).getPropertyValue('--dgw')) || 200);
     var avail = Math.max(120, H - (MOB ? 14 : 26));
     var w = base;
     var box = null;
@@ -346,6 +350,11 @@
       stage.style.setProperty('--ry', ring.ry.toFixed(1) + 'px');
     }
 
+    /* 스포트 앨범은 모바일에서 화면상 크기를 v142(232px)로 고정한다 —
+       링 카드가 폰 폭에 따라 달라져도 실측으로 배율을 한 번 보정한다. */
+    spotFixMob = 1;
+    calibrateSpot();
+
     /* 스포트 앨범을 링 영역 정중앙(모바일은 위쪽 정중앙)에 앉힌다 */
     alignSpot();
 
@@ -366,6 +375,22 @@
     spotRing();
     applyRing(true);
     flushDetail();
+  }
+
+  /* 모바일 스포트 앨범의 화면상 크기를 v142와 같게 맞춘다(실측 1~2회). */
+  function calibrateSpot() {
+    if (!MOB || !ring.frontEl) return;
+    for (var pass = 0; pass < 3; pass++) {
+      var card = ring.frontEl.querySelector('.dg-pop');
+      if (!card) return;
+      var w = card.getBoundingClientRect().width;
+      if (!w) return;
+      if (Math.abs(w - SPOT_PX_MOB) < 1.5) return;
+      spotFixMob *= SPOT_PX_MOB / w;
+      ringItems.forEach(function (el) { el.__sv = {}; });
+      spotRing();
+      applyRing(true);
+    }
   }
 
   /* 스포트 앨범을 무대 기준 정위치(PC 정중앙 · 모바일 위쪽 정중앙)에 앉힌다.
@@ -410,7 +435,7 @@
         /* 앞으로 크게 나와 세워 둔다 — 옆 카드(반폭 ≈ 0.45·dgw)보다 반드시 앞이라
            어떤 카드도 정면 앨범을 관통하거나 가리지 않는다.
            py 에는 무대 기준 정렬 보정(spotAdj)을 더해 링 영역 정중앙(모바일은 위쪽)에 앉힌다 */
-        ps = MOB ? SPOT_PS_MOB : SPOT_PS_PC;
+        ps = MOB ? (SPOT_PX_MOB / d0) * spotFixMob : SPOT_PS_PC;
         py = -d0 * FRONT_LIFT + ring.spotAdj;
         pz = d0 * FRONT_PUSH; br = 1;
         op = 1;

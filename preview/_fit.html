@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<title>fit check — mobile ring widths</title>
+<style>
+  html, body { margin: 0; background: #141414; color: #9a9a9a; font: 12px/1.4 monospace; }
+  .row { display: flex; gap: 10px; padding: 10px; align-items: flex-start; }
+  .frame b { display: block; color: #ddd; padding: 0 0 4px; font-weight: 400; }
+  iframe { border: 0; display: block; background: #000; height: 840px; }
+</style>
+<script>
+  /* 확인용 페이지 — iframe 안 사이트가 모바일 뷰로 뜨게 맞춰 둔다 */
+  try { localStorage.setItem('ja2_view', 'mobile'); } catch (e) {}
+</script>
+</head>
+<body>
+  <div class="row">
+    <div class="frame"><b>360</b><iframe style="width:360px" src="./?v=143fit#discography"></iframe></div>
+    <div class="frame"><b>393 (iPhone 15/16 Pro)</b><iframe style="width:393px" src="./?v=143fit#discography"></iframe></div>
+    <div class="frame"><b>430 (Pro Max)</b><iframe style="width:430px" src="./?v=143fit#discography"></iframe></div>
+  </div>
+</body>
+</html>
