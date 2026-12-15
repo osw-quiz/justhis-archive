@@ -491,10 +491,11 @@
         ps = (NEAR_PS + (FAR_PS - NEAR_PS) * f) / K;
         py = 0; pz = 0;
         br = Math.max(0.6, 0.94 - Math.min(ad, 6) * 0.045);
-        /* 스포트 앨범과 겹치는 '바로 옆 1칸'만 0 으로, 그 다음부터 서서히 나타난다 —
-           무더기로 숨기지 않으므로 빠르게 돌려도 링이 끊기거나 가운데가 비지 않는다 */
+        /* 스포트 앨범과 실제로 겹치는 바로 옆 1~2칸만 0 으로 — 그 칸들은 옆으로 선 얇은 막대라
+           정면 앨범 옆에 둥둥 뜬 작대기로 보인다. 무더기로 숨기지 않으므로(2칸씩) 빠르게 돌려도
+           링이 끊기거나 가운데가 비지 않는다 */
         var depth = Math.cos(raw * ring.step * Math.PI / 180);
-        var opNear = Math.min(1, (raw - 1) / 1.6);            /* 옆쪽: 1칸 0 → 2.6칸 1 */
+        var opNear = Math.min(1, Math.max(0, (raw - 1.9) / 1.5));   /* 옆쪽: 2칸 0 → 3.4칸 1 */
         var opFar = depth < -0.1 ? Math.min(1, (depth + 0.62) / 0.42) : 1;  /* 바로 뒤쪽: 뒤편 중심 0 → 100° 1 */
         op = Math.min(opNear, opFar);
       }
