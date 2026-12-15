@@ -436,13 +436,19 @@ body[data-view="mobile"] .dg-stage[data-mode="feat"] {
   -webkit-user-select: auto; user-select: auto;
 }
 .dg-feat {
-  position: relative; inset: auto;
   z-index: 6;
   overflow: visible;
   opacity: 0; visibility: hidden; pointer-events: none;
   transition: opacity .45s ease, visibility .45s;
 }
-.dg-feat.is-on { opacity: 1; visibility: visible; pointer-events: auto; }
+/* v150 — 피처링 목록은 '켜져 있을 때만' 흐름에 놓는다. 전에는 늘 position:relative 라
+   꺼진 뒤에도 펼쳐 둔 86곡 목록(모바일 약 4,900px)이 무대 높이로 남아, FEATURING 을
+   펼쳤다가 GRID 로 돌아오면 02 와 03/아카이브 사이에 빈 여백이 그대로 생겼다.
+   꺼지면 .dg-view 기본값(absolute)으로 빠져 페이드아웃만 하고 높이는 0 이 된다. */
+.dg-feat.is-on {
+  position: relative; inset: auto;
+  opacity: 1; visibility: visible; pointer-events: auto;
+}
 .dg-feat-in {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));

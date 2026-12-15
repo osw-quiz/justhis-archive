@@ -777,6 +777,10 @@
     shelf.vel = 0;
     /* 그리드·피처링은 무대 높이가 내용에 맞게 바뀌고, 돌아올 때는 다시 고정 높이 기준으로 잰다 */
     relayout(true);
+    /* v150 — 피처링을 떠날 때는 펼침도 함께 접는다. 펼친 채 GRID 로 오가도
+       .dg-feat 이 흐름에서 빠져(CSS) 여백이 남지 않고, 다시 FEATURING 으로
+       돌아오면 늘 접힌 5줄에서 시작한다 */
+    if (m !== 'feat' && featOpen) setFeatOpen(false, false);
     if (m === 'grid') { views.grid.classList.add('is-in'); syncGrid(); }
     if (m === 'feat') { views.feat.classList.add('is-in'); setFeatOpen(false, false); }
     /* 피처링 모드에서는 앨범용 상세 패널·트랙리스트를 걷어낸다 */
