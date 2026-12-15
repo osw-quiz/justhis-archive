@@ -120,9 +120,10 @@
 .dg-front::after {
   content: ''; position: absolute; inset: 0; pointer-events: none;
   background:
-    linear-gradient(90deg, rgba(0,0,0,.42) 0, rgba(0,0,0,.16) 3px, rgba(255,255,255,.10) 4px, transparent 7px),
-    linear-gradient(0deg, rgba(0,0,0,.20) 0, transparent 7%),
-    linear-gradient(180deg, rgba(255,255,255,.10) 0, transparent 6%);
+    linear-gradient(90deg, rgba(0,0,0,.55) 0, rgba(0,0,0,.22) 4px, rgba(255,255,255,.14) 5px, transparent 9px),
+    linear-gradient(270deg, rgba(0,0,0,.42) 0, rgba(0,0,0,.14) 4px, transparent 8px),
+    linear-gradient(0deg, rgba(0,0,0,.30) 0, transparent 6%),
+    linear-gradient(180deg, rgba(255,255,255,.16) 0, transparent 5%);
 }
 /* 뒷면 */
 .dg-back {
@@ -289,7 +290,7 @@ body[data-theme="light"] .dg-item.is-sel .dg-front {
   mix-blend-mode: screen;
 }
 body[data-theme="light"] .dg-light-beam,
-body[data-theme="light"] .dg-light-pool { mix-blend-mode: multiply; opacity: .5; }
+body[data-theme="light"] .dg-light-pool { mix-blend-mode: multiply; opacity: .8; }
 body[data-theme="light"] .dg-light-photo { opacity: .52; filter: blur(52px) saturate(1.5) brightness(.96); }
 
 /* ── 01 RING ──────────────────────────────────────────── */
@@ -414,7 +415,7 @@ body[data-theme="light"] .dg-shelf-shadow { background: radial-gradient(ellipse 
 /* 중앙에 떠 있는 한 장 — 기울지도, 흘러가지도 않는다 */
 .dg-pj-shot {
   position: absolute; left: 50%; top: 46%;
-  width: min(27%, 300px); aspect-ratio: 1 / 1;
+  width: min(29%, 320px); aspect-ratio: 1 / 1;
   transform: translate(-50%, -50%);
   z-index: 2;
   opacity: 0;
@@ -451,7 +452,7 @@ body[data-theme="light"] .dg-shelf-shadow { background: radial-gradient(ellipse 
   text-align: center;
   font-family: var(--sans);
   font-weight: 700;
-  font-size: clamp(44px, 7.2vw, 100px);
+  font-size: clamp(52px, 9vw, 132px);
   letter-spacing: .18em;
   line-height: 1.04;
   color: #07100B;

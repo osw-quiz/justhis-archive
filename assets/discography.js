@@ -67,11 +67,11 @@
     if (r.form === 'lp') {
       var d = (r.lp && r.lp.discs) || 1;
       var tf = r.lp && r.lp.sleeve === 'trifold';
-      if (d >= 2) return tf ? 26 : 24;
-      return 20;
+      if (d >= 2) return tf ? 34 : 30;
+      return 24;
     }
-    if (r.form === 'cd') return 16;
-    return 8;
+    if (r.form === 'cd') return 20;
+    return 13;
   }
 
   function formLabel(r) {
@@ -273,7 +273,7 @@
 
   function layoutShelf() {
     var sd = parseFloat(getComputedStyle(views.shelf).getPropertyValue('--dgw')) || dgw;
-    shelf.gap = sd * 0.45;
+    shelf.gap = sd * 0.47;
     shelf.pos = clamp(shelf.pos, 0, N - 1);
     applyShelf(true);
   }
@@ -288,8 +288,8 @@
       var xi = d * shelf.gap;
       var zi = 152 - Math.min(ad, 5) * 30;
       var ang;
-      if (ad <= 1) ang = -d * 60;
-      else ang = (d < 0 ? 1 : -1) * (60 + Math.min(ad - 1, 2) * 4);
+      if (ad <= 1) ang = -d * 54;
+      else ang = (d < 0 ? 1 : -1) * (54 + Math.min(ad - 1, 2) * 5);
       var near = Math.max(0, 1 - ad);
       var py = -58 * near;
       var pz = 96 * near;
