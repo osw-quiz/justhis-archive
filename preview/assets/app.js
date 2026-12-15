@@ -1657,7 +1657,7 @@
   var stVid = document.getElementById('lib-n-vid');
   var stSeg = document.getElementById('lib-n-seg');
 
-  var DATA = null, LOADING = false, FAILED = false;
+  var DATA = null, LOADING = false, TRIES = 0;
   var HITS = [], Q = '', LIMIT = 0, T0 = 0;
 
   function isPC() { return document.body.getAttribute('data-view') !== 'mobile'; }
@@ -1676,10 +1676,14 @@
 
   /* ── 데이터 로드 ───────────────────────────────────────── */
   function load() {
-    if (DATA || LOADING || FAILED) return;
-    LOADING = true;
-    setState('자막 색인을 불러오는 중…');
-    fetch('assets/transcripts.json?v=161c', { cache: 'no-cache' })
+    if (DATA || LOADING) return;
+    if (TRIES >= 3) {
+      setState('자막 색인을 불러오지 못했습니다 — 잠시 뒤 새로고침해 주세요.');
+      return;
+    }
+    LOADING = true; TRIES++;
+    if (!DATA) setState('자막 색인을 불러오는 중…');
+    fetch('assets/transcripts.json?v=161d', { cache: 'no-cache' })
       .then(function (r) { return r.ok ? r.json() : null; })
       .then(function (d) {
         LOADING = false;
@@ -1689,8 +1693,8 @@
         if (Q) run(Q, true);
       })
       .catch(function () {
-        LOADING = false; FAILED = true;
-        setState('자막 색인을 불러오지 못했습니다 — 잠시 뒤 새로고침해 주세요.');
+        LOADING = false;
+        setTimeout(load, 1400 * TRIES);
       });
   }
 
@@ -1866,7 +1870,6 @@
     load();
     var t = setInterval(function () {
       if (DATA) { clearInterval(t); renderChips([]); }
-      if (FAILED) clearInterval(t);
     }, 200);
   }
   if (document.readyState === 'complete') idle(boot);
