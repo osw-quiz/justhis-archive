@@ -2572,6 +2572,9 @@ body[data-theme="light"] .libr-say mark { background: rgba(255,107,19,.26); }
 }
 .libr-go:hover { border-bottom-color: var(--accent); }
 .lib-more { margin-top: 8px; }
+body[data-view="mobile"] .lib-more .more-btns { grid-template-columns: 1fr; }
+body[data-view="mobile"] .lib-more .more-more,
+body[data-view="mobile"] .lib-more .more-all { justify-content: center; width: 100%; }
 .lib-empty { padding: 26px 0 8px; }
 
 body[data-view="mobile"] .lib-bar { flex-direction: column; align-items: stretch; gap: 16px; margin-top: 26px; }

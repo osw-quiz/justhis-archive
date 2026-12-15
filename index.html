@@ -24,8 +24,8 @@
 <meta name="twitter:title" content="Welcome to My HOME.page">
 <meta name="twitter:description" content="1991년 출생부터 2026년까지 — 저스디스 발언·인터뷰·생애 369건(샘플링 61곡 포함)과 연도별 시간축을 원문 영상 링크·타임코드와 함께 정리한 팬 아카이브.">
 <meta name="twitter:image" content="https://osw-quiz.github.io/welcometomyhomepage/og-image.png?v=20261214v113">
-<link rel="stylesheet" href="assets/styles.css?v=163">
-<link rel="stylesheet" href="assets/discography.css?v=163">
+<link rel="stylesheet" href="assets/styles.css?v=164">
+<link rel="stylesheet" href="assets/discography.css?v=164">
 </head>
 <body data-view="pc" data-theme="dark">
 <script>
@@ -76,6 +76,7 @@ if ('IntersectionObserver' in window && !(window.matchMedia && window.matchMedia
       <a class="bar-link" href="#timeline">시간축</a>
       <a class="bar-link" href="#discography">디스코그래피</a>
       <a class="bar-link" href="#archive">아카이브</a>
+      <a class="bar-link" href="#library">라이브러리</a>
       <a class="bar-link" href="#submit">제보</a>
       <a class="bar-quiz" href="https://osw-quiz.github.io/justhis-lyrics-quiz/">가사 퀴즈 <span aria-hidden="true">↗</span></a>
       <div class="viewsw" role="group" aria-label="화면 모드">
@@ -280,12 +281,46 @@ if ('IntersectionObserver' in window && !(window.matchMedia && window.matchMedia
     </div>
   </section>
 
-  <!-- ── 04 / SOURCES ─────────────────────────────────────── -->
+  <!-- ── 04 / LIBRARY ─────────────────────────────────────── -->
+  <section class="lib" id="library" aria-labelledby="lib-h">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="sec-no"><span class="sec-idx">04</span><span class="slash">/</span>LIBRARY</p>
+        <p class="sec-meta">FILE 04 · <span id="lib-meta">TRANSCRIPTS</span></p>
+        <h2 class="sec-title" id="lib-h"><span class="t-ko">라이브러리</span> <span class="t-num">영상 대사 검색</span></h2>
+        <p class="sec-sub"><span class="sub-pc">아카이브에 실린 영상의 <b>자막을 초 단위로 색인</b>했습니다.<br>낱말 하나를 넣으면 그 말이 나온 영상과 <b>정확한 시점</b>을 찾아, 그 자리로 바로 보내 드립니다.<br>자막이 없는 영상은 추측으로 채우지 않고 색인에서 뺐습니다.</span><span class="sub-mb">아카이브 영상의 자막을 초 단위로 색인했습니다. 낱말을 넣으면 그 말이 나온 영상과 정확한 시점으로 바로 갑니다.</span></p>
+      </div>
+
+      <div class="lib-bar">
+        <label class="search lib-search">
+          <span class="s-ico" aria-hidden="true">⌕</span>
+          <input id="lib-q" type="search" autocomplete="off" enterkeyhint="search" placeholder="예: 엔비디아, 아뜰리에, 1억, 사주... 영상 속 발언과 정확한 시점을 찾습니다">
+        </label>
+        <p class="lib-state" id="lib-state">자막 색인 <b id="lib-n-vid">—</b>편 · 구간 <b id="lib-n-seg">—</b>개</p>
+      </div>
+
+      <div class="lib-chips" id="lib-chips" role="group" aria-label="대표 검색어"></div>
+      <p class="lib-hint" id="lib-hint">검색 결과는 <b>3개만 먼저</b> 보여 주고, <b>나머지 N개 더 보기</b>로 전체를 펼칩니다. 띄어쓰기로 여러 낱말을 넣으면 <b>모두 들어 있는</b> 구간만 찾습니다. &nbsp;결과의 <kbd>▶ MM:SS</kbd> 를 누르면 유튜브가 그 시점부터 재생됩니다.</p>
+
+      <p class="lib-count" id="lib-count" hidden></p>
+      <div class="lib-res" id="lib-res"></div>
+      <p class="empty lib-empty" id="lib-empty" hidden>이 말이 나온 구간을 찾지 못했습니다. 다른 낱말로 찾아보세요.</p>
+      <div class="more lib-more" id="lib-more" hidden>
+        <p class="more-n" id="lib-more-n">—</p>
+        <div class="more-btns">
+          <button class="more-more" id="lib-more-btn" type="button">나머지 더 보기 <span aria-hidden="true">+</span></button>
+          <button class="more-all" id="lib-less-btn" type="button" hidden>접기 ↑</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── 05 / SOURCES ─────────────────────────────────────── -->
   <section class="src" id="sources" aria-labelledby="src-h">
     <div class="wrap">
       <div class="sec-head">
-        <p class="sec-no"><span class="sec-idx">04</span><span class="slash">/</span>SOURCES</p>
-        <p class="sec-meta">FILE 04 · 21 LIVE REPLAYS / 151 LINKS</p>
+        <p class="sec-no"><span class="sec-idx">05</span><span class="slash">/</span>SOURCES</p>
+        <p class="sec-meta">FILE 05 · 21 LIVE REPLAYS / 151 LINKS</p>
         <h2 class="sec-title" id="src-h"><span class="t-ko">원문</span> <span class="t-num">링크</span></h2>
         <p class="sec-sub">라이브 다시보기, 인터뷰·지면·공연.<br>모든 카드가 여기로 돌아갑니다.</p>
       </div>
@@ -309,12 +344,12 @@ if ('IntersectionObserver' in window && !(window.matchMedia && window.matchMedia
     </div>
   </section>
 
-  <!-- ── 05 / SUBMISSIONS ─────────────────────────────────── -->
+  <!-- ── 06 / SUBMISSIONS ────────────────────────────────── -->
   <section class="bd" id="submit" aria-labelledby="bd-h">
     <div class="wrap">
       <div class="sec-head">
-        <p class="sec-no"><span class="sec-idx">05</span><span class="slash">/</span>SUBMISSIONS</p>
-        <p class="sec-meta">FILE 05 · <span id="bd-meta-count">0 ENTRIES</span></p>
+        <p class="sec-no"><span class="sec-idx">06</span><span class="slash">/</span>SUBMISSIONS</p>
+        <p class="sec-meta">FILE 06 · <span id="bd-meta-count">0 ENTRIES</span></p>
         <h2 class="sec-title" id="bd-h"><span class="t-ko">제보</span> <span class="t-num">기록</span></h2>
         <p class="sec-sub">로그인 없이 누구나 빠진 라방·인터뷰 구간, 수정, 사이트 오류를 제보할 수 있습니다.</p>
       </div>
@@ -322,7 +357,7 @@ if ('IntersectionObserver' in window && !(window.matchMedia && window.matchMedia
       <div class="submit-in bd-submit">
         <div class="submit-top" aria-hidden="true"><i></i><i></i></div>
         <div class="submit-hd">
-          <p class="submit-en"><span class="se-ix">05</span>SUBMIT A RECORD</p>
+          <p class="submit-en"><span class="se-ix">06</span>SUBMIT A RECORD</p>
           <h3 id="submit-h">제보하기</h3>
           <p class="submit-note">빠진 라방·인터뷰 구간이나 잘못 적힌 내용, 사이트 오류(버그·재생/링크 오류·오탈자)도 알려 주세요. 출처와 타임코드를 함께 적어 주시면 확인 후 반영합니다.</p>
         </div>
@@ -357,12 +392,12 @@ if ('IntersectionObserver' in window && !(window.matchMedia && window.matchMedia
     </div>
   </section>
 
-  <!-- ── 06 / NOTES ───────────────────────────────────────── -->
+  <!-- ── 07 / NOTES ───────────────────────────────────────── -->
   <section class="nt" aria-labelledby="nt-h">
     <div class="wrap">
       <div class="sec-head">
-        <p class="sec-no"><span class="sec-idx">06</span><span class="slash">/</span>NOTES</p>
-        <p class="sec-meta">FILE 06 · 4 OPEN ITEMS</p>
+        <p class="sec-no"><span class="sec-idx">07</span><span class="slash">/</span>NOTES</p>
+        <p class="sec-meta">FILE 07 · 4 OPEN ITEMS</p>
         <h2 class="sec-title" id="nt-h"><span class="t-ko">확인되지</span> <span class="t-num">않은 것</span></h2>
         <p class="sec-sub">빈칸을 추측으로 채우지 않습니다.<br>공개된 발언이 없는 항목은 그대로 적어 둡니다.</p>
       </div>
@@ -389,6 +424,7 @@ if ('IntersectionObserver' in window && !(window.matchMedia && window.matchMedia
       </dl>
       <nav class="foot-nav" aria-label="바깥 링크">
         <a href="https://osw-quiz.github.io/justhis-lyrics-quiz/">저스디스 가사 퀴즈 <span aria-hidden="true">↗</span></a>
+        <a href="#library">영상 대사 검색 <span aria-hidden="true">↗</span></a>
         <a href="#top">맨 위로 ↑</a>
       </nav>
     </div>
@@ -403,15 +439,16 @@ if ('IntersectionObserver' in window && !(window.matchMedia && window.matchMedia
   <a class="mbar-btn" href="#timeline"><span class="mb-t">시간축</span><span class="mb-s">1991—2026</span></a>
   <a class="mbar-btn" href="#discography"><span class="mb-t">음반</span><span class="mb-s">15</span></a>
   <a class="mbar-btn" href="#archive"><span class="mb-t">아카이브</span><span class="mb-s">369건</span></a>
+  <a class="mbar-btn" href="#library"><span class="mb-t">라이브러리</span><span class="mb-s">TRANSCRIPTS</span></a>
   <a class="mbar-btn" href="#submit" data-focus="f-body"><span class="mb-t">제보</span><span class="mb-s">SUBMIT</span></a>
   <a class="mbar-btn" href="https://osw-quiz.github.io/justhis-lyrics-quiz/"><span class="mb-t">퀴즈</span><span class="mb-s">LYRICS</span></a>
 </nav>
 
-<script src="assets/data.js?v=163"></script>
-<script src="assets/media.js?v=163"></script>
-<script src="assets/discography-data.js?v=163"></script>
-<script src="assets/featuring-data.js?v=163"></script>
-<script src="assets/discography.js?v=163"></script>
-<script src="assets/app.js?v=163"></script>
+<script src="assets/data.js?v=164"></script>
+<script src="assets/media.js?v=164"></script>
+<script src="assets/discography-data.js?v=164"></script>
+<script src="assets/featuring-data.js?v=164"></script>
+<script src="assets/discography.js?v=164"></script>
+<script src="assets/app.js?v=164"></script>
 </body>
 </html>
