@@ -94,6 +94,7 @@ body[data-view="mobile"] .dg-stage[data-mode="shelf"] { height: 380px; }
 body[data-view="mobile"] .dg-stage[data-mode="grid"] {
   touch-action: pan-y;
   height: auto; min-height: 0;
+  overflow: visible;      /* 마지막 줄 캡션이 잘리지 않게 */
   -webkit-user-select: auto; user-select: auto;
 }
 .dg-stage[data-mode="grid"] .dg-grid {
