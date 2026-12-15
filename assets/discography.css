@@ -99,7 +99,7 @@
   overflow: visible;
   height: auto;
   max-height: none;
-  padding-top: 2px; padding-bottom: 6px;
+  padding-top: 4px; padding-bottom: 10px;
 }
 .dg-view {
   position: absolute; inset: 0;
@@ -453,7 +453,7 @@ body[data-theme="light"] .dg-shelf-shadow { background: radial-gradient(ellipse 
   display: grid;
   /* 카드 크기는 링(--dgw)과 무관하게 고정 — PC는 13장이 딱 두 줄(7열)로 */
   grid-template-columns: repeat(7, minmax(0, 1fr));
-  gap: 22px 18px;
+  gap: 30px 22px;
   align-content: start;
   max-width: calc(var(--maxw) - var(--gut) * 2);
   margin: 0 auto;
@@ -723,7 +723,7 @@ body[data-view="mobile"] .dg-stage {
 /* 모바일 셸프 — 좁은 화면에 양옆 앨범까지 보이도록 조금 작게 */
 body[data-view="mobile"] .dg-shelf { --dgw: 154px; perspective: 1400px; }
 body[data-view="mobile"] .dg-grid { padding: 4px 0 26px; }
-body[data-view="mobile"] .dg-grid-in { grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 14px 10px; }
+body[data-view="mobile"] .dg-grid-in { grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 18px 12px; }
 body[data-view="mobile"] .dg-gcell-t { font-size: 11px; }
 body[data-view="mobile"] .dg-detail { margin-top: 16px; padding-top: 14px; min-height: 0; }
 body[data-view="mobile"] .dg-d-tt { font-size: 20px; }
