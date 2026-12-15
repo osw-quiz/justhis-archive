@@ -653,8 +653,8 @@
     var sq = srcState.q.trim().toLowerCase();
     var matched = sq
       ? allLinks.filter(function (it) {
-          return (it.title + ' ' + it.channel + ' ' + fmt(it.date) + ' ' + (it.type || '') +
-            ' ' + (it.catKo || '') + ' ' + (it.catEn || ''))
+          return (it.title + ' ' + (it.summary || '') + ' ' + (it.quote || '') + ' ' + it.channel +
+            ' ' + fmt(it.date) + ' ' + (it.type || '') + ' ' + (it.catKo || '') + ' ' + (it.catEn || ''))
             .toLowerCase().indexOf(sq) >= 0;
         })
       : allLinks;
