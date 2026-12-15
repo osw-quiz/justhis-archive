@@ -219,7 +219,7 @@
     if (!wrap.querySelector('.dg-hintline')) {
       var hintEl = document.createElement('div');
       hintEl.className = 'dg-hintline';
-      hintEl.innerHTML = '<span id="dg-hint"><b>DRAG</b> · <b>휠</b> · <b>← →</b> 로 서가 넘기기</span><span>앨범을 누르면 바로 트랙리스트</span>';
+      hintEl.innerHTML = '<span id="dg-hint"><b>DRAG</b> · <b>휠</b> · <b>← →</b> 로 서가 넘기기</span><span id="dg-hint2">앨범을 누르면 바로 트랙리스트</span>';
       wrap.insertBefore(hintEl, stage);
     }
 
@@ -722,10 +722,13 @@
     /* 피처링 모드에서는 앨범용 상세 패널·트랙리스트를 걷어낸다 */
     if (m === 'feat' && state.open) { toggleTracks(false); }
     placeLightSettled();
-    var hint = $('#dg-hint');
+    var hint = $('#dg-hint'), hint2 = $('#dg-hint2');
     if (hint) {
       hint.innerHTML = m === 'shelf' ? '<b>DRAG</b> · <b>휠</b> · <b>← →</b> 로 서가 넘기기'
-        : (m === 'grid' ? '<b>CLICK</b> 이면 바로 트랙리스트' : '<b>CLICK</b> 이면 원문(유튜브)으로');
+        : (m === 'grid' ? '<b>CLICK</b> 이면 바로 트랙리스트' : '<b>CLICK</b> 이면 원문이 열립니다');
+    }
+    if (hint2) {
+      hint2.textContent = m === 'feat' ? (FEAT.length + ' TRACKS · 2014—2026') : '앨범을 누르면 바로 트랙리스트';
     }
     syncModeBar();
     syncFeatChrome();

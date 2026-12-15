@@ -484,9 +484,9 @@ body[data-theme="light"] .dg-shelf-shadow { background: radial-gradient(ellipse 
   overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
 }
 .dg-frow-y {
-  font-family: var(--mono); font-size: 9.5px; letter-spacing: .1em; color: var(--hair-2);
+  font-family: var(--mono); font-size: 9.5px; letter-spacing: .1em; color: var(--dim); opacity: .82;
   font-variant-numeric: tabular-nums;
-  transition: color .25s ease;
+  transition: color .25s ease, opacity .25s ease;
 }
 .dg-frow-o {
   font-family: var(--mono); font-size: 9px; color: var(--hair-2); text-align: right;
@@ -499,7 +499,7 @@ body[data-theme="light"] .dg-shelf-shadow { background: radial-gradient(ellipse 
 .dg-frow:focus-visible .dg-frow-art { border-color: var(--accent); }
 .dg-frow:hover .dg-frow-art img,
 .dg-frow:focus-visible .dg-frow-art img { filter: saturate(1.04) brightness(1); transform: scale(1.04); }
-.dg-frow:hover .dg-frow-y { color: var(--dim); }
+.dg-frow:hover .dg-frow-y { opacity: 1; color: var(--ink-2); }
 .dg-frow:hover .dg-frow-o,
 .dg-frow:focus-visible .dg-frow-o { opacity: 1; transform: none; color: var(--accent-ink); }
 .dg-frow:focus-visible { outline: 1px solid var(--accent); outline-offset: 2px; }
