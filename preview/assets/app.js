@@ -1983,6 +1983,12 @@
       if (T) { clearInterval(t); renderChips(); }
     }, 200);
   }
-  if (document.readyState === 'complete') idle(boot);
-  else window.addEventListener('load', function () { idle(boot); });
+  /* load 이벤트가 늦어져도(광고·분석 요청이 끝나지 않는 경우) 색인은 먼저 받는다 */
+  function start() { idle(boot); }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', function () { setTimeout(start, 700); });
+  } else {
+    setTimeout(start, 700);
+  }
+  window.addEventListener('load', function () { if (!T && !L) start(); });
 })();
