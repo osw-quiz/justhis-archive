@@ -118,6 +118,14 @@
       '</span>';
   }
 
+  /* 링 바퀴 — 음반 13장을 LAPS 바퀴만큼 돌려 깐다 (52장이 링 둘레를 더 풍성하게 채운다) */
+  var LAPS = 4;
+  function ringPool() {
+    var out = [];
+    for (var n = 0; n < LAPS; n++) out = out.concat(REL);
+    return out;
+  }
+
   /* ── DOM ─────────────────────────────────────────────── */
   var views = {};
   var light, detail, tracksBox;
@@ -129,7 +137,7 @@
 
       '<div class="dg-view dg-ring" id="dg-ring"><div class="dg-ring-in" id="dg-ring-in">' +
       '<div class="dg-ring-floor" aria-hidden="true"></div><div class="dg-ring-orbit" aria-hidden="true"></div>' +
-      REL.concat(REL).map(function (r, i) {
+      ringPool().map(function (r, i) {
         return '<div class="dg-ritem dg-item" data-i="' + (i % N) + '" data-s="' + i + '" role="button" tabindex="0" aria-label="' +
           esc(r.title + ', ' + r.year) + '"><div class="dg-yaw"><div class="dg-pop">' + objHTML(r) + '</div></div></div>';
       }).join('') +
@@ -205,7 +213,7 @@
 
   var ring = {
     rot: 0, vel: 0, target: 0, R: 900, rz: -270, ry: 0,
-    slots: N * 2, step: 360 / (N * 2), dgw: 200,
+    slots: N * 2, step: 360 / (N * 2), dgw: 200, basis: N * 2,
     front: -1, frontEl: null, lastRot: null, lastNear: -1, idle: false, degPerPx: 0.1
   };
 
@@ -223,10 +231,11 @@
   }
 
   function setRingGeom(w) {
-    var W = stage.clientWidth || 1200;
     ring.dgw = w;
     if (views.ring) views.ring.style.setProperty('--dgw', w.toFixed(2) + 'px');
-    ring.R = Math.max(120, w * 1.06 * ring.slots / (2 * Math.PI));
+    /* 반지름은 '기준 바퀴(basis)'로만 정한다 — 바퀴를 더 깔아도 링 크기·구도는 그대로,
+       둘레에 앨범이 더 촘촘하게 서는 것만 달라진다 */
+    ring.R = Math.max(120, w * 1.06 * ring.basis / (2 * Math.PI));
     ring.rz = -ring.R * 0.34;
     stage.style.setProperty('--R', ring.R.toFixed(1));
     stage.style.setProperty('--rz', ring.rz.toFixed(1) + 'px');
@@ -253,10 +262,11 @@
   function layoutRing() {
     var W = stage.clientWidth || 1200;
     var H = stage.clientHeight || 660;
-    var k = W >= 820 ? 2 : 1;
+    var basis = N * (W >= 820 ? 2 : 1);
     var keepAlbum = mod(ring.front >= 0 ? ring.front : state.focus, N);
 
-    ring.slots = N * k;
+    ring.basis = basis;
+    ring.slots = N * LAPS;
     ring.step = 360 / ring.slots;
 
     /* 이전 레이아웃의 스포트 클래스를 먼저 닦는다 — 두 장이 동시에 정면이 되면 안 된다 */
@@ -330,11 +340,14 @@
   function spotRing() {
     if (!ring.dgw) return;
     var slots = ring.slots, d0 = ring.dgw, front = ring.front < 0 ? 0 : ring.front;
+    /* 밀도를 예전 슬롯 기준으로 환산 — 바퀴가 늘어도 스포트 계단이 같게 보인다 */
+    var dens = slots / (ring.basis || slots);
     for (var i = 0; i < slots; i++) {
       var el = ringItems[i];
       if (!el || el.style.display === 'none') continue;
       var ad = Math.abs(i - front);
       if (ad > slots / 2) ad = slots - ad;
+      ad = ad / dens;
       var ps, py, pz, br;
       if (ad < 0.5) {
         ps = FRONT_PS; py = -d0 * FRONT_LIFT; pz = d0 * 0.16; br = 1;
@@ -802,12 +815,21 @@
     stage.addEventListener('pointermove', onPointerMove, { passive: false });
     stage.addEventListener('pointerup', onPointerUp);
     stage.addEventListener('pointercancel', onPointerUp);
+    stage.addEventListener('touchmove', onTouchMove, { passive: false });
+  }
+
+  /* 터치: 가로 드래그로 확정된 때만 기본 동작을 막는다 — 세로 스크롤은 절대 건드리지 않는다.
+     (touch-action: pan-y 를 무시하는 브라우저에서도 가로 드래그가 스크롤에 먹히지 않게) */
+  function onTouchMove(e) {
+    if (!state.drag || state.drag.axis !== 'x') return;
+    if (e.cancelable) e.preventDefault();
   }
 
   function endDrag() {
     stage.removeEventListener('pointermove', onPointerMove);
     stage.removeEventListener('pointerup', onPointerUp);
     stage.removeEventListener('pointercancel', onPointerUp);
+    stage.removeEventListener('touchmove', onTouchMove);
     if (views.ring) views.ring.classList.remove('is-drag');
     if (views.shelf) views.shelf.classList.remove('is-drag');
   }
@@ -872,7 +894,8 @@
       ring.vel = clamp(d.vx * (d.touch ? 1.5 : 1), -20, 20);
       ring.target = Math.round(ringPos());
     } else if (state.mode === 'shelf') {
-      shelf.vel = clamp(d.vx * 8, -0.6, 0.6);
+      /* 관성은 '한 프레임에 몇 장' 단위 — 예전 ×8 배율은 톡 치면 서가 끝으로 날아갔다 */
+      shelf.vel = Math.abs(d.vx) > 0.045 ? clamp(d.vx * 1.6, -0.5, 0.5) : 0;
       setFocus(clamp(Math.round(shelf.pos), 0, N - 1), true);
     }
     kick();

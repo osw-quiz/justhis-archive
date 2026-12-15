@@ -1924,7 +1924,8 @@ body[data-theme="dark"] .foot-logo img { filter: invert(1); }
 /* ──────────────────────────────────────────────────────────
    모바일 레이아웃 — data-view="mobile"
    ────────────────────────────────────────────────────────── */
-body[data-view="mobile"] { --gut: 26px; --bar: 50px; }
+/* ── 모바일 뷰 — data-view="mobile" */
+body[data-view="mobile"] { --gut: 26px; --bar: 50px; overflow-x: clip; }
 body[data-view="mobile"] main,
 body[data-view="mobile"] .bar-in,
 body[data-view="mobile"] .wrap,
