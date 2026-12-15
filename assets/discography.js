@@ -332,7 +332,7 @@
         /* 주연은 크게, 조연은 작게 — 스포트 받는 중앙만 확연히 뜬다 */
         setProp(el, '--py', (-shelf.lift * near).toFixed(1) + 'px');
         setProp(el, '--pz', (104 * near).toFixed(1) + 'px');
-        setProp(el, '--ps', (0.8 + 0.36 * near).toFixed(3));
+        setProp(el, '--ps', (0.64 + 0.48 * near).toFixed(3));
       }
       var f = (i === focusIdx);
       if (el.__front !== f) { el.__front = f; el.classList.toggle('is-front', f); }
