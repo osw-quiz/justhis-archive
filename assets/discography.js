@@ -128,13 +128,11 @@
 
   /* ── DOM ─────────────────────────────────────────────── */
   var views = {};
-  var light, detail, tracksBox;
+  var halo, detail, tracksBox;
   var ringIn, ringItems = [], shelfItems = [], gridCells = [], tipEl;
 
   function build() {
     stage.innerHTML =
-      '<div class="dg-light" id="dg-light" aria-hidden="true"></div>' +
-
       '<div class="dg-view dg-ring" id="dg-ring"><div class="dg-ring-in" id="dg-ring-in">' +
       '<div class="dg-ring-floor" aria-hidden="true"></div><div class="dg-ring-orbit" aria-hidden="true"></div>' +
       ringPool().map(function (r, i) {
@@ -161,6 +159,8 @@
       }).join('') +
       '</div></div>' +
 
+      '<div class="dg-halo" id="dg-halo" aria-hidden="true"></div>' +
+
       '<div class="dg-ringfade" aria-hidden="true"></div>' +
 
       '<div class="dg-tip" id="dg-tip" role="status">CLICK FOR TRACKS<em>누르면 수록곡</em></div>';
@@ -181,17 +181,10 @@
     ringItems = $$('.dg-ritem', views.ring);
     shelfItems = $$('.dg-sitem', views.shelf);
     gridCells = $$('.dg-gcell', views.grid);
-    light = document.getElementById('dg-light');
+    halo = document.getElementById('dg-halo');
     tipEl = document.getElementById('dg-tip');
     detail = document.getElementById('dg-detail');
     tracksBox = document.getElementById('dg-tracks');
-
-    if (light) {
-      /* 커버 밑광(blurred cover) + 핀포인트 스포트 + 바닥 웅덩이 — 빔은 쓰지 않는다 */
-      light.innerHTML = '<div class="dg-light-photo"></div>' +
-        '<div class="dg-light-pool"></div>' +
-        '<div class="dg-light-spot"></div>';
-    }
 
     measure();
     layoutRing();
@@ -207,8 +200,11 @@
 
   /* ── 01 RING ─────────────────────────────────────────── */
   /* 정면 스포트: 셸프처럼 위로 떠오르고 커진다 / 나머지는 작게 */
-  var FRONT_PS = 1.5;      /* 정면 앨범 확대 배율 */
-  var FRONT_LIFT = 0.56;   /* dgw 대비 위로 뜨는 높이 */
+  var SPOT_PS_PC = 1.78;   /* 정면 앨범 확대 배율 — PC */
+  var SPOT_PS_MOB = 1.66;  /* 모바일은 화면이 좁아 조금 작게 */
+  var SPOT_Y_PC = 0.5;     /* 스포트 앨범 중심이 놓일 무대 높이 비율 */
+  var SPOT_Y_MOB = 0.34;
+  var FRONT_LIFT = 0.56;   /* dgw 대비 위로 뜨는 높이 (여기에 정렬 보정이 더해진다) */
   var FRONT_PUSH = 0.88;   /* dgw 대비 앞으로 나오는 깊이 — 옆 카드가 관통하지 못하는 거리 */
   var NEAR_PS = 0.9;       /* 정면 바로 옆 */
   var FAR_PS = 0.72;       /* 뒤쪽 */
@@ -216,7 +212,8 @@
   var ring = {
     rot: 0, vel: 0, target: 0, R: 900, rz: -270, ry: 0,
     slots: N * 2, step: 360 / (N * 2), dgw: 200, basis: N * 2,
-    front: -1, frontEl: null, lastRot: null, lastNear: -1, idle: false, degPerPx: 0.1
+    front: -1, frontEl: null, lastRot: null, lastNear: -1, idle: false, degPerPx: 0.1,
+    spotAdj: 0           /* 스포트 앨범을 무대 정중앙(모바일은 위쪽)에 앉히는 3D Y 보정 */
   };
 
   function ringPos() { return -ring.rot / ring.step; }
@@ -268,6 +265,9 @@
     var keepAlbum = mod(ring.front >= 0 ? ring.front : state.focus, N);
 
     ring.basis = basis;
+    /* 스포트 정렬 보정은 매 레이아웃에서 새로 잡는다 — 이전 값이 남으면
+       측정 상자가 위로 부풀어 여백 보정이 발산한다 */
+    ring.spotAdj = 0;
     /* 모바일은 순환덱을 한 바퀴 줄인다(39장) — 좁은 화면에서 카드가 과하게 빽빽하지 않게 */
     ring.slots = N * (MOB ? 3 : LAPS);
     ring.step = 360 / ring.slots;
@@ -308,18 +308,30 @@
     }
 
     /* 위·아래 여백을 고르게 앉힌다 */
-    if (box) {
-      var shift = (box.top - (H - box.bottom)) / 2;
+    if (box) {       var shift = ((H - box.bottom) - box.top) / 2;
       ring.ry = shift;
       stage.style.setProperty('--ry', shift.toFixed(1) + 'px');
-      for (var c = 0; c < 3; c++) {
+      for (var c = 0; c < 4; c++) {
         var b2 = ringBox();
-        var over = Math.max(2 - b2.top, b2.bottom - (H - 2));
-        if (over <= 0) break;
-        ring.ry -= over * 0.9;
+        var overTop = 2 - b2.top;              /* 위가 잘리면 내린다 */
+        var overBottom = b2.bottom - (H - 2);  /* 아래가 잘리면 올린다 */
+        var over = overTop > 0 ? overTop : (overBottom > 0 ? -overBottom : 0);
+        if (over === 0) break;
+        ring.ry += over * 0.9;
         stage.style.setProperty('--ry', ring.ry.toFixed(1) + 'px');
       }
     }
+    /* 모바일 — 링 궤도 자체를 아래로 내려 스포트 앨범과 확실히 분리한다
+       (스포트 앨범은 위쪽 정중앙에 크게 뜨고, 링은 그 아래에서 돈다).
+       내린 만큼은 아래 alignSpot() 이 스포트 앨범을 다시 제자리에 올린다. */
+    if (MOB) {
+      ring.ry += H * 0.1;
+      stage.style.setProperty('--ry', ring.ry.toFixed(1) + 'px');
+    }
+
+    /* 스포트 앨범을 링 영역 정중앙(모바일은 위쪽 정중앙)에 앉힌다 */
+    alignSpot();
+
     stage.classList.remove('is-measuring');
     layoutBusy = false;
 
@@ -339,6 +351,29 @@
     flushDetail();
   }
 
+  /* 스포트 앨범을 무대 기준 정위치(PC 정중앙 · 모바일 위쪽 정중앙)에 앉힌다.
+     링의 기울기·원근·리프트가 얽혀 계산으로는 어긋나므로, 실제 그려진 카드의
+     화면 좌표를 재서 3D Y 보정값을 몇 번에 걸쳐 맞춘다(측정 중 전환은 꺼져 있다). */
+  function alignSpot() {
+    if (!ring.frontEl) return;
+    var fracY = MOB ? SPOT_Y_MOB : SPOT_Y_PC;
+    var k = Math.max(0.55, Math.cos(tilt * Math.PI / 180));
+    for (var pass = 0; pass < 5; pass++) {
+      var card = ring.frontEl.querySelector('.dg-pop');
+      if (!card) return;
+      var sr = stage.getBoundingClientRect();
+      var cb = card.getBoundingClientRect();
+      if (!cb.height) return;
+      var want = sr.top + sr.height * fracY;
+      var dy = (cb.top + cb.height / 2) - want;
+      if (Math.abs(dy) < 1) return;
+      ring.spotAdj -= dy / k;
+      ringItems.forEach(function (el) { el.__sv = {}; });
+      spotRing();
+      applyRing(true);
+    }
+  }
+
   /* 정면에 가까운 앨범만 셸프처럼 뜨고 커진다 — 나머지는 작게 */
   function spotRing() {
     if (!ring.dgw) return;
@@ -352,24 +387,34 @@
       var raw = Math.abs(i - front);
       if (raw > slots / 2) raw = slots - raw;
       var ad = raw / dens;
-      var ps, py, pz, br;
+      var ps, py, pz, br, op;
       /* 정면 판정은 '실제 슬롯 거리'로 — 밀도 환산값으로 하면 옆 카드까지 스포트를 받는다 */
       if (raw < 0.5) {
         /* 앞으로 크게 나와 세워 둔다 — 옆 카드(반폭 ≈ 0.45·dgw)보다 반드시 앞이라
-           어떤 카드도 정면 앨범을 관통하거나 가리지 않는다 */
-        ps = FRONT_PS; py = -d0 * FRONT_LIFT; pz = d0 * FRONT_PUSH; br = 1;
+           어떤 카드도 정면 앨범을 관통하거나 가리지 않는다.
+           py 에는 무대 기준 정렬 보정(spotAdj)을 더해 링 영역 정중앙(모바일은 위쪽)에 앉힌다 */
+        ps = MOB ? SPOT_PS_MOB : SPOT_PS_PC;
+        py = -d0 * FRONT_LIFT + ring.spotAdj;
+        pz = d0 * FRONT_PUSH; br = 1;
+        op = 1;
       } else {
         var f = Math.min(1, (ad - 1) / 2.4);
         ps = NEAR_PS + (FAR_PS - NEAR_PS) * f;
         py = 0; pz = 0;
         br = Math.max(0.6, 0.94 - Math.min(ad, 6) * 0.045);
+        /* 스포트 앨범 바로 옆·바로 뒤 카드는 서서히 투명하게 —
+           스포트 앨범 주변에 스파인·모서리가 삐죽 나오지 않는다 (가까운 쪽 1칸은 완전히 숨김) */
+        var depth = Math.cos(raw * ring.step * Math.PI / 180);
+        var opNear = Math.min(1, (raw - 1) / 1.8);            /* 옆쪽: 1칸 0 → 2.8칸 1 */
+        var opFar = depth < -0.1 ? Math.min(1, (depth + 0.62) / 0.42) : 1;  /* 바로 뒤쪽: 뒤편 중심 0 → 100° 1 */
+        op = Math.min(opNear, opFar);
       }
       /* 뒤 반구 — 은은한 피사계 심도 블러. PC(perf=full)에서만 건다 */
       var bl = 0;
       if (full && raw >= 0.5) {
-        var depth = Math.cos(raw * ring.step * Math.PI / 180);
-        if (depth < 0.1) {
-          var k = Math.min(1, (0.1 - depth) / 0.7);
+        var depth2 = Math.cos(raw * ring.step * Math.PI / 180);
+        if (depth2 < 0.1) {
+          var k = Math.min(1, (0.1 - depth2) / 0.7);
           bl = Math.round(k * d0 * 0.055 * 4) / 4;   /* 0.25px 단위 */
         }
       }
@@ -378,6 +423,7 @@
       setProp(el, '--pz', pz.toFixed(1) + 'px');
       setProp(el, '--br', br.toFixed(3));
       setProp(el, '--blur', bl.toFixed(2) + 'px');
+      setProp(el, '--op', op.toFixed(3));
     }
   }
 
@@ -406,7 +452,20 @@
   }
 
   /* ── 02 SHELF ────────────────────────────────────────── */
-  var shelf = { pos: N - 1, vel: 0, pitch: 200, lift: 90, last: null, lastFocus: -1, dgw: 220, persp: 1700, fit: 0 };
+  /* pos·goal 은 '앨범 단위'의 연속 좌표. 이제 서가는 감싸 돈다(링처럼) —
+     마지막 앨범에서 더 밀면 끊기지 않고 첫 앨범으로 이어진다.
+     goal 은 정수 칸으로 떨어지는 목표, spread 는 '멈췄을 때 벌어지는 양옆 간격'. */
+  var shelf = {
+    pos: N - 1, goal: N - 1, vel: 0, pitch: 200, lift: 90,
+    last: null, lastSpread: null, lastFocus: -1, dgw: 220, persp: 1700, fit: 0,
+    spread: 1.3, spreadTo: 1.3
+  };
+  /* 멈춰 있을 때 중앙 스포트 앨범과 바로 양옆 사이의 간격을 벌려주는 양
+   (피치 대비 비율) — 움직이는 동안에는 0 으로 좁아진다 */
+  var SPREAD_WIDE_PC = 0.42;
+  var SPREAD_WIDE_MOB = 0.26;
+  var SPREAD_TIGHT = 0;
+  var SHELF_GAIN = 1.28;    /* 손가락 이동량 대비 서가 이동량 — 링처럼 가볍게 */
 
   /* 같은 값이면 DOM에 쓰지 않는다 — 스타일 재계산을 줄이는 핵심 */
   function setProp(el, k, v) {
@@ -416,9 +475,26 @@
     el.style.setProperty(k, v);
   }
 
-  /* 서가 전체가 같은 피치로 1:1 이동한다 — 손가락 이동량 = 앨범 이동량 */
-  function shelfX(d) {
-    return d * shelf.pitch;
+  /* 앨범 i 가 지금 중심에서 몇 칸 떨어져 있는지 — 서가를 한 바퀴 도는 최단 거리 */
+  function shelfDelta(i) {
+    var d = i - shelf.pos;
+    if (d > N / 2) d -= N;
+    else if (d <= -N / 2) d += N;
+    return d;
+  }
+  /* 지금 중앙에 서 있는 앨범(0..N-1) */
+  function shelfAlbum() { return mod(Math.round(shelf.pos), N); }
+  /* 지금 앨범 → album 까지 최단 방향(칸 수) */
+  function shelfStep(album) {
+    var d = album - shelfAlbum();
+    if (d > N / 2) d -= N;
+    else if (d <= -N / 2) d += N;
+    return d;
+  }
+  /* 목표를 정수 칸으로 잡는다 (관성 없이 바로 그 칸으로 미끄러진다) */
+  function shelfAim(step) {
+    shelf.vel = 0;
+    shelf.goal = Math.round(shelf.pos) + (step || 0);
   }
 
   function layoutShelf() {
@@ -429,7 +505,6 @@
     /* 양옆 앨범까지 한 피치로 고르게 — 드래그가 1:1 로 따라온다 */
     shelf.pitch = sd * 0.9;
     shelf.lift = sd * (MOB ? 0.4 : 0.42);
-    shelf.pos = clamp(shelf.pos, 0, N - 1);
     shelfItems.forEach(function (el) { el.__sv = {}; });
     applyShelf(true);
     shelfFit();
@@ -475,30 +550,48 @@
   }
 
   function applyShelf(force) {
-    var changed = force || shelf.last === null || Math.abs(shelf.pos - shelf.last) > 0.0015;
-    var focusIdx = clamp(Math.round(shelf.pos), 0, N - 1);
+    var moved = force || shelf.last === null || Math.abs(shelf.pos - shelf.last) > 0.0015;
+    var spreadMoved = force || shelf.lastSpread === null || Math.abs(shelf.spread - shelf.lastSpread) > 0.0006;
+    var changed = moved || spreadMoved;
+    var focusIdx = shelfAlbum();
     for (var i = 0; i < N; i++) {
       var el = shelfItems[i];
       if (!el) continue;
       if (changed || force) {
-        var d = i - shelf.pos;
+        var d = shelfDelta(i);
         var ad = Math.abs(d);
         var near = Math.max(0, 1 - ad);
-        setProp(el, '--xi', shelfX(d).toFixed(2) + 'px');
+        /* 양옆 간격은 spread 로 늘었다 줄었다 한다 — 중앙 앨범은 제자리.
+           넓어지는 건 중앙 바로 옆 칸이 중심 — 바깥으로 갈수록 원래 피치로 돌아온다 */
+        var extra = 0;
+        if (ad >= 1) {
+          var prof = ad <= 1 ? 1 : (ad <= 2 ? 1 - 0.4 * (ad - 1) : Math.max(0, 0.6 - 0.5 * (ad - 2)));
+          var eMax = (MOB ? SPREAD_WIDE_MOB : SPREAD_WIDE_PC) * shelf.pitch;
+          extra = (d < 0 ? -1 : 1) * eMax * prof * shelf.spread;
+        }
+        setProp(el, '--xi', (d * shelf.pitch + extra).toFixed(2) + 'px');
         setProp(el, '--zi', (112 - Math.min(ad, 5) * 26).toFixed(1) + 'px');
         setProp(el, '--ang', (ad <= 1 ? -d * 52 : (d < 0 ? 1 : -1) * (52 + Math.min(ad - 1, 2) * 5)).toFixed(2) + 'deg');
         setProp(el, '--br', (1 - Math.min(ad, 5) * 0.09).toFixed(3));
-        /* 주연은 크게·위로, 조연은 작게 — 셸프 중앙만 확연히 뜬다 */
+        /* 주연은 크게·위로, 조연은 작게 — 셸프 중앙만 확연히 뜬다.
+           PC에서는 멀어질수록 은은한 피사계 심도 블러 (링과 같은 방식, 모바일은 제외) */
+        var bl = 0;
+        if (!MOB && ad > 1.5) {
+          var kb = Math.min(1, (ad - 1.5) / 3.2);
+          bl = Math.round(kb * shelf.dgw * 0.05 * 4) / 4;
+        }
         setProp(el, '--py', (-shelf.lift * near).toFixed(1) + 'px');
         setProp(el, '--pz', (104 * near).toFixed(1) + 'px');
         setProp(el, '--ps', (0.64 + 0.52 * near).toFixed(3));
+        setProp(el, '--blur', bl.toFixed(2) + 'px');
       }
       var f = (i === focusIdx);
       if (el.__front !== f) { el.__front = f; el.classList.toggle('is-front', f); }
       var z = f ? 12 : 1;
       if (el.__z !== z) { el.__z = z; el.style.zIndex = z; }
     }
-    if (changed) shelf.last = shelf.pos;
+    if (moved) shelf.last = shelf.pos;
+    if (spreadMoved) shelf.lastSpread = shelf.spread;
     if (focusIdx !== shelf.lastFocus) {
       shelf.lastFocus = focusIdx;
       setFocus(focusIdx, false);
@@ -509,52 +602,49 @@
   /* ── 선택(튀어나옴) ──────────────────────────────────── */
   function focusEl() {
     if (state.mode === 'ring') return ringItems[ring.front] || null;
-    if (state.mode === 'shelf') return shelfItems[clamp(Math.round(shelf.pos), 0, N - 1)] || null;
+    if (state.mode === 'shelf') return shelfItems[shelfAlbum()] || null;
     return null;
   }
 
-  /* ── 조명 ─────────────────────────────────────────────
-     조명은 좌표로 띄우지 않고 포커스 앨범의 .dg-pop 안으로 옮겨 심는다.
-     그러면 앨범이 어디로 뜨든(리프트·확대·원근) 조명이 그 앨범 정중앙 뒤에 정확히 붙는다. */
-  var lightTimer = 0, lightFocus = -1;
-
-  function lightHost() {
-    if (state.mode === 'ring' && ring.frontEl) return ring.frontEl.querySelector('.dg-pop');
-    if (state.mode === 'shelf') {
-      var it = shelfItems[clamp(Math.round(shelf.pos), 0, N - 1)];
-      return it ? it.querySelector('.dg-pop') : null;
-    }
-    return null;
-  }
-
-  function anchorLight() {
-    if (!light) return;
-    var host = lightHost() || stage;
-    if (light.parentNode !== host) {
-      host.appendChild(light);
-      light.classList.toggle('is-in-card', host !== stage);
-    }
-  }
+  /* ── 조명 (halo) ─────────────────────────────────────
+     3D 안의 조명 레이어는 모바일에서 평면화 버그로 사각형으로 그려지므로,
+     무대 위 2D 겹(.dg-halo)이 스포트 앨범의 화면 좌표를 따라다닌다.
+     앨범이 움직이는 동안엔 매 프레임 좌표를 다시 읽는다(요소 하나 읽기라 값싸다). */
+  var haloRaf = 0, haloFollowN = 0;
 
   function placeLightSoon() {
-    if (lightTimer) return;
-    lightTimer = setTimeout(function () { lightTimer = 0; placeLight(); }, 0);
+    haloFollowN = Math.max(haloFollowN, 8);
+    if (!haloRaf) haloRaf = requestAnimationFrame(haloStep);
+  }
+
+  function haloStep() {
+    haloRaf = 0;
+    placeLight();
+    if (haloFollowN > 0) {
+      haloFollowN--;
+      haloRaf = requestAnimationFrame(haloStep);
+    }
   }
 
   function placeLight() {
-    if (!light) return;
-    if (state.mode === 'grid') { light.classList.remove('is-on'); return; }
+    if (!halo) return;
+    if (state.mode === 'grid') { halo.classList.remove('is-on'); return; }
+    var el = focusEl();
+    if (!el) { halo.classList.remove('is-on'); return; }
+    var card = el.querySelector('.dg-pop') || el;
+    var sr = stage.getBoundingClientRect();
+    var b = card.getBoundingClientRect();
+    if (!b.width || !b.height) { halo.classList.remove('is-on'); return; }
     var r = REL[state.focus], pal = r.pal || {};
-    light.style.setProperty('--l', pal.l || '#FF6B13');
-    light.style.setProperty('--r', pal.r || '#0158B9');
-    light.style.setProperty('--d', pal.d || '#FF6B13');
-    var ph = $('.dg-light-photo', light);
-    if (ph && lightFocus !== state.focus) {
-      ph.style.backgroundImage = 'url("' + r.cover + '")';
-      lightFocus = state.focus;
-    }
-    anchorLight();
-    light.classList.add('is-on');
+    halo.style.setProperty('--l', pal.l || '#FF6B13');
+    halo.style.setProperty('--r', pal.r || '#0158B9');
+    halo.style.setProperty('--d', pal.d || '#FF6B13');
+    var size = Math.max(b.width, b.height) * 3.1;
+    halo.style.width = size.toFixed(1) + 'px';
+    halo.style.height = size.toFixed(1) + 'px';
+    halo.style.transform = 'translate3d(' + (b.x - sr.x + b.width / 2).toFixed(1) + 'px,'
+      + (b.y - sr.y + b.height / 2).toFixed(1) + 'px,0) translate(-50%,-50%)';
+    halo.classList.add('is-on');
   }
 
   function hideTip() {
@@ -703,7 +793,13 @@
       p[1].classList.toggle('is-on', p[0] === m);
     });
     hideTip();
-    if (m === 'shelf') shelf.pos = state.focus;
+    if (m === 'shelf') {
+      shelf.pos = state.focus;
+      shelf.goal = state.focus;
+      shelf.vel = 0;
+      shelf.spread = 1;
+      shelf.spreadTo = 1;
+    }
     if (m === 'ring') ring.target = ringAlign(state.focus, ringPos());
     ring.vel = 0; shelf.vel = 0;
     /* 그리드는 무대 높이가 내용에 맞게 바뀌고, 돌아올 때는 다시 고정 높이 기준으로 잰다 */
@@ -747,10 +843,16 @@
       kick();
       return;
     }
+    if (state.mode === 'shelf') {
+      /* 서가도 한 바퀴 돌아 이어진다 — 13 → 다음은 1 */
+      var step = shelfStep(mod(i, N));
+      if (!step) return;
+      shelfAim(step);
+      kick();
+      return;
+    }
     i = clamp(i, 0, N - 1);
-    shelf.vel = 0;
     setFocus(i, true);
-    kick();
   }
 
   /* ── 루프 ────────────────────────────────────────────── */
@@ -809,14 +911,25 @@
         if (Math.abs(shelf.vel) > 0.02) { shelf.pos += shelf.vel; shelf.vel *= 0.88; busy = true; }
         else {
           shelf.vel = 0;
-          var dd = state.focus - shelf.pos;
-          if (Math.abs(dd) > 0.002) { shelf.pos += dd * 0.18; busy = true; }
-          else if (shelf.pos !== state.focus) shelf.pos = state.focus;
+          var dd = shelf.goal - shelf.pos;
+          if (Math.abs(dd) > 0.002) { shelf.pos += dd * 0.2; busy = true; }
+          else if (shelf.pos !== shelf.goal) shelf.pos = shelf.goal;
         }
-        shelf.pos = clamp(shelf.pos, 0, N - 1);
+      }
+      /* 멈춰 있으면 양옆 간격이 벌어지고, 드래그·이동 중에는 좁아진다 */
+      var resting = !state.drag && Math.abs(shelf.vel) < 0.02 && Math.abs(shelf.goal - shelf.pos) < 0.02;
+      shelf.spreadTo = resting ? 1 : SPREAD_TIGHT;
+      if (Math.abs(shelf.spread - shelf.spreadTo) > 0.0006) {
+        shelf.spread += (shelf.spreadTo - shelf.spread) * 0.16;
+        busy = true;
+      } else if (shelf.spread !== shelf.spreadTo) {
+        shelf.spread = shelf.spreadTo;
       }
       applyShelf(false);
     }
+
+    /* 스포트 halo 가 앨범을 따라다닌다 — 드래그·관성 중에도 */
+    if (state.drag || busy) placeLightSoon();
 
     if (busy) kick();
   }
@@ -897,10 +1010,8 @@
     } else if (state.mode === 'shelf') {
       var pitch = shelf.pitch;
       d.vx = (stepX / dtm) * 16 / pitch;
-      var p0 = d.pos0 - dx / pitch;
-      if (p0 < 0) p0 *= 0.35;
-      else if (p0 > N - 1) p0 = (N - 1) + (p0 - (N - 1)) * 0.35;
-      shelf.pos = p0;
+      /* 서가가 한 바퀴 돌아 이어지므로 끝에서 막히지 않는다 — 감싸 도는 좌표 */
+      shelf.pos = d.pos0 - (dx / pitch) * SHELF_GAIN;
     }
     kick();
   }
@@ -915,7 +1026,7 @@
     try { if (stage.releasePointerCapture && d.id != null) stage.releasePointerCapture(d.id); } catch (err) {}
     state.moved = d.moved;
 
-    if (cancelled) { ring.target = Math.round(ringPos()); kick(); return; }
+    if (cancelled) { ring.target = Math.round(ringPos()); shelf.goal = Math.round(shelf.pos); kick(); return; }
 
     var quick = Date.now() - d.t0 < 620;
     if (d.moved < 9 && quick) {
@@ -928,9 +1039,11 @@
       ring.vel = clamp(d.vx * (d.touch ? 1.5 : 1), -20, 20);
       ring.target = Math.round(ringPos());
     } else if (state.mode === 'shelf') {
-      /* 관성은 '한 프레임에 몇 장' 단위 — 예전 ×8 배율은 톡 치면 서가 끝으로 날아갔다 */
-      shelf.vel = Math.abs(d.vx) > 0.045 ? clamp(d.vx * 1.6, -0.5, 0.5) : 0;
-      setFocus(clamp(Math.round(shelf.pos), 0, N - 1), true);
+      /* 튕기면 그 방향으로 몇 칸 미끄러진 뒤 제 칸에 멈춘다 */
+      var proj = Math.abs(d.vx) > 0.02 ? clamp(d.vx * 5, -3, 3) : 0;
+      shelf.vel = 0;
+      shelf.goal = Math.round(shelf.pos + proj);
+      setFocus(mod(shelf.goal, N), true);
     }
     kick();
   }
@@ -953,7 +1066,7 @@
       return;
     }
     if (state.mode === 'shelf') {
-      if (Math.round(shelf.pos) !== i) { shelf.vel = 0; setFocus(i, true); kick(); return; }
+      if (shelfAlbum() !== i) { shelfAim(shelfStep(i)); kick(); return; }
       toggleTracks(!state.open);
       return;
     }
@@ -976,8 +1089,9 @@
       setIdle(false);
       kick();
     } else if (state.mode === 'shelf') {
-      shelf.pos = clamp(shelf.pos + dv * 0.006, 0, N - 1);
-      var k2 = clamp(Math.round(shelf.pos), 0, N - 1);
+      shelf.pos += dv * 0.006;
+      shelf.goal = Math.round(shelf.pos);
+      var k2 = shelfAlbum();
       if (k2 !== state.focus) setFocus(k2, true);
       applyShelf(false);
       kick();
