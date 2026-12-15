@@ -106,8 +106,10 @@
       : (r.form === 'cd' ? '#d9dde0' : '#1c1c1c');
     var lum = luminance(spineCol);
     var tx = (r.form === 'cd') ? '#14161a' : (lum > 0.55 ? 'rgba(10,10,10,.88)' : 'rgba(255,255,255,.88)');
-    /* 두께도 카드 배율(--k)을 따라간다 — layout 이 커진 만큼 같이 두꺼워져 화면상 비율이 같다 */
-    var st = '--th:calc(' + th + 'px * var(--k, 1));--l:' + (pal.l || '#FF6B13') + ';--r:' + (pal.r || '#0158B9') +
+    /* 두께는 v142 그대로 — layout 이 아니라 '화면 픽셀'로 잡는다.
+       옆면은 3D 로 돌아서 있어 카드의 scale(--ps)을 받지 않으므로, 여기에 --k 를 곱하면
+       화면에서만 두꺼운 벽돌이 되고 옆으로 선 카드가 두꺼운 막대로 떠 보인다 */
+    var st = '--th:' + th + 'px;--l:' + (pal.l || '#FF6B13') + ';--r:' + (pal.r || '#0158B9') +
       ';--d:' + (pal.d || '#FF6B13') + ';--spine:' + spineCol + ';--disc:' + spineCol + ';--spineTx:' + tx + ';';
     var lbl = esc(r.artist) + ' <em>' + esc(SHORT[r.id] || r.title) + '</em>';
     var thin = r.form === 'digital' ? ' data-thin="1"' : '';
@@ -264,8 +266,7 @@
     slots: N * 2, step: 360 / (N * 2), dgw: 200, basis: N * 2,
     front: -1, frontEl: null, lastRot: null, lastNear: -1, idle: false, degPerPx: 0.1,
     spotAdj: 0,          /* 스포트 앨범을 무대 정중앙(모바일은 위쪽)에 앉히는 3D Y 보정 */
-    k: 1,                /* 카드 DOM 배율 — 스포트 앨범이 화면상 배율 1로 래스터되게 */
-    hideRaw: 2           /* 스포트 앨범과 겹치는 옆 칸 — 이 거리까지는 아예 그리지 않는다 */
+    k: 1                 /* 카드 DOM 배율 — 스포트 앨범이 화면상 배율 1로 래스터되게 */
   };
 
   function ringPos() { return -ring.rot / ring.step; }
@@ -361,7 +362,7 @@
     for (var pass = 0; pass < 4; pass++) {
       setRingGeom(w);
       ringItems.forEach(function (el) { el.__sv = {}; });
-      spotRing(true);
+      spotRing();
       applyRing(true);
       box = ringBox();
       if (box.h <= avail) break;
@@ -415,12 +416,6 @@
     applyRing(true);
     /* 최종 각도까지 앉힌 뒤 스포트 앨범 크기를 실측 보정하고 다시 세로 정렬 */
     if (MOB) { calibrateSpot(); alignSpot(); }
-    /* 스포트 앨범과 겹치는 옆 칸을 실제 사각형으로 재서 그 칸들만 숨긴다.
-       잴 때는 숨긴 카드까지 모든 값을 새로 계산해 둔다 — 예전 값으로 재면 엉뚱한 칸이 걸린다 */
-    spotRing(true);
-    stage.classList.add('is-measuring');
-    measureHideRaw();
-    stage.classList.remove('is-measuring');
     spotRing();
     applyRing(true);
     flushDetail();
@@ -468,39 +463,8 @@
     }
   }
 
-  /* 스포트 앨범의 화면 사각형과 겹치는 인접 칸이 어디까지인지 실제 사각형으로 잰다.
-     기하가 바뀔 때(레이아웃) 한 번만 재고, 회전 중에는 그 값을 그대로 쓴다 —
-     그래서 매 프레임 getBoundingClientRect 를 부르지 않는다. */
-  function measureHideRaw() {
-    var host = ring.frontEl && ring.frontEl.querySelector('.dg-pop');
-    if (!host) { ring.hideRaw = 2; return; }
-    var sr = stage.getBoundingClientRect(), b = host.getBoundingClientRect();
-    var l = b.left - sr.left, r = b.right - sr.left;
-    var t = b.top - sr.top, bt = b.bottom - sr.top;
-    var cx0 = (l + r) / 2, fw = r - l;
-    var half = Math.floor(ring.slots / 2) - 1, hide = 1;
-    for (var k = 1; k <= Math.min(6, half); k++) {
-      var hit = false;
-      for (var sgn = -1; sgn <= 1; sgn += 2) {
-        var el = ringItems[wrapMod(ring.front + sgn * k, ring.slots)];
-        var card = el && el.querySelector('.dg-pop');
-        if (!card) continue;
-        var cb = card.getBoundingClientRect();
-        if (!cb.width) { if (cb.height > 40) hit = true; continue; }   /* 완전히 옆으로 선 카드 = 얇은 막대 */
-        var cl = cb.left - sr.left, cr = cb.right - sr.left, ct = cb.top - sr.top, cbt = cb.bottom - sr.top;
-        /* 2px 이상 실제로 겹치는 칸 */
-        if (cl < r - 2 && cr > l + 2 && ct < bt - 2 && cbt > t + 2) hit = true;
-        /* 스포트 앨범 바로 아래에 옆으로 선 얇은 막대 — 세로로 길고 폭이 좁으면 숨긴다 */
-        var cx = (cl + cr) / 2;
-        if (cb.width < cb.height * 0.35 && Math.abs(cx - cx0) < fw * 0.62) hit = true;
-      }
-      if (hit) hide = k;
-    }
-    ring.hideRaw = hide;
-  }
-
   /* 정면에 가까운 앨범만 셸프처럼 뜨고 커진다 — 나머지는 작게 */
-  function spotRing(forceAll) {
+  function spotRing() {
     if (!ring.dgw) return;
     var slots = ring.slots, d0 = ring.dgw, K = ring.k || 1, front = ring.front < 0 ? 0 : ring.front;
     /* 밀도를 예전 슬롯 기준으로 환산 — 바퀴가 늘어도 스포트 계단이 같게 보인다 */
@@ -527,18 +491,13 @@
         ps = (NEAR_PS + (FAR_PS - NEAR_PS) * f) / K;
         py = 0; pz = 0;
         br = Math.max(0.6, 0.94 - Math.min(ad, 6) * 0.045);
-        /* 스포트 앨범 주변에 스파인·모서리가 삐져 나오지 않게 —
-           바로 옆 1~2칸은 아예 그리지 않고, 그 다음부터 서서히 나타난다 */
+        /* 스포트 앨범과 겹치는 '바로 옆 1칸'만 0 으로, 그 다음부터 서서히 나타난다 —
+           무더기로 숨기지 않으므로 빠르게 돌려도 링이 끊기거나 가운데가 비지 않는다 */
         var depth = Math.cos(raw * ring.step * Math.PI / 180);
-        var opNear = Math.min(1, (raw - (ring.hideRaw || 2)) / 1.6);   /* 겹치는 칸 0 → 그 다음부터 서서히 */
+        var opNear = Math.min(1, (raw - 1) / 1.6);            /* 옆쪽: 1칸 0 → 2.6칸 1 */
         var opFar = depth < -0.1 ? Math.min(1, (depth + 0.62) / 0.42) : 1;  /* 바로 뒤쪽: 뒤편 중심 0 → 100° 1 */
         op = Math.min(opNear, opFar);
       }
-      /* 보이지 않는 카드(투명)는 visibility 로 완전히 빼고 스타일도 쓰지 않는다 —
-         옆면 조각이 남지 않고, 매 슬롯마다 쓰던 DOM 쓰기도 줄어든다 */
-      var off = !(op > 0.015);
-      if (el.__off !== off) { el.__off = off; el.classList.toggle('is-off', off); }
-      if (off && !forceAll) continue;
       /* 뒤 반구 — 은은한 피사계 심도 블러. PC(perf=full)에서만 건다 */
       var bl = 0;
       if (full && raw >= 0.5) {
@@ -724,6 +683,7 @@
       setFocus(focusIdx, false);
       placeLightSoon();
     }
+    updateJumps();   /* 처음·끝 점프는 덱의 끝에서만 나타난다 */
   }
 
   /* ── 선택(튀어나옴) ──────────────────────────────────── */
@@ -748,15 +708,18 @@
   }
 
   function placeLightSoon() {
-    /* 회전·드래그 중에는 미룬다 — 손을 뗀 뒤 한 번만 앉힌다 */
+    /* 색 팔레트는 회전·드래그 중에도 그 자리에서 바뀌다 — 스포트 자리에 들어온 앨범의
+       조명색이 손을 떼기 전부터 바로 맞는다 (위치 측정만 손을 뗀 뒤에 한 번) */
+    tintLight();
     if (state.drag) { lightDirty = true; return; }
     if (lightTimer) return;
     lightTimer = setTimeout(function () { lightTimer = 0; placeLight(); }, 0);
   }
 
-  function placeLight() {
+  /* 조명의 색(--l/--r/--d)과 커버 공기만 즉시 맞춘다 — 매 프레임 부르지 않고
+     스포트 앨범이 바뀔 때만 부르므로 프레임 비용이 없다 */
+  function tintLight() {
     if (!light) return;
-    if (state.mode === 'grid') { light.classList.remove('is-on'); return; }
     var r = REL[state.focus], pal = r.pal || {};
     light.style.setProperty('--l', pal.l || '#FF6B13');
     light.style.setProperty('--r', pal.r || '#0158B9');
@@ -766,6 +729,12 @@
       ph.style.backgroundImage = 'url("' + r.cover + '")';
       lightFocus = state.focus;
     }
+  }
+
+  function placeLight() {
+    if (!light) return;
+    if (state.mode === 'grid') { light.classList.remove('is-on'); return; }
+    tintLight();
     /* 스포트 앨범의 화면 사각형에 맞춰 조명을 앉힌다.
        슬롯이 바뀌는 순간의 카드는 Y 회전·확대가 아직 전환 중이라 얇게 재질 수 있다 —
        그런 중간값(직전 크기의 55% 미만)은 쓰지 않고 잠시 뒤에 다시 잰다. */
@@ -1017,6 +986,19 @@
     setFocus(target, true);
   }
 
+  /* 처음·끝 점프 — 한 덱(01…13)의 끝에 섰을 때만 반대쪽 끝 점프가 앨범 옆에 나타난다.
+     모바일에서는 버튼이 앨범 위에 겹치므로 중간 구간에서는 숨긴다.
+     · 첫 앨범(01) → '끝으로 →|'   · 마지막 앨범(13) → '|← 처음으로' */
+  var jumpFirstEl = null, jumpLastEl = null, jumpAt = -1;
+  function updateJumps() {
+    if (!jumpFirstEl || !jumpLastEl) return;
+    var at = shelfAlbum();
+    if (at === jumpAt) return;
+    jumpAt = at;
+    jumpFirstEl.classList.toggle('is-show', at >= N - 1);
+    jumpLastEl.classList.toggle('is-show', at <= 0);
+  }
+
   /* ── 루프 ────────────────────────────────────────────── */
   var raf = null, lastT = 0;
 
@@ -1089,9 +1071,11 @@
           else if (shelf.pos !== shelf.goal) shelf.pos = shelf.goal;
         }
       }
-      /* 멈춰 있으면 양옆 간격이 벌어지고, 드래그·이동 중에는 좁아진다 */
+      /* 양옆 간격은 '드래그 중'에만 좁힌다 — 손을 떼거나 버튼·옆 앨범을 누르는 순간부터
+         이동과 동시에 목표 폭으로 열려, 앨범이 가운데로 들어오는 동안 양옆이 함께 비켜준다
+         (예전에는 중앙에 완전히 멈춘 뒤에야 열려서 뒤늦게 벌어지는 것처럼 보였다) */
       var resting = !state.drag && Math.abs(shelf.vel) < 0.02 && Math.abs(shelf.goal - shelf.pos) < 0.02;
-      shelf.spreadTo = resting ? 1 : SPREAD_TIGHT;
+      shelf.spreadTo = state.drag ? SPREAD_TIGHT : 1;
       if (Math.abs(shelf.spread - shelf.spreadTo) > 0.0006) {
         /* 멈추면 양옆 간격이 '착' 벌어진다 — 0.16 은 느릿했고 0.30 은 부드럽지만 즉각적 */
         shelf.spread += (shelf.spreadTo - shelf.spread) * 0.3;
@@ -1322,6 +1306,8 @@
     if (next) next.addEventListener('click', function () { go(state.focus + 1); });
 
     /* 셸프 양옆 처음으로 · 끝으로 */
+    jumpFirstEl = $('.dg-jump.is-first');
+    jumpLastEl = $('.dg-jump.is-last');
     $$('.dg-jump').forEach(function (b) {
       b.addEventListener('click', function (e) {
         if (e) { e.preventDefault(); e.stopPropagation(); }
