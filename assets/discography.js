@@ -118,7 +118,7 @@
       '<span class="dg-f dg-topf" aria-hidden="true"></span>' +
       '<span class="dg-f dg-botf" aria-hidden="true"></span>' +
       '<span class="dg-f dg-front"><img src="' + r.cover + '" alt="' + esc(r.title + ' — ' + r.artist) +
-      '" loading="lazy" decoding="async" draggable="false" width="900" height="900"></span>' +
+      '" decoding="async" draggable="false" width="900" height="900"></span>' +
       '</span>';
   }
 
