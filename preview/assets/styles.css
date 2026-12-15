@@ -859,6 +859,10 @@ body.is-stage-lit .portrait-light-tag i {
   margin-top: 22px; max-width: 68ch; letter-spacing: -.01em;
   word-break: keep-all; text-align: left;
 }
+/* v145k — PC 에서는 섹션 설명문의 폭 제한(68ch)을 풀어, <br> 로 나눈 문장이
+   한 줄에 그대로 떨어지게 한다. 한 낱말만 다음 줄로 꺾이는 일이 없다.
+   (모바일은 아래 data-view="mobile" 규칙대로 자연 줄바꿈 유지) */
+body:not([data-view="mobile"]) .sec-sub { max-width: none; }
 .preview-tag {
   font-weight: 300;
   font-family: var(--mono); font-size: 7.5px; letter-spacing: .2em;
