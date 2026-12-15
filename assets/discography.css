@@ -73,10 +73,10 @@
 .dg-stage {
   position: relative;
   width: 100%;
-  height: 400px;
+  height: 360px;
   overflow: clip;
   isolation: isolate;
-  --dgw: 126px;          /* 음반 앞면 한 변 */
+  --dgw: 118px;          /* 음반 앞면 한 변 */
   --tilt: 13deg;         /* 링을 내려다보는 각 */
   --persp: 2000px;       /* 깊은 원근 */
   --po: 50%;             /* 소실점 높이 */
@@ -686,12 +686,12 @@ body[data-theme="light"] .dg-light-photo { opacity: .48; }
 
 /* ── 반응형 ─────────────────────────────────────────── */
 @media (max-width: 1180px) {
-  .dg-stage { --dgw: 118px; height: 380px; }
+  .dg-stage { --dgw: 112px; height: 344px; }
   .dg-detail { grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 0 34px; }
   .dg-d-l { padding-right: 30px; }
 }
 @media (max-width: 980px) {
-  .dg-stage { --dgw: 110px; height: 356px; }
+  .dg-stage { --dgw: 106px; height: 330px; }
 }
 @media (max-width: 900px) {
   .dg-bar { flex-wrap: wrap; }
