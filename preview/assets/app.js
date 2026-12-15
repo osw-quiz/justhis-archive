@@ -440,6 +440,8 @@
     var isYT = /youtube\.com|youtu\.be/.test(url);
     var vid = (url.match(/(?:v=|youtu\.be\/|\/live\/|\/embed\/)([A-Za-z0-9_-]{11})/) || [])[1];
     if (vid && VID_LABEL[vid]) return VID_LABEL[vid];
+    /* 공연·라이브 카테고리는 채널 이름과 상관없이 공연 라벨을 쓴다 */
+    if (cat === 'performance') return t === 'concert' ? '콘서트' : '공연';
     if (t === 'podcast' || /팟캐스트|팟빵|라디오/.test(txt + ch)) return '팟캐스트';
     if (t === 'interview' || /인터뷰|Interview/.test(txt) ||
         /GQ KOREA|HIPHOPPLAYA|힙합보부상|보코스|LookSam|IZM|리드머|DAZED/.test(ch)) return '인터뷰';
