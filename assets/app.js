@@ -62,7 +62,7 @@
   var aTs = document.getElementById('a-ts'); if (aTs) aTs.textContent = meta.tsCount || '';
   ['m-count'].forEach(function (id) { var e = document.getElementById(id); if (e) e.textContent = counts.all; });
   ['m-src'].forEach(function (id) { var e = document.getElementById(id); if (e) e.textContent = meta.sourceCount || ''; });
-  ['m-cats'].forEach(function (id) { var e = document.getElementById(id); if (e) e.textContent = 8; });
+  ['m-cats'].forEach(function (id) { var e = document.getElementById(id); if (e) e.textContent = 12; });
   var mbCount = $('.mbar-btn[href="#archive"] .mb-s');
   if (mbCount) mbCount.textContent = counts.all + '건';
 
@@ -356,14 +356,18 @@
   /* ── 02 / 아카이브 ──────────────────────────────────── */
   var CATS = [
     { key: 'all', ko: '전체', en: 'ALL' },
-    { key: 'sampling', ko: '샘플링', en: 'SAMPLE' },
+    { key: 'interview', ko: '인터뷰', en: 'INTERVIEW' },
+    { key: 'works', ko: '어록·가사', en: 'WORKS' },
     { key: 'life', ko: '생애', en: 'LIFE' },
     { key: 'studio', ko: '작업실', en: 'STUDIO' },
+    { key: 'performance', ko: '공연·라이브', en: 'STAGE' },
+    { key: 'sampling', ko: '샘플링', en: 'SAMPLE' },
+    { key: 'live', ko: '라방', en: 'LIVE' },
+    { key: 'show', ko: '예능·콘텐츠', en: 'SHOW' },
+    { key: 'article', ko: '기사·문서', en: 'ARTICLE' },
     { key: 'style', ko: '패션·타투', en: 'STYLE' },
     { key: 'saju', ko: '사주·건강', en: 'SAJU' },
-    { key: 'works', ko: '어록·가사', en: 'WORKS' },
-    { key: 'offair', ko: '비공식·여담', en: 'OFF-AIR' },
-    { key: 'source', ko: '원문', en: 'SOURCE' }
+    { key: 'offair', ko: '비공식·여담', en: 'OFF-AIR' }
   ];
 
   var isPC = function () { return window.innerWidth >= 1020; };
@@ -442,7 +446,7 @@
     if (t === 'concert' || /콘서트|Live In Seoul|투어|단독 공연/.test(title)) return '콘서트';
     if (t === 'live_performance' || /킬링벌스|퍼포먼스|Live Performance/.test(title)) return '공연';
     if (t === 'pictorial' || /화보/.test(title)) return '화보';
-    if (cat === 'works' || cat === 'source') {
+    if (cat === 'works' || it.isSource) {
       if (/롤아웃|티저|리스닝 세션|리스닝 파티|발매 ?\d*분 ?전|발매\s*\d+분|아트워크|트랙리스트|언박싱/.test(title)) return '롤아웃';
     }
     if (t === 'live' || /JUSTHIS Archive/.test(ch) || /라이브방송|라이브 다시보기/.test(title)) return '라방';
@@ -466,9 +470,9 @@
       var body = it.quote || it.summary || '';
       var isMeta = false;
       var kind = '';
-      if (!body && it.cat === 'source') {
+      if (!body && it.isSource) {
         /* 본문 요약이 없는 원문 카드 — 출처는 푸터가 맡고, 본문엔 자료 유형만 */
-        kind = TYPE_KO[it.type] || '원문';
+        kind = TYPE_KO[it.type] || it.catKo || '자료';
         isMeta = true;
       }
       if (!body && !kind && it.channel) body = it.channel + (it.date ? ' · ' + fmt(it.date) : '');
@@ -642,18 +646,20 @@
   function buildSources(instant) {
     var ol = document.getElementById('src-list');
     if (!ol) return;
-    var allLinks = (D.items || []).filter(function (it) { return it.cat === 'source'; });
+    /* 원문 링크 = 카테고리를 세부 분류로 나눈 뒤에도 107건 전부 (isSource 플래그) */
+    var allLinks = (D.items || []).filter(function (it) { return it.isSource; });
     var sq = srcState.q.trim().toLowerCase();
     var matched = sq
       ? allLinks.filter(function (it) {
-          return (it.title + ' ' + it.channel + ' ' + fmt(it.date) + ' ' + (it.type || ''))
+          return (it.title + ' ' + it.channel + ' ' + fmt(it.date) + ' ' + (it.type || '') +
+            ' ' + (it.catKo || '') + ' ' + (it.catEn || ''))
             .toLowerCase().indexOf(sq) >= 0;
         })
       : allLinks;
     var baseN = getSrcPage();
     var shown = (sq || srcState.all) ? matched : matched.slice(0, baseN);
     ol.innerHTML = shown.map(function (it) {
-      var label = { live: 'LIVE', interview: 'INTERV', article: 'TEXT', playlist: 'LIST' }[it.type] || '';
+      var label = it.catKo || '';   /* 배지 = 세부 분류(인터뷰·라방·공연·라이브·예능·콘텐츠·기사·문서) */
       return '<li' + (instant ? ' data-reveal class="is-in"' : '') + '><span class="src-d">' + (fmt(it.date) || '—') + '</span>' +
         '<a class="src-t" href="' + it.url + '" target="_blank" rel="noopener">' + esc(it.title) +
         '<em>' + esc(it.channel) + (label ? ' / ' + label : '') + '</em></a></li>';
@@ -1425,7 +1431,7 @@
   wire();
 
   /* 자동 버전 체크 — 새 버전 배포 시 스크롤 위치 유지하며 자동 새로고침 */
-  var SITE_VER = '159';
+  var SITE_VER = '160';
   (function restoreScrollAfterReload() {
     try {
       var savedY = sessionStorage.getItem('wthp_scroll_y');

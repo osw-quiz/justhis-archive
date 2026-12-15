@@ -1235,9 +1235,9 @@ window.ARCHIVE = {
     },
     {
       "id": "L01",
-      "cat": "source",
-      "catKo": "원문",
-      "catEn": "SOURCE",
+      "cat": "live",
+      "catKo": "라방",
+      "catEn": "LIVE",
       "title": "[라이브 아카이브] 저스디스 인스타그램 라이브방송 다시보기 (재생목록, 21개)",
       "quote": "",
       "summary": "",
@@ -1247,13 +1247,14 @@ window.ARCHIVE = {
       "url": "https://www.youtube.com/playlist?list=PLMIUbpQJXoafKjK2zWLFLeal9yIc25g4N",
       "type": "playlist",
       "ev": "",
-      "n": "078"
+      "n": "078",
+      "isSource": true
     },
     {
       "id": "L02",
-      "cat": "source",
-      "catKo": "원문",
-      "catEn": "SOURCE",
+      "cat": "live",
+      "catKo": "라방",
+      "catEn": "LIVE",
       "title": "20251120 저스디스 라이브방송 (LIT 발매 50분 전, 48:30)",
       "quote": "",
       "summary": "",
@@ -1263,13 +1264,14 @@ window.ARCHIVE = {
       "url": "https://www.youtube.com/watch?v=5hb-idAL0-c",
       "type": "live",
       "ev": "",
-      "n": "079"
+      "n": "079",
+      "isSource": true
     },
     {
       "id": "L03",
-      "cat": "source",
-      "catKo": "원문",
-      "catEn": "SOURCE",
+      "cat": "live",
+      "catKo": "라방",
+      "catEn": "LIVE",
       "title": "20250814 저스디스 라이브방송 (금주 선언·귀걸이·건강, 27:12)",
       "quote": "",
       "summary": "",
@@ -1279,13 +1281,14 @@ window.ARCHIVE = {
       "url": "https://www.youtube.com/watch?v=zMlF7JUCOVc",
       "type": "live",
       "ev": "",
-      "n": "080"
+      "n": "080",
+      "isSource": true
     },
     {
       "id": "L04",
-      "cat": "source",
-      "catKo": "원문",
-      "catEn": "SOURCE",
+      "cat": "live",
+      "catKo": "라방",
+      "catEn": "LIVE",
       "title": "20241116 저스디스 라이브방송 (요가 71일·자비명상·MVLD 자켓, 1:20:18)",
       "quote": "",
       "summary": "",
@@ -1295,13 +1298,14 @@ window.ARCHIVE = {
       "url": "https://www.youtube.com/watch?v=bfyCKYV1QZ0",
       "type": "live",
       "ev": "",
-      "n": "081"
+      "n": "081",
+      "isSource": true
     },
     {
       "id": "L05",
-      "cat": "source",
-      "catKo": "원문",
-      "catEn": "SOURCE",
+      "cat": "live",
+      "catKo": "라방",
+      "catEn": "LIVE",
       "title": "20241028 저스디스 라이브방송 (타투·카페인·종교·레코드플랜트, 23:39)",
       "quote": "",
       "summary": "",
@@ -1311,13 +1315,14 @@ window.ARCHIVE = {
       "url": "https://www.youtube.com/watch?v=_tFa57j1rJQ",
       "type": "live",
       "ev": "",
-      "n": "082"
+      "n": "082",
+      "isSource": true
     },
     {
       "id": "L06",
-      "cat": "source",
-      "catKo": "원문",
-      "catEn": "SOURCE",
+      "cat": "live",
+      "catKo": "라방",
+      "catEn": "LIVE",
       "title": "20241020 저스디스 라이브방송 (사주·정화·옷 무덤·예술관, 1:11:56)",
       "quote": "",
       "summary": "",
@@ -1327,13 +1332,14 @@ window.ARCHIVE = {
       "url": "https://www.youtube.com/watch?v=sqbjpQt-dLc",
       "type": "live",
       "ev": "",
-      "n": "083"
+      "n": "083",
+      "isSource": true
     },
     {
       "id": "L07",
-      "cat": "source",
-      "catKo": "원문",
-      "catEn": "SOURCE",
+      "cat": "live",
+      "catKo": "라방",
+      "catEn": "LIVE",
       "title": "20241006 저스디스 라이브방송 (머리색·MVLD MD·세트리스트, 13:14)",
       "quote": "",
       "summary": "",
@@ -1343,13 +1349,14 @@ window.ARCHIVE = {
       "url": "https://www.youtube.com/watch?v=9AfUIxT2ZCw",
       "type": "live",
       "ev": "",
-      "n": "084"
+      "n": "084",
+      "isSource": true
     },
     {
       "id": "L08",
-      "cat": "source",
-      "catKo": "원문",
-      "catEn": "SOURCE",
+      "cat": "live",
+      "catKo": "라방",
+      "catEn": "LIVE",
       "title": "20241004 저스디스 라이브방송 (발렌시아가 OOTD·INFJ, 10:07)",
       "quote": "",
       "summary": "",
@@ -1359,13 +1366,14 @@ window.ARCHIVE = {
       "url": "https://www.youtube.com/watch?v=3IHdxIS68FI",
       "type": "live",
       "ev": "",
-      "n": "085"
+      "n": "085",
+      "isSource": true
     },
     {
       "id": "L09",
-      "cat": "source",
-      "catKo": "원문",
-      "catEn": "SOURCE",
+      "cat": "live",
+      "catKo": "라방",
+      "catEn": "LIVE",
       "title": "20241002 저스디스 라이브방송 (10:49)",
       "quote": "",
       "summary": "",
@@ -1375,13 +1383,14 @@ window.ARCHIVE = {
       "url": "https://www.youtube.com/watch?v=VYrCg15wwX4",
       "type": "live",
       "ev": "",
-      "n": "086"
+      "n": "086",
+      "isSource": true
     },
     {
       "id": "L10",
-      "cat": "source",
-      "catKo": "원문",
-      "catEn": "SOURCE",
+      "cat": "live",
+      "catKo": "라방",
+      "catEn": "LIVE",
       "title": "20240801 저스디스 라이브방송 (라이브 레코딩, 36:48)",
       "quote": "",
       "summary": "",
@@ -1391,13 +1400,14 @@ window.ARCHIVE = {
       "url": "https://www.youtube.com/watch?v=SqkwnrGfliY",
       "type": "live",
       "ev": "",
-      "n": "087"
+      "n": "087",
+      "isSource": true
     },
     {
       "id": "L11",
-      "cat": "source",
-      "catKo": "원문",
-      "catEn": "SOURCE",
+      "cat": "live",
+      "catKo": "라방",
+      "catEn": "LIVE",
       "title": "20240514 저스디스 라이브방송 (스튜디오·허브·다이어트 내기·영양제, 27:10)",
       "quote": "",
       "summary": "",
@@ -1407,13 +1417,14 @@ window.ARCHIVE = {
       "url": "https://www.youtube.com/watch?v=B3uxx6cu-ug",
       "type": "live",
       "ev": "",
-      "n": "088"
+      "n": "088",
+      "isSource": true
     },
     {
       "id": "L12",
-      "cat": "source",
-      "catKo": "원문",
-      "catEn": "SOURCE",
+      "cat": "live",
+      "catKo": "라방",
+      "catEn": "LIVE",
       "title": "20230429 저스디스 라이브방송 (카니보어·허리·61kg, 24:15)",
       "quote": "",
       "summary": "",
@@ -1423,13 +1434,14 @@ window.ARCHIVE = {
       "url": "https://www.youtube.com/watch?v=woRawQGtmXE",
       "type": "live",
       "ev": "",
-      "n": "089"
+      "n": "089",
+      "isSource": true
     },
     {
       "id": "L13",
-      "cat": "source",
-      "catKo": "원문",
-      "catEn": "SOURCE",
+      "cat": "live",
+      "catKo": "라방",
+      "catEn": "LIVE",
       "title": "20220929 저스디스 라이브방송 (개인 스튜디오·목양체질·블랙핑크 티셔츠, 22:00)",
       "quote": "",
       "summary": "",
@@ -1439,13 +1451,14 @@ window.ARCHIVE = {
       "url": "https://www.youtube.com/watch?v=_yyUjmfhskw",
       "type": "live",
       "ev": "",
-      "n": "090"
+      "n": "090",
+      "isSource": true
     },
     {
       "id": "L14",
-      "cat": "source",
-      "catKo": "원문",
-      "catEn": "SOURCE",
+      "cat": "live",
+      "catKo": "라방",
+      "catEn": "LIVE",
       "title": "20201222 저스디스 라이브방송 (5:53)",
       "quote": "",
       "summary": "",
@@ -1455,13 +1468,14 @@ window.ARCHIVE = {
       "url": "https://www.youtube.com/watch?v=G8eq6UquUIE",
       "type": "live",
       "ev": "",
-      "n": "091"
+      "n": "091",
+      "isSource": true
     },
     {
       "id": "L15",
-      "cat": "source",
-      "catKo": "원문",
-      "catEn": "SOURCE",
+      "cat": "interview",
+      "catKo": "인터뷰",
+      "catEn": "INTERVIEW",
       "title": "The JUSTHIS 'LIT' Interview with s0n (LIT 제작·아트워크, 43:26)",
       "quote": "",
       "summary": "",
@@ -1471,13 +1485,14 @@ window.ARCHIVE = {
       "url": "https://www.youtube.com/watch?v=GhgF4BuxsVQ",
       "type": "interview",
       "ev": "",
-      "n": "092"
+      "n": "092",
+      "isSource": true
     },
     {
       "id": "L16",
-      "cat": "source",
-      "catKo": "원문",
-      "catEn": "SOURCE",
+      "cat": "article",
+      "catKo": "기사·문서",
+      "catEn": "ARTICLE",
       "title": "The Search (아드리안 피셔 미로 아트워크 다큐, 8:43)",
       "quote": "",
       "summary": "",
@@ -1487,13 +1502,14 @@ window.ARCHIVE = {
       "url": "https://www.youtube.com/watch?v=3BV_mFnDR7k",
       "type": "documentary",
       "ev": "",
-      "n": "093"
+      "n": "093",
+      "isSource": true
     },
     {
       "id": "L17",
-      "cat": "source",
-      "catKo": "원문",
-      "catEn": "SOURCE",
+      "cat": "interview",
+      "catKo": "인터뷰",
+      "catEn": "INTERVIEW",
       "title": "힙합보부상 저스디스 [LIT] 인터뷰 (1:04:16)",
       "quote": "",
       "summary": "",
@@ -1503,13 +1519,14 @@ window.ARCHIVE = {
       "url": "https://www.youtube.com/watch?v=AEDwYSa4oYo",
       "type": "interview",
       "ev": "",
-      "n": "094"
+      "n": "094",
+      "isSource": true
     },
     {
       "id": "L18",
-      "cat": "source",
-      "catKo": "원문",
-      "catEn": "SOURCE",
+      "cat": "interview",
+      "catKo": "인터뷰",
+      "catEn": "INTERVIEW",
       "title": "저스디스 \"이 정도로 솔직하다고? 의 앨범 같아요.\" | HIPHOPPLAYA Interview (32:13)",
       "quote": "",
       "summary": "",
@@ -1519,13 +1536,14 @@ window.ARCHIVE = {
       "url": "https://www.youtube.com/watch?v=W7oCawm7LKU",
       "type": "interview",
       "ev": "",
-      "n": "095"
+      "n": "095",
+      "isSource": true
     },
     {
       "id": "L19",
-      "cat": "source",
-      "catKo": "원문",
-      "catEn": "SOURCE",
+      "cat": "show",
+      "catKo": "예능·콘텐츠",
+      "catEn": "SHOW",
       "title": "저스디스 피셜 지구에서 랩 제일 잘하는 사람 | 최애의최애 EP.9 (52:36)",
       "quote": "",
       "summary": "",
@@ -1535,13 +1553,14 @@ window.ARCHIVE = {
       "url": "https://www.youtube.com/watch?v=h7OjEgNfqK4",
       "type": "interview",
       "ev": "",
-      "n": "096"
+      "n": "096",
+      "isSource": true
     },
     {
       "id": "L20",
-      "cat": "source",
-      "catKo": "원문",
-      "catEn": "SOURCE",
+      "cat": "show",
+      "catKo": "예능·콘텐츠",
+      "catEn": "SHOW",
       "title": "저스디스가 직접 말아주는 비하인드 | 저스디스 노래 이상형 월드컵 (with. 세우) (1:09:04)",
       "quote": "",
       "summary": "",
@@ -1551,13 +1570,14 @@ window.ARCHIVE = {
       "url": "https://www.youtube.com/watch?v=LTFu_zq79dk",
       "type": "interview",
       "ev": "",
-      "n": "097"
+      "n": "097",
+      "isSource": true
     },
     {
       "id": "L21",
-      "cat": "source",
-      "catKo": "원문",
-      "catEn": "SOURCE",
+      "cat": "show",
+      "catKo": "예능·콘텐츠",
+      "catEn": "SHOW",
       "title": "[ENG/타투투어] 저스디스가 직접 밝힌 타투의 장르와 의미 (8:13)",
       "quote": "",
       "summary": "",
@@ -1567,13 +1587,14 @@ window.ARCHIVE = {
       "url": "https://www.youtube.com/watch?v=JGiUWT4g04g",
       "type": "interview",
       "ev": "",
-      "n": "098"
+      "n": "098",
+      "isSource": true
     },
     {
       "id": "L22",
-      "cat": "source",
-      "catKo": "원문",
-      "catEn": "SOURCE",
+      "cat": "performance",
+      "catKo": "공연·라이브",
+      "catEn": "STAGE",
       "title": "JUSTHIS(저스디스)의 킬링벌스를 라이브로! (13:13)",
       "quote": "",
       "summary": "",
@@ -1583,13 +1604,14 @@ window.ARCHIVE = {
       "url": "https://www.youtube.com/watch?v=iMTblJbmam4",
       "type": "live_performance",
       "ev": "",
-      "n": "099"
+      "n": "099",
+      "isSource": true
     },
     {
       "id": "L23",
-      "cat": "source",
-      "catKo": "원문",
-      "catEn": "SOURCE",
+      "cat": "performance",
+      "catKo": "공연·라이브",
+      "catEn": "STAGE",
       "title": "JUSTHIS - Live In Seoul (JT2DE: MVLD. 10 YEAR ANNIVERSARY SHOW.) (1:14:56)",
       "quote": "",
       "summary": "",
@@ -1599,13 +1621,14 @@ window.ARCHIVE = {
       "url": "https://www.youtube.com/watch?v=58bcuPun9mM",
       "type": "concert",
       "ev": "",
-      "n": "100"
+      "n": "100",
+      "isSource": true
     },
     {
       "id": "L24",
-      "cat": "source",
-      "catKo": "원문",
-      "catEn": "SOURCE",
+      "cat": "article",
+      "catKo": "기사·문서",
+      "catEn": "ARTICLE",
       "title": "저스디스 - 씹새끼, 컨셔스 힙합, 그리고 언더그라운드 (리드머 인터뷰)",
       "quote": "",
       "summary": "",
@@ -1615,13 +1638,14 @@ window.ARCHIVE = {
       "url": "http://m.rhythmer.net/src/magazine/interview/view.php?n=17139",
       "type": "article",
       "ev": "",
-      "n": "101"
+      "n": "101",
+      "isSource": true
     },
     {
       "id": "L25",
-      "cat": "source",
-      "catKo": "원문",
-      "catEn": "SOURCE",
+      "cat": "article",
+      "catKo": "기사·문서",
+      "catEn": "ARTICLE",
       "title": "저스디스는 자신의 이름이 시대적 개념이 되길 원한다 (데이즈드 코리아 화보·인터뷰)",
       "quote": "",
       "summary": "",
@@ -1631,13 +1655,14 @@ window.ARCHIVE = {
       "url": "https://dazedkorea.com/2021/01/29/저스디스는-자신의-이름이-시대적-개념이-되길-원한다/",
       "type": "article",
       "ev": "",
-      "n": "102"
+      "n": "102",
+      "isSource": true
     },
     {
       "id": "L26",
-      "cat": "source",
-      "catKo": "원문",
-      "catEn": "SOURCE",
+      "cat": "article",
+      "catKo": "기사·문서",
+      "catEn": "ARTICLE",
       "title": "JUSTHIS IN SUPRAVERSE (Y magazine 수프라 화보)",
       "quote": "",
       "summary": "",
@@ -1647,13 +1672,14 @@ window.ARCHIVE = {
       "url": "https://ynoblesse.com/justhis-in-supraverse/",
       "type": "pictorial",
       "ev": "",
-      "n": "103"
+      "n": "103",
+      "isSource": true
     },
     {
       "id": "L27",
-      "cat": "source",
-      "catKo": "원문",
-      "catEn": "SOURCE",
+      "cat": "interview",
+      "catKo": "인터뷰",
+      "catEn": "INTERVIEW",
       "title": "[EP 1] 저스디스 그는 정말 노바뱀인가...? (팬·평론 팟캐스트, 41분)",
       "quote": "",
       "summary": "",
@@ -1663,7 +1689,8 @@ window.ARCHIVE = {
       "url": "https://www.podbbang.com/channels/1785012/episodes/24419087",
       "type": "podcast",
       "ev": "",
-      "n": "104"
+      "n": "104",
+      "isSource": true
     },
     {
       "id": "SM01",
@@ -3603,9 +3630,9 @@ window.ARCHIVE = {
     },
     {
       "id": "L28",
-      "cat": "source",
-      "catKo": "원문",
-      "catEn": "SOURCE",
+      "cat": "article",
+      "catKo": "기사·문서",
+      "catEn": "ARTICLE",
       "title": "롤링스톤 코리아 — 《VIVID》 발매 인터뷰 (2024-12-16, 13문항)",
       "quote": "",
       "summary": "폐기종 진단, 아프로비츠와 일루이드 할러, 상계동에서 찍은 뮤직비디오, 칸예 [VULTURES 2] 리스닝 파티, 빌리 우즈 [Maps], '다음 챕터의 제목은 Lost In Translation'까지 담긴 롤링스톤 코리아 인터뷰 원문. 글 Celine Choi, 사진 SEO JIWOO.",
@@ -3615,7 +3642,8 @@ window.ARCHIVE = {
       "url": "https://rollingstone.co.kr/music/music-interview/20983",
       "type": "",
       "ev": "인터뷰 원문",
-      "n": "181"
+      "n": "181",
+      "isSource": true
     },
     {
       "id": "B14",
@@ -4483,9 +4511,9 @@ window.ARCHIVE = {
     },
     {
       "id": "L29",
-      "cat": "source",
-      "catKo": "원문",
-      "catEn": "SOURCE",
+      "cat": "interview",
+      "catKo": "인터뷰",
+      "catEn": "INTERVIEW",
       "title": "저스디스 인터뷰 모아보기 — 원 출처 29편(URL 31개) 모음 (Justhis _hy, 29:31)",
       "quote": "",
       "summary": "저스디스 갤러리 팬 채널이 2021-01-03에 올린 인터뷰 모음집. 설명란에 UH!TV·힙플라디오·ICONtv·데일리팝TV·맥심코리아·KHA 2017·딩고·7INTERVIEW·UNSIGNED·THE:RISE 등 원 출처 29편(URL 31개)이 정리돼 있어 이번 v159 수집의 출발점이 된 영상.",
@@ -4495,13 +4523,14 @@ window.ARCHIVE = {
       "url": "https://youtu.be/cti9l6mjJYk",
       "type": "",
       "ev": "원문 출처",
-      "n": "236"
+      "n": "236",
+      "isSource": true
     },
     {
       "id": "L30",
-      "cat": "source",
-      "catKo": "원문",
-      "catEn": "SOURCE",
+      "cat": "article",
+      "catKo": "기사·문서",
+      "catEn": "ARTICLE",
       "title": "저스디스가 출연한 유튜브 — 재생목록 73편 (JUSTHIS Archive)",
       "quote": "",
       "summary": "아카이브 채널이 2026 KHA 10주년 인터뷰부터 2016 UH!TV까지 저스디스가 출연한 유튜브 73편을 모은 재생목록. v159에서 이 재생목록과 위 모음집을 합쳐 중복을 제거하고 누락분을 반영했다.",
@@ -4511,13 +4540,14 @@ window.ARCHIVE = {
       "url": "https://youtube.com/playlist?list=PLMIUbpQJXoad6HYzBblYgNLclsAHYVBKP",
       "type": "",
       "ev": "원문 출처",
-      "n": "237"
+      "n": "237",
+      "isSource": true
     },
     {
       "id": "L31",
-      "cat": "source",
-      "catKo": "원문",
-      "catEn": "SOURCE",
+      "cat": "interview",
+      "catKo": "인터뷰",
+      "catEn": "INTERVIEW",
       "title": "[KHA2026] 한국 힙합 어워즈 10주년 기념 인터뷰 (12:50)",
       "quote": "",
       "summary": "KHA 10주년 단체 인터뷰(휘민·키드밀리·저스디스·던말릭·박재범 등). 저스디스가 '한국 힙합이라는 이름 아래 진행되는 행사 자체가 거의 없다'며 KHA의 의미를 말한 구간 포함.",
@@ -4527,13 +4557,14 @@ window.ARCHIVE = {
       "url": "https://www.youtube.com/watch?v=K6vc1WmqxMI",
       "type": "",
       "ev": "원문 출처",
-      "n": "238"
+      "n": "238",
+      "isSource": true
     },
     {
       "id": "L32",
-      "cat": "source",
-      "catKo": "원문",
-      "catEn": "SOURCE",
+      "cat": "interview",
+      "catKo": "인터뷰",
+      "catEn": "INTERVIEW",
       "title": "LookSam 91년생끼리 | 저스디스&세우 초대석 (54:50)",
       "quote": "",
       "summary": "룩삼·세우와의 91년생 초대석. 피처링만 100곡 넘게 하던 시절과 '앨범 들을 자격이 없어' 상담 일화, 2026년 앨범 롤아웃, 세우와의 작업 비하인드.",
@@ -4543,13 +4574,14 @@ window.ARCHIVE = {
       "url": "https://www.youtube.com/watch?v=CkIgibvxYnc",
       "type": "",
       "ev": "원문 출처",
-      "n": "239"
+      "n": "239",
+      "isSource": true
     },
     {
       "id": "L33",
-      "cat": "source",
-      "catKo": "원문",
-      "catEn": "SOURCE",
+      "cat": "interview",
+      "catKo": "인터뷰",
+      "catEn": "INTERVIEW",
       "title": "통세우 [해체분석] Kanye West - The Life of Pablo with 저스디스 (3:51:12)",
       "quote": "",
       "summary": "칸예 웨스트 《The Life of Pablo》 해체분석 첫 게스트. 앨범 플레이 수 1위, '마지막으로 좋아한 칸예', 2016년 대학로 작업실 회상.",
@@ -4559,13 +4591,14 @@ window.ARCHIVE = {
       "url": "https://www.youtube.com/watch?v=c_f6VvCsits",
       "type": "",
       "ev": "원문 출처",
-      "n": "240"
+      "n": "240",
+      "isSource": true
     },
     {
       "id": "L34",
-      "cat": "source",
-      "catKo": "원문",
-      "catEn": "SOURCE",
+      "cat": "show",
+      "catKo": "예능·콘텐츠",
+      "catEn": "SHOW",
       "title": "채널십오야 빼빼로데이 라이브 with 저스디스 (2:31:32)",
       "quote": "",
       "summary": "정규 2집 《L.I.T.》 홍보차 출연한 라이브. 초록 머리·눈썹 '싹감' 헤어 흑역사와 검은 아우라 스타일 이야기.",
@@ -4575,13 +4608,14 @@ window.ARCHIVE = {
       "url": "https://www.youtube.com/watch?v=fXwNtgjjWls",
       "type": "",
       "ev": "원문 출처",
-      "n": "241"
+      "n": "241",
+      "isSource": true
     },
     {
       "id": "L35",
-      "cat": "source",
-      "catKo": "원문",
-      "catEn": "SOURCE",
+      "cat": "show",
+      "catKo": "예능·콘텐츠",
+      "catEn": "SHOW",
       "title": "라꼰즈 파김치갱 EP.7 '여기 수산시장인가요?' 충주맨 편 (1:13:48)",
       "quote": "",
       "summary": "보이즈 플래닛 심사위원 자격으로 나온 얼평 예능. 자막이 영어 자동번역으로만 제공돼 발언 카드로는 쓰지 않고 원문만 등재.",
@@ -4591,13 +4625,14 @@ window.ARCHIVE = {
       "url": "https://www.youtube.com/watch?v=xy9PFdyqAHo",
       "type": "",
       "ev": "원문 출처",
-      "n": "242"
+      "n": "242",
+      "isSource": true
     },
     {
       "id": "L36",
-      "cat": "source",
-      "catKo": "원문",
-      "catEn": "SOURCE",
+      "cat": "interview",
+      "catKo": "인터뷰",
+      "catEn": "INTERVIEW",
       "title": "[한해의 키스 더 라디오] 스포 좀 한해 with. JUSTHIS (KBS 251019, 57:15)",
       "quote": "",
       "summary": "LIT 발매 전 라디오. 마스터 단계, 발매일을 숨기는 이유, Clipse 롤아웃에서 얻은 영감, '전곡 방송 불가' 발언.",
@@ -4607,13 +4642,14 @@ window.ARCHIVE = {
       "url": "https://www.youtube.com/watch?v=8GCpBSAErS4",
       "type": "",
       "ev": "원문 출처",
-      "n": "243"
+      "n": "243",
+      "isSource": true
     },
     {
       "id": "L37",
-      "cat": "source",
-      "catKo": "원문",
-      "catEn": "SOURCE",
+      "cat": "interview",
+      "catKo": "인터뷰",
+      "catEn": "INTERVIEW",
       "title": "팔캐스트 EP.07 JUSTHIS (1:01:21)",
       "quote": "",
       "summary": "팔로알토와의 대화. 앨범관(로린 힐 연설·백곡 이상), 킬링벌스 노선 변경, FNC 학원 시절 첫 만남, 'Watch the Throne 같은 걸 만들고 싶다'던 4 the Youth 초기.",
@@ -4623,13 +4659,14 @@ window.ARCHIVE = {
       "url": "https://www.youtube.com/watch?v=Wq74rLCnX8A",
       "type": "",
       "ev": "원문 출처",
-      "n": "244"
+      "n": "244",
+      "isSource": true
     },
     {
       "id": "L38",
-      "cat": "source",
-      "catKo": "원문",
-      "catEn": "SOURCE",
+      "cat": "show",
+      "catKo": "예능·콘텐츠",
+      "catEn": "SHOW",
       "title": "동네스타K쇼 EP.21 저스디스·카니·킹키 (25:59)",
       "quote": "",
       "summary": "보이즈 플래닛2·알디원 데뷔 축하 편. 자막이 없어 설명란(이상원 자켓·Chains·얼평·보플 비하인드)만 확인.",
@@ -4639,13 +4676,14 @@ window.ARCHIVE = {
       "url": "https://www.youtube.com/watch?v=FqcKZMpHofo",
       "type": "",
       "ev": "원문 출처",
-      "n": "245"
+      "n": "245",
+      "isSource": true
     },
     {
       "id": "L39",
-      "cat": "source",
-      "catKo": "원문",
-      "catEn": "SOURCE",
+      "cat": "interview",
+      "catKo": "인터뷰",
+      "catEn": "INTERVIEW",
       "title": "[힙플라디오] EP.7 저스디스 (2:07:38)",
       "quote": "",
       "summary": "휘민·김민수의 힙플라디오. 국힙 TOP5, 금주·금연·커피 정리, 사주에 진심인 이유, 인디고 복귀 질문, 'VVS Freestyle' 비하인드, 이슈가 된 가사.",
@@ -4655,13 +4693,14 @@ window.ARCHIVE = {
       "url": "https://www.youtube.com/watch?v=Zl7hYW01TuY",
       "type": "",
       "ev": "원문 출처",
-      "n": "246"
+      "n": "246",
+      "isSource": true
     },
     {
       "id": "L40",
-      "cat": "source",
-      "catKo": "원문",
-      "catEn": "SOURCE",
+      "cat": "interview",
+      "catKo": "인터뷰",
+      "catEn": "INTERVIEW",
       "title": "[털보는낮술중] EP.121 저스디스 (2:37:42)",
       "quote": "",
       "summary": "대니초·손동훈과의 술 없는 술방. 2차 역 디스 해명, 방송 심의와 브랜드 네임, 악플 시대, 모스 데프 미공개곡.",
@@ -4671,13 +4710,14 @@ window.ARCHIVE = {
       "url": "https://www.youtube.com/watch?v=yw3CG84t1GA",
       "type": "",
       "ev": "원문 출처",
-      "n": "247"
+      "n": "247",
+      "isSource": true
     },
     {
       "id": "L41",
-      "cat": "source",
-      "catKo": "원문",
-      "catEn": "SOURCE",
+      "cat": "show",
+      "catKo": "예능·콘텐츠",
+      "catEn": "SHOW",
       "title": "CJ Careers 쇼미더 막내 | 유일무이 보고서 (13:46)",
       "quote": "",
       "summary": "CJ ENM 채용 웹드라마. 출연진에 '래퍼 허승(저스디스)'으로 표기된 연기 출연작.",
@@ -4687,13 +4727,14 @@ window.ARCHIVE = {
       "url": "https://www.youtube.com/watch?v=R5CAaorz_VY",
       "type": "",
       "ev": "원문 출처",
-      "n": "248"
+      "n": "248",
+      "isSource": true
     },
     {
       "id": "L42",
-      "cat": "source",
-      "catKo": "원문",
-      "catEn": "SOURCE",
+      "cat": "interview",
+      "catKo": "인터뷰",
+      "catEn": "INTERVIEW",
       "title": "동해물과 백두은혁 EP.7 이석훈&저스디스 (30:49)",
       "quote": "",
       "summary": "이석훈 컴백 앨범 프로듀서로 나선 자리. 'K-Pop이 힙합보다 가깝다'는 이야기와 장르 경계, 보이즈 플래닛 심사위원 소회.",
@@ -4703,13 +4744,14 @@ window.ARCHIVE = {
       "url": "https://www.youtube.com/watch?v=eEcWpKUT14Q",
       "type": "",
       "ev": "원문 출처",
-      "n": "249"
+      "n": "249",
+      "isSource": true
     },
     {
       "id": "L43",
-      "cat": "source",
-      "catKo": "원문",
-      "catEn": "SOURCE",
+      "cat": "interview",
+      "catKo": "인터뷰",
+      "catEn": "INTERVIEW",
       "title": "조현아의 평범한 목요일 밤 EP05 저스디스 (30:59)",
       "quote": "",
       "summary": "사주·꿈·연애·휴일 이야기. 2022년 12월부터 술을 끊었다는 고백과 '1년 만의 술자리', 유명 뮤지션 사주를 다 쳐봤다는 이야기.",
@@ -4719,13 +4761,14 @@ window.ARCHIVE = {
       "url": "https://www.youtube.com/watch?v=X-LlY6cKDk8",
       "type": "",
       "ev": "원문 출처",
-      "n": "250"
+      "n": "250",
+      "isSource": true
     },
     {
       "id": "L44",
-      "cat": "source",
-      "catKo": "원문",
-      "catEn": "SOURCE",
+      "cat": "show",
+      "catKo": "예능·콘텐츠",
+      "catEn": "SHOW",
       "title": "라꼰즈 라면꼰대 프렌즈 최종화 (1:08:07)",
       "quote": "",
       "summary": "라면꼰대 프렌즈 송년회 얼평 특집. 영어 자동번역 자막이라 카드화는 하지 않고 원문만 등재.",
@@ -4735,13 +4778,14 @@ window.ARCHIVE = {
       "url": "https://www.youtube.com/watch?v=ZtZdjaKmgLY",
       "type": "",
       "ev": "원문 출처",
-      "n": "251"
+      "n": "251",
+      "isSource": true
     },
     {
       "id": "L45",
-      "cat": "source",
-      "catKo": "원문",
-      "catEn": "SOURCE",
+      "cat": "show",
+      "catKo": "예능·콘텐츠",
+      "catEn": "SHOW",
       "title": "라꼰즈 [파김치갱] EP.02 저스디스·키드밀리 (42:22)",
       "quote": "",
       "summary": "키드밀리와의 도플갱어 생체실험 콘셉트. 자막이 없어 원문만 등재.",
@@ -4751,13 +4795,14 @@ window.ARCHIVE = {
       "url": "https://www.youtube.com/watch?v=RfRq5R85CFs",
       "type": "",
       "ev": "원문 출처",
-      "n": "252"
+      "n": "252",
+      "isSource": true
     },
     {
       "id": "L46",
-      "cat": "source",
-      "catKo": "원문",
-      "catEn": "SOURCE",
+      "cat": "show",
+      "catKo": "예능·콘텐츠",
+      "catEn": "SHOW",
       "title": "찹찹 더돈자 EP.5 저스디스 특급 FLEX (13:52)",
       "quote": "",
       "summary": "데프콘·정혁과의 머니 토크. 저작권 N빵 썰, 엔비디아 주식, 다이아몬드 FLEX.",
@@ -4767,13 +4812,14 @@ window.ARCHIVE = {
       "url": "https://www.youtube.com/watch?v=HHqDHLDFrSo",
       "type": "",
       "ev": "원문 출처",
-      "n": "253"
+      "n": "253",
+      "isSource": true
     },
     {
       "id": "L47",
-      "cat": "source",
-      "catKo": "원문",
-      "catEn": "SOURCE",
+      "cat": "show",
+      "catKo": "예능·콘텐츠",
+      "catEn": "SHOW",
       "title": "뭐든하기루 아우르기루 EP.02 저스디스 (13:57)",
       "quote": "",
       "summary": "신기루와의 토크. 발라드 도전에 대한 욕설 반응, '첫 감정' 예찬.",
@@ -4783,13 +4829,14 @@ window.ARCHIVE = {
       "url": "https://www.youtube.com/watch?v=EUgPLSiD2AI",
       "type": "",
       "ev": "원문 출처",
-      "n": "254"
+      "n": "254",
+      "isSource": true
     },
     {
       "id": "L48",
-      "cat": "source",
-      "catKo": "원문",
-      "catEn": "SOURCE",
+      "cat": "show",
+      "catKo": "예능·콘텐츠",
+      "catEn": "SHOW",
       "title": "디글 화사쇼 — 저스'디스' 이름값 (19:39)",
       "quote": "",
       "summary": "화사쇼. 안티팬 즉석 디스랩, 성시경 '너의 모든 순간' 발라드, 욕조로 하루를 씻는다는 루틴.",
@@ -4799,13 +4846,14 @@ window.ARCHIVE = {
       "url": "https://www.youtube.com/watch?v=-GJohaImTiU",
       "type": "",
       "ev": "원문 출처",
-      "n": "255"
+      "n": "255",
+      "isSource": true
     },
     {
       "id": "L49",
-      "cat": "source",
-      "catKo": "원문",
-      "catEn": "SOURCE",
+      "cat": "performance",
+      "catKo": "공연·라이브",
+      "catEn": "STAGE",
       "title": "df 이슬라이브2 JUSTHIS&던말릭&R.Tee (12:04)",
       "quote": "",
       "summary": "쇼미11 알젓 팀 뒤풀이 라이브. 눈(EYE)·빡·우리 헤어지니·마천루 4곡.",
@@ -4815,13 +4863,14 @@ window.ARCHIVE = {
       "url": "https://www.youtube.com/watch?v=PPq8AmLs5xo",
       "type": "",
       "ev": "원문 출처",
-      "n": "256"
+      "n": "256",
+      "isSource": true
     },
     {
       "id": "L50",
-      "cat": "source",
-      "catKo": "원문",
-      "catEn": "SOURCE",
+      "cat": "article",
+      "catKo": "기사·문서",
+      "catEn": "ARTICLE",
       "title": "엘이맥 올해 가장 많이 언급된 국힙 아티스트 1위는 Who? (3:04)",
       "quote": "",
       "summary": "힙합엘이 2022 '올해의 국힙 인물 TOP5' 집계 영상. 자막 없음.",
@@ -4831,13 +4880,14 @@ window.ARCHIVE = {
       "url": "https://www.youtube.com/watch?v=KkXGmQz2hWM",
       "type": "",
       "ev": "원문 출처",
-      "n": "257"
+      "n": "257",
+      "isSource": true
     },
     {
       "id": "L51",
-      "cat": "source",
-      "catKo": "원문",
-      "catEn": "SOURCE",
+      "cat": "performance",
+      "catKo": "공연·라이브",
+      "catEn": "STAGE",
       "title": "HUP! 22년 저스디스의 Gone, Omen｜SELF RECORDING (8:05)",
       "quote": "",
       "summary": "'이승윤의 후아유' 셀프 레코딩 무대. 자막 없음.",
@@ -4847,13 +4897,14 @@ window.ARCHIVE = {
       "url": "https://www.youtube.com/watch?v=smcEiYkzFC4",
       "type": "",
       "ev": "원문 출처",
-      "n": "258"
+      "n": "258",
+      "isSource": true
     },
     {
       "id": "L52",
-      "cat": "source",
-      "catKo": "원문",
-      "catEn": "SOURCE",
+      "cat": "interview",
+      "catKo": "인터뷰",
+      "catEn": "INTERVIEW",
       "title": "Y magazine 저스디스의 캐리어 속 TMI 인터뷰 (8:58)",
       "quote": "",
       "summary": "여행 캐리어 공개. 2016년부터 쓰는 오디오 인터페이스, Dell Alienware, Lost In Translation 모스부호 모자, Primera 스킨케어.",
@@ -4863,13 +4914,14 @@ window.ARCHIVE = {
       "url": "https://www.youtube.com/watch?v=9-p67Ll0Bmg",
       "type": "",
       "ev": "원문 출처",
-      "n": "259"
+      "n": "259",
+      "isSource": true
     },
     {
       "id": "L53",
-      "cat": "source",
-      "catKo": "원문",
-      "catEn": "SOURCE",
+      "cat": "show",
+      "catKo": "예능·콘텐츠",
+      "catEn": "SHOW",
       "title": "GROOVL1N 저스디스 - Y MAGAZINE BEHIND (3:17)",
       "quote": "",
       "summary": "Y매거진 화보 촬영 비하인드. 귀걸이를 자기 로고로 만들어 착용한다는 이야기.",
@@ -4879,13 +4931,14 @@ window.ARCHIVE = {
       "url": "https://www.youtube.com/watch?v=wcUGvW7aa5U",
       "type": "",
       "ev": "원문 출처",
-      "n": "260"
+      "n": "260",
+      "isSource": true
     },
     {
       "id": "L54",
-      "cat": "source",
-      "catKo": "원문",
-      "catEn": "SOURCE",
+      "cat": "show",
+      "catKo": "예능·콘텐츠",
+      "catEn": "SHOW",
       "title": "Mnet [SMTM11] 팀 알젓의 캠핑 현장 EP.6 (4:08)",
       "quote": "",
       "summary": "쇼미11 팀 저스디스 X R.Tee 캠핑 장면(클라우드 생드래프트 협찬).",
@@ -4895,13 +4948,14 @@ window.ARCHIVE = {
       "url": "https://www.youtube.com/watch?v=iz_vg9qG4Fo",
       "type": "",
       "ev": "원문 출처",
-      "n": "261"
+      "n": "261",
+      "isSource": true
     },
     {
       "id": "L55",
-      "cat": "source",
-      "catKo": "원문",
-      "catEn": "SOURCE",
+      "cat": "show",
+      "catKo": "예능·콘텐츠",
+      "catEn": "SHOW",
       "title": "GQ KOREA 저스디스가 평소 즐겨 신는 스니커즈 (14:02)",
       "quote": "",
       "summary": "마이스니커즈. 150켤레 컬렉션, MF DOOM 콜라보, Bernard Willhelm 하이탑, 기리보이 X 아식스 콜라보 부러움.",
@@ -4911,13 +4965,14 @@ window.ARCHIVE = {
       "url": "https://www.youtube.com/watch?v=2QFB0e-UbGU",
       "type": "",
       "ev": "원문 출처",
-      "n": "262"
+      "n": "262",
+      "isSource": true
     },
     {
       "id": "L56",
-      "cat": "source",
-      "catKo": "원문",
-      "catEn": "SOURCE",
+      "cat": "show",
+      "catKo": "예능·콘텐츠",
+      "catEn": "SHOW",
       "title": "KODE 코드 셀폰 KODE KCM&저스디스 (13:46)",
       "quote": "",
       "summary": "익명 채팅 콘셉트 예능. 영어 자동번역 자막이라 원문만 등재.",
@@ -4927,13 +4982,14 @@ window.ARCHIVE = {
       "url": "https://www.youtube.com/watch?v=4ItxA9gNs7s",
       "type": "",
       "ev": "원문 출처",
-      "n": "263"
+      "n": "263",
+      "isSource": true
     },
     {
       "id": "L57",
-      "cat": "source",
-      "catKo": "원문",
-      "catEn": "SOURCE",
+      "cat": "interview",
+      "catKo": "인터뷰",
+      "catEn": "INTERVIEW",
       "title": "세븐일레븐 세븐스테이지 뒷터뷰 'The Other Side' (2:27)",
       "quote": "",
       "summary": "'SUN GOES DOWN' 비화, R.Tee와의 작업, 연애관, 제목 '해가 질 때까지'의 의미.",
@@ -4943,13 +4999,14 @@ window.ARCHIVE = {
       "url": "https://www.youtube.com/watch?v=KsZyFV6kx0g",
       "type": "",
       "ev": "원문 출처",
-      "n": "264"
+      "n": "264",
+      "isSource": true
     },
     {
       "id": "L58",
-      "cat": "source",
-      "catKo": "원문",
-      "catEn": "SOURCE",
+      "cat": "performance",
+      "catKo": "공연·라이브",
+      "catEn": "STAGE",
       "title": "세븐일레븐 세븐스테이지 EP.7 SUN GOES DOWN·우리 헤어지니 (8:30)",
       "quote": "",
       "summary": "양평 강남로점 라이브. '우리 헤어지니' 첫 라이브는 광고주 요청으로 이뤄졌다.",
@@ -4959,13 +5016,14 @@ window.ARCHIVE = {
       "url": "https://www.youtube.com/watch?v=3AtA--kWo1Y",
       "type": "",
       "ev": "원문 출처",
-      "n": "265"
+      "n": "265",
+      "isSource": true
     },
     {
       "id": "L59",
-      "cat": "source",
-      "catKo": "원문",
-      "catEn": "SOURCE",
+      "cat": "show",
+      "catKo": "예능·콘텐츠",
+      "catEn": "SHOW",
       "title": "뽐뽐뽐 오늘만 같이 먹자 Ep.03 JUSTHIS (15:25)",
       "quote": "",
       "summary": "윤보미와의 식사 토크. 영어 자동번역 자막이라 원문만 등재.",
@@ -4975,13 +5033,14 @@ window.ARCHIVE = {
       "url": "https://www.youtube.com/watch?v=3ED3eewEscc",
       "type": "",
       "ev": "원문 출처",
-      "n": "266"
+      "n": "266",
+      "isSource": true
     },
     {
       "id": "L60",
-      "cat": "source",
-      "catKo": "원문",
-      "catEn": "SOURCE",
+      "cat": "show",
+      "catKo": "예능·콘텐츠",
+      "catEn": "SHOW",
       "title": "df [노선 바꾼 저스디스] 쇼미더머니 편 마지막화 (30:11)",
       "quote": "",
       "summary": "발라드 앨범 《찢어졌다 붙었다 다시》 마지막화. 임창정이 시킨 트릴, 발성 연구, '유화 잘하는 사람이 수채화를' 비유.",
@@ -4991,13 +5050,14 @@ window.ARCHIVE = {
       "url": "https://www.youtube.com/watch?v=-NFCPuyS3SU",
       "type": "",
       "ev": "원문 출처",
-      "n": "267"
+      "n": "267",
+      "isSource": true
     },
     {
       "id": "L61",
-      "cat": "source",
-      "catKo": "원문",
-      "catEn": "SOURCE",
+      "cat": "performance",
+      "catKo": "공연·라이브",
+      "catEn": "STAGE",
       "title": "df [DF LIVE] 저스디스X소유 - 썸·나는 이별이에요·찢어졌다 붙었다 다시 (8:29)",
       "quote": "",
       "summary": "소유와의 듀엣 라이브. 카드 없이 원문만 등재.",
@@ -5007,13 +5067,14 @@ window.ARCHIVE = {
       "url": "https://www.youtube.com/watch?v=yINz6LxBhiY",
       "type": "",
       "ev": "원문 출처",
-      "n": "268"
+      "n": "268",
+      "isSource": true
     },
     {
       "id": "L62",
-      "cat": "source",
-      "catKo": "원문",
-      "catEn": "SOURCE",
+      "cat": "show",
+      "catKo": "예능·콘텐츠",
+      "catEn": "SHOW",
       "title": "df [노선 바꾼 저스디스] 로코베리 뮤직비디오 스케치 편 (19:48)",
       "quote": "",
       "summary": "로코베리·펀치를 모른다고 답해 웃음이 난 작업기.",
@@ -5023,13 +5084,14 @@ window.ARCHIVE = {
       "url": "https://www.youtube.com/watch?v=5cHp_jQIvUg",
       "type": "",
       "ev": "원문 출처",
-      "n": "269"
+      "n": "269",
+      "isSource": true
     },
     {
       "id": "L63",
-      "cat": "source",
-      "catKo": "원문",
-      "catEn": "SOURCE",
+      "cat": "show",
+      "catKo": "예능·콘텐츠",
+      "catEn": "SHOW",
       "title": "df [노선 바꾼 저스디스] KCM 중간점검 편 (15:37)",
       "quote": "",
       "summary": "노래방 고음 레슨. 자막이 뭉개져 원문만 등재.",
@@ -5039,13 +5101,14 @@ window.ARCHIVE = {
       "url": "https://www.youtube.com/watch?v=7xKpFHrZTLw",
       "type": "",
       "ev": "원문 출처",
-      "n": "270"
+      "n": "270",
+      "isSource": true
     },
     {
       "id": "L64",
-      "cat": "source",
-      "catKo": "원문",
-      "catEn": "SOURCE",
+      "cat": "show",
+      "catKo": "예능·콘텐츠",
+      "catEn": "SHOW",
       "title": "df [노선 바꾼 저스디스] 적재 편 댓글읽기 (20:47)",
       "quote": "",
       "summary": "적재의 발라드 레슨과 댓글 읽기. '빠니보틀' 닮았다는 댓글 반응.",
@@ -5055,13 +5118,14 @@ window.ARCHIVE = {
       "url": "https://www.youtube.com/watch?v=Iftl6keJb3Q",
       "type": "",
       "ev": "원문 출처",
-      "n": "271"
+      "n": "271",
+      "isSource": true
     },
     {
       "id": "L65",
-      "cat": "source",
-      "catKo": "원문",
-      "catEn": "SOURCE",
+      "cat": "show",
+      "catKo": "예능·콘텐츠",
+      "catEn": "SHOW",
       "title": "df [노선 바꾼 저스디스] 임창정 편 (11:25)",
       "quote": "",
       "summary": "임창정·키드밀리와 함께. 음악방송 섭외를 다 거절한 이유.",
@@ -5071,13 +5135,14 @@ window.ARCHIVE = {
       "url": "https://www.youtube.com/watch?v=BmSpQpQ_Xf4",
       "type": "",
       "ev": "원문 출처",
-      "n": "272"
+      "n": "272",
+      "isSource": true
     },
     {
       "id": "L66",
-      "cat": "source",
-      "catKo": "원문",
-      "catEn": "SOURCE",
+      "cat": "show",
+      "catKo": "예능·콘텐츠",
+      "catEn": "SHOW",
       "title": "tvN 튀르키예즈 온 더 블럭 EP.4 JUSTHIS (14:28)",
       "quote": "",
       "summary": "MBTI 논란(백예린)을 첫 질문으로 다룬 회차. 영어 자동번역 자막·광고 비중이 커 원문만 등재.",
@@ -5087,13 +5152,14 @@ window.ARCHIVE = {
       "url": "https://www.youtube.com/watch?v=YJHt8Y2HOBk",
       "type": "",
       "ev": "원문 출처",
-      "n": "273"
+      "n": "273",
+      "isSource": true
     },
     {
       "id": "L67",
-      "cat": "source",
-      "catKo": "원문",
-      "catEn": "SOURCE",
+      "cat": "interview",
+      "catKo": "인터뷰",
+      "catEn": "INTERVIEW",
       "title": "df [WING Interview] JUSTHIS (7:02)",
       "quote": "",
       "summary": "루키의 정의, 주목하는 신인 셋(Khan·009·Qway), '뻔한 걸 싫어해서 자연히 새로워진다'는 창작관.",
@@ -5103,13 +5169,14 @@ window.ARCHIVE = {
       "url": "https://www.youtube.com/watch?v=ncqapAwxrVg",
       "type": "",
       "ev": "원문 출처",
-      "n": "274"
+      "n": "274",
+      "isSource": true
     },
     {
       "id": "L68",
-      "cat": "source",
-      "catKo": "원문",
-      "catEn": "SOURCE",
+      "cat": "show",
+      "catKo": "예능·콘텐츠",
+      "catEn": "SHOW",
       "title": "감스트x저스디스 드디어 만났습니다!! (22:34)",
       "quote": "",
       "summary": "감스트와의 첫 만남. 자막이 영어 자동번역 일부만 있어 원문만 등재.",
@@ -5119,13 +5186,14 @@ window.ARCHIVE = {
       "url": "https://www.youtube.com/watch?v=i1SNdd3zVns",
       "type": "",
       "ev": "원문 출처",
-      "n": "275"
+      "n": "275",
+      "isSource": true
     },
     {
       "id": "L69",
-      "cat": "source",
-      "catKo": "원문",
-      "catEn": "SOURCE",
+      "cat": "show",
+      "catKo": "예능·콘텐츠",
+      "catEn": "SHOW",
       "title": "감스트x저스디스 같이 곡 작업하기로 했습니다!! (21:13)",
       "quote": "",
       "summary": "감스트와의 곡 작업 편. 원문만 등재.",
@@ -5135,13 +5203,14 @@ window.ARCHIVE = {
       "url": "https://www.youtube.com/watch?v=viC01WtMJFI",
       "type": "",
       "ev": "원문 출처",
-      "n": "276"
+      "n": "276",
+      "isSource": true
     },
     {
       "id": "L70",
-      "cat": "source",
-      "catKo": "원문",
-      "catEn": "SOURCE",
+      "cat": "show",
+      "catKo": "예능·콘텐츠",
+      "catEn": "SHOW",
       "title": "짧은대본 〈애인행세〉 (feat. JUSTHIS) (9:25)",
       "quote": "",
       "summary": "NH콕뱅크 지원 웹드라마. 'JUSTHIS' 이름을 단 카메오 출연작.",
@@ -5151,13 +5220,14 @@ window.ARCHIVE = {
       "url": "https://www.youtube.com/watch?v=PdeNQNlD6hI",
       "type": "",
       "ev": "원문 출처",
-      "n": "277"
+      "n": "277",
+      "isSource": true
     },
     {
       "id": "L71",
-      "cat": "source",
-      "catKo": "원문",
-      "catEn": "SOURCE",
+      "cat": "show",
+      "catKo": "예능·콘텐츠",
+      "catEn": "SHOW",
       "title": "모비딕 제시의 쇼!터뷰 EP.33 머쉬베놈X저스디스X그루비룸 (22:28)",
       "quote": "",
       "summary": "굴젓(G+jus) 팀 출연. 제시가 전화로 섭외했고 저스디스는 피부과에서 전화를 두 번 끊었다는 에피소드.",
@@ -5167,13 +5237,14 @@ window.ARCHIVE = {
       "url": "https://www.youtube.com/watch?v=YwIUdB6CVyI",
       "type": "",
       "ev": "원문 출처",
-      "n": "278"
+      "n": "278",
+      "isSource": true
     },
     {
       "id": "L72",
-      "cat": "source",
-      "catKo": "원문",
-      "catEn": "SOURCE",
+      "cat": "interview",
+      "catKo": "인터뷰",
+      "catEn": "INTERVIEW",
       "title": "엘이맥 THE:RISE SEASON 3 #05 저스디스가 선택한 신예 뮤지션 (4:10)",
       "quote": "",
       "summary": "'오글거린다라는 잣대를 피해갈 수 있는 능력이 있어요'. 자막 없음.",
@@ -5183,13 +5254,14 @@ window.ARCHIVE = {
       "url": "https://www.youtube.com/watch?v=tcuHzojqJ04",
       "type": "",
       "ev": "원문 출처",
-      "n": "279"
+      "n": "279",
+      "isSource": true
     },
     {
       "id": "L73",
-      "cat": "source",
-      "catKo": "원문",
-      "catEn": "SOURCE",
+      "cat": "show",
+      "catKo": "예능·콘텐츠",
+      "catEn": "SHOW",
       "title": "Justhis _hy 쇼미더머니9 제작발표회 저스디스 CUT (2:26)",
       "quote": "",
       "summary": "쇼미9 제작발표회. 출연 계기('불편함을 감수하고 나왔다'), 팀 역할, 선발 기준.",
@@ -5199,13 +5271,14 @@ window.ARCHIVE = {
       "url": "https://www.youtube.com/watch?v=F5woy32wi6c",
       "type": "",
       "ev": "원문 출처",
-      "n": "280"
+      "n": "280",
+      "isSource": true
     },
     {
       "id": "L74",
-      "cat": "source",
-      "catKo": "원문",
-      "catEn": "SOURCE",
+      "cat": "interview",
+      "catKo": "인터뷰",
+      "catEn": "INTERVIEW",
       "title": "HIPHOPPLAYA DON MALIK with JUSTHIS | 100분 풀영상 (1:39:03)",
       "quote": "",
       "summary": "'아티스트 미츠 아티스트' 첫 회. 던말릭 1집 《선인장화》 인터뷰어로 저스디스가 나선 대화 전문.",
@@ -5215,13 +5288,14 @@ window.ARCHIVE = {
       "url": "https://www.youtube.com/watch?v=qh-T_tjuno4",
       "type": "",
       "ev": "원문 출처",
-      "n": "281"
+      "n": "281",
+      "isSource": true
     },
     {
       "id": "L75",
-      "cat": "source",
-      "catKo": "원문",
-      "catEn": "SOURCE",
+      "cat": "performance",
+      "catKo": "공연·라이브",
+      "catEn": "STAGE",
       "title": "장지수 꽈뚜룹 저스디스 랑 프리스타일 랩 해보기 (6:15)",
       "quote": "",
       "summary": "꽈뚜룹과의 프리스타일. 자막 없음.",
@@ -5231,13 +5305,14 @@ window.ARCHIVE = {
       "url": "https://www.youtube.com/watch?v=Qc-Y2LosnSI",
       "type": "",
       "ev": "원문 출처",
-      "n": "282"
+      "n": "282",
+      "isSource": true
     },
     {
       "id": "L76",
-      "cat": "source",
-      "catKo": "원문",
-      "catEn": "SOURCE",
+      "cat": "show",
+      "catKo": "예능·콘텐츠",
+      "catEn": "SHOW",
       "title": "장지수 꽈뚜룹 저스디스 한테 랩 배우기 (18:58)",
       "quote": "",
       "summary": "라임·플로우 강의. '라임이 아닌 걸 믿음으로 하면 잘못된 것', 같은 리듬 반복의 함정.",
@@ -5247,13 +5322,14 @@ window.ARCHIVE = {
       "url": "https://www.youtube.com/watch?v=vHNU93nnE3I",
       "type": "",
       "ev": "원문 출처",
-      "n": "283"
+      "n": "283",
+      "isSource": true
     },
     {
       "id": "L77",
-      "cat": "source",
-      "catKo": "원문",
-      "catEn": "SOURCE",
+      "cat": "performance",
+      "catKo": "공연·라이브",
+      "catEn": "STAGE",
       "title": "장지수 꽈뚜룹 저스디스 한테 유튜브 싸이퍼 평가받기 (20:02)",
       "quote": "",
       "summary": "2019 유튜버 싸이퍼 피드백 편. 자막이 뭉개져 원문만 등재.",
@@ -5263,13 +5339,14 @@ window.ARCHIVE = {
       "url": "https://www.youtube.com/watch?v=lNhPHEjtrtM",
       "type": "",
       "ev": "원문 출처",
-      "n": "284"
+      "n": "284",
+      "isSource": true
     },
     {
       "id": "L78",
-      "cat": "source",
-      "catKo": "원문",
-      "catEn": "SOURCE",
+      "cat": "show",
+      "catKo": "예능·콘텐츠",
+      "catEn": "SHOW",
       "title": "Indigo Music [After Video] Archive : IMJMWDP of the year (1:48)",
       "quote": "",
       "summary": "2019-12-27~31 인디고뮤직 아카이브 전시 현장 영상.",
@@ -5279,13 +5356,14 @@ window.ARCHIVE = {
       "url": "https://www.youtube.com/watch?v=KzTNg7oWF60",
       "type": "",
       "ev": "원문 출처",
-      "n": "285"
+      "n": "285",
+      "isSource": true
     },
     {
       "id": "L79",
-      "cat": "source",
-      "catKo": "원문",
-      "catEn": "SOURCE",
+      "cat": "interview",
+      "catKo": "인터뷰",
+      "catEn": "INTERVIEW",
       "title": "STRIT 노터뷰 프로듀서 진보(Jinbo) 편 (11:35)",
       "quote": "",
       "summary": "진보의 'Coolest Fire Ever'에 참여한 스윙스·저스디스·쿤디판다·심바제이·신호림·젬. 인터뷰 주인공은 진보.",
@@ -5295,13 +5373,14 @@ window.ARCHIVE = {
       "url": "https://www.youtube.com/watch?v=m50z78jl0mc",
       "type": "",
       "ev": "원문 출처",
-      "n": "286"
+      "n": "286",
+      "isSource": true
     },
     {
       "id": "L80",
-      "cat": "source",
-      "catKo": "원문",
-      "catEn": "SOURCE",
+      "cat": "article",
+      "catKo": "기사·문서",
+      "catEn": "ARTICLE",
       "title": "hippywasgipsy '불 피우기' [Documentary] #2 (4:19)",
       "quote": "",
       "summary": "《불》 다큐 2편. 참여 아티스트 인터뷰(저스디스 포함).",
@@ -5311,13 +5390,14 @@ window.ARCHIVE = {
       "url": "https://www.youtube.com/watch?v=RiLpBTaTNJ4",
       "type": "",
       "ev": "원문 출처",
-      "n": "287"
+      "n": "287",
+      "isSource": true
     },
     {
       "id": "L81",
-      "cat": "source",
-      "catKo": "원문",
-      "catEn": "SOURCE",
+      "cat": "article",
+      "catKo": "기사·문서",
+      "catEn": "ARTICLE",
       "title": "hippywasgipsy '불 피우기' [Documentary] #1 (4:17)",
       "quote": "",
       "summary": "《불》 다큐 1편. 저스디스가 '친근함 속의 낯설음'을 이야기한 인터뷰 포함.",
@@ -5327,13 +5407,14 @@ window.ARCHIVE = {
       "url": "https://www.youtube.com/watch?v=KDoeDAih4gc",
       "type": "",
       "ev": "원문 출처",
-      "n": "288"
+      "n": "288",
+      "isSource": true
     },
     {
       "id": "L82",
-      "cat": "source",
-      "catKo": "원문",
-      "catEn": "SOURCE",
+      "cat": "show",
+      "catKo": "예능·콘텐츠",
+      "catEn": "SHOW",
       "title": "서울뮤직 히피는 집시였다 《불》 Album Trailer (1:04)",
       "quote": "",
       "summary": "앨범 트레일러. 설명란의 '불 피우기' 10단계가 곡의 구조를 설명.",
@@ -5343,13 +5424,14 @@ window.ARCHIVE = {
       "url": "https://www.youtube.com/watch?v=9LwAE4aG5j8",
       "type": "",
       "ev": "원문 출처",
-      "n": "289"
+      "n": "289",
+      "isSource": true
     },
     {
       "id": "L83",
-      "cat": "source",
-      "catKo": "원문",
-      "catEn": "SOURCE",
+      "cat": "interview",
+      "catKo": "인터뷰",
+      "catEn": "INTERVIEW",
       "title": "STRIT P&Q 국힙상담소 S2 EP04 저스디스 (27:07)",
       "quote": "",
       "summary": "팔로알토·더콰이엇과의 상담 토크. 고민론, 빈지노 이야기, 음악에 재미붙인 시기.",
@@ -5359,13 +5441,14 @@ window.ARCHIVE = {
       "url": "https://www.youtube.com/watch?v=0i1BO-NMYJA",
       "type": "",
       "ev": "원문 출처",
-      "n": "290"
+      "n": "290",
+      "isSource": true
     },
     {
       "id": "L84",
-      "cat": "source",
-      "catKo": "원문",
-      "catEn": "SOURCE",
+      "cat": "interview",
+      "catKo": "인터뷰",
+      "catEn": "INTERVIEW",
       "title": "Jay Park Ballers Broken GPS Episode 6 with Justhis (1:18:18)",
       "quote": "",
       "summary": "박재범 팟캐스트 게스트 출연(오디오). 자막 없음.",
@@ -5375,13 +5458,14 @@ window.ARCHIVE = {
       "url": "https://www.youtube.com/watch?v=xfhS4bBz9pA",
       "type": "",
       "ev": "원문 출처",
-      "n": "291"
+      "n": "291",
+      "isSource": true
     },
     {
       "id": "L85",
-      "cat": "source",
-      "catKo": "원문",
-      "catEn": "SOURCE",
+      "cat": "interview",
+      "catKo": "인터뷰",
+      "catEn": "INTERVIEW",
       "title": "빅쇼트 금요힙합 34화 저스디스 (24:48)",
       "quote": "",
       "summary": "선곡 10곡과 그 이유. 가리온 2집, P-Type '광화문', 인생곡 Madvillain 'Accordion', 1집 엔지니어 케이스타 비화.",
@@ -5391,13 +5475,14 @@ window.ARCHIVE = {
       "url": "https://www.youtube.com/watch?v=aDYoNLL28zE",
       "type": "",
       "ev": "원문 출처",
-      "n": "292"
+      "n": "292",
+      "isSource": true
     },
     {
       "id": "L86",
-      "cat": "source",
-      "catKo": "원문",
-      "catEn": "SOURCE",
+      "cat": "performance",
+      "catKo": "공연·라이브",
+      "catEn": "STAGE",
       "title": "바이어스 [BIAS Player] JUSTHIS - Welcome to My HOME (Remix) (2:32)",
       "quote": "",
       "summary": "리믹스 플레이어 영상.",
@@ -5407,13 +5492,14 @@ window.ARCHIVE = {
       "url": "https://www.youtube.com/watch?v=411eXardUjc",
       "type": "",
       "ev": "원문 출처",
-      "n": "293"
+      "n": "293",
+      "isSource": true
     },
     {
       "id": "L87",
-      "cat": "source",
-      "catKo": "원문",
-      "catEn": "SOURCE",
+      "cat": "interview",
+      "catKo": "인터뷰",
+      "catEn": "INTERVIEW",
       "title": "THISISJUSTHIS UNSIGNED X JUSTHIS Part.2 (54:41)",
       "quote": "",
       "summary": "언사인드 프로젝트 5. 채식·면도, 물질과 행복(연 7만 5000달러) 이야기.",
@@ -5423,13 +5509,14 @@ window.ARCHIVE = {
       "url": "https://www.youtube.com/watch?v=0K2XMJ8gnBs",
       "type": "",
       "ev": "원문 출처",
-      "n": "294"
+      "n": "294",
+      "isSource": true
     },
     {
       "id": "L88",
-      "cat": "source",
-      "catKo": "원문",
-      "catEn": "SOURCE",
+      "cat": "interview",
+      "catKo": "인터뷰",
+      "catEn": "INTERVIEW",
       "title": "THISISJUSTHIS UNSIGNED X JUSTHIS Part.1 (10:33)",
       "quote": "",
       "summary": "언사인드 의류 협업 과정. 첫 디자인이 공장 문제로 중단되고 파이 로고 JUSTHIS 로고를 만든 이야기.",
@@ -5439,13 +5526,14 @@ window.ARCHIVE = {
       "url": "https://www.youtube.com/watch?v=BQkyW62itRg",
       "type": "",
       "ev": "원문 출처",
-      "n": "295"
+      "n": "295",
+      "isSource": true
     },
     {
       "id": "L89",
-      "cat": "source",
-      "catKo": "원문",
-      "catEn": "SOURCE",
+      "cat": "interview",
+      "catKo": "인터뷰",
+      "catEn": "INTERVIEW",
       "title": "HIPHOPPLAYA [인터뷰] 팔로알토 & 저스디스 '4 the Youth' (10:16)",
       "quote": "",
       "summary": "앨범 서사(반지의 제왕 비유), '예술이 최고의 커뮤니케이션', 사람을 바꾼다는 확신.",
@@ -5455,13 +5543,14 @@ window.ARCHIVE = {
       "url": "https://www.youtube.com/watch?v=WzoFT4ywKIs",
       "type": "",
       "ev": "원문 출처",
-      "n": "296"
+      "n": "296",
+      "isSource": true
     },
     {
       "id": "L90",
-      "cat": "source",
-      "catKo": "원문",
-      "catEn": "SOURCE",
+      "cat": "interview",
+      "catKo": "인터뷰",
+      "catEn": "INTERVIEW",
       "title": "히스토리 [더 리더] '아뜰리에' (8:54)",
       "quote": "",
       "summary": "저스디스가 '아뜰리에' 가사를 한 구절씩 직접 해석. 파리와 햇빛, 노벨 다이너마이트.",
@@ -5471,13 +5560,14 @@ window.ARCHIVE = {
       "url": "https://www.youtube.com/watch?v=M469UYuZfcI",
       "type": "",
       "ev": "원문 출처",
-      "n": "297"
+      "n": "297",
+      "isSource": true
     },
     {
       "id": "L91",
-      "cat": "source",
-      "catKo": "원문",
-      "catEn": "SOURCE",
+      "cat": "interview",
+      "catKo": "인터뷰",
+      "catEn": "INTERVIEW",
       "title": "TEEN TOP NIEL X JUSTHIS 잘 지내? [INTERVIEW] (1:44)",
       "quote": "",
       "summary": "니엘과의 협업 인터뷰 클립. 자막 없음.",
@@ -5487,13 +5577,14 @@ window.ARCHIVE = {
       "url": "https://www.youtube.com/watch?v=PGQ089nSYtQ",
       "type": "",
       "ev": "원문 출처",
-      "n": "298"
+      "n": "298",
+      "isSource": true
     },
     {
       "id": "L92",
-      "cat": "source",
-      "catKo": "원문",
-      "catEn": "SOURCE",
+      "cat": "show",
+      "catKo": "예능·콘텐츠",
+      "catEn": "SHOW",
       "title": "TEEN TOP NIEL X JUSTHIS 잘 지내? 콜라보 작업 현장 (0:58)",
       "quote": "",
       "summary": "콜라보 작업 현장 클립. 자막 없음.",
@@ -5503,13 +5594,14 @@ window.ARCHIVE = {
       "url": "https://www.youtube.com/watch?v=uF0O4L0K1fE",
       "type": "",
       "ev": "원문 출처",
-      "n": "299"
+      "n": "299",
+      "isSource": true
     },
     {
       "id": "L93",
-      "cat": "source",
-      "catKo": "원문",
-      "catEn": "SOURCE",
+      "cat": "interview",
+      "catKo": "인터뷰",
+      "catEn": "INTERVIEW",
       "title": "엘이맥 [7INTERVIEW] JUSTHIS - Part.1 (4:50)",
       "quote": "",
       "summary": "7인터뷰 1편. 자막 없음.",
@@ -5519,13 +5611,14 @@ window.ARCHIVE = {
       "url": "https://www.youtube.com/watch?v=aEpmtFwL_no",
       "type": "",
       "ev": "원문 출처",
-      "n": "300"
+      "n": "300",
+      "isSource": true
     },
     {
       "id": "L94",
-      "cat": "source",
-      "catKo": "원문",
-      "catEn": "SOURCE",
+      "cat": "interview",
+      "catKo": "인터뷰",
+      "catEn": "INTERVIEW",
       "title": "엘이맥 [7INTERVIEW] JUSTHIS - Part.2 (8:26)",
       "quote": "",
       "summary": "7인터뷰 2편. 자막 없음.",
@@ -5535,13 +5628,14 @@ window.ARCHIVE = {
       "url": "https://www.youtube.com/watch?v=VrVDYH5qSW4",
       "type": "",
       "ev": "원문 출처",
-      "n": "301"
+      "n": "301",
+      "isSource": true
     },
     {
       "id": "L95",
-      "cat": "source",
-      "catKo": "원문",
-      "catEn": "SOURCE",
+      "cat": "interview",
+      "catKo": "인터뷰",
+      "catEn": "INTERVIEW",
       "title": "Dynasty Muzik UNDERGOD feat. Justhis (29:16)",
       "quote": "",
       "summary": "영/한 혼용 인터뷰. 쇼미5 탈락 직후 1집, 마이크 스웨거 출연 계기.",
@@ -5551,13 +5645,14 @@ window.ARCHIVE = {
       "url": "https://www.youtube.com/watch?v=12lQP3xNZvs",
       "type": "",
       "ev": "원문 출처",
-      "n": "302"
+      "n": "302",
+      "isSource": true
     },
     {
       "id": "L96",
-      "cat": "source",
-      "catKo": "원문",
-      "catEn": "SOURCE",
+      "cat": "article",
+      "catKo": "기사·문서",
+      "catEn": "ARTICLE",
       "title": "Move the Crowd [GGTV] EP.08 점점 깨닫는 것 (ft. 저스디스) (2:24)",
       "quote": "",
       "summary": "골든그라운드 부트캠프 67일 다큐 8화. 자막 없음.",
@@ -5567,13 +5662,14 @@ window.ARCHIVE = {
       "url": "https://www.youtube.com/watch?v=KF_judWcMFU",
       "type": "",
       "ev": "원문 출처",
-      "n": "303"
+      "n": "303",
+      "isSource": true
     },
     {
       "id": "L97",
-      "cat": "source",
-      "catKo": "원문",
-      "catEn": "SOURCE",
+      "cat": "interview",
+      "catKo": "인터뷰",
+      "catEn": "INTERVIEW",
       "title": "딩고 뮤직 저스디스 인터뷰 [DF Interview] (4:15)",
       "quote": "",
       "summary": "2017년 인터뷰. 쇼미 출연관, '허승이 저스디스라는 캐릭터로 게임하는 느낌', 비판 반응.",
@@ -5583,13 +5679,14 @@ window.ARCHIVE = {
       "url": "https://www.youtube.com/watch?v=Qq9chhG5Qtk",
       "type": "",
       "ev": "원문 출처",
-      "n": "304"
+      "n": "304",
+      "isSource": true
     },
     {
       "id": "L98",
-      "cat": "source",
-      "catKo": "원문",
-      "catEn": "SOURCE",
+      "cat": "interview",
+      "catKo": "인터뷰",
+      "catEn": "INTERVIEW",
       "title": "데일리팝TV 팝업토크 힙합씬 슈퍼루키 저스디스 후속편 (3:29)",
       "quote": "",
       "summary": "불한당 작업으로 불붙은 날, '1억이면 1억짜리 앨범' 앨범관, 힙합 신 정의.",
@@ -5599,13 +5696,14 @@ window.ARCHIVE = {
       "url": "https://www.youtube.com/watch?v=cIiRiTZWsi0",
       "type": "",
       "ev": "원문 출처",
-      "n": "305"
+      "n": "305",
+      "isSource": true
     },
     {
       "id": "L99",
-      "cat": "source",
-      "catKo": "원문",
-      "catEn": "SOURCE",
+      "cat": "interview",
+      "catKo": "인터뷰",
+      "catEn": "INTERVIEW",
       "title": "데일리팝TV 팝업토크 컨셔스힙합 언더그라운드 래퍼 저스디스 (4:19)",
       "quote": "",
       "summary": "랩을 시작한 계기와 정규앨범 생각을 다룬 인터뷰 1편. 자막 없음.",
@@ -5615,13 +5713,14 @@ window.ARCHIVE = {
       "url": "https://www.youtube.com/watch?v=NVkcH8XuG64",
       "type": "",
       "ev": "원문 출처",
-      "n": "306"
+      "n": "306",
+      "isSource": true
     },
     {
       "id": "L100",
-      "cat": "source",
-      "catKo": "원문",
-      "catEn": "SOURCE",
+      "cat": "interview",
+      "catKo": "인터뷰",
+      "catEn": "INTERVIEW",
       "title": "THEICONTV [ENG_래퍼 저스디스] 2 MANY HOMES 4 1 KID (4:15)",
       "quote": "",
       "summary": "1집 발매기 인터뷰 클립. 자막 없음.",
@@ -5631,13 +5730,14 @@ window.ARCHIVE = {
       "url": "https://www.youtube.com/watch?v=iY9yF__KhUo",
       "type": "",
       "ev": "원문 출처",
-      "n": "307"
+      "n": "307",
+      "isSource": true
     },
     {
       "id": "L101",
-      "cat": "source",
-      "catKo": "원문",
-      "catEn": "SOURCE",
+      "cat": "interview",
+      "catKo": "인터뷰",
+      "catEn": "INTERVIEW",
       "title": "HIPHOPPLAYA 힙플라디오 [황치와넉치] 제22화 저스디스 (1:41:44)",
       "quote": "",
       "summary": "넉살·던밀스 진행 힙플라디오 22화. '씹새끼' 논란 직후 출연.",
@@ -5647,13 +5747,14 @@ window.ARCHIVE = {
       "url": "https://www.youtube.com/watch?v=Vjhqz8PXaK0",
       "type": "",
       "ev": "원문 출처",
-      "n": "308"
+      "n": "308",
+      "isSource": true
     },
     {
       "id": "L102",
-      "cat": "source",
-      "catKo": "원문",
-      "catEn": "SOURCE",
+      "cat": "interview",
+      "catKo": "인터뷰",
+      "catEn": "INTERVIEW",
       "title": "JJK UH!TV Ep.10 : Justhis (1:50:04)",
       "quote": "",
       "summary": "UH!TV 10회 게스트. 자막 없음.",
@@ -5663,13 +5764,14 @@ window.ARCHIVE = {
       "url": "https://www.youtube.com/watch?v=21W0nd1QvDQ",
       "type": "",
       "ev": "원문 출처",
-      "n": "309"
+      "n": "309",
+      "isSource": true
     },
     {
       "id": "L103",
-      "cat": "source",
-      "catKo": "원문",
-      "catEn": "SOURCE",
+      "cat": "performance",
+      "catKo": "공연·라이브",
+      "catEn": "STAGE",
       "title": "Chauffer Wear [FLOW BLOW] Ep.2 JUSTHIS (2:22)",
       "quote": "",
       "summary": "'SELL THE SOUL' 아카펠라 세로 라이브.",
@@ -5679,13 +5781,14 @@ window.ARCHIVE = {
       "url": "https://www.youtube.com/watch?v=TEzvcmUg_sc",
       "type": "",
       "ev": "원문 출처",
-      "n": "310"
+      "n": "310",
+      "isSource": true
     },
     {
       "id": "L104",
-      "cat": "source",
-      "catKo": "원문",
-      "catEn": "SOURCE",
+      "cat": "performance",
+      "catKo": "공연·라이브",
+      "catEn": "STAGE",
       "title": "엘이맥 7INDAYS E31 : JUSTHIS (with DJ KENDRICKX) (16:05)",
       "quote": "",
       "summary": "홍대 인디고뮤직 스튜디오 프리스타일 세션.",
@@ -5695,13 +5798,14 @@ window.ARCHIVE = {
       "url": "https://www.youtube.com/watch?v=zAwqizmEstg",
       "type": "",
       "ev": "원문 출처",
-      "n": "311"
+      "n": "311",
+      "isSource": true
     },
     {
       "id": "L105",
-      "cat": "source",
-      "catKo": "원문",
-      "catEn": "SOURCE",
+      "cat": "show",
+      "catKo": "예능·콘텐츠",
+      "catEn": "SHOW",
       "title": "HIPHOPPLAYA 허클베리피 분신(焚身) 7 VLOG (16:49)",
       "quote": "",
       "summary": "2017-11-18 YES24 라이브홀 콘서트 브이로그. 게스트로 등장.",
@@ -5711,13 +5815,14 @@ window.ARCHIVE = {
       "url": "https://www.youtube.com/watch?v=aQJ0psdZK-s",
       "type": "",
       "ev": "원문 출처",
-      "n": "312"
+      "n": "312",
+      "isSource": true
     },
     {
       "id": "L106",
-      "cat": "source",
-      "catKo": "원문",
-      "catEn": "SOURCE",
+      "cat": "interview",
+      "catKo": "인터뷰",
+      "catEn": "INTERVIEW",
       "title": "엘이맥 2017 KHA - ROOKIE OF THE YEAR : JUSTHIS (9:04)",
       "quote": "",
       "summary": "2017 한국 힙합 어워즈 신인상 수상 인터뷰. 자막 없음.",
@@ -5727,13 +5832,14 @@ window.ARCHIVE = {
       "url": "https://www.youtube.com/watch?v=sywft3BVVM0",
       "type": "",
       "ev": "원문 출처",
-      "n": "313"
+      "n": "313",
+      "isSource": true
     },
     {
       "id": "L107",
-      "cat": "source",
-      "catKo": "원문",
-      "catEn": "SOURCE",
+      "cat": "article",
+      "catKo": "기사·문서",
+      "catEn": "ARTICLE",
       "title": "MAXIM KOREA 저스디스 (네이버TV)",
       "quote": "",
       "summary": "모음집 설명란 6번 출처. 네이버TV가 HTTP 500을 반환해 원문 확인 불가 — 링크만 등재.",
@@ -5743,7 +5849,8 @@ window.ARCHIVE = {
       "url": "https://tv.naver.com/v/1857078",
       "type": "",
       "ev": "원문 출처",
-      "n": "314"
+      "n": "314",
+      "isSource": true
     }
   ],
   "timeline": [
@@ -6224,14 +6331,18 @@ window.ARCHIVE = {
     "style": 20,
     "saju": 28,
     "works": 51,
-    "source": 107,
+    "interview": 38,
+    "performance": 11,
+    "live": 14,
+    "show": 33,
+    "article": 11,
     "sampling": 61,
     "offair": 9
   },
   "meta": {
     "compiled": "2026-12-16T00:45:00+09:00",
     "liveCount": 21,
-    "sourceCount": 135,
+    "sourceCount": 107,
     "tsCount": 59,
     "itemCount": 314
   }
