@@ -79,6 +79,7 @@
   --persp: 2000px;       /* 깊은 원근 */
   --po: 50%;             /* 소실점 높이 */
   touch-action: pan-y;
+  -webkit-user-select: none; user-select: none;
 }
 .dg-view {
   position: absolute; inset: 0;

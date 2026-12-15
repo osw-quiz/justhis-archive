@@ -244,7 +244,7 @@
     applyRing(true);
   }
 
-  function applyRing(force) {
+  function applyRing(force, drag) {
     if (!ringIn) return;
     var near = clamp(Math.round(-ring.rot / ring.step), 0, ring.slots - 1);
     if (!force && ring.lastRot !== null && Math.abs(ring.rot - ring.lastRot) < 0.008 && near === ring.lastNear) return;
@@ -258,9 +258,11 @@
       if (i >= ring.slots) continue;
       var a = ((i - near) * ring.step + 540) % 360 - 180;
       var d = Math.abs(a);
-      var br = 1 - Math.min(d, 150) / 150 * 0.46;
-      var q = Math.round(br * 40) / 40;
-      if (el.__br !== q) { el.__br = q; el.style.setProperty('--br', q.toFixed(3)); }
+      if (!drag) {
+        var br = 1 - Math.min(d, 150) / 150 * 0.46;
+        var q = Math.round(br * 40) / 40;
+        if (el.__br !== q) { el.__br = q; el.style.setProperty('--br', q.toFixed(3)); }
+      }
       var front = (i === near);
       if (el.__front !== front) { el.__front = front; el.classList.toggle('is-front', front); }
     }
@@ -280,7 +282,7 @@
     applyShelf(true);
   }
 
-  function applyShelf(force) {
+  function applyShelf(force, drag) {
     var changed = force || shelf.last === null || Math.abs(shelf.pos - shelf.last) > 0.0015;
     var focusIdx = clamp(Math.round(shelf.pos), 0, N - 1);
     for (var i = 0; i < N; i++) {
@@ -646,16 +648,25 @@
 
   /* ── 입력 ────────────────────────────────────────────── */
   function onPointerDown(e) {
-    if (e.button != null && e.button !== 0) return;
+    if (e.pointerType === 'mouse' && e.button != null && e.button !== 0) return;
     state.moved = 0;
     var t = e.target.closest ? e.target.closest('.dg-item') : null;
     state.drag = {
-      x0: e.clientX, y0: e.clientY, t0: Date.now(), moved: 0,
+      x0: e.clientX, y0: e.clientY, t0: Date.now(), moved: 0, axis: null,
+      touch: e.pointerType === 'touch' || e.pointerType === 'pen',
       rot0: ring.rot, pos0: shelf.pos, item: t, last: e.clientX, lastT: Date.now(), vx: 0
     };
     window.addEventListener('pointermove', onPointerMove, { passive: false });
     window.addEventListener('pointerup', onPointerUp);
     window.addEventListener('pointercancel', onPointerUp);
+    window.addEventListener('touchmove', onTouchMove, { passive: false });
+  }
+
+  /* iOS — 가로 스와이프 동안은 브라우저 스크롤을 확실히 막는다 */
+  function onTouchMove(e) {
+    var d = state.drag;
+    if (!d || d.axis !== 'x') return;
+    if (e.cancelable) e.preventDefault();
   }
 
   function onPointerMove(e) {
@@ -668,25 +679,38 @@
     var stepPx = e.clientX - d.last;
     d.last = e.clientX;
     d.lastT = now;
-    if (d.moved < 6) return;
+    if (d.moved < 5) return;
+    if (!d.axis) {
+      d.axis = Math.abs(dx) > Math.abs(dy) * 1.15 ? 'x' : 'y';
+      if (d.axis === 'y') {           // 세로 제스처는 페이지 스크롤에 넘긴다
+        window.removeEventListener('pointermove', onPointerMove);
+        window.removeEventListener('pointerup', onPointerUp);
+        window.removeEventListener('pointercancel', onPointerUp);
+        window.removeEventListener('touchmove', onTouchMove);
+        state.drag = null;
+        return;
+      }
+    }
+    if (d.axis !== 'x') return;
     if (state.sel) setSel(false);
+    var K = d.touch ? 0.46 : 0.28;
     if (state.mode === 'ring') {
-      d.vx = (stepPx / dtm) * 16 * 0.28;
-      var r0 = d.rot0 + dx * 0.28;
+      d.vx = (stepPx / dtm) * 16 * K;
+      var r0 = d.rot0 + dx * K;
       var lo = -(ring.slots - 1) * ring.step;
       if (r0 > 0) r0 *= 0.32;
       else if (r0 < lo) r0 = lo + (r0 - lo) * 0.32;
       ring.rot = r0;
-      applyRing(false);
+      applyRing(false, true);
     } else if (state.mode === 'shelf') {
       d.vx = (stepPx / dtm) * 16 / shelf.gap;
       var p0 = d.pos0 - dx / shelf.gap;
       if (p0 < 0) p0 *= 0.34;
       else if (p0 > N - 1) p0 = (N - 1) + (p0 - (N - 1)) * 0.34;
       shelf.pos = p0;
-      applyShelf(false);
+      applyShelf(false, true);
     }
-    if (d.moved > 6 && e.cancelable) e.preventDefault();
+    if (e.cancelable) e.preventDefault();
     kick();
   }
 
@@ -694,6 +718,7 @@
     window.removeEventListener('pointermove', onPointerMove);
     window.removeEventListener('pointerup', onPointerUp);
     window.removeEventListener('pointercancel', onPointerUp);
+    window.removeEventListener('touchmove', onTouchMove);
     var d = state.drag;
     state.drag = null;
     if (!d) return;
@@ -712,7 +737,7 @@
       return;
     }
     if (state.mode === 'ring') {
-      ring.vel = clamp(d.vx, -14, 14);
+      ring.vel = clamp(d.vx * (d.touch ? 1.35 : 1), -18, 18);
       var k = clamp(Math.round(-ring.rot / ring.step), 0, ring.slots - 1);
       ring.slot = k;
       setFocus(mod(k), true);
