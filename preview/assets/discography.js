@@ -89,16 +89,6 @@
     return 6;
   }
 
-  function formLabel(r) {
-    if (r.form === 'lp') {
-      var s = r.lp && r.lp.sleeve;
-      var extra = s === 'trifold' ? '트라이폴드' : (s === 'gatefold' ? '게이트폴드' : '싱글 포켓');
-      return r.lp.discs + 'LP · 12″ ' + extra + (r.lp.seven ? ' + 7″' : '');
-    }
-    if (r.form === 'cd') return 'CD · 주얼케이스';
-    return 'DIGITAL · 실물 판본 없음';
-  }
-
   function objHTML(r) {
     var pal = r.pal || {};
     var th = thickness(r);
@@ -220,7 +210,8 @@
 
     if (light) {
       /* 커버 밑광(blurred cover) + 핀포인트 스포트 + 바닥 웅덩이 — 빔은 쓰지 않는다 */
-      light.innerHTML = '<div class="dg-light-photo"></div>' +
+      light.innerHTML = '<div class="dg-light-halo"></div>' +
+        '<div class="dg-light-photo"></div>' +
         '<div class="dg-light-pool"></div>' +
         '<div class="dg-light-spot"></div>';
     }
@@ -242,7 +233,9 @@
   var SPOT_PS_PC = 1.92;   /* 정면 앨범 확대 배율 — PC */
   /* v143 — 모바일 링은 카드·궤도를 함께 줄이고, 스포트 앨범은 화면상 크기를 v142와
      똑같이(약 232px) 유지한다. 카드가 88px 이므로 배율을 그만큼 올려 상쇄한다. */
-  var RING_MOB_LAPS = 3;   /* 모바일 링 바퀴 수 — v142와 같은 39장 밀도 유지 */
+  /* v145h — 모바일도 앞쪽 카드를 스포트 앨범 간격만큼 좌우로 벌린다. 3바퀴(39장)를 깔면
+     벌린 자리 옆에서 다시 빽빽하게 뭉쳐 보이므로 한 바퀴 줄여 26장으로 돌린다. */
+  var RING_MOB_LAPS = 2;   /* 모바일 링 바퀴 수 — 앞쪽을 벌리면 3바퀴(39장)는 옆이 빽빽해 보인다 */
   /* 링 카드 한 변은 화면 폭에 맞춘다 — 430 무대에서 88px, 393 폰에서 약 81px.
      이러면 어떤 폰 폭에서도 링 좌우 양끝이 화면 안에 들어온다(여백 약 10px). */
   var RING_MOB_FIT = 0.206;
@@ -268,6 +261,9 @@
     spotAdj: 0,          /* 스포트 앨범을 무대 정중앙(모바일은 위쪽)에 앉히는 3D Y 보정 */
     k: 1,                /* 카드 DOM 배율 — 스포트 앨범이 화면상 배율 1로 래스터되게 */
     hold: null,          /* 클릭·버튼으로 정한 목표 슬롯 — 도착 전까지 이 칸이 스포트를 받는다 */
+    frontAt: 0,          /* 마지막으로 정면 슬롯이 바뀐 시각 — 잦은 교체면 전환을 끈다 */
+    burst: false,        /* 정면이 0.3초 안에 연달아 바뀌는 중(빠른 회전) */
+    burstT: 0,
     spotHalf: 150        /* 스포트 앨범의 화면상 반폭(px) — 옆 카드를 이만큼 밖으로 밀어 벌린다 */
   };
 
@@ -424,6 +420,7 @@
     measureSpotWidth();
     spotRing();
     applyRing(true);
+    ringSpread();
     flushDetail();
   }
 
@@ -485,9 +482,6 @@
   function spotRing() {
     if (!ring.dgw) return;
     var slots = ring.slots, d0 = ring.dgw, K = ring.k || 1, front = ring.front < 0 ? 0 : ring.front;
-    /* 연속 위치 — 벌리기(sx)는 이산 front 가 아니라 연속 각도로 계산해
-       정면이 바뀔 때 카드가 튀지 않고 미끄러진다 */
-    var posR = ringPos();
     /* 밀도를 예전 슬롯 기준으로 환산 — 바퀴가 늘어도 스포트 계단이 같게 보인다 */
     var dens = slots / (ring.basis || slots);
     var full = !MOB;
@@ -499,26 +493,6 @@
       /* 부호 있는 칸 거리 — 정면 기준 왼쪽(-) / 오른쪽(+) */
       var ad = raw / dens;
       var ps, py, pz, br, op;
-      /* 정면 앨범의 좌우 폭만큼 앞쪽 카드를 바깥으로 밀어 벌린다 —
-         정면 앨범 뒤로 옆면이 비치지 않고, 바로 옆 앨범(다음·이전)이 가리지 않고 보인다.
-         퍼지는 폭(A)보다 칸 간격이 커서 순서가 뒤집히지 않는다(단조 증가). */
-      var spreadA = Math.max(0, (ring.spotHalf || d0 * 1.2) + d0 * 0.30 - d0 * 0.62);
-      var sx = 0;
-      /* 모바일은 링 궤도 자셨어 스포트 아래로 내려가 있어 앞 카드를 밑어내면
-         앞 앨범이 화면 밖으로 밀린다 — PC 에서만 벌린다 */
-      if (!MOB) {
-        /* 연속 각도 기준 — 정면 기준 왼쪽은 왼쪽 밖으로, 오른쪽은 오른쪽 밖으로.
-           정면 자체는 0 으로 수렴해 앞뒤 칸이 튀지 않는다 */
-        var sdC = i - posR;
-        if (sdC > slots / 2) sdC -= slots; else if (sdC < -slots / 2) sdC += slots;
-        var rawC = Math.abs(sdC);
-        if (rawC > 0.01) {
-          /* 앞쪽 몇 칸은 같은 거리만큼 통째로 밖으로 — 칸 사이 간격은 그대로 두어
-             카드가 서로 뭉치지 않고, 링이 정면에서 양옆으로 열린다 */
-          var fall = Math.max(0, Math.min(1, 1 - (rawC - 5) / 8)) * Math.min(1, rawC * 2.2);
-          sx = (sdC < 0 ? -1 : 1) * spreadA * fall;
-        }
-      }
       /* 정면 판정은 '실제 슬롯 거리'로 — 밀도 환산값으로 하면 옆 카드까지 스포트를 받는다 */
       if (raw < 0.5) {
         /* 앞으로 크게 나와 세워 둔다 — 옆 카드(반폭 ≈ 0.45·dgw)보다 반드시 앞이라
@@ -533,23 +507,21 @@
         ps = (NEAR_PS + (FAR_PS - NEAR_PS) * f) / K;
         py = 0; pz = 0;
         br = Math.max(0.6, 0.94 - Math.min(ad, 6) * 0.045);
-        /* 바로 앞쪽 칸도 그대로 보인다 — 많이 벌려 놓아서 정면 앨범과 겹치지 않는다.
-           회전 중 정면을 스치는 순간만 살짝 투명해진다 */
-        var depth = Math.cos(raw * ring.step * Math.PI / 180);
-        var opNear = Math.min(1, raw);                              /* 1칸부터 그대로 */
-        var opFar = depth < -0.1 ? Math.min(1, (depth + 0.62) / 0.42) : 1;  /* 바로 뒤쪽: 뒤편 중심 0 → 100° 1 */
-        op = Math.min(opNear, opFar);
+        /* 뒤쪽 카드는 9시·3시 방향까지 그대로 보이고(흐릿하게),
+           11시~1시 — 정면 반대쪽 150° 부터 172° 까지만 부드럽게 사라진다.
+           정면 앨범 바로 뒤로 카드가 삐죽 올라와 보이던 구간만 지운다 */
+        var depth = Math.cos(raw * ring.step * Math.PI / 180);   /* 1 = 정면, -1 = 맨 뒤 */
+        op = clamp(1 + (depth + 0.866) / 0.119, 0, 1);
       }
       /* 뒤 반구 — 은은한 피사계 심도 블러. PC(perf=full)에서만 건다 */
       var bl = 0;
       if (full && raw >= 0.5) {
         var depth2 = Math.cos(raw * ring.step * Math.PI / 180);
-        if (depth2 < 0.1) {
-          var kk = Math.min(1, (0.1 - depth2) / 0.7);
-          bl = Math.round(kk * d0 * 0.055 * 4) / 4;   /* 0.25px 단위 */
+        if (depth2 < 0.18) {
+          var kk = Math.min(1, (0.18 - depth2) / 0.62);
+          bl = Math.round(kk * d0 * 0.09 * 4) / 4;   /* 0.25px 단위 */
         }
       }
-      setProp(el, '--sx', sx.toFixed(1) + 'px');
       setProp(el, '--ps', ps.toFixed(3));
       setProp(el, '--py', py.toFixed(1) + 'px');
       setProp(el, '--pz', pz.toFixed(1) + 'px');
@@ -558,6 +530,49 @@
       if (full) setProp(el, '--blur', bl.toFixed(2) + 'px');
       setProp(el, '--op', op.toFixed(3));
     }
+    /* 좌우로 벌리는 거리는 각도에 따라 매 프레임 달라진다 — 여기서 한 번 더 맞춘다 */
+    ringSpread();
+  }
+
+  /* 링 카드를 스포트 앨범 좌우 바깥으로 밀어 벌리는 거리(--sx).
+     연속 각도(posR)로 계산하므로 돌리는 동안 카드가 미끄러지듯 벌어지고,
+     정면에 정확히 선 앨범은 sx 가 0 이 되어 무대 정중앙에 앉는다.
+     front 가 바뀌는 순간에만 계산하던 예전 방식은 회전이 멈춘 뒤에도 카드가
+     벌어진 채로 굳어 스포트 앨범을 옆으로 밀어 놓았다 — 매 프레임 다시 그린다. */
+  function ringSpread() {
+    var slots = ring.slots, d0 = ring.dgw || 100;
+    if (!slots) return;
+    var spreadA = Math.max(0, (ring.spotHalf || d0 * 1.2) + d0 * 0.30 - d0 * 0.62);
+    /* 모바일은 스포트 앨범(232px)이 링 지름(약 320px)에 맞먹어 그 폭을 그대로 쓰면
+       앞쪽 카드가 링 밖으로 날아가 바닥이 텅 빈다 — 링 반지름에 맞춰 짧게 잡는다 */
+    if (MOB) spreadA = Math.min(spreadA, ring.R * 0.30);
+    var posR = ringPos();
+    /* 벌어지는 구간은 '각도'로 잡는다 — 바퀴 수(슬롯 밀도)가 달라도 같은 모양 */
+    var FULL_DEG = 34, TAPER_DEG = 92;
+    for (var i = 0; i < slots; i++) {
+      var el = ringItems[i];
+      if (!el || el.style.display === 'none') continue;
+      var sdC = i - posR;
+      if (sdC > slots / 2) sdC -= slots; else if (sdC < -slots / 2) sdC += slots;
+      var ang = Math.abs(sdC) * ring.step;
+      var sx = 0;
+      if (spreadA > 0 && ang > 0.4) {
+        /* 앞쪽 몇 장은 같은 거리만큼 통째로 밖으로 — 칸 사이 간격은 그대로 두어
+           카드가 서로 뭉치지 않고, 링이 정면에서 양옆으로 열린다 */
+        var fall = Math.max(0, Math.min(1, 1 - (ang - FULL_DEG) / (TAPER_DEG - FULL_DEG))) *
+                   Math.min(1, ang / 8);
+        sx = (sdC < 0 ? -1 : 1) * spreadA * fall;
+      }
+      setSx(el, sx);
+    }
+  }
+
+  /* 같은 값이면 쓰지 않는다 — 매 프레임 불러도 DOM 비용이 거의 들지 않게 */
+  function setSx(el, v) {
+    var c = el.__sx;
+    if (c !== undefined && Math.abs(c - v) < 0.06) return;
+    el.__sx = v;
+    el.style.setProperty('--sx', v.toFixed(1) + 'px');
   }
 
   /* 프레임마다 하는 일: 컨테이너 각도 한 번, 정면 슬롯이 바뀔 때 클래스 한 번 */
@@ -575,6 +590,21 @@
     var showFront = ring.hold != null ? wrapMod(ring.hold, ring.slots) : near;
 
     if (ring.front !== showFront) {
+      /* 정면이 자주 바뀌면(빠른 회전·휠) 전환을 꺼 둠다 — 0.26초 확대가 끝나기 전에
+         다음 장이 정면을 받으면 카드들이 중간 크기로 흔어져 사라진 것처럼 보인다.
+         클래스는 is-front 보다 먼저 붙여야 그 프레임에 바로 적용된다. */
+      var nowF = Date.now();
+      if (nowF - ring.frontAt < 300) ring.burst = true;
+      ring.frontAt = nowF;
+      if (ring.burst && views.ring) {
+        views.ring.classList.add('is-fast');
+        /* 짧은 전환은 자체 타이머로 닿는다 — rAF 가 멈춰도 클래스가 남지 않는다 */
+        clearTimeout(ring.burstT);
+        ring.burstT = setTimeout(function () {
+          ring.burst = false;
+          if (views.ring) views.ring.classList.remove('is-fast');
+        }, 330);
+      }
       var cur = ringItems[showFront];
       if (ring.frontEl && ring.frontEl !== cur) ring.frontEl.classList.remove('is-front');
       if (cur) cur.classList.add('is-front');
@@ -624,6 +654,13 @@
   function shelfAim(step) {
     shelf.vel = 0;
     shelf.goal = clamp(Math.round(shelf.pos) + (step || 0), 0, N - 1);
+  }
+  /* 옆 앨범을 누르거나 ←/→ 로 옮길 때 — 양옆 간격을 '그 프레임에' 목표 폭으로 열어 둔다.
+     예전에는 프레임마다 0.3 씩 서서히 열려서, 누른 앨범이 먼저 커진 뒤에야 옆 앨범이
+     한 박자 뒤에 비켜서는 것처럼 보였다. */
+  function shelfOpenNow() {
+    shelf.spread = 1;
+    shelf.spreadTo = 1;
   }
   /* 서가 좌표를 덱 범위 안으로 — 끝에서는 살짝 늘어나다 돌아오는 고무줄 */
   function shelfClampPos(v) {
@@ -875,7 +912,6 @@
         '<p class="dg-d-note">' + esc(r.note) + '</p>' +
         '<dl class="dg-d-spec">' +
           '<dt>발매</dt><dd>' + r.date.replace(/-/g, '.') + ' · ' + esc(r.label) + '</dd>' +
-          '<dt>형태</dt><dd>' + esc(formLabel(r)) + '</dd>' +
           '<dt>수록</dt><dd>' + r.tracks.length + '곡 · ' + runtime(r) + (lk ? ' · 유튜브 ' + lk + '곡 연결' : '') + '</dd>' +
           '<dt>발매 판본</dt><dd>' + esc(r.edShort || (r.editions || []).join(' · ')) + '</dd>' +
         '</dl>' +
@@ -1011,6 +1047,7 @@
       if (!step) return;
       shelfAim(step);
       shelf.hold = shelf.goal;
+      shelfOpenNow();
       setFocus(shelf.goal, true);
       applyShelf(true);
       kick();
@@ -1028,6 +1065,7 @@
       shelf.vel = 0;
       shelf.goal = target;
       shelf.hold = target;
+      shelfOpenNow();
       setFocus(target, true);
       applyShelf(true);
       kick();
@@ -1085,6 +1123,7 @@
     var busy = false;
 
     if (state.mode === 'ring') {
+      var rot0 = ring.rot;
       if (!state.drag) {
         if (Math.abs(ring.vel) > 0.04) {
           ring.rot += ring.vel;
@@ -1115,6 +1154,9 @@
         setIdle(false);
       }
       applyRing(false);
+      /* 벌리는 거리(--sx)는 각도에 연속으로 달려 있다 — 움직이는 프레임마다 맞춰야
+         링을 돌린 뒤 스포트 앨범이 정중앙에서 벗어나지 않는다 */
+      if (ring.rot !== rot0) ringSpread();
     } else if (state.mode === 'shelf') {
       if (!state.drag) {
         if (Math.abs(shelf.vel) > 0.02) {
@@ -1296,6 +1338,7 @@
       if (shelfAlbum() !== i) {
         shelfAim(shelfStep(i));
         shelf.hold = shelf.goal;
+        shelfOpenNow();
         setFocus(shelf.goal, true);
         applyShelf(true);
         kick();

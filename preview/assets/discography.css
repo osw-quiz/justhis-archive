@@ -259,6 +259,10 @@ body[data-view="mobile"] .dg-stage[data-mode="grid"] {
   /* 스포트는 거의 즉각 — 0.26s */
   transition: transform .26s cubic-bezier(.22, 1, .36, 1);
 }
+/* 빠르게 돌리거나 드래그하는 동안에는 확대·리프트도 프레임 값 그대로.
+   전환이 겹치면 카드들이 중간 크기로 흩어져 사라진 것처럼 보인다. */
+.dg-ring.is-fast .dg-pop,
+.dg-ring.is-drag .dg-pop { transition: none; }
 
 /* 밝기 감쇠는 각 면에만 건다 — 3D 박스에 filter를 걸면 preserve-3d가 풀린다 */
 .dg-item .dg-front { filter: brightness(var(--br, 1)); }
@@ -346,6 +350,20 @@ body[data-theme="light"] .dg-light-spot {
   mix-blend-mode: normal;
   opacity: 1;
 }
+/* 좌우 색 번짐 — v142 는 이 빛을 3D 앞면 카드의 box-shadow 로 걸었는데,
+   preserve-3d 안에서 평면화되어 사각 판으로 번졌다. 같은 톤(좌 --l · 우 --r)을
+   스포트 앨범과 같은 크기의 2D 상자 그림자로 옮겨 사각 판 없이 그대로 낸다. */
+.dg-light-halo {
+  position: absolute; left: 50%; top: 50%;
+  width: var(--lw, 124px); height: var(--lw, 124px);
+  margin: calc(var(--lw, 124px) / -2) 0 0 calc(var(--lw, 124px) / -2);
+  pointer-events: none;
+  box-shadow:
+    calc(var(--lw, 124px) * -.12) 0 calc(var(--lw, 124px) * .49) calc(var(--lw, 124px) * -.04) var(--l),
+    calc(var(--lw, 124px) * .12) 0 calc(var(--lw, 124px) * .49) calc(var(--lw, 124px) * -.04) var(--r);
+}
+body[data-theme="light"] .dg-light-halo { opacity: .55; }
+
 /* 바닥 웅덩이 — 아주 낮고 넓은 타원 */
 .dg-light-pool {
   position: absolute; left: 50%; top: 50%;
@@ -387,7 +405,10 @@ body[data-theme="light"] .dg-light-photo { opacity: .72; filter: blur(58px) satu
   /* 링 궤도의 접선에 정확히 수직 — 카드마다 임의로 틀지 않는다 */
   /* 스포트 앨범 주변 카드 페이드 (--op, JS) — 옆·뒤 카드가 삐죽 나오지 않게 */
   opacity: var(--op, 1);
-  transition: opacity .3s ease, transform .2s cubic-bezier(.22, 1, .36, 1);
+  /* v145h — transform 에는 CSS 전환을 걸지 않는다. rAF 가 매 프레임 정확한 각도·위치를
+     그리는데 0.2초 전환이 겹치면 --sx 가 늦게 따라와 스포트 앨범이 정중앙에서 벗어나고,
+     빠르게 돌릴 때 카드가 제자리에 못 미쳐 가운데가 빈다 */
+  transition: opacity .3s ease;
   /* --sx: 앞쪽 카드를 정면 앨범 좌우 바깥으로 밀어 벌리는 거리 (링 접선 방향) */
   transform: rotateY(var(--ai)) translateZ(calc(var(--R, 900) * 1px)) translateX(var(--sx, 0px));
   cursor: pointer;
@@ -399,8 +420,10 @@ body[data-theme="light"] .dg-light-photo { opacity: .72; filter: blur(58px) satu
   position: absolute; inset: 0;
   transform-style: preserve-3d;
   -webkit-transform-style: preserve-3d;
+  /* v145h — 정면 앨범은 그 프레임에 바로 카메라를 향한다. 예전 0.3초 전환은
+     돌리는 동안 카드가 측면(90°)에 걸려 폭이 0에 가까운 막대가 됐다 —
+     빠르게 돌릴 때 앞쪽 카드가 사라져 보이던 원인 */
   transform: rotateY(90deg);
-  transition: transform .3s cubic-bezier(.22, 1, .36, 1);
 }
 /* 스포트 받는 맨 앞 앨범은 언제나 카메라 정면 — 커버를 똑바로 보여준다 */
 .dg-ritem.is-front .dg-yaw { transform: rotateY(0deg); }
@@ -626,12 +649,16 @@ body[data-theme="light"] .dg-gform { background: rgba(255, 255, 255, .9); color:
   font-size: 13.5px; line-height: 1.62; color: var(--ink-2);
   max-width: 58ch;
   word-break: keep-all;
+  /* 소개가 1~3줄로 달라도 아래 스펙·버튼 줄이 움직이지 않게 — 가장 긴 소개(3줄) 기준 */
+  min-height: 4.86em;   /* line-height 1.62 × 3줄 */
 }
 .dg-d-spec {
   display: grid; grid-template-columns: 84px minmax(0, 1fr);
   gap: 6px 14px;
   font-size: 11.5px;
   align-items: start;
+  /* 줄바꿈이 생기는 음반(수록·발매 판본이 긴 경우)에서도 아래 버튼 줄이 밀리지 않게 */
+  min-height: 65px;
 }
 .dg-d-spec dt {
   font-family: var(--mono); font-size: 8px; letter-spacing: .2em; color: var(--dim);
@@ -639,7 +666,7 @@ body[data-theme="light"] .dg-gform { background: rgba(255, 255, 255, .9); color:
 }
 .dg-d-spec dd { color: var(--ink-2); line-height: 1.55; }
 .dg-d-spec dd + dd { margin-top: 0; }
-.dg-d-acts { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 2px; align-items: center; }
+.dg-d-acts { display: flex; gap: 10px; flex-wrap: wrap; margin-top: auto; align-items: center; }
 .dg-cta {
   display: inline-flex; align-items: center; gap: 12px;
   padding: 11px 16px;
@@ -784,7 +811,7 @@ body[data-theme="light"] .dg-light-photo { opacity: .72; }
 /* 모바일 뷰 — data-view="mobile" */
 body[data-view="mobile"] .dg { padding-bottom: 74px; }
 body[data-view="mobile"] .dg-detail { grid-template-columns: minmax(0, 1fr); gap: 16px 0; }
-body[data-view="mobile"] .dg-d-l { border-right: 0; padding-right: 0; padding-bottom: 14px; border-bottom: 1px solid var(--hair); }
+body[data-view="mobile"] .dg-d-l { border-right: 0; padding-right: 0; padding-bottom: 14px; border-bottom: 1px solid var(--hair); /* 제목이 두 줄로 접히는 음반(10·11)에서도 아래 설명·버튼이 밀리지 않게 */ min-height: 116px; }
 body[data-view="mobile"] .dg-tr-list { grid-template-columns: minmax(0, 1fr); grid-auto-flow: row; grid-template-rows: none; }
 body[data-view="mobile"] .dg-d-note { max-width: none; }
 body[data-view="mobile"] .dg .sec-head { padding-top: 32px; }
@@ -837,8 +864,8 @@ body[data-view="mobile"] .dg-grid-in { grid-template-columns: repeat(auto-fill, 
 body[data-view="mobile"] .dg-gcell-t { font-size: 11px; }
 body[data-view="mobile"] .dg-detail { margin-top: 16px; padding-top: 14px; min-height: 0; }
 body[data-view="mobile"] .dg-d-tt { font-size: 20px; }
-body[data-view="mobile"] .dg-d-note { font-size: 12.5px; line-height: 1.68; }
-body[data-view="mobile"] .dg-d-spec { grid-template-columns: 62px minmax(0, 1fr); gap: 6px 10px; font-size: 10.5px; }
+body[data-view="mobile"] .dg-d-note { font-size: 12.5px; line-height: 1.68; min-height: 6.72em; }
+body[data-view="mobile"] .dg-d-spec { grid-template-columns: 62px minmax(0, 1fr); gap: 6px 10px; font-size: 10.5px; min-height: 78px; }
 body[data-view="mobile"] .dg-cta, body[data-view="mobile"] .dg-ghost { padding: 9px 12px; font-size: 8.5px; letter-spacing: .12em; }
 body[data-view="mobile"] .dg-tr { grid-template-columns: 20px minmax(0, 1fr) auto auto; gap: 8px; font-size: 12px; padding: 8px 0; }
 body[data-view="mobile"] .dg-tr-list { padding: 6px 0 12px; }
