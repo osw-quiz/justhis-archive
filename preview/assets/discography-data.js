@@ -2,6 +2,191 @@
 window.DISCO = {
  "releases": [
   {
+   "id": "albtm",
+   "cover": "assets/covers/albtm.jpg",
+   "title": "rapitapple A Little Bird Told Me",
+   "artist": "TiMe￦iNe",
+   "date": "2011-09-09",
+   "year": "2011",
+   "kind": "mixtape",
+   "form": "digital",
+   "label": "자체 공개 (래핏테이플 · 힙합플레이야 무료 배포)",
+   "note": "JUSTHIS의 첫 믹스테입. 아직 이름이 TiMe￦iNe이던 2011년, 크루 래핏의 믹스테입 프로젝트 ‘래핏테이플(rapitapple)’로 무료 공개했다. 8곡 22분, 음원 사이트에는 한 번도 오르지 않았다.",
+   "editions": [
+    "실물 판본 없음 — 2011.09.09 무료 공개 (8곡 · 22분)"
+   ],
+   "edShort": "실물 없음 · 2011 무료 배포 (8곡)",
+   "lp": null,
+   "pal": {
+    "l": "#455AFD",
+    "r": "#455AFD",
+    "d": "#0019E9",
+    "pale": "#AEBBE1",
+    "pale2": "#B4C5D8"
+   },
+   "tracks": [
+    {
+     "title": "A Little Bird Told Me",
+     "dur": "0:18",
+     "yt": "https://www.youtube.com/watch?v=0rJdOmd1B68",
+     "ytTitle": "JUSTHIS(저스디스) - A Little Bird Told Me",
+     "ytCh": "joseph kim"
+    },
+    {
+     "title": "작은 새의 비밀 (feat. 혜진)",
+     "dur": "3:21",
+     "yt": "https://www.youtube.com/watch?v=2sHGS0Oj1Tw",
+     "ytTitle": "JUSTHIS(저스디스) - 작은 새의 비밀 (feat. 혜진)",
+     "ytCh": "joseph kim"
+    },
+    {
+     "title": "한 숨 자고나면",
+     "dur": "3:22",
+     "yt": "https://www.youtube.com/watch?v=2PYHvhysme4",
+     "ytTitle": "JUSTHIS(저스디스) - 한 숨 자고나면",
+     "ytCh": "joseph kim"
+    },
+    {
+     "title": "빛",
+     "dur": "3:30",
+     "yt": "https://www.youtube.com/watch?v=EgtC0szhdKY",
+     "ytTitle": "JUSTHIS(저스디스) - 빛",
+     "ytCh": "joseph kim"
+    },
+    {
+     "title": "잘 알지도 못하면서 (feat. DJ Dopsh)",
+     "dur": "3:53",
+     "yt": "https://www.youtube.com/watch?v=AXvBqiRbtJY",
+     "ytTitle": "JUSTHIS(저스디스) - 잘 알지도 못하면서 (feat. DJ Dopsh)",
+     "ytCh": "joseph kim"
+    },
+    {
+     "title": "불가사의",
+     "dur": "1:02",
+     "yt": "https://www.youtube.com/watch?v=nRMUiaHZlXc",
+     "ytTitle": "JUSTHIS(저스디스) - 불가사의",
+     "ytCh": "joseph kim"
+    },
+    {
+     "title": "그녀",
+     "dur": "3:44",
+     "yt": "https://www.youtube.com/watch?v=Qrs6qwFCcUM",
+     "ytTitle": "JUSTHIS(저스디스) - 그녀",
+     "ytCh": "joseph kim"
+    },
+    {
+     "title": "나",
+     "dur": "3:32",
+     "yt": "https://www.youtube.com/watch?v=SIxcjnJOlI0",
+     "ytTitle": "JUSTHIS(저스디스) - 나",
+     "ytCh": "joseph kim"
+    }
+   ]
+  },
+  {
+   "id": "qnt",
+   "cover": "assets/covers/qnt.jpg",
+   "title": "QUAL N TITY : True Up",
+   "artist": "JUSTHIS",
+   "date": "2012-08-03",
+   "year": "2012",
+   "kind": "mixtape",
+   "form": "digital",
+   "label": "자체 공개 (무료 배포)",
+   "note": "예명을 JUSTHIS로 바꾸고 낸 두 번째 믹스테입. 2012년 8월 3일 무료 다운로드로 풀렸고 11곡 34분. 이후 정규 1집으로 이어지는 랩 스타일의 출발점이 된 초기작이다.",
+   "editions": [
+    "실물 판본 없음 — 2012.08.03 무료 공개 (11곡 · 34분)"
+   ],
+   "edShort": "실물 없음 · 2012 무료 배포 (11곡)",
+   "lp": null,
+   "pal": {
+    "l": "#B09748",
+    "r": "#B39A4A",
+    "d": "#A78715",
+    "pale": "#CECEB0",
+    "pale2": "#C7D0BA"
+   },
+   "tracks": [
+    {
+     "title": "Justro (True Up)",
+     "dur": "1:31",
+     "yt": "https://www.youtube.com/watch?v=oW8s6QGpUG4",
+     "ytTitle": "JUSTHIS(저스디스) - Justro (True Up)",
+     "ytCh": "joseph kim"
+    },
+    {
+     "title": "QUAL N TITY",
+     "dur": "4:22",
+     "yt": "https://www.youtube.com/watch?v=wtM0J7uEQN8",
+     "ytTitle": "JUSTHIS(저스디스) - QUAL N TITY",
+     "ytCh": "joseph kim"
+    },
+    {
+     "title": "JUSTHIS Free",
+     "dur": "4:21",
+     "yt": "https://www.youtube.com/watch?v=82-jy8facO0",
+     "ytTitle": "JUSTHIS(저스디스) - JUSTHIS Free",
+     "ytCh": "joseph kim"
+    },
+    {
+     "title": "넌 없지 (여전히)",
+     "dur": "2:14",
+     "yt": "https://www.youtube.com/watch?v=QPm9F3iCBbM",
+     "ytTitle": "JUSTHIS(저스디스) - 넌 없지 (여전히)",
+     "ytCh": "joseph kim"
+    },
+    {
+     "title": "사실 넌 숫자 (Bitch)",
+     "dur": "1:34",
+     "yt": "https://www.youtube.com/watch?v=77r2sPQ7PP8",
+     "ytTitle": "JUSTHIS(저스디스) - 사실 넌 숫자 (Bitch)",
+     "ytCh": "joseph kim"
+    },
+    {
+     "title": "JUSTHIS Music",
+     "dur": "2:06",
+     "yt": "https://www.youtube.com/watch?v=pGVKsOjdXns",
+     "ytTitle": "JUSTHIS(저스디스) - JUSTHIS Music",
+     "ytCh": "joseph kim"
+    },
+    {
+     "title": "Paranoid (Just Diss)",
+     "dur": "3:49",
+     "yt": "https://www.youtube.com/watch?v=U9bX1FUcpF0",
+     "ytTitle": "JUSTHIS(저스디스) - Paranoid (Just Diss)",
+     "ytCh": "joseph kim"
+    },
+    {
+     "title": "새옹지마",
+     "dur": "1:50",
+     "yt": "https://www.youtube.com/watch?v=Pabjel2j29w",
+     "ytTitle": "JUSTHIS(저스디스) - 새옹지마",
+     "ytCh": "joseph kim"
+    },
+    {
+     "title": "무제",
+     "dur": "4:47",
+     "yt": "https://www.youtube.com/watch?v=0v-kfTxT7RY",
+     "ytTitle": "JUSTHIS(저스디스) - 무제",
+     "ytCh": "joseph kim"
+    },
+    {
+     "title": "Just Like This",
+     "dur": "3:42",
+     "yt": "https://www.youtube.com/watch?v=NPAlrqovyuk",
+     "ytTitle": "JUSTHIS(저스디스) - Just Like This",
+     "ytCh": "joseph kim"
+    },
+    {
+     "title": "어제 (The Know Now)",
+     "dur": "4:16",
+     "yt": "https://www.youtube.com/watch?v=0Gy8sJggoPM",
+     "ytTitle": "JUSTHIS(저스디스) - 어제 (The Know Now)",
+     "ytCh": "joseph kim"
+    }
+   ]
+  },
+  {
    "id": "mvld",
    "cover": "assets/covers/mvld.jpg",
    "title": "Money Vs. Love: Dream (MVLD)",
@@ -1000,5 +1185,5 @@ window.DISCO = {
    ]
   }
  ],
- "total": 13
+ "total": 15
 };

@@ -77,9 +77,11 @@
   /* ── 03 FEATURING ─────────────────────────────────────── */
   function featRow(f, i) {
     var yt = /youtube\.com/.test(f.url || '');
+    var SRCNAME = { yt: 'YouTube', am: 'Apple Music', vibe: 'VIBE', melon: 'Melon' };
+    var srcName = SRCNAME[f.src] || (yt ? 'YouTube' : 'Apple Music');
     return '<a class="dg-frow" href="' + esc(f.url) + '" target="_blank" rel="noopener noreferrer"' +
       ' data-src="' + (yt ? 'yt' : 'am') + '" aria-label="' + esc(f.title + ', ' + f.artist + ', ' + f.year + ' — 새 창에서 열기') + '"' +
-      ' title="' + esc(f.album + ' · ' + f.year + (yt ? ' · YouTube' : ' · Apple Music')) + '">' +
+      ' title="' + esc(f.album + ' · ' + f.year + ' · ' + srcName) + '">' +
       '<span class="dg-frow-art">' +
         (f.cover ? '<img src="' + f.cover + '" alt="" width="44" height="44" loading="lazy" decoding="async"' +
           ' style="transition-delay:' + ((i % 24) * 12) + 'ms">' : '') +
@@ -92,7 +94,7 @@
   }
 
   /* ── 03 FEATURING — 접기/펼치기 (v149) ─────────────────
-     처음에는 5줄(PC 10곡 · 모바일 5곡)만, 펼치면 86곡 전체. 펼친 동안에는
+     처음에는 5줄(PC 10곡 · 모바일 5곡)만, 펼치면 전체 곡. 펼친 동안에는
      하단 '접기'와 함께 화면 아래에 플로팅 '접기 ↑'가 따라다닌다(03/아카이브와 같은 방식). */
   var FEAT_ROWS = 5;          /* 접힌 상태에서 남기는 줄 수 */
   var featOpen = false;
@@ -794,7 +796,10 @@
         : (m === 'grid' ? '<b>CLICK</b> 이면 바로 트랙리스트' : '<b>CLICK</b> 이면 원문이 열립니다');
     }
     if (hint2) {
-      hint2.textContent = m === 'feat' ? (FEAT.length + ' TRACKS · 2014—2026') : '앨범을 누르면 바로 트랙리스트';
+      var fy0 = FEAT.length ? FEAT[0].year : '', fy1 = FEAT.length ? FEAT[FEAT.length - 1].year : '';
+      hint2.textContent = m === 'feat'
+        ? (FEAT.length + ' TRACKS' + (fy0 ? ' · ' + fy0 + '—' + fy1 : ''))
+        : '앨범을 누르면 바로 트랙리스트';
     }
     syncModeBar();
     syncFeatChrome();

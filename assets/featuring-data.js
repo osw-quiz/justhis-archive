@@ -1,7 +1,37 @@
 /* 저스디스 피처링 — 원곡 아티스트 발매작에서 확인한 참여곡
-   데이터: iTunes Search API(앨범·발매일·커버) + 유튜브 공식 영상(없으면 Apple Music)
-   자동 생성: work/feat/build_feat.py */
+   데이터: iTunes·VIBE·Melon 메타(앨범·발매일·커버) + 유튜브 공식 영상(없으면 음원 링크)
+   v157: 나무위키 참여 목록·음원 사이트로 누락 60곡 보강 (86 → 146곡) */
 window.FEATURING = [
+ {
+  "id": "peacemaker-shirosky",
+  "title": "Peacemaker",
+  "artist": "시로스카이",
+  "album": "The Orbit",
+  "year": "2010",
+  "cover": "assets/covers/feat/peacemaker-shirosky.jpg",
+  "url": "https://www.youtube.com/watch?v=wrNuj85b8xk",
+  "src": "yt"
+ },
+ {
+  "id": "atcn-bully",
+  "title": "A.T.C.N",
+  "artist": "불한당",
+  "album": "A Tribe Called Next",
+  "year": "2014",
+  "cover": "assets/covers/feat/atcn-bully.jpg",
+  "url": "https://www.youtube.com/watch?v=rI9TXNbGf-4",
+  "src": "yt"
+ },
+ {
+  "id": "muuimi-bully",
+  "title": "무의미",
+  "artist": "불한당",
+  "album": "A Tribe Called Next",
+  "year": "2014",
+  "cover": "assets/covers/feat/muuimi-bully.jpg",
+  "url": "https://www.youtube.com/watch?v=8XAq8AccZhw",
+  "src": "yt"
+ },
  {
   "id": "kill-em-prizmoliq",
   "title": "Kill'em",
@@ -23,6 +53,16 @@ window.FEATURING = [
   "src": "yt"
  },
  {
+  "id": "where-u-at-illinit",
+  "title": "어디야 (Where U At)",
+  "artist": "일리닛",
+  "album": "Made In '98",
+  "year": "2015",
+  "cover": "assets/covers/feat/where-u-at-illinit.jpg",
+  "url": "https://www.youtube.com/watch?v=fiu0RUXZCoU",
+  "src": "yt"
+ },
+ {
   "id": "population-control-mad-clown",
   "title": "Population Control",
   "artist": "매드클라운",
@@ -40,6 +80,16 @@ window.FEATURING = [
   "year": "2015",
   "cover": "assets/covers/feat/flowers-mad-clown.jpg",
   "url": "https://www.youtube.com/watch?v=vDaMFAJjTbQ",
+  "src": "yt"
+ },
+ {
+  "id": "compound-2-jjk",
+  "title": "Compound #2 : B2URSELF",
+  "artist": "JJK",
+  "album": "Project Compound",
+  "year": "2015",
+  "cover": "assets/covers/feat/compound-2-jjk.jpg",
+  "url": "https://www.youtube.com/watch?v=FgULsaiTT2s",
   "src": "yt"
  },
  {
@@ -73,6 +123,26 @@ window.FEATURING = [
   "src": "yt"
  },
  {
+  "id": "10-seconds-vivis",
+  "title": "10 Seconds",
+  "artist": "비비스",
+  "album": "Trace",
+  "year": "2015",
+  "cover": "assets/covers/feat/10-seconds-vivis.jpg",
+  "url": "https://www.melon.com/song/detail.htm?songId=7848715",
+  "src": "melon"
+ },
+ {
+  "id": "paradox-irony-suda",
+  "title": "Paradox / Irony",
+  "artist": "수다쟁이",
+  "album": "북가좌동 349-17",
+  "year": "2015",
+  "cover": "assets/covers/feat/paradox-irony-suda.jpg",
+  "url": "https://vibe.naver.com/track/4774983",
+  "src": "vibe"
+ },
+ {
   "id": "trumrap-pt-2-scary-p",
   "title": "Trumrap, Pt. 2",
   "artist": "스케리피",
@@ -90,6 +160,56 @@ window.FEATURING = [
   "year": "2016",
   "cover": "assets/covers/feat/break-time-rosemond.jpg",
   "url": "https://www.youtube.com/watch?v=5UEAsc4i5iI",
+  "src": "yt"
+ },
+ {
+  "id": "climax-nuol",
+  "title": "Climax",
+  "artist": "뉴올",
+  "album": "Finder's Piece",
+  "year": "2016",
+  "cover": "assets/covers/feat/climax-nuol.jpg",
+  "url": "https://www.youtube.com/watch?v=GSO2SvHbaDg",
+  "src": "yt"
+ },
+ {
+  "id": "lies-b-free",
+  "title": "거짓말 (Lies)",
+  "artist": "비프리",
+  "album": "Free From Seoul",
+  "year": "2016",
+  "cover": "assets/covers/feat/lies-b-free.jpg",
+  "url": "https://www.youtube.com/watch?v=WaC2ocRtmDM",
+  "src": "yt"
+ },
+ {
+  "id": "water-ii-b-free",
+  "title": "Water II",
+  "artist": "비프리",
+  "album": "Free From Seoul 2",
+  "year": "2016",
+  "cover": "assets/covers/feat/water-ii-b-free.jpg",
+  "url": "https://www.youtube.com/watch?v=ddAvOTwumYA",
+  "src": "yt"
+ },
+ {
+  "id": "new-kings-kim-hyo-eun",
+  "title": "New Kings",
+  "artist": "김효은",
+  "album": "My Ambition (EP)",
+  "year": "2016",
+  "cover": "assets/covers/feat/new-kings-kim-hyo-eun.jpg",
+  "url": "https://www.youtube.com/watch?v=lkwWWe7UjeI",
+  "src": "yt"
+ },
+ {
+  "id": "dope-the-quiett",
+  "title": "Dope",
+  "artist": "더 콰이엇",
+  "album": "Q Train 2",
+  "year": "2016",
+  "cover": "assets/covers/feat/dope-the-quiett.jpg",
+  "url": "https://www.youtube.com/watch?v=nALt7-xysbA",
   "src": "yt"
  },
  {
@@ -121,6 +241,46 @@ window.FEATURING = [
   "cover": "assets/covers/feat/chameleon-dakshood.jpg",
   "url": "https://www.youtube.com/watch?v=upy2M0LJWbI",
   "src": "yt"
+ },
+ {
+  "id": "changed-doplamingo",
+  "title": "Changed",
+  "artist": "돕플라밍고",
+  "album": "Changed",
+  "year": "2017",
+  "cover": "assets/covers/feat/changed-doplamingo.jpg",
+  "url": "https://vibe.naver.com/track/17329631",
+  "src": "vibe"
+ },
+ {
+  "id": "dead-bodies-cloudy-beats",
+  "title": "Dead Bodies",
+  "artist": "클라우디 비츠",
+  "album": "Dead Bodies",
+  "year": "2017",
+  "cover": "assets/covers/feat/dead-bodies-cloudy-beats.jpg",
+  "url": "https://www.youtube.com/watch?v=lepOazsySvI",
+  "src": "yt"
+ },
+ {
+  "id": "unsigned-hype-groovyroom",
+  "title": "Unsigned Hype",
+  "artist": "그루비룸",
+  "album": "EVERYWHERE",
+  "year": "2017",
+  "cover": "assets/covers/feat/unsigned-hype-groovyroom.jpg",
+  "url": "https://www.youtube.com/watch?v=TLqe1wOER_U",
+  "src": "yt"
+ },
+ {
+  "id": "savage-changstarr",
+  "title": "Savage",
+  "artist": "챙스타",
+  "album": "Highdigger",
+  "year": "2017",
+  "cover": "assets/covers/feat/savage-changstarr.jpg",
+  "url": "https://www.melon.com/song/detail.htm?songId=30747265",
+  "src": "melon"
  },
  {
   "id": "in-the-end-swings",
@@ -163,6 +323,16 @@ window.FEATURING = [
   "src": "yt"
  },
  {
+  "id": "shine-my-way-hwaji",
+  "title": "Shine my way",
+  "artist": "화지",
+  "album": "Shine My Way",
+  "year": "2017",
+  "cover": "assets/covers/feat/shine-my-way-hwaji.jpg",
+  "url": "https://www.youtube.com/watch?v=5I1tREZbr1w",
+  "src": "yt"
+ },
+ {
   "id": "starlight-kumapark",
   "title": "Starlight",
   "artist": "쿠마파크",
@@ -183,6 +353,36 @@ window.FEATURING = [
   "src": "yt"
  },
  {
+  "id": "yellow-don-malik",
+  "title": "Yellow",
+  "artist": "던말릭",
+  "album": "Yellow",
+  "year": "2017",
+  "cover": "assets/covers/feat/yellow-don-malik.jpg",
+  "url": "https://www.youtube.com/watch?v=u1vjxLx5S_Q",
+  "src": "yt"
+ },
+ {
+  "id": "mowgli-don-malik",
+  "title": "모글리 (Mowgli)",
+  "artist": "던말릭",
+  "album": "모글리 (Mowgli)",
+  "year": "2017",
+  "cover": "assets/covers/feat/mowgli-don-malik.jpg",
+  "url": "https://www.youtube.com/watch?v=jf0tMoNXSv0",
+  "src": "yt"
+ },
+ {
+  "id": "bad-blood-mad-clown",
+  "title": "나쁜 피 (Common Cold Remix)",
+  "artist": "매드클라운",
+  "album": "사랑은 지옥에서 온 개",
+  "year": "2017",
+  "cover": "assets/covers/feat/bad-blood-mad-clown.jpg",
+  "url": "https://vibe.naver.com/track/16660124",
+  "src": "vibe"
+ },
+ {
   "id": "too-cold-primeboi",
   "title": "Too Cold",
   "artist": "프라임보이",
@@ -190,6 +390,26 @@ window.FEATURING = [
   "year": "2017",
   "cover": "assets/covers/feat/too-cold-primeboi.jpg",
   "url": "https://www.youtube.com/watch?v=GeUlbOL_j9A",
+  "src": "yt"
+ },
+ {
+  "id": "whats-good-niel",
+  "title": "잘 지내?",
+  "artist": "니엘",
+  "album": "잘 지내?",
+  "year": "2017",
+  "cover": "assets/covers/feat/whats-good-niel.jpg",
+  "url": "https://www.youtube.com/watch?v=GkgDCzDXzmk",
+  "src": "yt"
+ },
+ {
+  "id": "300km-han-yo-han",
+  "title": "300km",
+  "artist": "한요한",
+  "album": "칼춤",
+  "year": "2017",
+  "cover": "assets/covers/feat/300km-han-yo-han.jpg",
+  "url": "https://www.youtube.com/watch?v=VShnrSIXT2c",
   "src": "yt"
  },
  {
@@ -220,6 +440,16 @@ window.FEATURING = [
   "year": "2018",
   "cover": "assets/covers/feat/finder-nuol.jpg",
   "url": "https://www.youtube.com/watch?v=BI-_nUjLXl4",
+  "src": "yt"
+ },
+ {
+  "id": "portrait-damndef",
+  "title": "Portrait",
+  "artist": "뎀데프",
+  "album": "Portrait",
+  "year": "2018",
+  "cover": "assets/covers/feat/portrait-damndef.jpg",
+  "url": "https://www.youtube.com/watch?v=AE-KfCcta9Y",
   "src": "yt"
  },
  {
@@ -260,6 +490,56 @@ window.FEATURING = [
   "year": "2018",
   "cover": "assets/covers/feat/sky-walker-mild-beats.jpg",
   "url": "https://www.youtube.com/watch?v=TfnlK4ra7_Y",
+  "src": "yt"
+ },
+ {
+  "id": "mommy-kid-milli",
+  "title": "MOMM",
+  "artist": "키드밀리",
+  "album": "Show Me the Money 777 Semi Final",
+  "year": "2018",
+  "cover": "assets/covers/feat/mommy-kid-milli.jpg",
+  "url": "https://www.youtube.com/watch?v=qMkC3Rd9tCE",
+  "src": "yt"
+ },
+ {
+  "id": "noise-woo",
+  "title": "Noise",
+  "artist": "우원재",
+  "album": "af",
+  "year": "2018",
+  "cover": "assets/covers/feat/noise-woo.jpg",
+  "url": "https://www.youtube.com/watch?v=3WGIBdL6wuQ",
+  "src": "yt"
+ },
+ {
+  "id": "the-burden-giriboy",
+  "title": "짐 (The Burden)",
+  "artist": "기리보이",
+  "album": "hightechnology : 3Songs & Instrumentals",
+  "year": "2018",
+  "cover": "assets/covers/feat/the-burden-giriboy.jpg",
+  "url": "https://www.youtube.com/watch?v=LBGhrKDl670",
+  "src": "yt"
+ },
+ {
+  "id": "mijeong-nerdy-coke",
+  "title": "미정",
+  "artist": "너디코크",
+  "album": "인터뷰",
+  "year": "2018",
+  "cover": "assets/covers/feat/mijeong-nerdy-coke.jpg",
+  "url": "https://www.youtube.com/watch?v=k8xL4CsjLa0",
+  "src": "yt"
+ },
+ {
+  "id": "house-keepin-cloudy-beats",
+  "title": "House / Keepin'",
+  "artist": "클라우디 비츠",
+  "album": "4AM",
+  "year": "2019",
+  "cover": "assets/covers/feat/house-keepin-cloudy-beats.jpg",
+  "url": "https://www.youtube.com/watch?v=uJuFUQXP1-8",
   "src": "yt"
  },
  {
@@ -343,6 +623,16 @@ window.FEATURING = [
   "src": "yt"
  },
  {
+  "id": "i-could-do-dead-dbo",
+  "title": "I Could Do Dead",
+  "artist": "디보",
+  "album": "I Could Do Dead",
+  "year": "2019",
+  "cover": "assets/covers/feat/i-could-do-dead-dbo.jpg",
+  "url": "https://vibe.naver.com/track/26099977",
+  "src": "vibe"
+ },
+ {
   "id": "i-m-sick-band-version-giriboy",
   "title": "I'm Sick (Band Version)",
   "artist": "기리보이",
@@ -383,6 +673,16 @@ window.FEATURING = [
   "src": "yt"
  },
  {
+  "id": "jhoncnow-leellamarz",
+  "title": "JHONCNOW",
+  "artist": "릴러말즈",
+  "album": "MARZ 2 AMBITION",
+  "year": "2019",
+  "cover": "assets/covers/feat/jhoncnow-leellamarz.jpg",
+  "url": "https://www.youtube.com/watch?v=udzR_tApXMs",
+  "src": "yt"
+ },
+ {
   "id": "no-rules-somdef",
   "title": "No Rules",
   "artist": "썸데프",
@@ -390,6 +690,16 @@ window.FEATURING = [
   "year": "2019",
   "cover": "assets/covers/feat/no-rules-somdef.jpg",
   "url": "https://www.youtube.com/watch?v=mbpnDU7JLLg",
+  "src": "yt"
+ },
+ {
+  "id": "peace-noah1luv",
+  "title": "PEACE",
+  "artist": "노아원러브",
+  "album": "PEACE",
+  "year": "2019",
+  "cover": "assets/covers/feat/peace-noah1luv.jpg",
+  "url": "https://www.youtube.com/watch?v=-RXp0kTh12s",
   "src": "yt"
  },
  {
@@ -403,6 +713,26 @@ window.FEATURING = [
   "src": "yt"
  },
  {
+  "id": "business-class-young-b",
+  "title": "Business class",
+  "artist": "양홍원",
+  "album": "Stranger",
+  "year": "2019",
+  "cover": "assets/covers/feat/business-class-young-b.jpg",
+  "url": "https://www.youtube.com/watch?v=ZWRwOSvZ60o",
+  "src": "yt"
+ },
+ {
+  "id": "gun-powder-loxx",
+  "title": "GUN POWDER",
+  "artist": "록스 펑크맨",
+  "album": "THE RED APPLE",
+  "year": "2019",
+  "cover": "assets/covers/feat/gun-powder-loxx.jpg",
+  "url": "https://www.youtube.com/watch?v=hcWVydGWgkc",
+  "src": "yt"
+ },
+ {
   "id": "war-avin",
   "title": "WAR",
   "artist": "아빈",
@@ -410,6 +740,26 @@ window.FEATURING = [
   "year": "2019",
   "cover": "assets/covers/feat/war-avin.jpg",
   "url": "https://www.youtube.com/watch?v=2wYcFOkY_gI",
+  "src": "yt"
+ },
+ {
+  "id": "wtf-leellamarz",
+  "title": "W.T.F",
+  "artist": "릴러말즈",
+  "album": "[ LEELLAMARZ ] IS DIFFERENT.",
+  "year": "2019",
+  "cover": "assets/covers/feat/wtf-leellamarz.jpg",
+  "url": "https://www.youtube.com/watch?v=t1jPTMblQBo",
+  "src": "yt"
+ },
+ {
+  "id": "boy-remix-kid-milli",
+  "title": "BOY Remix",
+  "artist": "키드밀리",
+  "album": "BEIGE 0.5",
+  "year": "2020",
+  "cover": "assets/covers/feat/boy-remix-kid-milli.jpg",
+  "url": "https://www.youtube.com/watch?v=5cF5Btnmp0E",
   "src": "yt"
  },
  {
@@ -450,6 +800,36 @@ window.FEATURING = [
   "year": "2020",
   "cover": "assets/covers/feat/never-better-noah1luv.jpg",
   "url": "https://www.youtube.com/watch?v=-4cJVCMJb4I",
+  "src": "yt"
+ },
+ {
+  "id": "mirror-superbee",
+  "title": "거울 (Mirror)",
+  "artist": "수퍼비",
+  "album": "Rap Legend 2",
+  "year": "2020",
+  "cover": "assets/covers/feat/mirror-superbee.jpg",
+  "url": "https://www.youtube.com/watch?v=BXbKa0EqW8E",
+  "src": "yt"
+ },
+ {
+  "id": "hangover-kim-seungmin",
+  "title": "숙취",
+  "artist": "김승민",
+  "album": "Rio Loves Tokyo Part.2",
+  "year": "2020",
+  "cover": "assets/covers/feat/hangover-kim-seungmin.jpg",
+  "url": "https://www.youtube.com/watch?v=V4Ycr0wNVBA",
+  "src": "yt"
+ },
+ {
+  "id": "veteran-bryn",
+  "title": "Veteran",
+  "artist": "브린",
+  "album": "SILKMOTH",
+  "year": "2020",
+  "cover": "assets/covers/feat/veteran-bryn.jpg",
+  "url": "https://www.youtube.com/watch?v=orp2q9RY5zQ",
   "src": "yt"
  },
  {
@@ -513,6 +893,16 @@ window.FEATURING = [
   "src": "yt"
  },
  {
+  "id": "tournament-i",
+  "title": "Tournament",
+  "artist": "i",
+  "album": "Tournament vol.1",
+  "year": "2020",
+  "cover": "assets/covers/feat/tournament-i.jpg",
+  "url": "https://www.youtube.com/watch?v=m1WouVQ6dzg",
+  "src": "yt"
+ },
+ {
   "id": "swim-taeo",
   "title": "Swim",
   "artist": "태오",
@@ -533,6 +923,16 @@ window.FEATURING = [
   "src": "yt"
  },
  {
+  "id": "molla-swings",
+  "title": "몰라?",
+  "artist": "스윙스",
+  "album": "Upgrade IV",
+  "year": "2020",
+  "cover": "assets/covers/feat/molla-swings.jpg",
+  "url": "https://vibe.naver.com/track/39886016",
+  "src": "vibe"
+ },
+ {
   "id": "blame-my-circle-ph-1",
   "title": "BLAME MY CIRCLE",
   "artist": "pH-1",
@@ -540,6 +940,26 @@ window.FEATURING = [
   "year": "2020",
   "cover": "assets/covers/feat/blame-my-circle-ph-1.jpg",
   "url": "https://www.youtube.com/watch?v=eELnb74_4vU",
+  "src": "yt"
+ },
+ {
+  "id": "john-cena-yumdda",
+  "title": "존시나",
+  "artist": "염따",
+  "album": "살아숨셔 3",
+  "year": "2020",
+  "cover": "assets/covers/feat/john-cena-yumdda.jpg",
+  "url": "https://www.youtube.com/watch?v=xxmcC4oG6Pw",
+  "src": "yt"
+ },
+ {
+  "id": "sikhu-ttang-olltii",
+  "title": "식후땡",
+  "artist": "올티",
+  "album": "식후땡",
+  "year": "2020",
+  "cover": "assets/covers/feat/sikhu-ttang-olltii.jpg",
+  "url": "https://www.youtube.com/watch?v=w69uGSJNG6M",
   "src": "yt"
  },
  {
@@ -583,6 +1003,16 @@ window.FEATURING = [
   "src": "yt"
  },
  {
+  "id": "open-up-mirani",
+  "title": "Open UP",
+  "artist": "미란이",
+  "album": "Daisy",
+  "year": "2021",
+  "cover": "assets/covers/feat/open-up-mirani.jpg",
+  "url": "https://www.youtube.com/watch?v=iWIHe4SdEBc",
+  "src": "yt"
+ },
+ {
   "id": "face-id-epik-high",
   "title": "Face ID",
   "artist": "에픽하이",
@@ -590,6 +1020,16 @@ window.FEATURING = [
   "year": "2021",
   "cover": "assets/covers/feat/face-id-epik-high.jpg",
   "url": "https://www.youtube.com/watch?v=xBsHAyB73Rk",
+  "src": "yt"
+ },
+ {
+  "id": "fana-funk-hwana",
+  "title": "FANA Funk",
+  "artist": "화나",
+  "album": "FANATIIC",
+  "year": "2021",
+  "cover": "assets/covers/feat/fana-funk-hwana.jpg",
+  "url": "https://www.youtube.com/watch?v=Gi2kAyz9h5s",
   "src": "yt"
  },
  {
@@ -633,6 +1073,26 @@ window.FEATURING = [
   "src": "yt"
  },
  {
+  "id": "thorn-jo-gwang-il",
+  "title": "가시",
+  "artist": "조광일",
+  "album": "Show Me the Money 10 Episode 2",
+  "year": "2021",
+  "cover": "assets/covers/feat/thorn-jo-gwang-il.jpg",
+  "url": "https://www.youtube.com/watch?v=TwKTfw1Nrpw",
+  "src": "yt"
+ },
+ {
+  "id": "plus-82-paloalto",
+  "title": "+82",
+  "artist": "팔로알토",
+  "album": "Show Me the Money 10 Final",
+  "year": "2021",
+  "cover": "assets/covers/feat/plus-82-paloalto.jpg",
+  "url": "https://www.youtube.com/watch?v=d0aPhFTDSiI",
+  "src": "yt"
+ },
+ {
   "id": "last-night-queen-wa-abii",
   "title": "Last Night",
   "artist": "퀸 와사비",
@@ -653,6 +1113,16 @@ window.FEATURING = [
   "src": "yt"
  },
  {
+  "id": "run-nafla",
+  "title": "run!",
+  "artist": "나플라",
+  "album": "natural high",
+  "year": "2021",
+  "cover": "assets/covers/feat/run-nafla.jpg",
+  "url": "https://www.youtube.com/watch?v=l_j7g2lRYN8",
+  "src": "yt"
+ },
+ {
   "id": "outside-gonggonggoo009",
   "title": "밖 (outside)",
   "artist": "공공구",
@@ -663,6 +1133,26 @@ window.FEATURING = [
   "src": "yt"
  },
  {
+  "id": "nonhae-gaeko",
+  "title": "논해",
+  "artist": "개코",
+  "album": "논해",
+  "year": "2021",
+  "cover": "assets/covers/feat/nonhae-gaeko.jpg",
+  "url": "https://www.youtube.com/watch?v=o1PsMVCZNCs",
+  "src": "yt"
+ },
+ {
+  "id": "far-doplamingo",
+  "title": "멀리 안 나갈게. 연락 줄게",
+  "artist": "돕플라밍고",
+  "album": "무문관",
+  "year": "2021",
+  "cover": "assets/covers/feat/far-doplamingo.jpg",
+  "url": "https://vibe.naver.com/track/51938424",
+  "src": "vibe"
+ },
+ {
   "id": "ddkd-rosy",
   "title": "DDKD",
   "artist": "허성현 (Huh)",
@@ -670,6 +1160,16 @@ window.FEATURING = [
   "year": "2022",
   "cover": "assets/covers/feat/ddkd-rosy.jpg",
   "url": "https://www.youtube.com/watch?v=HKsLk6W8RHc",
+  "src": "yt"
+ },
+ {
+  "id": "no-way-black-ship",
+  "title": "No Way",
+  "artist": "블랙쉽",
+  "album": "Bombtrack",
+  "year": "2022",
+  "cover": "assets/covers/feat/no-way-black-ship.jpg",
+  "url": "https://www.youtube.com/watch?v=Q68do6cTOvU",
   "src": "yt"
  },
  {
@@ -753,6 +1253,26 @@ window.FEATURING = [
   "src": "yt"
  },
  {
+  "id": "runaway-kvsh",
+  "title": "Runaway",
+  "artist": "Kvsh",
+  "album": "Sin City",
+  "year": "2022",
+  "cover": "assets/covers/feat/runaway-kvsh.jpg",
+  "url": "https://www.youtube.com/watch?v=1oWyMrVyg9U",
+  "src": "yt"
+ },
+ {
+  "id": "evidence-kitsyojii",
+  "title": "증거",
+  "artist": "키츠요지",
+  "album": "#freekitsyojii",
+  "year": "2023",
+  "cover": "assets/covers/feat/evidence-kitsyojii.jpg",
+  "url": "https://www.youtube.com/watch?v=jBo8vgLhC0U",
+  "src": "yt"
+ },
+ {
   "id": "disco-energy-uhm-jung-hwa",
   "title": "Disco Energy",
   "artist": "엄정화",
@@ -813,6 +1333,16 @@ window.FEATURING = [
   "src": "yt"
  },
  {
+  "id": "as-much-as-me-way-ched",
+  "title": "나만큼만",
+  "artist": "웨이체드",
+  "album": "BLEND",
+  "year": "2024",
+  "cover": "assets/covers/feat/as-much-as-me-way-ched.jpg",
+  "url": "https://vibe.naver.com/track/85528305",
+  "src": "vibe"
+ },
+ {
   "id": "wish-you-bad-way-ched",
   "title": "Wish You Bad",
   "artist": "웨이체드",
@@ -820,6 +1350,36 @@ window.FEATURING = [
   "year": "2024",
   "cover": "assets/covers/feat/wish-you-bad-way-ched.jpg",
   "url": "https://www.youtube.com/watch?v=tXREOhbxMRM",
+  "src": "yt"
+ },
+ {
+  "id": "turbulence-yungin",
+  "title": "Turbulence",
+  "artist": "YUNGIN",
+  "album": "Did You Know? Part 1",
+  "year": "2024",
+  "cover": "assets/covers/feat/turbulence-yungin.jpg",
+  "url": "https://www.youtube.com/watch?v=sQwTuFO5PLM",
+  "src": "yt"
+ },
+ {
+  "id": "requiem-kid-milli",
+  "title": "Requiem",
+  "artist": "키드밀리",
+  "album": "스테이지 파이터(STF) Original Vol.3",
+  "year": "2024",
+  "cover": "assets/covers/feat/requiem-kid-milli.jpg",
+  "url": "https://www.youtube.com/watch?v=uGaFj3JvozA",
+  "src": "yt"
+ },
+ {
+  "id": "jarin-gobi-lil-cherry",
+  "title": "자린고비",
+  "artist": "릴체리",
+  "album": "자린고비",
+  "year": "2024",
+  "cover": "assets/covers/feat/jarin-gobi-lil-cherry.jpg",
+  "url": "https://www.youtube.com/watch?v=RkAj5VkCI5o",
   "src": "yt"
  },
  {
@@ -843,6 +1403,36 @@ window.FEATURING = [
   "src": "yt"
  },
  {
+  "id": "jongsari-jinbo",
+  "title": "종살이",
+  "artist": "진보",
+  "album": "Jbfm",
+  "year": "2025",
+  "cover": "assets/covers/feat/jongsari-jinbo.jpg",
+  "url": "https://vibe.naver.com/track/97502484",
+  "src": "vibe"
+ },
+ {
+  "id": "city-life-ara",
+  "title": "City Life",
+  "artist": "아라",
+  "album": "하우스 오브 걸스: 힙합 컬래버레이션 Episode 4",
+  "year": "2025",
+  "cover": "assets/covers/feat/city-life-ara.jpg",
+  "url": "https://www.youtube.com/watch?v=RPvCG_ugljA",
+  "src": "yt"
+ },
+ {
+  "id": "call-my-bluff-sik-k",
+  "title": "CALL MY BLUFF",
+  "artist": "식케이",
+  "album": "ANTIHERO",
+  "year": "2026",
+  "cover": "assets/covers/feat/call-my-bluff-sik-k.jpg",
+  "url": "https://www.youtube.com/watch?v=nmo1FY3vSyM",
+  "src": "yt"
+ },
+ {
   "id": "back-down-mushvenom",
   "title": "내리고 (BACK DOWN)",
   "artist": "머쉬베놈",
@@ -850,6 +1440,16 @@ window.FEATURING = [
   "year": "2026",
   "cover": "assets/covers/feat/back-down-mushvenom.jpg",
   "url": "https://www.youtube.com/watch?v=Di375ODZUAk",
+  "src": "yt"
+ },
+ {
+  "id": "speeed-bumkey",
+  "title": "SPEEED",
+  "artist": "범키",
+  "album": "SPEEED",
+  "year": "2026",
+  "cover": "assets/covers/feat/speeed-bumkey.jpg",
+  "url": "https://www.youtube.com/watch?v=rZcHK6__I7Q",
   "src": "yt"
  },
  {
