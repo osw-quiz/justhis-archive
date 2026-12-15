@@ -725,7 +725,7 @@ body[data-view="mobile"] .dg-stage {
 }
 /* 모바일 셸프 — 좁은 화면에 양옆 앨범까지 보이도록 조금 작게 */
 body[data-view="mobile"] .dg-shelf { --dgw: 154px; perspective: 1400px; }
-body[data-view="mobile"] .dg-grid { padding: 4px calc(var(--gut) - 10px) 26px; }
+body[data-view="mobile"] .dg-grid { padding: 4px var(--gut) 26px; }
 body[data-view="mobile"] .dg-grid-in { grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 18px 12px; }
 body[data-view="mobile"] .dg-gcell-t { font-size: 11px; }
 body[data-view="mobile"] .dg-detail { margin-top: 16px; padding-top: 14px; min-height: 0; }

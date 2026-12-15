@@ -476,20 +476,21 @@
       return {
         x: W / 2,
         y: H / 2 + (ring.ry + ring.R * Math.sin(t) - lift * Math.cos(t)) * sN,
-        size: ring.dgw * FRONT_PS * sN
+        size: ring.dgw * FRONT_PS * sN * 1.3
       };
     }
     /* shelf */
     var d = Math.round(shelf.pos) - shelf.pos;
     var ad = Math.abs(d);
-    var zi = 112 - Math.min(ad, 5) * 26;
-    var s = shelf.persp / Math.max(120, shelf.persp - zi);
     var near = Math.max(0, 1 - ad);
+    /* 카드 중심의 실제 z — 아이템 zi + pop 이 앞으로 내미는 104px 까지 포함해야 조명이 카드 중심에 앉는다 */
+    var zi = (112 - Math.min(ad, 5) * 26) + 104 * near;
+    var s = shelf.persp / Math.max(120, shelf.persp - zi);
     var oy = H * 0.44;
     return {
       x: W / 2 + shelfX(d) * s,
       y: oy + (H / 2 - shelf.lift * near - oy) * s,
-      size: shelf.dgw * (0.64 + 0.52 * near) * s
+      size: shelf.dgw * (0.64 + 0.52 * near) * s * 1.15
     };
   }
 
