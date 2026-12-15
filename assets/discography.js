@@ -154,8 +154,12 @@
       }).join('') +
       '</div>' +
 
-      '<div class="dg-hintline"><span id="dg-hint"><b>DRAG</b> 또는 <b>휠</b>로 돌리기</span><span>한 번 누르면 선택 · 한 번 더 누르면 트랙</span></div>';
+;
 
+    var hintEl = document.createElement('div');
+    hintEl.className = 'dg-hintline';
+    hintEl.innerHTML = '<span id="dg-hint"><b>DRAG</b> 또는 <b>휠</b>로 돌리기</span><span>한 번 누르면 선택 · 한 번 더 누르면 트랙</span>';
+    stage.parentNode.insertBefore(hintEl, stage);
     views.ring = $('#dg-ring');
     views.shelf = $('#dg-shelf');
     views.proj = $('#dg-proj');
@@ -245,7 +249,7 @@
       var xi = (i - (N - 1) / 2) * shelf.gap;
       var dist = Math.abs(i - focusIdx);
       var angT = i === focusIdx ? 14 : 37;
-      var brT = 1 - Math.min(dist, 4) / 4 * 0.42;
+      var brT = 1 - Math.min(dist, 6) / 6 * 0.30;
       if (force) { shelf.angs[i] = angT; shelf.brs[i] = brT; }
       else {
         shelf.angs[i] += (angT - shelf.angs[i]) * 0.16;
@@ -299,11 +303,24 @@
     }
   }
 
+  function mixHex(a, b, t) {
+    var pa = hex2rgb(a), pb = hex2rgb(b);
+    if (!pa || !pb) return b;
+    var o = '#';
+    for (var i = 0; i < 3; i++) o += ('0' + Math.round(pa[i] * (1 - t) + pb[i] * t).toString(16)).slice(-2);
+    return o;
+  }
+  function hex2rgb(h) {
+    h = String(h || '').replace('#', '');
+    if (h.length !== 6) return null;
+    return [parseInt(h.slice(0, 2), 16), parseInt(h.slice(2, 4), 16), parseInt(h.slice(4, 6), 16)];
+  }
+
   function renderProj(instant) {
     var r = REL[state.focus];
     var pal = r.pal || {};
-    views.proj.style.background = pal.pale2 || '#cfdbd2';
-    views.proj.style.setProperty('--tint', pal.pale || '#cfdbd2');
+    views.proj.style.background = mixHex(pal.d, '#cbd8cf', 0.90);
+    views.proj.style.setProperty('--tint', mixHex(pal.d, '#dfe8e1', 0.86));
     var next = washes[proj.washed ^ 1];
     next.style.backgroundImage = 'url("' + r.cover + '")';
     next.classList.add('is-on');

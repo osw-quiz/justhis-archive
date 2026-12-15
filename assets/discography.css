@@ -76,13 +76,12 @@
   transition: opacity .55s ease, visibility .55s;
 }
 .dg-view.is-on { opacity: 1; visibility: visible; }
-.dg-stage[data-mode="grid"] .dg-hintline { display: none; }
 .dg-hintline {
-  position: absolute; left: 0; right: 0; bottom: 8px;
   display: flex; justify-content: space-between; gap: 16px;
-  font-family: var(--mono); font-size: 8.5px; letter-spacing: .22em;
+  padding: 10px 2px 0;
+  font-family: var(--mono); font-size: 8.5px; letter-spacing: .2em;
   color: var(--dim); text-transform: uppercase;
-  pointer-events: none; z-index: 4;
+  pointer-events: none;
 }
 .dg-hintline b { font-weight: 400; color: var(--accent-ink); }
 
@@ -316,7 +315,7 @@ body[data-theme="light"] .dg-shelf-shadow { background: linear-gradient(180deg, 
 /* ── PROJECTION (유년 · LIT Live Performance 배경 모티브) ─ */
 .dg-proj {
   position: absolute; inset: 0;
-  background: #c7d5cb;
+  background: #cbd8cf;
   color: #12211a;
   overflow: hidden;
   cursor: grab;
@@ -493,7 +492,7 @@ body[data-theme="light"] .dg-shelf-shadow { background: linear-gradient(180deg, 
   transition: opacity .55s ease, transform .55s cubic-bezier(.16, 1, .3, 1);
 }
 .dg-grid.is-in .dg-gcell { opacity: 1; transform: none; }
-.dg-gcell-art { position: relative; z-index: 1; aspect-ratio: 1; overflow: hidden; border: 1px solid var(--hair-2); transition: border-color .4s ease, box-shadow 1.4s ease; }
+.dg-gcell-art { display: block; position: relative; z-index: 1; aspect-ratio: 1; overflow: hidden; border: 1px solid var(--hair-2); transition: border-color .4s ease, box-shadow 1.4s ease; }
 .dg-gcell .dg-light { --dgw: 116px; }
 .dg-gcell.is-focus .dg-gcell-art { box-shadow: 0 0 0 1px var(--accent), -14px 0 34px -10px var(--l), 14px 0 34px -10px var(--r); }
 .dg-gcell-art img { width: 100%; height: 100%; object-fit: cover; transition: transform .8s cubic-bezier(.16, 1, .3, 1), filter .4s ease; filter: saturate(.94) brightness(.94); }
@@ -699,8 +698,7 @@ body[data-view="mobile"] .dg-stage {
   height: 372px;
   margin-top: 12px;
 }
-body[data-view="mobile"] .dg-stage[data-mode="grid"] .dg-hintline { display: none; }
-.dg-hintline { font-size: 7px; letter-spacing: .14em; bottom: 2px; }
+body[data-view="mobile"] .dg-hintline { font-size: 6.5px; letter-spacing: .1em; padding-top: 8px; }
 body[data-view="mobile"] .dg-hintline span:last-child { display: none; }
 body[data-view="mobile"] .dg-proj-gate { inset: 6px; border-radius: 18px / 24px; box-shadow: 0 0 0 8px #0b0d0c, inset 0 0 40px rgba(0,0,0,.16); }
 body[data-view="mobile"] .dg-proj-top { top: 14px; font-size: 6.5px; letter-spacing: .42em; }
