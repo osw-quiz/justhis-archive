@@ -138,7 +138,7 @@
       '<div class="dg-pj-vig" aria-hidden="true"></div>' +
       '<div class="dg-pj-grain" aria-hidden="true"></div>' +
       '<div class="dg-pj-scan" aria-hidden="true"></div>' +
-      '<div class="dg-pj-type">' +
+      '<div class="dg-pj-type"><div class="dg-pj-scrim" aria-hidden="true"></div>' +
       '<p class="dg-pj-top">JUSTHIS · LIT LIVE PERFORMANCE — 유년</p>' +
       '<p class="dg-pj-title" id="dg-pj-title"></p>' +
       '<p class="dg-pj-sub" id="dg-pj-sub"></p>' +
@@ -274,7 +274,8 @@
   var shelf = { pos: N - 1, vel: 0, gap: 124, last: null, gapStep: 0 };
 
   function layoutShelf() {
-    shelf.gap = dgw * 0.63;
+    var sd = parseFloat(getComputedStyle(views.shelf).getPropertyValue('--dgw')) || dgw;
+    shelf.gap = sd * 0.45;
     shelf.pos = clamp(shelf.pos, 0, N - 1);
     applyShelf(true);
   }
