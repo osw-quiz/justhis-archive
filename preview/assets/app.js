@@ -1434,7 +1434,7 @@
   wire();
 
   /* 자동 버전 체크 — 새 버전 배포 시 스크롤 위치 유지하며 자동 새로고침 */
-  var SITE_VER = '164';
+  var SITE_VER = '165';
   (function restoreScrollAfterReload() {
     try {
       var savedY = sessionStorage.getItem('wthp_scroll_y');
@@ -1661,7 +1661,7 @@
   var lessBtn = document.getElementById('lib-less-btn');
 
   var DATA = null, LOADING = false, TRIES = 0;
-  var HITS = [], Q = '', EXPANDED = false, T0 = 0;
+  var HITS = [], Q = '', EXPANDED = false, ELAPSED = 0;
   /* v164 — 검색 결과는 3개만 미리보기 → `나머지 N개 더 보기`로 전체 → `접기 ↑`로 다시 3개 */
   var PER = 3;
   function nfmt(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
@@ -1685,7 +1685,7 @@
     }
     LOADING = true; TRIES++;
     if (!DATA) setState('자막 색인을 불러오는 중…');
-    fetch('assets/transcripts.json?v=164', { cache: 'no-cache' })
+    fetch('assets/transcripts.json?v=165', { cache: 'no-cache' })
       .then(function (r) { return r.ok ? r.json() : null; })
       .then(function (d) {
         LOADING = false;
@@ -1721,6 +1721,7 @@
   function run(query, keepLimit) {
     Q = String(query || '').trim();
     if (!DATA) { load(); return; }
+    var t0 = Date.now();
     var tokens = Q.split(/\s+/).filter(Boolean).map(norm);
     var hits = [];
     if (tokens.length) {
@@ -1749,8 +1750,8 @@
       });
     }
     HITS = hits;
+    ELAPSED = Date.now() - t0;   /* 화면을 다시 그릴 때도 늘어나지 않도록 검색 시간만 잰다 */
     if (!keepLimit) EXPANDED = false;
-    T0 = Date.now();
     render(tokens);
   }
 
@@ -1779,7 +1780,7 @@
     var nv = Object.keys(vids).length;
     countEl.hidden = false;
     countEl.innerHTML = '“<b>' + esc(Q) + '</b>” — 영상 <b>' + nv + '</b>편 · 순간 <b>' + HITS.length + '</b>곳' +
-      (HITS.length ? ' <span style="opacity:.7">(' + (Date.now() - T0) + 'ms)</span>' : '');
+      (HITS.length ? ' <span style="opacity:.7">(' + ELAPSED + 'ms)</span>' : '');
 
     if (!HITS.length) {
       resEl.innerHTML = '';
