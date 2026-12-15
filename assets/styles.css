@@ -1101,6 +1101,8 @@ body[data-theme="light"] .tl-axis {
 .xp-wrap.is-open { grid-template-rows: 1fr; }
 .xp-in { overflow: hidden; min-height: 0; opacity: 0; transition: opacity .22s ease; }
 .xp-wrap.is-open .xp-in { opacity: 1; }
+/* PC 사이드 패널은 .xp-wrap 을 거치지 않고 .xp-in 이 바로 들어간다 — 늘 보이게 둔다 */
+.tl-side .xp-in { opacity: 1; transition: none; }
 .xp-pad, .xp-wrap-row .xp-pad, .xp-wrap-rail .xp-pad {
   padding: 24px 0 28px; background: var(--bg-2);
   border-top: 1px solid var(--hair);
