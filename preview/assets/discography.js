@@ -735,6 +735,20 @@
     kick();
   }
 
+  /* 섹션 머리말 — 모드에 따라 '음반' ↔ '피처링' 으로 바뀐다 */
+  var secTxt = null;
+  function cacheSecText() {
+    var tn = $('.dg .sec-title .t-num'), pc = $('.dg .sec-sub .sub-pc'), mb = $('.dg .sec-sub .sub-mb');
+    secTxt = {
+      tn: tn, pc: pc, mb: mb,
+      tn0: tn ? tn.textContent : '', pc0: pc ? pc.innerHTML : '', mb0: mb ? mb.innerHTML : ''
+    };
+  }
+  var FEAT_PC = '저스디스가 다른 아티스트의 앨범에 피처링으로 참여한 곡만 모았습니다.<br>' +
+    '작은 커버 아이콘을 누르면 원문 — 대개 유튜브 공식 영상 — 이 새 창에서 열립니다.<br>' +
+    '앨범·발매일·커버는 실제 발매 정보로 하나씩 확인했습니다.';
+  var FEAT_MB = '다른 아티스트의 앨범에 피처링으로 참여한 곡만 모았습니다. 커버를 누르면 원문이 새 창에서 열립니다.';
+
   /* 피처링 모드에서는 좌우 화살표·카운터가 의미가 없다 — 감추고 머리말 숫자를 바꿔 단다 */
   function syncFeatChrome() {
     var feat = state.mode === 'feat';
@@ -742,6 +756,9 @@
     if (nav) nav.hidden = feat;
     var meta = document.getElementById('dg-meta');
     if (meta) meta.textContent = feat ? (FEAT.length + ' FEATURING TRACKS') : (N + ' RELEASES');
+    if (secTxt && secTxt.tn) secTxt.tn.textContent = feat ? '피처링' : secTxt.tn0;
+    if (secTxt && secTxt.pc) secTxt.pc.innerHTML = feat ? FEAT_PC : secTxt.pc0;
+    if (secTxt && secTxt.mb) secTxt.mb.innerHTML = feat ? FEAT_MB : secTxt.mb0;
     document.body.classList.toggle('dg-feat-on', feat);
   }
 
@@ -1038,6 +1055,7 @@
   function init() {
     warmCovers();   /* 커버 13장 프리로드·디코드 — 링을 빨리 돌려도 빈 카드가 없다 */
     build();
+    cacheSecText();
     var meta = document.getElementById('dg-meta');
     if (meta) meta.textContent = N + ' RELEASES';
     var nn = document.getElementById('dg-n');
