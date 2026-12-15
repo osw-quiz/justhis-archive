@@ -73,18 +73,24 @@
 .dg-stage {
   position: relative;
   width: 100%;
-  height: 370px;
+  height: 400px;
   overflow: clip;
   isolation: isolate;
   --dgw: 124px;          /* 음반 앞면 한 변 */
   --tilt: 17deg;         /* 링을 내려다보는 각 */
   --persp: 2000px;       /* 깊은 원근 */
   --po: 50%;             /* 소실점 높이 */
-  /* 스테이지 위의 터치는 전부 JS가 받는다 — 브라우저 스크롤이 제스처를 가로쳘하면
-     pointercancel이 들어와 드래그가 죽는다. 세로 제스처는 JS가 페이지를 대신 스크롤한다. */
-  touch-action: none;
+  /* 세로 스크롤은 브라우저 기본에 맡긴다 — JS가 페이지를 대신 스크롤하지 않는다.
+     가로 드래그만 우리가 받으므로 touch-action은 가로를 막고(pan-y 아님), 세로는 통과시킨다. */
+  touch-action: pan-y;
+  overscroll-behavior: auto;
   -webkit-user-select: none; user-select: none;
 }
+/* 레이아웃 측정 중에는 전환을 끈다 — 트랜지션 중간값으로 크기를 재면 잘림이 남는다 */
+.dg-stage.is-measuring .dg-pop,
+.dg-stage.is-measuring .dg-yaw,
+.dg-stage.is-measuring .dg-light,
+.dg-stage.is-measuring .dg-front { transition: none !important; }
 /* 전체 보기는 세로 스크롤 영역 — 무대도 손을 뗀다 (touch-action은 자손과 교차 적용된다)
    그리고 무대 높이를 링 고정값에서 풀어 카드 높이에 딱 맞춘다 */
 /* 셸프 — 중앙 앨범이 떠오르고 커지므로 위 공간을 더 주고 자르지 않는다 */
@@ -138,7 +144,7 @@ body[data-view="mobile"] .dg-stage[data-mode="grid"] {
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
   box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .22);
-  transition: box-shadow 1.6s cubic-bezier(.22, 1, .36, 1);
+  transition: box-shadow .3s cubic-bezier(.22, 1, .36, 1);
 }
 .dg-front img {
   width: 100%; height: 100%; object-fit: cover;
@@ -245,7 +251,8 @@ body[data-view="mobile"] .dg-stage[data-mode="grid"] {
   transform-style: preserve-3d;
   -webkit-transform-style: preserve-3d;
   transform: translate3d(0, var(--py, 0px), var(--pz, 0px)) scale(var(--ps, 1));
-  transition: transform .62s cubic-bezier(.16, 1, .3, 1);
+  /* 스포트는 거의 즉각 — 0.26s */
+  transition: transform .26s cubic-bezier(.22, 1, .36, 1);
 }
 
 /* 밝기 감쇠는 각 면에만 건다 — 3D 박스에 filter를 걸면 preserve-3d가 풀린다 */
@@ -277,14 +284,15 @@ body[data-theme="light"] .dg-item.is-front .dg-front {
   pointer-events: none;
   z-index: 0;
   opacity: 0;
-  transform: translate3d(var(--lx, 0px), var(--ly, 0px), 0) scale(.9);
-  transition: opacity .9s cubic-bezier(.22, 1, .36, 1), transform 1s cubic-bezier(.22, 1, .36, 1);
+  transform: translate3d(var(--lx, 0px), var(--ly, 0px), 0) scale(.94);
+  will-change: transform, opacity;
+  transition: opacity .3s cubic-bezier(.22, 1, .36, 1), transform .24s cubic-bezier(.22, 1, .36, 1);
 }
 .dg-light.is-on { opacity: 1; transform: translate3d(var(--lx, 0px), var(--ly, 0px), 0) scale(1); }
 .dg-light-photo {
   position: absolute; left: 50%; top: 50%;
-  width: calc(var(--dgw) * 1.72); height: calc(var(--dgw) * 1.72);
-  margin-left: calc(var(--dgw) * -0.86); margin-top: calc(var(--dgw) * -0.86);
+  width: calc(var(--dgw) * 1.5); height: calc(var(--dgw) * 1.5);
+  margin-left: calc(var(--dgw) * -0.75); margin-top: calc(var(--dgw) * -0.75);
   background-size: cover; background-position: center;
   background-repeat: no-repeat;
   filter: blur(38px) saturate(1.95) brightness(1.12);
@@ -294,27 +302,26 @@ body[data-theme="light"] .dg-item.is-front .dg-front {
 }
 .dg-light-pool {
   position: absolute; left: 50%; top: 50%;
-  width: calc(var(--dgw) * 2.6); height: calc(var(--dgw) * 0.9);
-  margin-left: calc(var(--dgw) * -1.3); margin-top: calc(var(--dgw) * -0.45);
+  width: calc(var(--dgw) * 2.3); height: calc(var(--dgw) * 1.15);
+  margin-left: calc(var(--dgw) * -1.15); margin-top: calc(var(--dgw) * -0.575);
   background: radial-gradient(ellipse 50% 50% at 50% 50%,
-    color-mix(in srgb, var(--d) 34%, transparent) 0%, transparent 72%);
-  filter: blur(30px);
+    color-mix(in srgb, var(--d) 40%, transparent) 0%, transparent 72%);
   mix-blend-mode: screen;
 }
 /* 핀포인트 스포트 — 중앙 음반 바로 뒤에 모이는 강한 빛 */
 .dg-light-spot {
   position: absolute; left: 50%; top: 50%;
-  width: calc(var(--dgw) * 1.42); height: calc(var(--dgw) * 1.42);
-  margin-left: calc(var(--dgw) * -0.71); margin-top: calc(var(--dgw) * -0.71);
+  width: calc(var(--dgw) * 1.55); height: calc(var(--dgw) * 1.55);
+  margin-left: calc(var(--dgw) * -0.775); margin-top: calc(var(--dgw) * -0.775);
   border-radius: 50%;
   background: radial-gradient(circle at 50% 50%,
-    color-mix(in srgb, var(--d) 60%, #ffffff) 0%,
-    color-mix(in srgb, var(--d) 88%, transparent) 26%,
-    color-mix(in srgb, var(--l) 62%, transparent) 52%,
+    color-mix(in srgb, var(--d) 52%, #ffffff) 0%,
+    color-mix(in srgb, var(--d) 86%, transparent) 24%,
+    color-mix(in srgb, var(--l) 60%, transparent) 50%,
     transparent 76%);
-  filter: blur(16px) saturate(1.25);
+  filter: saturate(1.22);
   mix-blend-mode: screen;
-  opacity: .92;
+  opacity: 1;
 }
 body[data-theme="light"] .dg-light-spot {
   background: radial-gradient(circle at 50% 50%,
@@ -361,10 +368,10 @@ body[data-theme="light"] .dg-light-photo { opacity: .52; filter: blur(52px) satu
   transform-style: preserve-3d;
   -webkit-transform-style: preserve-3d;
   transform: rotateY(90deg);
-  transition: transform .6s cubic-bezier(.22, 1, .36, 1);
+  transition: transform .3s cubic-bezier(.22, 1, .36, 1);
 }
-/* 링이 멈추면 맨 앞 앨범만 카메라 쪽으로 돌아와 커버를 보여준다 */
-.dg-ring.is-idle .dg-ritem.is-front .dg-yaw { transform: rotateY(0deg); }
+/* 스포트 받는 맨 앞 앨범은 언제나 카메라 정면 — 커버를 똑바로 보여준다 */
+.dg-ritem.is-front .dg-yaw { transform: rotateY(0deg); }
 
 /* 회전 중(드래그)에만 승격 — 평소엔 레이어를 만들지 않는다 */
 .dg-ring.is-drag .dg-ritem,
@@ -413,7 +420,7 @@ body[data-theme="light"] .dg-ringfade {
   perspective: 1700px;
   perspective-origin: 50% 44%;
   cursor: grab;
-  touch-action: none;
+  touch-action: pan-y;
 }
 .dg-shelf:active { cursor: grabbing; }
 .dg-shelf-in {
@@ -501,14 +508,14 @@ body[data-theme="light"] .dg-shelf-shadow { background: radial-gradient(ellipse 
 }
 .dg-gcell.is-focus .dg-gcell-t { color: var(--ink); }
 .dg-gform {
-  position: absolute; right: 6px; top: 6px;
-  padding: 3px 5px 2px;
-  background: rgba(5, 5, 5, .72);
-  font-family: var(--mono); font-size: 7px; letter-spacing: .12em;
-  color: #fff; text-transform: uppercase;
+  position: absolute; right: 0; top: 0;
+  padding: 4px 7px 3px;
+  background: rgba(5, 5, 5, .78);
+  font-family: var(--sans); font-size: 9px; font-weight: 600; letter-spacing: .04em;
+  color: #fff; line-height: 1;
   backdrop-filter: blur(4px);
 }
-body[data-theme="light"] .dg-gform { background: rgba(255, 255, 255, .82); color: #050505; border: 1px solid var(--hair); }
+body[data-theme="light"] .dg-gform { background: rgba(255, 255, 255, .9); color: #050505; border: 1px solid var(--hair); border-width: 0 0 1px 1px; }
 
 /* ── 안내 — 아주 옅은 모노 한 줄 (박스 없음) ────────── */
 .dg-tip {
@@ -662,12 +669,12 @@ body[data-theme="light"] .dg-light-photo { opacity: .48; }
 
 /* ── 반응형 ─────────────────────────────────────────── */
 @media (max-width: 1180px) {
-  .dg-stage { --dgw: 100px; height: 350px; }
+  .dg-stage { --dgw: 100px; height: 380px; }
   .dg-detail { grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 0 34px; }
   .dg-d-l { padding-right: 30px; }
 }
 @media (max-width: 980px) {
-  .dg-stage { --dgw: 96px; height: 332px; }
+  .dg-stage { --dgw: 96px; height: 366px; }
 }
 @media (max-width: 900px) {
   .dg-bar { flex-wrap: wrap; }
@@ -714,7 +721,7 @@ body[data-view="mobile"] .dg-stage {
   --dgw: 112px;
   --tilt: 14deg;
   --persp: 1400px;
-  height: 348px;
+  height: 372px;
 }
 /* 모바일 셸프 — 좁은 화면에 양옆 앨범까지 보이도록 조금 작게 */
 body[data-view="mobile"] .dg-shelf { --dgw: 154px; perspective: 1400px; }
@@ -752,12 +759,13 @@ body[data-theme="light"] .dg-stage[data-perf="lite"] .dg-item.is-front .dg-front
 /* 바닥 그림자의 블러(34px)는 큰 레이어를 매번 다시 긁는다 — 그라데이션만 */
 .dg-stage[data-perf="lite"] .dg-ring-floor { filter: none; }
 .dg-stage[data-perf="lite"] .dg-ring-orbit { opacity: .1; }
-/* 조명은 스포트 + 커버 밑광만 — 바닥 웅덩이(30px 블러)는 끈다 */
-.dg-stage[data-perf="lite"] .dg-light-pool { display: none; }
-.dg-stage[data-perf="lite"] .dg-light { transition-duration: .24s, .28s; }
-.dg-stage[data-perf="lite"] .dg-light-photo { filter: blur(24px) saturate(1.7); opacity: .46; }
-.dg-stage[data-perf="lite"] .dg-light-spot { filter: blur(12px); }
-.dg-stage[data-perf="lite"] .dg-pop { transition-duration: .3s; }
+/* 조명은 스포트 + 커버 밑광 + 바닥 웅덩이 — 블러 필터 없이 그라데이션만으로 가볍게,
+   그래도 스포트 앨범 뒤에서 또렷하게 보이도록 */
+.dg-stage[data-perf="lite"] .dg-light { transition-duration: .18s, .16s; }
+.dg-stage[data-perf="lite"] .dg-light-photo { filter: blur(20px) saturate(1.7); opacity: .44; }
+.dg-stage[data-perf="lite"] .dg-light-spot { opacity: 1; }
+.dg-stage[data-perf="lite"] .dg-light-pool { mix-blend-mode: screen; }
+.dg-stage[data-perf="lite"] .dg-pop { transition-duration: .22s; }
 /* 떠 있는 말풍선의 backdrop-filter + 무한 바운스는 정지 상태에서도 매 프레임 비용을 낸다 */
 .dg-stage[data-perf="lite"] .dg-tip {
   backdrop-filter: none; -webkit-backdrop-filter: none;
