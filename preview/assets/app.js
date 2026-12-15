@@ -1434,7 +1434,7 @@
   wire();
 
   /* 자동 버전 체크 — 새 버전 배포 시 스크롤 위치 유지하며 자동 새로고침 */
-  var SITE_VER = '165';
+  var SITE_VER = '166';
   (function restoreScrollAfterReload() {
     try {
       var savedY = sessionStorage.getItem('wthp_scroll_y');
@@ -1639,9 +1639,10 @@
 })();
 
 /* ──────────────────────────────────────────────────────────────
-   v161~v164 · 04 / 라이브러리 — 영상 대사 타임스탬프 검색
-   transcripts.json 은 첫 검색 시도 때 비동기로 한 번만 받는다.
-   (초기 페이지 로드를 막지 않기 위해 DOMContentLoaded 뒤 유휴 시간에 미리 받아 둔다)
+   v166 · 04 / 라이브러리 — 영상 대사 + 가사 검색
+   카테고리: 전체 / 영상 대사 / 가사·정규·싱글 / 가사·피처링
+   결과는 3개 미리보기 → `나머지 N개 더 보기` → `접기 ↑`
+   transcripts.json·lyrics.json 은 유휴 시간에 한 번만 받는다.
    ────────────────────────────────────────────────────────────── */
 (function () {
   var qEl = document.getElementById('lib-q');
@@ -1653,20 +1654,25 @@
   var chipsEl = document.getElementById('lib-chips');
   var moreEl = document.getElementById('lib-more');
   var moreBtn = document.getElementById('lib-more-btn');
+  var lessBtn = document.getElementById('lib-less-btn');
   var moreNEl = document.getElementById('lib-more-n');
   var metaEl = document.getElementById('lib-meta');
   var stVid = document.getElementById('lib-n-vid');
   var stSeg = document.getElementById('lib-n-seg');
+  var tabsEl = document.getElementById('lib-tabs');
+  var nAll = document.getElementById('lib-n-all');
+  var nTrans = document.getElementById('lib-n-trans');
+  var nSong = document.getElementById('lib-n-song');
+  var nFeat = document.getElementById('lib-n-feat');
 
-  var lessBtn = document.getElementById('lib-less-btn');
-
-  var DATA = null, LOADING = false, TRIES = 0;
-  var HITS = [], Q = '', EXPANDED = false, ELAPSED = 0;
-  /* v164 — 검색 결과는 3개만 미리보기 → `나머지 N개 더 보기`로 전체 → `접기 ↑`로 다시 3개 */
+  var T = null, L = null;                 /* transcripts / lyrics */
+  var BUSY = false, TRIES = 0;
+  var HITS = [], Q = '', CAT = 'all', EXPANDED = false, ELAPSED = 0;
   var PER = 3;
+
   function nfmt(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
   function esc(s) {
-    return String(s).replace(/[&<>"]/g, function (c) {
+    return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) {
       return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c];
     });
   }
@@ -1675,98 +1681,197 @@
     var m = Math.floor(sec / 60), s = sec % 60;
     return m + ':' + (s < 10 ? '0' + s : s);
   }
+  function norm(s) { return String(s || '').toLowerCase(); }
+  function tokens() { return Q.split(/\s+/).filter(Boolean).map(norm); }
 
   /* ── 데이터 로드 ───────────────────────────────────────── */
-  function load() {
-    if (DATA || LOADING) return;
-    if (TRIES >= 3) {
-      setState('자막 색인을 불러오지 못했습니다 — 잠시 뒤 새로고침해 주세요.');
-      return;
-    }
-    LOADING = true; TRIES++;
-    if (!DATA) setState('자막 색인을 불러오는 중…');
-    fetch('assets/transcripts.json?v=165', { cache: 'no-cache' })
-      .then(function (r) { return r.ok ? r.json() : null; })
-      .then(function (d) {
-        LOADING = false;
-        if (!d || !d.videos) throw new Error('empty');
-        DATA = d;
-        paintMeta();
-        if (Q) run(Q, true);
-      })
-      .catch(function () {
-        LOADING = false;
-        setTimeout(load, 1400 * TRIES);
-      });
+  function getJSON(url) {
+    return fetch(url, { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : null; });
   }
-
+  function load() {
+    if (BUSY || (T && L)) return;
+    if (TRIES >= 3) { setState('색인을 불러오지 못했습니다 — 잠시 뒤 새로고침해 주세요.'); return; }
+    BUSY = true; TRIES++;
+    if (!T || !L) setState('색인을 불러오는 중…');
+    Promise.all([
+      T ? Promise.resolve(T) : getJSON('assets/transcripts.json?v=166'),
+      L ? Promise.resolve(L) : getJSON('assets/lyrics.json?v=166')
+    ]).then(function (res) {
+      BUSY = false;
+      if (res[0] && res[0].videos) T = res[0];
+      if (res[1] && res[1].songs) L = res[1];
+      if (!T && !L) throw new Error('empty');
+      paintMeta(); paintTabs();
+      if (Q) run(Q, true);
+    }).catch(function () {
+      BUSY = false;
+      setTimeout(load, 1400 * TRIES);
+    });
+  }
   function setState(html) {
     var el = document.getElementById('lib-state');
     if (el) el.innerHTML = html;
   }
-
   function paintMeta() {
-    var m = DATA.meta || {};
-    if (stVid) stVid.textContent = nfmt(m.indexedVideos || 0);
-    if (stSeg) stSeg.textContent = nfmt(m.segments || 0);
-    if (metaEl) metaEl.textContent = nfmt(m.indexedVideos || 0) + ' VIDEOS / ' + nfmt(m.segments || 0) + ' CUTS';
-    var pending = m.pendingVideos || 0;
-    setState('자막 색인 <b>' + nfmt(m.indexedVideos || 0) + '</b>편 · 구간 <b>' + nfmt(m.segments || 0) + '</b>개' +
-      (pending ? ' <em>· 색인 전 ' + nfmt(pending) + '편</em>' : ' <em>· 아카이브 영상 전체</em>'));
+    var tm = (T && T.meta) || {}, lm = (L && L.meta) || {};
+    var seg = tm.segments || 0, vid = tm.indexedVideos || 0;
+    var songs = lm.songs || 0, lines = lm.lines || 0;
+    if (stVid) stVid.textContent = nfmt(vid);
+    if (stSeg) stSeg.textContent = nfmt(seg);
+    if (metaEl) {
+      metaEl.textContent = nfmt(vid) + ' VIDEOS / ' + nfmt(seg) + ' CUTS · ' +
+        nfmt(songs) + ' SONGS / ' + nfmt(lines) + ' LINES';
+    }
+    var pending = tm.pendingVideos || 0;
+    setState('영상 대사 <b>' + nfmt(vid) + '</b>편 · <b>' + nfmt(seg) + '</b>구간' +
+      (pending ? ' <em>· 색인 전 ' + nfmt(pending) + '편</em>' : '') +
+      ' &nbsp;|&nbsp; 가사 <b>' + nfmt(songs) + '</b>곡 · <b>' + nfmt(lines) + '</b>줄');
+  }
+  function paintTabs() {
+    if (!tabsEl) return;
+    var tm = (T && T.meta) || {}, lm = (L && L.meta) || {};
+    var seg = tm.segments || 0, lines = lm.lines || 0;
+    var solo = lm.soloSongs || 0, feat = lm.featSongs || 0;
+    if (nAll) nAll.textContent = nfmt(seg + lines);
+    if (nTrans) nTrans.textContent = nfmt(seg);
+    if (nSong) nSong.textContent = nfmt(solo) + '곡';
+    if (nFeat) nFeat.textContent = nfmt(feat) + '곡';
+    var btns = tabsEl.querySelectorAll('[data-cat]');
+    for (var i = 0; i < btns.length; i++) {
+      var on = btns[i].getAttribute('data-cat') === CAT;
+      btns[i].setAttribute('aria-selected', on ? 'true' : 'false');
+      btns[i].classList.toggle('on', on);
+    }
   }
 
   /* ── 검색 ──────────────────────────────────────────────── */
-  function norm(s) { return String(s || '').toLowerCase(); }
+  function countOcc(hay, tk) {
+    var n = 0, p = 0;
+    while ((p = hay.indexOf(tk, p)) >= 0) { n++; p += tk.length; }
+    return n;
+  }
 
-  function run(query, keepLimit) {
-    Q = String(query || '').trim();
-    if (!DATA) { load(); return; }
-    var t0 = Date.now();
-    var tokens = Q.split(/\s+/).filter(Boolean).map(norm);
-    var hits = [];
-    if (tokens.length) {
-      var vids = DATA.videos;
-      for (var vid in vids) {
-        var v = vids[vid], segs = v.segs || [];
-        for (var i = 0; i < segs.length; i++) {
-          var t = segs[i][1], tl = norm(t), ok = true, score = 0;
-          for (var k = 0; k < tokens.length; k++) {
-            if (tl.indexOf(tokens[k]) < 0) { ok = false; break; }
-          }
-          if (!ok) continue;
-          score = tokens.reduce(function (a, tk) {
-            var n = 0, p = 0;
-            while ((p = tl.indexOf(tk, p)) >= 0) { n++; p += tk.length; }
-            return a + n;
-          }, 0);
-          hits.push({ vid: vid, v: v, sec: segs[i][0], text: t, score: score });
+  function searchTranscript(tk) {
+    var out = [], vids = (T && T.videos) || {};
+    for (var vid in vids) {
+      var v = vids[vid], segs = v.segs || [];
+      for (var i = 0; i < segs.length; i++) {
+        var text = segs[i][1], low = norm(text), score = 0, ok = true;
+        for (var k = 0; k < tk.length; k++) {
+          if (low.indexOf(tk[k]) < 0) { ok = false; break; }
+          score += countOcc(low, tk[k]);
         }
+        if (!ok) continue;
+        out.push({ type: 't', vid: vid, v: v, sec: segs[i][0], text: text, score: score });
       }
+    }
+    return out;
+  }
+
+  function searchLyrics(tk) {
+    var out = [], songs = (L && L.songs) || {};
+    for (var id in songs) {
+      var s = songs[id];
+      if (CAT === 'song' && s.kind === '피처링') continue;
+      if (CAT === 'feat' && s.kind !== '피처링') continue;
+      var lines = s.lines || [], best = -1, score = 0;
+      for (var i = 0; i < lines.length; i++) {
+        var low = norm(lines[i]), sc = 0, ok = true;
+        for (var k = 0; k < tk.length; k++) {
+          if (low.indexOf(tk[k]) < 0) { ok = false; break; }
+          sc += countOcc(low, tk[k]);
+        }
+        if (!ok) continue;
+        if (sc > score || best < 0) { score = sc; best = i; }
+      }
+      if (best < 0) continue;
+      out.push({ type: 'l', id: id, s: s, idx: best, text: lines[best], score: score });
+    }
+    return out;
+  }
+
+  function run(query, keepExpanded) {
+    Q = String(query == null ? qEl.value : query).trim();
+    if (!T && !L) { load(); return; }
+    var tk = tokens();
+    var t0 = Date.now();
+    var hits = [];
+    if (tk.length) {
+      if (CAT !== 'song' && CAT !== 'feat') hits = hits.concat(searchTranscript(tk));
+      if (CAT !== 'trans') hits = hits.concat(searchLyrics(tk));
       hits.sort(function (a, b) {
         if (b.score !== a.score) return b.score - a.score;
-        var da = a.v.date || '', db = b.v.date || '';
+        var da = (a.type === 't' ? a.v.date : a.s.y) || '';
+        var db = (b.type === 't' ? b.v.date : b.s.y) || '';
         if (da !== db) return db < da ? -1 : 1;
-        return a.sec - b.sec;
+        return a.type === b.type ? 0 : (a.type === 't' ? -1 : 1);
       });
     }
     HITS = hits;
-    ELAPSED = Date.now() - t0;   /* 화면을 다시 그릴 때도 늘어나지 않도록 검색 시간만 잰다 */
-    if (!keepLimit) EXPANDED = false;
-    render(tokens);
+    ELAPSED = Date.now() - t0;
+    if (!keepExpanded) EXPANDED = false;
+    render(tk);
   }
 
-  function hi(text, tokens) {
+  function hi(text, tk) {
     var out = esc(text);
-    if (!tokens.length) return out;
-    tokens.forEach(function (tk) {
-      if (!tk) return;
-      var re = new RegExp('(' + tk.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')', 'gi');
+    tk.forEach(function (t) {
+      if (!t) return;
+      var re = new RegExp('(' + t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')', 'gi');
       out = out.replace(re, '<mark>$1</mark>');
     });
     return out;
   }
 
-  function render(tokens) {
+  function transCard(h, tk) {
+    var link = 'https://youtu.be/' + h.vid + '?t=' + h.sec;
+    var date = h.v.date ? String(h.v.date).replace(/-/g, '.') : '';
+    return '<article class="libr">' +
+      '<div class="libr-time"><a href="' + link + '" target="_blank" rel="noopener" aria-label="' +
+        mmss(h.sec) + '부터 재생">' + mmss(h.sec) + '</a></div>' +
+      '<div class="libr-body">' +
+        '<div class="libr-top">' +
+          '<span class="lib-cat" data-cat="' + esc(h.v.catKo || '') + '">' + esc(h.v.catKo || '영상') + '</span>' +
+          '<span class="lib-kind">영상 대사</span>' +
+          '<h3 class="libr-t">' + esc(h.v.title || '') + '</h3>' +
+        '</div>' +
+        (h.v.recTitle && h.v.recTitle !== h.v.title ? '<p class="libr-rec">' + esc(h.v.recTitle) + '</p>' : '') +
+        '<p class="libr-meta">' + (h.v.channel ? '<span>' + esc(h.v.channel) + '</span>' : '') +
+          (date ? '<i>·</i><span>' + date + '</span>' : '') + '</p>' +
+        '<p class="libr-say">' + hi(h.text, tk) + '</p>' +
+        '<a class="libr-go" href="' + link + '" target="_blank" rel="noopener">▶ ' + mmss(h.sec) + ' 바로 보기 <span aria-hidden="true">↗</span></a>' +
+      '</div></article>';
+  }
+
+  function lyricCard(h, tk) {
+    var s = h.s, ls = s.lines || [];
+    var prev = h.idx > 0 ? ls[h.idx - 1] : '';
+    var next = h.idx < ls.length - 1 ? ls[h.idx + 1] : '';
+    var badge = s.kind === '피처링' ? '피처링' : (s.kind || '곡');
+    var where = s.kind === '피처링'
+      ? (esc(s.ar || '') + (s.album ? ' · ' + esc(s.album) : ''))
+      : esc(s.album || '');
+    var link = s.u || ('https://www.youtube.com/results?search_query=' +
+      encodeURIComponent('JUSTHIS ' + (s.title || '')));
+    return '<article class="libr lyr">' +
+      '<div class="libr-time"><span class="lyr-badge" data-kind="' + esc(badge) + '">' + esc(badge) + '</span></div>' +
+      '<div class="libr-body">' +
+        '<div class="libr-top">' +
+          '<span class="lib-kind">가사</span>' +
+          '<h3 class="libr-t">' + esc(s.title || '') + '</h3>' +
+        '</div>' +
+        '<p class="libr-meta">' + (where ? '<span>' + where + '</span>' : '') +
+          (s.y ? '<i>·</i><span>' + esc(s.y) + '</span>' : '') + '</p>' +
+        '<p class="libr-say lyr-say">' +
+          (prev ? '<span class="lyr-ctx">' + esc(prev) + '</span><br>' : '') +
+          '<span class="lyr-hit">' + hi(h.text, tk) + '</span>' +
+          (next ? '<br><span class="lyr-ctx">' + esc(next) + '</span>' : '') +
+        '</p>' +
+        '<a class="libr-go" href="' + esc(link) + '" target="_blank" rel="noopener">▶ 곡 듣기 <span aria-hidden="true">↗</span></a>' +
+      '</div></article>';
+  }
+
+  function render(tk) {
     if (!Q) {
       resEl.innerHTML = '';
       countEl.hidden = true;
@@ -1775,12 +1880,16 @@
       renderChips([]);
       return;
     }
-    var vids = {}, i;
-    for (i = 0; i < HITS.length; i++) vids[HITS[i].vid] = 1;
-    var nv = Object.keys(vids).length;
+    var nv = {}, i, nl = 0, ntr = 0;
+    for (i = 0; i < HITS.length; i++) {
+      if (HITS[i].type === 't') { nv[HITS[i].vid] = 1; ntr++; } else { nl++; }
+    }
     countEl.hidden = false;
-    countEl.innerHTML = '“<b>' + esc(Q) + '</b>” — 영상 <b>' + nv + '</b>편 · 순간 <b>' + HITS.length + '</b>곳' +
-      (HITS.length ? ' <span style="opacity:.7">(' + ELAPSED + 'ms)</span>' : '');
+    countEl.innerHTML = '“<b>' + esc(Q) + '</b>” — ' +
+      (ntr ? '영상 <b>' + Object.keys(nv).length + '</b>편 · 순간 <b>' + ntr + '</b>곳' : '') +
+      (ntr && nl ? ' · ' : '') +
+      (nl ? '가사 <b>' + nl + '</b>곡' : '') +
+      ' <span style="opacity:.7">(' + ELAPSED + 'ms)</span>';
 
     if (!HITS.length) {
       resEl.innerHTML = '';
@@ -1791,32 +1900,16 @@
     emptyEl.hidden = true;
 
     var lim = EXPANDED ? HITS.length : Math.min(PER, HITS.length);
-    var show = HITS.slice(0, lim), html = '';
-    for (i = 0; i < show.length; i++) {
-      var h = show[i], link = 'https://youtu.be/' + h.vid + '?t=' + h.sec;
-      var date = h.v.date ? String(h.v.date).replace(/-/g, '.') : '';
-      html += '<article class="libr">' +
-        '<div class="libr-time">' +
-          '<a href="' + link + '" target="_blank" rel="noopener" aria-label="' + mmss(h.sec) + '부터 재생">' + mmss(h.sec) + '</a>' +
-        '</div>' +
-        '<div class="libr-body">' +
-          '<div class="libr-top">' +
-            '<span class="lib-cat" data-cat="' + esc(h.v.catKo || '') + '">' + esc(h.v.catKo || '영상') + '</span>' +
-            '<h3 class="libr-t">' + esc(h.v.title || '') + '</h3>' +
-          '</div>' +
-          (h.v.recTitle && h.v.recTitle !== h.v.title ? '<p class="libr-rec">' + esc(h.v.recTitle) + '</p>' : '') +
-          '<p class="libr-meta">' + (h.v.channel ? '<span>' + esc(h.v.channel) + '</span>' : '') +
-            (date ? '<i>·</i><span>' + date + '</span>' : '') + '</p>' +
-          '<p class="libr-say">' + hi(h.text, tokens) + '</p>' +
-          '<a class="libr-go" href="' + link + '" target="_blank" rel="noopener">▶ ' + mmss(h.sec) + ' 바로 보기 <span aria-hidden="true">↗</span></a>' +
-        '</div>' +
-      '</article>';
+    var html = '';
+    for (i = 0; i < lim; i++) {
+      var h = HITS[i];
+      html += h.type === 't' ? transCard(h, tk) : lyricCard(h, tk);
     }
     resEl.innerHTML = html;
 
     if (HITS.length > PER) {
       moreEl.hidden = false;
-      moreNEl.textContent = nfmt(show.length) + ' / ' + nfmt(HITS.length);
+      moreNEl.textContent = nfmt(lim) + ' / ' + nfmt(HITS.length);
       moreBtn.hidden = EXPANDED;
       if (lessBtn) lessBtn.hidden = !EXPANDED;
       moreBtn.innerHTML = '나머지 ' + nfmt(HITS.length - PER) + '개 더 보기 <span aria-hidden="true">+</span>';
@@ -1827,13 +1920,13 @@
     }
   }
 
-  function renderChips(active) {
-    var chips = (DATA && DATA.meta && DATA.meta.chips) || [];
+  function renderChips() {
+    if (!chipsEl) return;
+    var chips = (T && T.meta && T.meta.chips) || [];
     var html = '';
     for (var i = 0; i < chips.length; i++) {
-      var c = chips[i];
-      html += '<button class="lib-chip" type="button" data-chip="' + esc(c) + '" aria-pressed="' +
-        (Q === c ? 'true' : 'false') + '">' + esc(c) + '</button>';
+      html += '<button class="lib-chip" type="button" data-chip="' + esc(chips[i]) +
+        '" aria-pressed="' + (Q === chips[i] ? 'true' : 'false') + '">' + esc(chips[i]) + '</button>';
     }
     chipsEl.innerHTML = html;
   }
@@ -1842,12 +1935,19 @@
   var tmr = null;
   qEl.addEventListener('input', function () {
     clearTimeout(tmr);
-    var v = qEl.value;
-    tmr = setTimeout(function () { run(v); }, 120);
+    tmr = setTimeout(function () { run(qEl.value); }, 120);
   });
   qEl.addEventListener('focus', load);
   qEl.addEventListener('keydown', function (e) {
     if (e.key === 'Enter') { clearTimeout(tmr); run(qEl.value); }
+  });
+
+  if (tabsEl) tabsEl.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-cat]');
+    if (!b) return;
+    CAT = b.getAttribute('data-cat');
+    paintTabs();
+    run(Q);
   });
 
   chipsEl.addEventListener('click', function (e) {
@@ -1861,12 +1961,11 @@
 
   moreBtn.addEventListener('click', function () {
     EXPANDED = true;
-    render(Q.split(/\s+/).filter(Boolean).map(norm));
+    render(tokens());
   });
-
   if (lessBtn) lessBtn.addEventListener('click', function () {
     EXPANDED = false;
-    render(Q.split(/\s+/).filter(Boolean).map(norm));
+    render(tokens());
     var sec = document.getElementById('library');
     if (sec) {
       var y = sec.getBoundingClientRect().top;
@@ -1874,11 +1973,6 @@
     }
   });
 
-  window.addEventListener('resize', function () {
-    if (Q) render(Q.split(/\s+/).filter(Boolean).map(norm));
-  });
-
-  /* 초기 상태 — 대표 검색어를 그리려면 meta 가 필요하므로 유휴 시간에 미리 받는다 */
   function idle(fn) {
     if ('requestIdleCallback' in window) requestIdleCallback(fn, { timeout: 2200 });
     else setTimeout(fn, 1200);
@@ -1886,7 +1980,7 @@
   function boot() {
     load();
     var t = setInterval(function () {
-      if (DATA) { clearInterval(t); renderChips([]); }
+      if (T) { clearInterval(t); renderChips(); }
     }, 200);
   }
   if (document.readyState === 'complete') idle(boot);
