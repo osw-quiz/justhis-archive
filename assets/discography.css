@@ -71,12 +71,12 @@
 .dg-stage {
   position: relative;
   width: 100%;
-  height: 660px;
+  height: 680px;
   overflow: clip;
   isolation: isolate;
   --dgw: 170px;          /* 음반 앞면 한 변 */
-  --tilt: 15deg;         /* 링을 내려다보는 각 */
-  --persp: 2100px;       /* 깊은 원근 */
+  --tilt: 18deg;         /* 링을 내려다보는 각 */
+  --persp: 2000px;       /* 깊은 원근 */
   --po: 50%;             /* 소실점 높이 */
   touch-action: pan-y;
 }
@@ -325,6 +325,20 @@ body[data-theme="light"] .dg-light-photo { opacity: .52; filter: blur(52px) satu
 .dg-ring.is-idle .dg-ritem.is-front .dg-yaw { transform: rotateY(0deg) rotateX(0deg); }
 .dg-ritem .dg-obj { filter: brightness(var(--br, 1)); transition: filter .35s ease; }
 .dg-ritem.is-front .dg-front { border-color: var(--hair-2); }
+/* 링이 서 있는 바닥 — 그림자와 궤도 */
+.dg-ring-floor {
+  position: absolute; left: 50%; top: 50%;
+  width: calc(var(--R, 900) * 2.18px); height: calc(var(--R, 900) * 2.18px);
+  margin-left: calc(var(--R, 900) * -1.09px); margin-top: calc(var(--R, 900) * -1.09px);
+  border-radius: 50%;
+  transform: rotateX(90deg);
+  background: radial-gradient(circle at 50% 50%, rgba(0,0,0,.42) 0%, rgba(0,0,0,.22) 44%, rgba(0,0,0,0) 68%);
+  filter: blur(34px);
+  pointer-events: none;
+}
+body[data-theme="light"] .dg-ring-floor {
+  background: radial-gradient(circle at 50% 50%, rgba(60,70,64,.16) 0%, rgba(60,70,64,.08) 46%, transparent 70%);
+}
 /* 링 바닥 궤도 */
 .dg-ring-orbit {
   position: absolute; left: 50%; top: 50%;
@@ -579,7 +593,7 @@ body[data-theme="light"] .dg-gform { background: rgba(255, 255, 255, .82); color
 
 /* ── 안내 — 통통 튀는 말풍선 ─────────────────────────── */
 .dg-tip {
-  position: absolute; left: 50%; bottom: 26px; z-index: 30;
+  position: absolute; left: 50%; bottom: 40%; z-index: 30;
   display: flex; align-items: center; gap: 10px;
   padding: 11px 18px 10px;
   background: var(--accent); color: #08090a;
@@ -814,7 +828,7 @@ body[data-view="mobile"] .dg-cta, body[data-view="mobile"] .dg-ghost { padding: 
 body[data-view="mobile"] .dg-tr { grid-template-columns: 20px minmax(0, 1fr) auto auto; gap: 8px; font-size: 12px; padding: 8px 0; }
 body[data-view="mobile"] .dg-tr-list { padding: 6px 0 12px; }
 body[data-view="mobile"] .dg-tr-head { padding: 12px 0 10px; }
-body[data-view="mobile"] .dg-tip { bottom: 16px; padding: 9px 14px 8px; font-size: 11.5px; }
+body[data-view="mobile"] .dg-tip { bottom: 46%; padding: 9px 14px 8px; font-size: 11.5px; }
 body[data-view="mobile"] .dg-tip em { display: none; }
 
 /* 모션 최소화 */
