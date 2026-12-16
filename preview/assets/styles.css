@@ -2542,8 +2542,8 @@ body[data-theme="light"] .lyr-hit mark { background: rgba(255,107,19,.26); }
 .lib-search input:focus { outline: none; }
 .lib-search:focus-within { border-bottom-color: var(--accent); }
 
-/* v181 · 현황 줄 — `03 / 아카이브` 하단 기록 규모(.ar-spec)와 같은 결.
-   위는 진한 실선, 아래는 옅은 헤어라인, 왼쪽 정렬, 같은 상하 여백.
+/* v181~ · 현황 줄 — `03 / 아카이브` 하단 기록 규모(.ar-spec)와 같은 결.
+   위 실선은 두지 않고(v183) 아래 헤어라인 하나만, 왼쪽 정렬, 같은 상하 여백.
    검색 전에는 연관 검색어 아래, 검색하면 결과·더 보기 버튼 아래에 앉는다. */
 .lib-stats {
   display: flex; flex-wrap: wrap; align-items: baseline;
