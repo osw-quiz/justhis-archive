@@ -5,17 +5,50 @@
    색은 결정적인 곳에만: 듀얼 슬리브 표식 · 수상(오렌지) · 음악(코발트).
    ────────────────────────────────────────────────────────────── */
 
+/* ── 글꼴 조합 v225 (미리보기 전용) ──────────────────────────────
+   한글·영문 본문  Wanted Sans (variable 100—1000, 한글 11,172자 + 라틴)
+   숫자·라벨·모노 IBM Plex Mono (300—700)
+   두 글꼴에 없는 기호만 Noto Sans KR에서 75자 서브셋(FallbackSymbols)으로 받아 온다.
+   합계 약 1.35MB (이전 Noto TTF 10.4MB + JetBrains 187KB → 87% 감소).
+   ────────────────────────────────────────────────────────────── */
 @font-face {
-  font-family: 'Noto Sans KR';
-  src: url('../fonts/NotoSansKR.ttf') format('truetype');
-  font-weight: 100 900;
+  font-family: 'Wanted Sans';
+  src: url('../fonts/WantedSansVariable.woff2') format('woff2');
+  font-weight: 100 1000;
+  font-style: normal;
   font-display: block;
 }
 @font-face {
-  font-family: 'JetBrains Mono';
-  src: url('../fonts/JetBrainsMono.ttf') format('truetype');
-  font-weight: 100 800;
+  font-family: 'WTHP Symbols';
+  src: url('../fonts/FallbackSymbols.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: normal;
   font-display: block;
+}
+@font-face {
+  font-family: 'IBM Plex Mono';
+  src: url('../fonts/IBMPlexMono-300.woff2') format('woff2');
+  font-weight: 300; font-style: normal; font-display: block;
+}
+@font-face {
+  font-family: 'IBM Plex Mono';
+  src: url('../fonts/IBMPlexMono-400.woff2') format('woff2');
+  font-weight: 400; font-style: normal; font-display: block;
+}
+@font-face {
+  font-family: 'IBM Plex Mono';
+  src: url('../fonts/IBMPlexMono-500.woff2') format('woff2');
+  font-weight: 500; font-style: normal; font-display: block;
+}
+@font-face {
+  font-family: 'IBM Plex Mono';
+  src: url('../fonts/IBMPlexMono-600.woff2') format('woff2');
+  font-weight: 600; font-style: normal; font-display: block;
+}
+@font-face {
+  font-family: 'IBM Plex Mono';
+  src: url('../fonts/IBMPlexMono-700.woff2') format('woff2');
+  font-weight: 700; font-style: normal; font-display: block;
 }
 
 :root {
@@ -42,8 +75,8 @@
   --tone-works: #E0A164;  --tint-works: rgba(224,161,100,.13);
   --tone-source: #929DA9; --tint-source: rgba(146,157,169,.10);
 
-  --sans: 'Noto Sans KR', 'Noto Sans CJK KR', 'Malgun Gothic', -apple-system, system-ui, sans-serif;
-  --mono: 'JetBrains Mono', 'Noto Sans KR', 'Malgun Gothic', ui-monospace, SFMono-Regular, Menlo, monospace;
+  --sans: 'Wanted Sans', 'WTHP Symbols', 'Malgun Gothic', -apple-system, system-ui, sans-serif;
+  --mono: 'IBM Plex Mono', 'Wanted Sans', 'WTHP Symbols', ui-monospace, SFMono-Regular, Menlo, monospace;
 
   --gut: 72px;
   --maxw: 1240px;
