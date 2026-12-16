@@ -366,6 +366,16 @@ body[data-theme="light"] .light-wall-glow {
   gap: 28px; flex-wrap: wrap;
   padding-bottom: 22px; border-bottom: 1px solid var(--hair);
 }
+/* v233 · PC 에서만 맨 위 두 줄의 순서를 맞바꿨다 — 킥커·방문자 줄이 헤더 바보다 위.
+   JS 가 PC 일 때만 .hero-top 을 <header class="bar"> 앞으로 옮기고 이 클래스를 붙인다.
+   모바일은 v232 그대로라 이 규칙을 타지 않는다. 옮겨진 줄은 바깥 .wrap 이 없으므로
+   본문과 같은 최대 폭·좌우 거터를 스스로 갖는다. */
+body[data-view="pc"] .hero-top--lead {
+  max-width: var(--maxw);
+  margin: 0 auto;
+  padding: 15px var(--gut) 13px;
+  border-bottom: 0;
+}
 .kicker {
   font-weight: 400;
   display: flex; align-items: center; gap: 11px; flex-wrap: wrap;
