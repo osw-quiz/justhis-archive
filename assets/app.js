@@ -1985,7 +1985,7 @@
   wire();
 
   /* 자동 버전 체크 — 새 버전 배포 시 스크롤 위치 유지하며 자동 새로고침 */
-  var SITE_VER = '238';
+  var SITE_VER = '239';
   (function restoreScrollAfterReload() {
     try {
       var savedY = sessionStorage.getItem('wthp_scroll_y');
@@ -2242,7 +2242,7 @@
     BUSY = true; TRIES++;
     if (!T || !L) setState('색인을 불러오는 중…');
     Promise.all([
-      T ? Promise.resolve(T) : getJSON('assets/transcripts.json?v=238'),
+      T ? Promise.resolve(T) : getJSON('assets/transcripts.json?v=239'),
       L ? Promise.resolve(L) : getJSON('assets/lyrics.json?v=215')
     ]).then(function (res) {
       BUSY = false;
