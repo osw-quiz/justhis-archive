@@ -2821,3 +2821,29 @@ body[data-view="mobile"] .op-reply-in { flex: 1 1 100%; }
 body[data-view="mobile"] .op-save { flex: 1 1 100%; padding: 10px 12px; }
 body[data-view="mobile"] .op-tools { margin-left: 8px; }
 body[data-view="mobile"] .op-toggle, body[data-view="mobile"] .op-logout { font-size: 8px; padding: 3px 6px 2px; }
+
+/* v223 — PC·모바일 모두 아래 4곳을 오른쪽 정렬로 (2026-12-16)
+   ① 03 / 아카이브 · 05 / 원문 링크의 `N / M건 표시`(.more-n)
+   ② 04 / 라이브러리 현황 줄(.lib-stats — 영상 대사·가사)
+   ③ 푸터 VERIFIED·RECORDS·DESIGN·MADE BY 값(dd)
+   ④ 푸터 링크(저스디스 가사 퀴즈·영상 대사 검색·맨 위로) */
+
+/* ① PC는 한 줄 — 건수 줄이 남는 너비를 차지해 버튼 왼쪽에 오른쪽 정렬로 붙는다.
+   모바일은 .more가 세로 한 줄이라 줄 전체의 오른쪽 끝에 선다. */
+#more .more-n, #src-more .more-n { text-align: right; }
+body[data-view="pc"] #more .more-n,
+body[data-view="pc"] #src-more .more-n { flex: 1 1 auto; }
+body[data-view="mobile"] #more .more-n,
+body[data-view="mobile"] #src-more .more-n { width: 100%; }
+
+/* ② 04 / 라이브러리 — 현황 줄 전체를 오른쪽 정렬 (PC 한 줄, 모바일 두 줄 모두) */
+.lib-stats { justify-content: flex-end; text-align: right; }
+body[data-view="mobile"] .lib-stats { align-items: flex-end; }
+
+/* ③ 푸터 정보 — 레이블(dt)은 왼쪽, 값(dd)은 줄 오른쪽 끝에 */
+.foot-dl > div { justify-content: space-between; }
+.foot-dl dd { text-align: right; }
+
+/* ④ 푸터 링크 — 오른쪽 컬럼 끝선에 맞춰 오른쪽 정렬 (PC·모바일) */
+.foot-nav { align-items: flex-end; }
+.foot-nav a { align-self: flex-end; text-align: right; }
