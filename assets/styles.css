@@ -790,6 +790,13 @@ body.is-stage-lit .portrait-light-tag i {
   column-gap: 56px;
   padding-top: 108px;
 }
+/* ── 앵커 이동 — 고정 상단 바에 섹션 번호가 가리지 않게 (2026-12-16) ─────
+   .dg .sec-head 만 padding-top 이 32px(discography.css)로 다른 섹션(108px)보다
+   얕아서, 툴바의 '디스코그래피'를 누르면 02 / DISCOGRAPHY 가 65px 바 밑으로 숨었다.
+   부족분(108-32=76)만큼 섹션을 아래로 밀어, 번호가 바 밑 43px — 다른 섹션과 같은
+   자리에 오게 한다. 모바일은 머리 여백 56px·바 51px 이라 부족분 24px 만 밀어 올린다. */
+#discography { scroll-margin-top: calc(var(--bar) + 12px); }
+body[data-view="mobile"] #discography { scroll-margin-top: 24px; }
 .tl .sec-head {
   grid-template-areas: "no meta" "title lede" "sub toggle";
 }
