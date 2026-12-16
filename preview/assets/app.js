@@ -828,16 +828,14 @@
       }
     }
 
-    /* v236 — PC 에서는 `03 / ARCHIVE` 정렬 버튼을 결과 줄(두 가로 실선 사이) 오른쪽 끝으로,
-       모바일은 지금처럼 검색창 옆(`.tools`)으로 옮긴다. 노드는 그대로 옮기므로
+    /* v238 — 모바일도 PC처럼 `03 / ARCHIVE` 정렬 버튼을 결과 줄(`.result-row`) 안에 둔다.
+       (v236 에서는 모바일만 검색창 쪽 `.tools` 로 옮겼었다.) 노드는 그대로 옮기므로
        걸어 둔 클릭 리스너도 그대로 산다. */
     function placeArchiveSort(v) {
       var sortEl = document.getElementById('ar-sort');
       var row = document.getElementById('result-row');
-      var tools = document.querySelector('#archive .toolbar .tools');
-      if (!sortEl || !row || !tools) return;
-      var want = v === 'mobile' ? tools : row;
-      if (sortEl.parentNode !== want) want.appendChild(sortEl);
+      if (!sortEl || !row) return;
+      if (sortEl.parentNode !== row) row.appendChild(sortEl);
     }
 
     function setView(v) {
@@ -1987,7 +1985,7 @@
   wire();
 
   /* 자동 버전 체크 — 새 버전 배포 시 스크롤 위치 유지하며 자동 새로고침 */
-  var SITE_VER = '237b';
+  var SITE_VER = '238';
   (function restoreScrollAfterReload() {
     try {
       var savedY = sessionStorage.getItem('wthp_scroll_y');
@@ -2244,7 +2242,7 @@
     BUSY = true; TRIES++;
     if (!T || !L) setState('색인을 불러오는 중…');
     Promise.all([
-      T ? Promise.resolve(T) : getJSON('assets/transcripts.json?v=234'),
+      T ? Promise.resolve(T) : getJSON('assets/transcripts.json?v=238'),
       L ? Promise.resolve(L) : getJSON('assets/lyrics.json?v=215')
     ]).then(function (res) {
       BUSY = false;

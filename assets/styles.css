@@ -2421,7 +2421,14 @@ body[data-view="mobile"] .search input { font-size: 11.5px; padding: 8px 0; }
 body[data-view="mobile"] #archive .toolbar .search { flex: 1 1 100%; }
 body[data-view="mobile"] #archive .toolbar .search input { font-size: 12px; padding: 9px 0; }
 body[data-view="mobile"] #archive .toolbar .sort { justify-content: flex-end; }
-body[data-view="mobile"] .result { padding: 18px 0 20px; }
+/* v238 — 모바일 `03 / ARCHIVE`도 PC와 같은 구조로: 검색창 아래 흰 실선(.toolbar 경계)을 걷고,
+   결과 수(왼쪽)와 정렬 버튼 3개(오른쪽)를 결과 줄(.result-row) 한 줄에 나란히 둔다.
+   390px 에서도 줄바꿈·넘침 없이 들어가도록 버튼 패딩·글자 크기를 줄인다. */
+body[data-view="mobile"] #archive .toolbar { border-bottom: 0; padding-bottom: 0; }
+body[data-view="mobile"] #archive .result-row { padding-top: 14px; gap: 10px; }
+body[data-view="mobile"] #archive .result { padding: 14px 0 16px; white-space: nowrap; }
+body[data-view="mobile"] #archive .result-row .sort { gap: 5px; }
+body[data-view="mobile"] #archive .result-row .sort button { padding: 6px 9px; font-size: 10.5px; letter-spacing: .03em; }
 body[data-view="mobile"] .grid { grid-template-columns: 1fr; column-gap: 0; }
 body[data-view="mobile"] .card { min-height: 0; padding: 28px 0 28px; }
 body[data-view="mobile"] .card.card-mob-acc { padding: 0; }
