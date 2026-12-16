@@ -441,6 +441,12 @@
         반사 페이드 0 지점도 CSS 에서 61%→68%(약 15px 위)로 당겨, 잘린 칼선 없이
         밑선 바로 위에서 스러지게 했다 (픽셀 확인). */
     if (MOB && document.body.getAttribute('data-theme') === 'light') pad = 86;
+    /* PC 라이트 — 앨범 밑 거울 반사(v200)가 무대 밑선에 칼같이 잘리지 않게 아래를 더 준다.
+       반사 페이드는 앨범 한 변의 48% 지점(중앙 앨범 화면 기준 약 141px)에서 0 에 닿으므로,
+       무대 밑선을 그보다 조금 더 아래(여유 약 13px)에 두어야 한다. 앨범 화면 크기는
+       창 폭에 따라 달라(--dgw 220 / 100px) 고정값을 쓰면 좁은 PC 에서 빈 바닥만 길어지므로,
+       잰 카드 높이에 비례해 잡는다(220px 앨범 → pad 134, 100px 앨범 → pad 100). */
+    var lightPC = !MOB && document.body.getAttribute('data-theme') === 'light';
     var H = stage.clientHeight;
     var top0 = 0, bot0 = 0;
     for (var pass = 0; pass < 4; pass++) {
@@ -457,7 +463,8 @@
         if (bt > bot0) bot0 = bt;
       }
       if (!isFinite(top0)) { top0 = 0; bot0 = 0; }
-      var target = Math.round(mt + (bot0 - top0) + pad);
+      var padUse = lightPC ? 72 + Math.round((bot0 - top0) * 0.19) : pad;
+      var target = Math.round(mt + (bot0 - top0) + padUse);
       if (target < 236) target = 236;
       if (Math.abs(target - H) <= 2) break;
       stage.style.height = target + 'px';
