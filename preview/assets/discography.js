@@ -41,9 +41,13 @@
   setPerf();
 
   var SHORT = {
-    mvld: 'MVLD', nowon: '노원', twomh: '2MH41K', inst: '2MH41K INST', truerich: 'TRU RICH',
-    youth: '4 THE YOUTH', justice: 'THISISJUSTHIS', retired: 'RE: TIRED.', thataint: "THAT AIN'T REAL",
-    dng1: 'DNGIITGN', dng2: 'DNGIITGN II', vivid: 'VIVID', lit: 'LIT'
+    mvld: 'MVLD', nowon: '노원', venividi: 'VENI VIDI BITCH', twomh: '2MH41K', inst: '2MH41K INST',
+    truerich: 'TRU RICH', youth: '4 THE YOUTH', justice: 'THISISJUSTHIS', retired: 'RE: TIRED.',
+    momo: 'MOMO', thataint: "THAT AIN'T REAL", just2: 'THISISJUSTHIS II', gjus: 'G+JUS',
+    youthfr: '4 THE YOUTH F&R', dng1: 'DNGIITGN', sellsoul21: 'SELL THE SOUL 2021', you: 'YOU',
+    dng2: 'DNGIITGN II', youremix: 'YOU REMIX', arewedone: 'ARE WE DONE', farewell: 'FAREWELL',
+    thisismylife: 'THIS IS MY LIFE', sse2: 'SSEEOOUULL II', dissapoint: 'DISS-A-POINT', goat: 'GOAT',
+    vivid: 'VIVID', lit: 'LIT', saljjak: 'SALJJAK'
   };
   var TYPE = { album: '정규', ep: 'EP', mixtape: '믹스테입', single: '싱글', remix: '리믹스' };
   function typeLabel(r) {
