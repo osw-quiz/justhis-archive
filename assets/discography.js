@@ -58,7 +58,8 @@
 
   var state = {
     mode: 'shelf',
-    focus: N - 1,
+    /* v210 — 처음 열었을 때는 첫 번째 앨범(01 / 30)부터 보인다 */
+    focus: 0,
     open: false,
     drag: null,
     visible: false,
@@ -336,7 +337,8 @@
      처음 앨범 왼쪽·마지막 앨범 오른쪽에서 더 밀면 이어지지 않고 그 자리에서 멈춘다.
      goal 은 정수 칸으로 떨어지는 목표, spread 는 '멈췄을 때 벌어지는 양옆 간격'. */
   var shelf = {
-    pos: N - 1, goal: N - 1, vel: 0, pitch: 200, lift: 90,
+    /* v210 — 셸프도 처음에는 첫 앨범(01)에 서서 '끝으로 →|' 가 뜨게 */
+    pos: 0, goal: 0, vel: 0, pitch: 200, lift: 90,
     last: null, lastSpread: null, lastFocus: -1, dgw: 220, persp: 1700, fit: 0,
     spread: 1.3, spreadTo: 1.3
   };
