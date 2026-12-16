@@ -405,6 +405,11 @@
     /* 양옆 앨범까지 한 피치로 고르게 — 드래그가 1:1 로 따라온다 */
     shelf.pitch = sd * 0.9;
     shelf.lift = sd * (MOB ? 0.4 : 0.42);
+    /* 무대 가로폭·양옆 페이드 폭 — 끝단 블러 계산용.
+       CSS 의 `--sfade: clamp(52px, 9.2vw, 176px)` 와 같은 값을 쓴다. */
+    var sw = views.shelf.clientWidth || stage.clientWidth || window.innerWidth || 1200;
+    shelf.halfW = sw / 2;
+    shelf.fadeW = Math.min(176, Math.max(52, sw * 0.092));
     shelfItems.forEach(function (el) { el.__sv = {}; });
     applyShelf(true);
     shelfFit();
@@ -483,6 +488,19 @@
         if (!MOB && ad > 1.5) {
           var kb = Math.min(1, (ad - 1.5) / 3.2);
           bl = Math.round(kb * shelf.dgw * 0.05 * 4) / 4;
+        }
+        /* v174p — 무대 좌우 끝으로 밀려나는 앨범은 더 흐려진다.
+           끝단은 mask 로 투명해지지만 그 앞 구간은 초점이 풀린 채 남아야
+           '잘린 판'이 아니라 '무대 밖으로 이어지는 서가'로 읽힌다. */
+        if (!MOB) {
+          var xiA = Math.abs(d * shelf.pitch + extra);
+          var hw = shelf.dgw * (0.64 + 0.52 * near) * 0.53;   /* 앞면 절반 + 두께 여유 */
+          var room = (shelf.halfW || 600) - (xiA + hw);        /* 무대 끝선까지 남은 여유 */
+          if (room < (shelf.fadeW || 140)) {
+            var ke = Math.min(1, Math.max(0, ((shelf.fadeW || 140) - room) / ((shelf.fadeW || 140) + hw)));
+            var be = ke * ke * shelf.dgw * 0.080;
+            if (be > bl) bl = be;
+          }
         }
         setProp(el, '--py', (-shelf.lift * near).toFixed(1) + 'px');
         setProp(el, '--pz', (104 * near).toFixed(1) + 'px');

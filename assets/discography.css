@@ -393,6 +393,48 @@ body[data-theme="light"] .dg-light { display: none !important; }
   pointer-events: none;
 }
 body[data-theme="light"] .dg-shelf-shadow { background: radial-gradient(ellipse 44% 100% at 50% 0%, rgba(0,0,0,.11), transparent 72%); }
+/* v175p — PC 다크: 셸프 앨범 아래 바닥(바닥선·바닥 그림자)을 걷어낸다.
+   라이트 테마의 바닥 톤·접지 그림자와 모바일은 그대로 둔다. */
+body[data-view="pc"][data-theme="dark"] .dg-shelf-floor,
+body[data-view="pc"][data-theme="dark"] .dg-shelf-shadow {
+  display: none;
+}
+
+/* ── 셸프 무대 양옆 끝 — 블러 + 페이드 ───────────────────
+   v174p — 서가가 화면 밖으로 이어지듯 밀려나는 좌우 끝단이 칼같이 잘리지 않게,
+   가장자리로 갈수록 앨범이 흐려지며 배경에 녹아들게 한다.
+   배경색을 덧칠하지 않고 mask 로 알파만 깎는다 — 다크(뒤 조명이 비쳐 보인다)와
+   라이트(무대 바닥 톤) 어느 쪽에서도 이음매·색 띠가 남지 않는다.
+   가운데 스포트 앨범과 바로 옆 1~2번째 앨범은 페이드 폭 밖이라 그대로 선명하다.
+   SHELF 무대에만 걸고 GRID · FEATURING 무대는 건드리지 않는다. */
+.dg-stage[data-mode="shelf"] .dg-shelf {
+  --sfade: clamp(52px, 9.2vw, 176px);
+  -webkit-mask-image: linear-gradient(90deg,
+    transparent 0,
+    rgba(0, 0, 0, .16) calc(var(--sfade) * .24),
+    rgba(0, 0, 0, .46) calc(var(--sfade) * .54),
+    rgba(0, 0, 0, .80) calc(var(--sfade) * .82),
+    #000 var(--sfade),
+    #000 calc(100% - var(--sfade)),
+    rgba(0, 0, 0, .80) calc(100% - var(--sfade) * .82),
+    rgba(0, 0, 0, .46) calc(100% - var(--sfade) * .54),
+    rgba(0, 0, 0, .16) calc(100% - var(--sfade) * .24),
+    transparent 100%);
+  mask-image: linear-gradient(90deg,
+    transparent 0,
+    rgba(0, 0, 0, .16) calc(var(--sfade) * .24),
+    rgba(0, 0, 0, .46) calc(var(--sfade) * .54),
+    rgba(0, 0, 0, .80) calc(var(--sfade) * .82),
+    #000 var(--sfade),
+    #000 calc(100% - var(--sfade)),
+    rgba(0, 0, 0, .80) calc(100% - var(--sfade) * .82),
+    rgba(0, 0, 0, .46) calc(100% - var(--sfade) * .54),
+    rgba(0, 0, 0, .16) calc(100% - var(--sfade) * .24),
+    transparent 100%);
+  -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;
+  -webkit-mask-size: 100% 100%; mask-size: 100% 100%;
+  -webkit-mask-position: 0 0; mask-position: 0 0;
+}
 
 /* 처음으로·끝으로 — 무대 위쪽 여백에 놓는다. 박스 없이 텍스트 + 밑줄만 (셸프 모드에서만 보인다) */
 .dg-jumps { position: absolute; inset: 0; pointer-events: none; z-index: 30; }
