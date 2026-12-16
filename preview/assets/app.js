@@ -1488,7 +1488,7 @@
   wire();
 
   /* 자동 버전 체크 — 새 버전 배포 시 스크롤 위치 유지하며 자동 새로고침 */
-  var SITE_VER = '189';
+  var SITE_VER = '190';
   (function restoreScrollAfterReload() {
     try {
       var savedY = sessionStorage.getItem('wthp_scroll_y');
@@ -1929,7 +1929,7 @@
       }
     }
 
-    /* 4순위 — 곡/영상 어디든 낱말이 모두 */
+    /* 4순위 — 곡/영상 어디든 낱말이 모두. 낱말이 가장 많이 모인 3줄 창을 보여 준다 */
     first = -1; last = -1;
     for (k = 0; k < tk.length; k++) {
       at = -1;
@@ -1940,7 +1940,16 @@
     }
     sc = 0;
     for (i = 0; i < n; i++) for (k = 0; k < tk.length; k++) sc += countOcc(P.clin[i], tk[k]);
-    start = first; end = Math.min(n - 1, first + MAX_SPAN - 1);
+    var cov = -1, winStart = first, winLen = 1, endI, c;
+    for (i = 0; i < n; i++) {
+      endI = Math.min(n - 1, i + MAX_SPAN - 1);
+      cw = P.clin.slice(i, endI + 1).join('');
+      c = 0;
+      for (k = 0; k < tk.length; k++) if (cw.indexOf(tk[k]) >= 0) c++;
+      if (c > cov) { cov = c; winStart = i; winLen = endI - i + 1; }
+      if (cov === tk.length) break;
+    }
+    start = winStart; end = winStart + winLen - 1;
     rng = [];
     for (j = start; j <= end; j++) markTokens(rng, low[j], P.clin[j], j, tk);
     return { rank: 4, score: sc, start: start, end: end, rng: rng };
