@@ -756,6 +756,7 @@
           '<dt>판본</dt><dd>' + esc(r.edShort || (r.editions || []).join(' · ')) + '</dd>' +
         '</dl>' +
         '<div class="dg-d-acts">' +
+          '<button class="dg-ghost dg-lybtn" type="button" id="dg-ly">가사 전체보기</button>' +
           '<button class="dg-cta" type="button" id="dg-open">트랙 ' + r.tracks.length + '곡 보기 <span aria-hidden="true">→</span></button>' +
           '<button class="dg-ghost" type="button" id="dg-prev2">← 이전</button>' +
           '<button class="dg-ghost" type="button" id="dg-next2">다음 →</button>' +
@@ -763,23 +764,33 @@
       '</div>';
     var o = $('#dg-open', detail);
     if (o) o.addEventListener('click', function () { toggleTracks(!state.open); });
+    var lb = $('#dg-ly', detail);
+    if (lb) lb.addEventListener('click', function () { lyOpen(state.focus, -1); });
     $('#dg-prev2').addEventListener('click', function () { go(state.focus - 1); });
     $('#dg-next2').addEventListener('click', function () { go(state.focus + 1); });
     if (state.sheetOpen && sheetOpenAllowed()) renderSheet();
   }
 
+  /* v237 — 행 구조: 번호 · 곡명(가사) · 시간 · 가사 칩 · 유튜브 원문.
+     곡명과 `가사` 칩은 그 트랙 가사를 열고, 끝의 ↗ 만 유튜브로 나간다. */
   function trackRowsHTML(r) {
     return r.tracks.map(function (t, i) {
       var n = String(i + 1).padStart(2, '0');
-      var inner = '<span class="dg-tr-n">' + n + '</span>' +
-        '<span class="dg-tr-t">' + esc(t.title) + '</span>' +
-        '<span class="dg-tr-d">' + esc(t.dur || '') + '</span>';
-      if (t.yt) {
-        return '<a class="dg-tr" href="' + esc(t.yt) + '" target="_blank" rel="noopener" title="' +
-          esc((t.ytTitle || t.title) + (t.ytCh ? ' — ' + t.ytCh : '')) + '">' + inner +
-          '<span class="dg-tr-a" aria-hidden="true">↗</span></a>';
-      }
-      return '<div class="dg-tr">' + inner + '<span class="dg-tr-a is-off" aria-hidden="true">·</span></div>';
+      var known = typeof t._ly !== 'undefined';
+      var has = known ? !!t._ly : true;
+      var lyr = has
+        ? '<button class="dg-tr-ly" type="button" data-lygo="' + i + '" aria-label="' + esc(t.title) + ' 가사 보기">가사</button>'
+        : '<span class="dg-tr-ly is-off">가사 없음</span>';
+      var right = t.yt
+        ? '<a class="dg-tr-a" href="' + esc(t.yt) + '" target="_blank" rel="noopener" title="' +
+            esc((t.ytTitle || t.title) + (t.ytCh ? ' — ' + t.ytCh : '')) + '" aria-label="유튜브에서 듣기">↗</a>'
+        : '<span class="dg-tr-a is-off" aria-hidden="true">·</span>';
+      return '<div class="dg-tr">' +
+        '<span class="dg-tr-n">' + n + '</span>' +
+        '<button class="dg-tr-t dg-tr-go" type="button" data-lygo="' + i + '" title="가사 보기">' + esc(t.title) + '</button>' +
+        '<span class="dg-tr-d">' + esc(t.dur || '') + '</span>' +
+        lyr + right +
+        '</div>';
     }).join('');
   }
 
@@ -886,9 +897,12 @@
       '</div>' +
       '<div class="dg-ms-acts">' +
         '<p class="dg-ms-meta">수록 ' + r.tracks.length + '곡' + (lk ? ' · 유튜브 ' + lk + '곡 연결' : '') + '</p>' +
-        '<button class="dg-cta dg-ms-btn" id="dg-ms-tracks" type="button" aria-expanded="' + open + '">' +
-          (open ? '트랙 접기' : '트랙 ' + r.tracks.length + '곡 보기') +
-          ' <span aria-hidden="true">' + (open ? '↑' : '→') + '</span></button>' +
+        '<div class="dg-ms-btns">' +
+          '<button class="dg-ghost dg-lybtn" id="dg-ms-ly" type="button">가사 전체보기</button>' +
+          '<button class="dg-cta dg-ms-btn" id="dg-ms-tracks" type="button" aria-expanded="' + open + '">' +
+            (open ? '트랙 접기' : '트랙 ' + r.tracks.length + '곡 보기') +
+            ' <span aria-hidden="true">' + (open ? '↑' : '→') + '</span></button>' +
+        '</div>' +
       '</div>' +
       '<div class="dg-ms-tr" id="dg-ms-tr"' + (open ? '' : ' hidden') + '>' +
         '<p class="dg-ms-trh"><span><em>TRACKLIST</em>' + r.tracks.length + '곡</span><span>유튜브 ' + lk + '곡</span></p>' +
@@ -1334,6 +1348,258 @@
     kick();
   }
 
+  /* ──────────────────────────────────────────────────────────────
+     v237 · 수록곡 가사 전체보기
+     앨범 상세(SHELF 하단)·GRID 시트의 `가사 전체보기`, 또는 트랙 행을 고르면
+     라이브러리 가사 색인(assets/lyrics.json, 271곡)과 맞춘 그 앨범 전 트랙의
+     가사를 한 창에서 이어 읽는다. 연주·인터미션처럼 가사가 없는 트랙은 `가사 없음`.
+     ────────────────────────────────────────────────────────────── */
+  var LY = null, LYWAIT = null, LYREL = -1, LYBACK = null;
+  var lyTick = false, LYCUR = -1;
+
+  /* 제목 정규화 — 두 단계로 맞춘다.
+     full: 괄호 안 feat 만 떼고 (Interlude) 같은 표기는 남긴다 → Slump ↔ Slump (Interlude) 구분
+     base: 괄호를 통째로 떼고 비교하는 2차 후보 (VIVID (feat. Insooni) ↔ VIVID) */
+  function lyFull(s) {
+    var t = String(s == null ? '' : s).toLowerCase();
+    t = t.replace(/[\(\[\{]\s*(?:feat|ft)\.?[^\)\]\}]*[\)\]\}]/g, ' ');
+    t = t.replace(/\s+(?:feat|ft)\.?\s.*$/, ' ');
+    return t.replace(/[^0-9a-z가-힣]/g, '');
+  }
+  function lyBase(s) {
+    var t = String(s == null ? '' : s).toLowerCase();
+    t = t.replace(/[\(\[\{][^\)\]\}]*[\)\]\}]/g, ' ');
+    t = t.replace(/\s+(?:feat|ft)\.?\s.*$/, ' ');
+    return t.replace(/[^0-9a-z가-힣]/g, '');
+  }
+
+  /* 가사 색인은 라이브러리(04)와 같은 주소로 받아 캐시를 함께 쓴다 */
+  function lyLoad() {
+    if (LY) return Promise.resolve(LY);
+    if (LYWAIT) return LYWAIT;
+    LYWAIT = fetch('assets/lyrics.json?v=215', { cache: 'force-cache' })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (d) { LYWAIT = null; if (d && d.songs) LY = d.songs; return LY; })
+      .catch(function () { LYWAIT = null; return null; });
+    return LYWAIT;
+  }
+
+  /* 트랙 하나에 맞는 가사 키 — 제목(괄호 유지 → 괄호 제거 순) + 앨범·연도로 점수화.
+     같은 제목이 여러 곡이면 앨범·연도가 맞는 쪽을 쓰고, 끝까지 갈리면 붙이지 않는다. */
+  function lyMatch(r, t) {
+    if (!LY || !t) return '';
+    if (/instrumental|\binst\.?\b/i.test(t.title)) return '';
+    var f = lyFull(t.title), b = lyBase(t.title), ra = lyBase(r.title);
+    /* 인스트루멘탈·리믹스 음반은 같은 제목의 원곡 가사를 붙이면 안 된다 — 앨범까지 맞을 때만 */
+    var strict = /instrumental|remix/i.test(r.title);
+    var best = '', top = 0, tie = false, k, s, sc, sf, sb, alb;
+    for (k in LY) {
+      s = LY[k];
+      if (!s || !s.title || !s.lines || !s.lines.length) continue;
+      sf = lyFull(s.title); sb = lyBase(s.title);
+      sc = 0;
+      if (f && sf === f) sc = 4;
+      else if (b && sb === b) sc = 3;
+      else if (f && sf && (sf === b || sb === f)) sc = 2;
+      if (!sc) continue;
+      alb = false;
+      if (ra && lyBase(s.album) === ra) { sc += 2; alb = true; }
+      if (s.y && r.year && String(s.y) === String(r.year)) sc += 1;
+      if (strict && !alb) continue;
+      if (sc > top) { top = sc; best = k; tie = false; }
+      else if (sc === top) { tie = true; }
+    }
+    return tie ? '' : best;
+  }
+
+  function lyData(r) {
+    r.tracks.forEach(function (t) {
+      if (typeof t._ly === 'undefined') t._ly = lyMatch(r, t);
+    });
+  }
+
+  /* 가사 한 트랙 — 머리(번호·제목·시간·원문)는 스크롤해도 위에 붙는다 */
+  function lyTrackHTML(t, i) {
+    var s = t._ly ? LY[t._ly] : null;
+    var lines = (s && s.lines && s.lines.length) ? s.lines : null;
+    var out = '<section class="ly-trk" id="ly-trk-' + i + '">' +
+      '<header class="ly-trkh">' +
+        '<span class="ly-trk-n">' + String(i + 1).padStart(2, '0') + '</span>' +
+        '<h3 class="ly-trk-t">' + esc(t.title) + '</h3>' +
+        '<span class="ly-trk-d">' + esc(t.dur || '') + '</span>' +
+        (t.yt ? '<a class="ly-trk-a" href="' + esc(t.yt) + '" target="_blank" rel="noopener noreferrer" aria-label="유튜브에서 듣기">↗</a>' : '') +
+      '</header>';
+    if (lines) {
+      out += '<div class="ly-tx">' + esc(lines.join('\n')) + '</div>';
+    } else {
+      out += '<p class="ly-none"><em>가사 없음</em><span>' +
+        (/instrumental/i.test(t.title) ? '연주 트랙입니다.' : '이 트랙의 가사는 색인에 없습니다.') +
+        '</span></p>';
+    }
+    return out + '</section>';
+  }
+
+  function lyPaint(relIdx, trackIdx) {
+    var r = REL[relIdx];
+    if (!r) return;
+    var box = document.getElementById('ly-scroll'), nav = document.getElementById('ly-nav');
+    var tt = document.getElementById('ly-tt'), sub = document.getElementById('ly-sub'), ix = document.getElementById('ly-ix');
+    if (tt) tt.textContent = r.title;
+    if (ix) ix.textContent = '02 / DISCOGRAPHY · ' + String(relIdx + 1).padStart(2, '0') + ' / ' + N;
+    if (sub) sub.textContent = r.artist + ' · ' + r.date.replace(/-/g, '.');
+
+    function paint() {
+      lyData(r);
+      var withLy = 0;
+      r.tracks.forEach(function (t) { if (t._ly) withLy++; });
+      if (sub) sub.textContent = r.artist + ' · ' + r.date.replace(/-/g, '.') +
+        ' · 수록 ' + r.tracks.length + '곡 중 ' + withLy + '곡 가사';
+      if (nav) {
+        nav.innerHTML = r.tracks.map(function (t, i) {
+          return '<button class="ly-nvi' + (t._ly ? '' : ' is-none') + '" type="button" data-ly-go="' + i + '">' +
+            '<span class="n">' + String(i + 1).padStart(2, '0') + '</span>' +
+            '<span class="t">' + esc(t.title) + '</span>' +
+            '<em class="k">' + (t._ly ? '가사' : '—') + '</em></button>';
+        }).join('');
+      }
+      if (box) box.innerHTML = r.tracks.map(lyTrackHTML).join('');
+      LYCUR = -1;
+      lySync(false);
+      if (typeof trackIdx === 'number' && trackIdx >= 0) lyGo(trackIdx, false);
+    }
+
+    if (LY) { paint(); return; }
+    if (nav) nav.innerHTML = '';
+    if (box) box.innerHTML = '<p class="ly-state">가사를 불러오는 중…</p>';
+    lyLoad().then(function (L) {
+      if (LYREL !== relIdx) return;
+      if (!L) {
+        if (box) box.innerHTML = '<p class="ly-state">가사를 불러오지 못했습니다.<br>잠시 뒤 다시 열어 주세요.</p>';
+        return;
+      }
+      paint();
+    });
+  }
+
+  function lyGo(i, smooth) {
+    var box = document.getElementById('ly-scroll'), sec = document.getElementById('ly-trk-' + i);
+    if (!box || !sec) return;
+    var top = sec.getBoundingClientRect().top - box.getBoundingClientRect().top + box.scrollTop;
+    box.scrollTo({ top: Math.max(0, top - 1), behavior: (smooth && !REDUCE) ? 'smooth' : 'auto' });
+  }
+
+  function lyOnScroll() {
+    if (lyTick) return;
+    lyTick = true;
+    requestAnimationFrame(function () { lyTick = false; lySync(false); });
+  }
+
+  /* 지금 읽는 트랙을 목록에서 표시 — 모바일은 그 칩이 가운데로 오게 가로로 민다 */
+  function lySync(jump) {
+    var box = document.getElementById('ly-scroll'), nav = document.getElementById('ly-nav');
+    if (!box || !nav) return;
+    var secs = $$('.ly-trk', box), btns = $$('.ly-nvi', nav);
+    if (!secs.length || !btns.length) return;
+    var line = box.getBoundingClientRect().top + 64, cur = 0, i, j;
+    for (i = 0; i < secs.length; i++) if (secs[i].getBoundingClientRect().top <= line) cur = i;
+    for (j = 0; j < btns.length; j++) btns[j].classList.toggle('is-on', j === cur);
+    if (cur === LYCUR) return;
+    LYCUR = cur;
+    var b = btns[cur];
+    if (b && document.body.dataset.view === 'mobile' && nav.scrollWidth > nav.clientWidth + 2) {
+      var left = b.offsetLeft - nav.clientWidth / 2 + b.offsetWidth / 2;
+      var x = Math.max(0, Math.min(left, nav.scrollWidth - nav.clientWidth));
+      if (jump || REDUCE) nav.scrollLeft = x;
+      else nav.scrollTo({ left: x, behavior: 'smooth' });
+    } else if (b && document.body.dataset.view === 'pc') {
+      var top = b.offsetTop - nav.clientHeight / 2 + b.offsetHeight / 2;
+      var y = Math.max(0, Math.min(top, nav.scrollHeight - nav.clientHeight));
+      nav.scrollTo({ top: y, behavior: REDUCE ? 'auto' : 'smooth' });
+    }
+  }
+
+  function lyTrap(e) {
+    var el = document.getElementById('ly');
+    if (!el) return;
+    var f = $$('a[href], button:not([disabled])', el).filter(function (n) { return n.offsetParent !== null; });
+    if (!f.length) return;
+    var first = f[0], last = f[f.length - 1];
+    if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    else if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+  }
+
+  function lyKey(e) {
+    if (e.key === 'Escape' || e.keyCode === 27) { e.preventDefault(); lyClose(); return; }
+    if (e.key === 'Tab') lyTrap(e);
+  }
+
+  function lyOpen(relIdx, trackIdx) {
+    var el = document.getElementById('ly');
+    if (!el || !REL[relIdx]) return;
+    LYREL = relIdx;
+    LYBACK = document.activeElement;
+    document.body.classList.add('ly-on');
+    clearTimeout(el._t);
+    el.hidden = false;
+    requestAnimationFrame(function () { el.classList.add('is-open'); });
+    document.addEventListener('keydown', lyKey);
+    var box = document.getElementById('ly-scroll');
+    if (box) { box.scrollTop = 0; box.onscroll = lyOnScroll; }
+    lyPaint(relIdx, trackIdx);
+    var cb = document.getElementById('ly-close');
+    if (cb) setTimeout(function () { try { cb.focus({ preventScroll: true }); } catch (e) { } }, 20);
+  }
+
+  function lyClose() {
+    var el = document.getElementById('ly');
+    if (!el || el.hidden) return;
+    el.classList.remove('is-open');
+    document.body.classList.remove('ly-on');
+    document.removeEventListener('keydown', lyKey);
+    var box = document.getElementById('ly-scroll');
+    if (box) box.onscroll = null;
+    LYCUR = -1;
+    clearTimeout(el._t);
+    el._t = setTimeout(function () { if (!el.classList.contains('is-open')) el.hidden = true; }, REDUCE ? 0 : 260);
+    if (LYBACK && LYBACK.focus) { try { LYBACK.focus({ preventScroll: true }); } catch (e) { } }
+    LYBACK = null;
+  }
+
+  function initLy() {
+    var el = document.getElementById('ly');
+    if (!el) return;
+    el.addEventListener('click', function (e) {
+      var t = e.target;
+      if (!t || !t.closest) return;
+      if (t.closest('#ly-close') || t.closest('.ly-back')) { lyClose(); return; }
+      var go = t.closest('[data-ly-go]');
+      if (go) {
+        var i = +go.getAttribute('data-ly-go');
+        var btns = $$('.ly-nvi', document.getElementById('ly-nav'));
+        for (var j = 0; j < btns.length; j++) btns[j].classList.toggle('is-on', j === i);
+        LYCUR = i;
+        lyGo(i, true);
+      }
+    });
+    /* 상세 트랙리스트 — 곡명이나 `가사` 칩을 누르면 그 트랙 가사로 연다 */
+    if (tracksBox) {
+      tracksBox.addEventListener('click', function (e) {
+        var t = e.target;
+        if (!t || !t.closest) return;
+        var go = t.closest('[data-lygo]');
+        if (go) { e.preventDefault(); lyOpen(state.focus, +go.getAttribute('data-lygo')); }
+      });
+    }
+    /* 유휴 시간에 색인을 미리 받아 둔다 — 라이브러리와 같은 주소라 캐시를 함께 쓴다 */
+    setTimeout(function () {
+      lyLoad().then(function (L) {
+        if (!L) return;
+        if (state.open) renderTracks();
+        if (state.sheetOpen) renderSheet();
+      });
+    }, 1600);
+  }
+
   /* ── 초기화 ──────────────────────────────────────────── */
   function init() {
     warmCovers();   /* 커버 13장 프리로드·디코드 — 링을 빨리 돌려도 빈 카드가 없다 */
@@ -1380,6 +1646,9 @@
         if (!t || !t.closest) return;
         if (t.closest('#dg-ms-close')) { closeSheet(); return; }
         if (t.closest('#dg-ms-tracks')) { toggleSheetTracks(!state.sheetTracks); return; }
+        if (t.closest('#dg-ms-ly')) { lyOpen(state.focus, -1); return; }
+        var go = t.closest('[data-lygo]');
+        if (go) { lyOpen(state.focus, +go.getAttribute('data-lygo')); return; }
       });
     }
 
@@ -1435,6 +1704,7 @@
     setMode(state.mode, true);
     setFocus(state.focus, false);
     setIdle(true);
+    initLy();
     views.grid.classList.remove('is-in');
     setTimeout(function () { views.grid.classList.add('is-in'); }, 80);
   }

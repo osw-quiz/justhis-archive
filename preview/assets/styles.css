@@ -1601,6 +1601,10 @@ body[data-view="pc"] #archive .toolbar .tools .search { flex: 1 1 auto; width: 1
 body[data-view="pc"] #archive .toolbar .tools .search input { font-size: 14px; padding: 12px 0; }
 body[data-view="pc"] #archive .toolbar .tools .search .s-ico { font-size: 16px; }
 body[data-view="pc"] #archive .toolbar .tools .search input::placeholder { letter-spacing: -.01em; }
+/* v237 — PC: 검색창 바로 아래 흰 가로 실선(.toolbar 하단 경계)을 걷어내고,
+   그 줄이 있던 만큼 결과 줄(결과 수·정렬)을 아래로 내린다. 모바일은 기존 그대로. */
+body[data-view="pc"] #archive .toolbar { border-bottom: 0; }
+body[data-view="pc"] #archive .result-row { padding-top: 14px; }
 .search {
   display: flex; align-items: center; gap: 9px;
   border-bottom: 1px solid var(--hair-2);

@@ -645,9 +645,12 @@
 
     var res = document.getElementById('result');    if (res) {
       var catKo = (CATS.filter(function (c) { return c.key === state.cat; })[0] || {}).ko || '';
-      res.innerHTML = (q ? '‘<b>' + esc(state.q.trim()) + '</b>’ 검색 · ' : '') +
+      /* v237 — `q` 는 이 함수의 지역 변수가 아니라 #q 입력 요소를 가리키는 전역이었다.
+         그래서 검색어가 비어도 `‘’ 검색 ·` 이 늘 붙었다. 지금 검색어로만 판단한다. */
+      var hasQ = !!state.q.trim();
+      res.innerHTML = (hasQ ? '‘<b>' + esc(state.q.trim()) + '</b>’ 검색 · ' : '') +
         '<b>' + list.length + '</b>건' +
-        (state.cat === 'all' && !q ? '' : ' / 전체 ' + counts.all + '건') +
+        (state.cat === 'all' && !hasQ ? '' : ' / 전체 ' + counts.all + '건') +
         ' · ' + (state.sort === 'rel' ? '관련성순' : state.sort === 'desc' ? '최신순' : '오래된순');
     }
     syncMobileMeta(list.length);
@@ -1984,7 +1987,7 @@
   wire();
 
   /* 자동 버전 체크 — 새 버전 배포 시 스크롤 위치 유지하며 자동 새로고침 */
-  var SITE_VER = '236';
+  var SITE_VER = '237';
   (function restoreScrollAfterReload() {
     try {
       var savedY = sessionStorage.getItem('wthp_scroll_y');

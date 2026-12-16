@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" id="viewport-meta">
-<title>Welcome to My HOME.page — 미리보기 v236</title>
+<title>Welcome to My HOME.page — 미리보기 v237</title>
 <meta name="description" content="1991년 출생부터 2026년까지 — 저스디스 발언·인터뷰·생애 402건(샘플링 61곡 포함)과 연도별 시간축을 원문 링크·타임코드와 함께 정리한 팬 아카이브.">
 <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0C0A09" media="(prefers-color-scheme: dark)">
@@ -27,8 +27,8 @@
 <meta name="twitter:image" content="https://osw-quiz.github.io/welcometomyhomepage/og-image.png?v=20261216v197">
 <link rel="preload" href="fonts/SUIT-Variable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/SpaceMono-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/styles.css?v=236">
-<link rel="stylesheet" href="assets/discography.css?v=236">
+<link rel="stylesheet" href="assets/styles.css?v=237">
+<link rel="stylesheet" href="assets/discography.css?v=237">
 </head>
 <body data-view="pc" data-theme="dark">
 <script>
@@ -498,11 +498,32 @@ if ('IntersectionObserver' in window && !(window.matchMedia && window.matchMedia
   <a class="mbar-btn" href="#submit" data-focus="f-body"><span class="mb-t">제보</span><span class="mb-s">SUBMIT</span></a>
 </nav>
 
-<script src="assets/data.js?v=236"></script>
-<script src="assets/media.js?v=236"></script>
-<script src="assets/discography-data.js?v=236"></script>
-<script src="assets/featuring-data.js?v=236"></script>
-<script src="assets/discography.js?v=236"></script>
-<script src="assets/app.js?v=236"></script>
+<!-- ── 02 / DISCOGRAPHY · 수록곡 가사 전체보기 (v237) ─────────────
+     SHELF 상세·GRID 시트의 `가사 전체보기`, 또는 트랙 행에서 연다.
+     왼쪽(모바일은 위) 수록곡 목록으로 바로 골라 읽고, 본문은 앨범 전 트랙 가사를 이어 붙인다. -->
+<div class="ly" id="ly" hidden>
+  <div class="ly-back" aria-hidden="true"></div>
+  <div class="ly-sheet" role="dialog" aria-modal="true" aria-labelledby="ly-tt">
+    <header class="ly-head">
+      <div class="ly-headtx">
+        <p class="ly-ix"><b>LYRICS</b><span id="ly-ix">02 / DISCOGRAPHY</span></p>
+        <h2 class="ly-tt" id="ly-tt">—</h2>
+        <p class="ly-sub" id="ly-sub">—</p>
+      </div>
+      <button class="ly-close" id="ly-close" type="button" aria-label="가사 닫기"><span aria-hidden="true">✕</span><em>ESC</em></button>
+    </header>
+    <div class="ly-main">
+      <nav class="ly-nav" id="ly-nav" aria-label="수록곡 목록"></nav>
+      <div class="ly-scroll" id="ly-scroll"></div>
+    </div>
+  </div>
+</div>
+
+<script src="assets/data.js?v=237"></script>
+<script src="assets/media.js?v=237"></script>
+<script src="assets/discography-data.js?v=237"></script>
+<script src="assets/featuring-data.js?v=237"></script>
+<script src="assets/discography.js?v=237"></script>
+<script src="assets/app.js?v=237"></script>
 </body>
 </html>
