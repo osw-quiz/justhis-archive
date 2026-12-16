@@ -61,6 +61,9 @@
     /* v210 — 처음 열었을 때는 첫 번째 앨범(01 / 30)부터 보인다 */
     focus: 0,
     open: false,
+    /* v212 — 모바일 GRID 플로팅 설명 시트 (탭했을 때만 열린다) */
+    sheetOpen: false,
+    sheetTracks: false,
     drag: null,
     visible: false,
     sel: false,
@@ -232,7 +235,7 @@
 
   /* ── DOM ─────────────────────────────────────────────── */
   var views = {};
-  var light, detail, tracksBox;
+  var light, detail, tracksBox, dgSec, mfloat, msheet;
   var shelfItems = [], gridCells = [], tipEl;
 
   function build() {
@@ -306,6 +309,21 @@
     tipEl = document.getElementById('dg-tip');
     detail = document.getElementById('dg-detail');
     tracksBox = document.getElementById('dg-tracks');
+
+    /* v212 — 모바일 GRID 플로팅 설명 시트. #discography 첫 자식으로 sticky 래퍼를 두어
+       섹션 안에서만 하단 바(.mbar) 바로 위에 따라다니고, 섹션을 벗어나면 함께 사라진다.
+       처음에는 hidden — 앨범을 탭했을 때만 JS 가 연다 */
+    dgSec = document.getElementById('discography');
+    if (dgSec && !document.getElementById('dg-mfloat')) {
+      var fl = document.createElement('div');
+      fl.className = 'dg-mfloat';
+      fl.id = 'dg-mfloat';
+      fl.hidden = true;
+      fl.innerHTML = '<div class="dg-msheet" id="dg-msheet" role="region" aria-label="선택한 음반 설명"></div>';
+      dgSec.insertBefore(fl, dgSec.firstChild);
+    }
+    mfloat = document.getElementById('dg-mfloat');
+    msheet = document.getElementById('dg-msheet');
 
     /* 조명 — 무대 바깥(.dg-stagewrap)의 2D 레이어. 무대는 overflow: clip 이라
        안에 두면 위아래가 뚝 잘린다. 카드·궤도는 무대(z-index 1) 안에 있으므로
@@ -747,13 +765,11 @@
     if (o) o.addEventListener('click', function () { toggleTracks(!state.open); });
     $('#dg-prev2').addEventListener('click', function () { go(state.focus - 1); });
     $('#dg-next2').addEventListener('click', function () { go(state.focus + 1); });
+    if (state.sheetOpen && sheetOpenAllowed()) renderSheet();
   }
 
-  function renderTracks() {
-    if (!tracksBox) return;
-    var r = REL[state.focus];
-    var lk = r.tracks.filter(function (t) { return t.yt; }).length;
-    var rows = r.tracks.map(function (t, i) {
+  function trackRowsHTML(r) {
+    return r.tracks.map(function (t, i) {
       var n = String(i + 1).padStart(2, '0');
       var inner = '<span class="dg-tr-n">' + n + '</span>' +
         '<span class="dg-tr-t">' + esc(t.title) + '</span>' +
@@ -765,6 +781,13 @@
       }
       return '<div class="dg-tr">' + inner + '<span class="dg-tr-a is-off" aria-hidden="true">·</span></div>';
     }).join('');
+  }
+
+  function renderTracks() {
+    if (!tracksBox) return;
+    var r = REL[state.focus];
+    var lk = r.tracks.filter(function (t) { return t.yt; }).length;
+    var rows = trackRowsHTML(r);
     var half = Math.ceil(r.tracks.length / 2);
     tracksBox.innerHTML =
       '<div class="dg-tr-head">' +
@@ -796,6 +819,59 @@
     syncModeBar();
   }
 
+  /* ── v212 모바일 GRID 플로팅 설명 시트 ──────────────────
+     모바일 GRID 에서 앨범을 탭하면 하단 고정 바(.mbar) 바로 위에 선택한 앨범의
+     설명이 뜬다. 래퍼(.dg-mfloat)는 #discography 안에서 sticky — 디스코그래피
+     영역을 벗어나면 함께 사라진다. 앨범을 탭하기 전에는 닫혀 있다. */
+  function sheetOpenAllowed() { return isMobileView() && state.mode === 'grid'; }
+
+  function renderSheet() {
+    if (!msheet) return;
+    var r = REL[state.focus];
+    var num = String(state.focus + 1).padStart(2, '0');
+    var lk = r.tracks.filter(function (t) { return t.yt; }).length;
+    var open = !!state.sheetTracks;
+    msheet.innerHTML =
+      '<div class="dg-ms-head">' +
+        '<span class="dg-ms-cover"><img src="' + r.cover + '" alt="" loading="lazy" decoding="async"></span>' +
+        '<div class="dg-ms-tx">' +
+          '<p class="dg-ms-ix"><b>' + num + '</b><span>/ ' + N + '</span><span>' + esc(FORM[r.form] || r.form) + '</span><span>' + esc(typeLabel(r)) + '</span></p>' +
+          '<h3 class="dg-ms-tt">' + esc(r.title) + '</h3>' +
+          '<p class="dg-ms-sub">' + esc(r.artist) + ' · ' + r.date.replace(/-/g, '.') + '</p>' +
+        '</div>' +
+        '<button class="dg-ms-close" id="dg-ms-close" type="button" aria-label="설명 닫기"><span aria-hidden="true">✕</span></button>' +
+      '</div>' +
+      '<p class="dg-ms-note">' + esc(r.note) + '</p>' +
+      '<div class="dg-ms-acts">' +
+        '<p class="dg-ms-meta">수록 ' + r.tracks.length + '곡' + (lk ? ' · 유튜브 ' + lk + '곡 연결' : '') + '</p>' +
+        '<button class="dg-cta dg-ms-btn" id="dg-ms-tracks" type="button" aria-expanded="' + open + '">' +
+          (open ? '트랙 접기' : '트랙 ' + r.tracks.length + '곡 보기') +
+          ' <span aria-hidden="true">' + (open ? '↑' : '→') + '</span></button>' +
+      '</div>' +
+      '<div class="dg-ms-tr" id="dg-ms-tr"' + (open ? '' : ' hidden') + '>' +
+        '<p class="dg-ms-trh"><span><em>TRACKLIST</em>' + r.tracks.length + '곡</span><span>유튜브 ' + lk + '곡</span></p>' +
+        '<div class="dg-tr-list">' + trackRowsHTML(r) + '</div>' +
+      '</div>';
+  }
+
+  function openSheet() {
+    if (!sheetOpenAllowed()) return;
+    state.sheetOpen = true;
+    if (mfloat) mfloat.hidden = false;
+    renderSheet();
+  }
+
+  function closeSheet() {
+    state.sheetOpen = false;
+    state.sheetTracks = false;
+    if (mfloat) mfloat.hidden = true;
+  }
+
+  function toggleSheetTracks(open) {
+    state.sheetTracks = !!open;
+    renderSheet();
+  }
+
   /* ── 모드 ────────────────────────────────────────────── */
   /* 뷰 판정 — 모바일 뷰에서도 모드는 SHELF · GRID 두 가지로 같다 */
   function isMobileView() { return document.body.dataset.view === 'mobile'; }
@@ -806,6 +882,8 @@
     if (m === state.mode && !instant) return;
     state.mode = m;
     stage.dataset.mode = m;
+    if (dgSec) dgSec.setAttribute('data-dgmode', m);
+    if (m !== 'grid' && state.sheetOpen) closeSheet();
     if (m !== 'shelf') { endDrag(); state.drag = null; }
     try { localStorage.setItem('ja_dg_mode', m); } catch (e) {}
     $$('.dg-mode', document).forEach(function (b) {
@@ -847,6 +925,7 @@
     }
     syncModeBar();
     syncFeatChrome();
+    updateJumps();
     kick();
   }
 
@@ -936,12 +1015,23 @@
     var key = at + ':' + (shelfOn ? 's' : state.mode);
     if (key === jumpKey) return;
     jumpKey = key;
-    var showFirst = shelfOn && at >= N - 1;
-    var showLast = shelfOn && at <= 0;
-    jumpFirstEl.classList.toggle('is-show', showFirst);
-    jumpLastEl.classList.toggle('is-show', showLast);
-    if (navJumpFirstEl) navJumpFirstEl.classList.toggle('is-show', showFirst);
-    if (navJumpLastEl) navJumpLastEl.classList.toggle('is-show', showLast);
+    /* v212 — SHELF 에서는 모든 음반(01~30)에서 '처음으로·끝으로'를 항상 띄운다.
+       양 끝(01·30)에서는 그 방향 버튼만 연하게 누를 수 없게('is-edge') 둔다.
+       GRID·FEATURING 에서는 예전처럼 숨긴다. */
+    var atFirst = shelfOn && at <= 0;
+    var atLast = shelfOn && at >= N - 1;
+    jumpFirstEl.classList.toggle('is-show', shelfOn && atLast);
+    jumpLastEl.classList.toggle('is-show', shelfOn && atFirst);
+    if (navJumpFirstEl) {
+      navJumpFirstEl.classList.toggle('is-show', shelfOn);
+      navJumpFirstEl.classList.toggle('is-edge', atFirst);
+      navJumpFirstEl.setAttribute('aria-disabled', atFirst ? 'true' : 'false');
+    }
+    if (navJumpLastEl) {
+      navJumpLastEl.classList.toggle('is-show', shelfOn);
+      navJumpLastEl.classList.toggle('is-edge', atLast);
+      navJumpLastEl.setAttribute('aria-disabled', atLast ? 'true' : 'false');
+    }
   }
 
   /* ── 루프 ────────────────────────────────────────────── */
@@ -1122,6 +1212,18 @@
       toggleTracks(!state.open);
       return;
     }
+    /* v212 — 모바일 GRID: 탭하면 하단 바 위 플로팅 설명 시트를 연다. 같은 앨범을
+       다시 탭하면 시트 안 트랙리스트를 펼치고 접는다 (아래 .dg-detail 로 스크롤 불필요) */
+    if (state.mode === 'grid' && isMobileView()) {
+      if (!state.sheetOpen || state.focus !== i) {
+        state.sheetTracks = false;
+        if (state.focus !== i) setFocus(i, true);
+        openSheet();
+      } else {
+        toggleSheetTracks(!state.sheetTracks);
+      }
+      return;
+    }
     if (state.focus !== i) { setFocus(i, true); return; }
     toggleTracks(!state.open);
   }
@@ -1200,6 +1302,7 @@
     $$('.dg-jump, .dg-navjump').forEach(function (b) {
       b.addEventListener('click', function (e) {
         if (e) { e.preventDefault(); e.stopPropagation(); }
+        if (b.classList.contains('is-edge')) return;   /* 양 끝 — 이미 그 끝에 서 있다 */
         jumpTo(b.dataset.jump);
       });
     });
@@ -1210,6 +1313,16 @@
         if (state.mode !== 'grid') return;
         var cell = e.target.closest ? e.target.closest('.dg-gcell') : null;
         if (cell) handleItemTap(cell);
+      });
+    }
+
+    /* 모바일 GRID 플로팅 시트 — 닫기 · 트랙 보기 (내용이 매번 갈리므로 위임) */
+    if (msheet) {
+      msheet.addEventListener('click', function (e) {
+        var t = e.target;
+        if (!t || !t.closest) return;
+        if (t.closest('#dg-ms-close')) { closeSheet(); return; }
+        if (t.closest('#dg-ms-tracks')) { toggleSheetTracks(!state.sheetTracks); return; }
       });
     }
 
@@ -1236,8 +1349,10 @@
     /* PC ↔ 모바일 전환은 창 크기가 그대로여도 레이아웃·페인트 등급이 바뀐다.
        테마 전환(라이트/다크)도 무대 아래 여유가 달라지므로 함께 다시 잰다 */
     if (window.MutationObserver) {
-      new MutationObserver(function () { relayout(true); })
-        .observe(document.body, { attributes: true, attributeFilter: ['data-view', 'data-theme'] });
+      new MutationObserver(function () {
+        if (!isMobileView() && state.sheetOpen) closeSheet();
+        relayout(true);
+      }).observe(document.body, { attributes: true, attributeFilter: ['data-view', 'data-theme'] });
     }
 
     if ('IntersectionObserver' in window) {
