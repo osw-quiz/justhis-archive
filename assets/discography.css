@@ -885,8 +885,20 @@ body[data-view="pc"] .dg-ms-spec dt {
 body[data-view="pc"] .dg-ms-spec dd { margin: 0; }
 body[data-view="pc"] .dg-ms-acts { margin-top: 12px; }
 body[data-view="pc"] .dg-ms-meta { font-size: 9px; }
-body[data-view="pc"] .dg-ms-tr { max-height: 30vh; max-height: 30dvh; margin-top: 12px; }
+body[data-view="pc"] .dg-ms-tr { max-height: 36vh; max-height: 36dvh; margin-top: 12px; }
 body[data-view="pc"] .dg-ms-trh { font-size: 8px; padding: 11px 0 7px; }
+/* 시트 안 트랙리스트는 PC 화면에서 한 단계 크게 — 모바일 시트(7px 패딩)와 달리
+   번호·곱명·시간을 키우고 행 높이를 넉넉하게 둔다 (v232c) */
+body[data-view="pc"] .dg-ms-tr .dg-tr {
+  grid-template-columns: 40px minmax(0, 1fr) auto auto;
+  gap: 16px;
+  padding: 12px 2px;
+  font-size: 15px;
+}
+body[data-view="pc"] .dg-ms-tr .dg-tr-n { font-size: 12.5px; letter-spacing: .08em; }
+body[data-view="pc"] .dg-ms-tr .dg-tr-t { font-size: 15px; letter-spacing: -.01em; }
+body[data-view="pc"] .dg-ms-tr .dg-tr-d { font-size: 12.5px; }
+body[data-view="pc"] .dg-ms-tr .dg-tr-a { width: 30px; height: 30px; font-size: 11px; }
 
 /* ── 04 GRID ─────────────────────────────────────────── */
 .dg-grid {
