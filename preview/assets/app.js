@@ -789,7 +789,9 @@
       if (state.sort !== want) { state.sort = want; paintSort(); }
     }
     if (q) q.addEventListener('input', function () {
-      state.q = q.value; state.limit = getArchivePage(); autoSort(); render();
+      state.q = q.value; state.limit = getArchivePage();
+      if (!state.q.trim()) state.manualSort = false;   /* 검색어를 지우면 다음 검색은 다시 관련성순으로 */
+      autoSort(); render();
     });
     var moreBtn = document.getElementById('more-btn');
     if (moreBtn) moreBtn.addEventListener('click', function () {
@@ -1486,7 +1488,7 @@
   wire();
 
   /* 자동 버전 체크 — 새 버전 배포 시 스크롤 위치 유지하며 자동 새로고침 */
-  var SITE_VER = '187';
+  var SITE_VER = '188';
   (function restoreScrollAfterReload() {
     try {
       var savedY = sessionStorage.getItem('wthp_scroll_y');

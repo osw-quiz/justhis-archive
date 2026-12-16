@@ -374,7 +374,9 @@
   var getArchivePage = function () { return isPC() ? 6 : 5; };
   var getSrcPage = function () { return isPC() ? 4 : 3; };
 
-  var state = { cat: 'all', q: '', sort: 'desc', limit: getArchivePage() };
+  /* v186 · 03/아카이브도 띄어쓰기를 무시해 찾고 관련성 순('rel')으로 세운다.
+     검색어가 없을 때는 기존처럼 최신순('desc')이 기본이다. */
+  var state = { cat: 'all', q: '', sort: 'desc', limit: getArchivePage(), manualSort: false };
   var srcState = { q: '', all: false };
 
   function tabs() {
@@ -394,9 +396,31 @@
     });
   }
 
-  function has(it, q) {
-    return (it.title + ' ' + it.quote + ' ' + it.summary + ' ' + it.channel + ' ' + it.catKo + ' ' + fmt(it.date))
-      .toLowerCase().indexOf(q) >= 0;
+  function countIn(hay, needle) {
+    var n = 0, p = 0;
+    if (!needle) return 0;
+    while ((p = hay.indexOf(needle, p)) >= 0) { n++; p += needle.length; }
+    return n;
+  }
+
+  /* v186 · 관련성 점수 — 띄어쓰기를 지워도 잡는다.
+     0 제목에 구절 그대로 · 1 요약·발언·출처에 구절 그대로 ·
+     2 제목에서 공백을 지운 구절 · 3 본문에서 공백을 지운 구절 · 4 낱말이 다 들어 있음 */
+  function itemHit(it, q, cq, tk) {
+    var t = (it.title || '').toLowerCase();
+    var rest = ((it.quote || '') + ' ' + (it.summary || '') + ' ' + (it.channel || '') +
+      ' ' + (it.catKo || '') + ' ' + fmt(it.date)).toLowerCase();
+    var all = t + ' ' + rest;
+    if (t.indexOf(q) >= 0) return { rank: 0, score: 3 + countIn(t, q) };
+    if (rest.indexOf(q) >= 0) return { rank: 1, score: 2 + countIn(rest, q) };
+    if (t.replace(/\s+/g, '').indexOf(cq) >= 0) return { rank: 2, score: 2 };
+    if (all.replace(/\s+/g, '').indexOf(cq) >= 0) return { rank: 3, score: 1 };
+    var i, sc = 0;
+    for (i = 0; i < tk.length; i++) {
+      if (all.indexOf(tk[i]) < 0) return null;
+      sc += countIn(all, tk[i]);
+    }
+    return { rank: 4, score: sc };
   }
 
   function dateKey(d, desc) {
@@ -406,21 +430,34 @@
   }
 
   function buildList() {
-    var q = state.q.trim().toLowerCase();
-    var list = (D.items || []).filter(function (it) {
-      if (state.cat !== 'all' && it.cat !== state.cat) return false;
-      return q ? has(it, q) : true;
+    var q = state.q.trim().toLowerCase(), cq = q.replace(/\s+/g, '');
+    var tk = q ? q.split(/\s+/).filter(Boolean) : [];
+    var rows = [];
+    (D.items || []).forEach(function (it) {
+      if (state.cat !== 'all' && it.cat !== state.cat) return;
+      if (!q) { rows.push({ it: it, rank: 9, score: 0 }); return; }
+      var h = itemHit(it, q, cq, tk);
+      if (h) rows.push({ it: it, rank: h.rank, score: h.score });
     });
-    list.sort(function (a, b) {
-      var desc = state.sort === 'desc';
+    function byDate(a, b) {
+      var desc = state.sort !== 'asc';
       var da = dateKey(a.date, desc), db = dateKey(b.date, desc);
       if (da === db) {
         var na = parseInt(a.n, 10) || 0, nb = parseInt(b.n, 10) || 0;
         return desc ? nb - na : na - nb;
       }
       return desc ? (da < db ? 1 : -1) : (da > db ? 1 : -1);
-    });
-    return list;
+    }
+    if (state.sort === 'rel' && q) {
+      rows.sort(function (a, b) {
+        if (a.rank !== b.rank) return a.rank - b.rank;
+        if (a.score !== b.score) return b.score - a.score;
+        return byDate(a.it, b.it);
+      });
+    } else {
+      rows.sort(function (a, b) { return byDate(a.it, b.it); });
+    }
+    return rows.map(function (r) { return r.it; });
   }
 
 
@@ -607,7 +644,7 @@
       res.innerHTML = (q ? '‘<b>' + esc(state.q.trim()) + '</b>’ 검색 · ' : '') +
         '<b>' + list.length + '</b>건' +
         (state.cat === 'all' && !q ? '' : ' / 전체 ' + counts.all + '건') +
-        ' · ' + (state.sort === 'desc' ? '최신순' : '오래된순');
+        ' · ' + (state.sort === 'rel' ? '관련성순' : state.sort === 'desc' ? '최신순' : '오래된순');
     }
     syncMobileMeta(list.length);
     /* 새로 렌더된 카드도 같은 페이드 리듬으로 (28ms 스태거) */
@@ -737,10 +774,24 @@
       applyTheme(document.body.dataset.theme === 'dark' ? 'light' : 'dark');
     });
 
-    /* 검색·정렬 */
+    /* 검색·정렬 — 검색어를 넣으면 관련성순, 지우면 최신순으로 돌아간다(직접 고른 정렬은 그대로 둔다) */
     var q = document.getElementById('q');
+    var arSort = document.getElementById('ar-sort');
+    function paintSort() {
+      if (!arSort) return;
+      $$('button', arSort).forEach(function (x) {
+        x.setAttribute('aria-pressed', String(x.dataset.sort === state.sort));
+      });
+    }
+    function autoSort() {
+      if (state.manualSort) return;
+      var want = state.q.trim() ? 'rel' : 'desc';
+      if (state.sort !== want) { state.sort = want; paintSort(); }
+    }
     if (q) q.addEventListener('input', function () {
-      state.q = q.value; state.limit = getArchivePage(); render();
+      state.q = q.value; state.limit = getArchivePage();
+      if (!state.q.trim()) state.manualSort = false;   /* 검색어를 지우면 다음 검색은 다시 관련성순으로 */
+      autoSort(); render();
     });
     var moreBtn = document.getElementById('more-btn');
     if (moreBtn) moreBtn.addEventListener('click', function () {
@@ -776,13 +827,16 @@
       var srcSec = document.getElementById('sources');
       if (srcSec) srcSec.scrollIntoView({ behavior: 'smooth', block: 'start' });
     });
-    $$('.sort button').forEach(function (b) {
-      b.addEventListener('click', function () {
-        state.sort = b.dataset.sort;
-        $$('.sort button').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
-        render();
+    if (arSort) {
+      $$('button', arSort).forEach(function (b) {
+        b.addEventListener('click', function () {
+          state.sort = b.dataset.sort;
+          state.manualSort = state.sort !== (state.q.trim() ? 'rel' : 'desc');
+          paintSort();
+          render();
+        });
       });
-    });
+    }
 
     /* 시간축 접기/펼치기 */
     var tlBtn = document.getElementById('tl-toggle');
@@ -1434,7 +1488,7 @@
   wire();
 
   /* 자동 버전 체크 — 새 버전 배포 시 스크롤 위치 유지하며 자동 새로고침 */
-  var SITE_VER = '186';
+  var SITE_VER = '188';
   (function restoreScrollAfterReload() {
     try {
       var savedY = sessionStorage.getItem('wthp_scroll_y');
@@ -1668,6 +1722,7 @@
   var T = null, L = null;                 /* transcripts / lyrics */
   var BUSY = false, TRIES = 0;
   var HITS = [], Q = '', CAT = 'all', EXPANDED = false, ELAPSED = 0;
+  var SORT = 'rel';                       /* rel 관련성순 · new 최신순 · old 오래된순 */
   var PER = 3;
 
   function nfmt(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
@@ -1748,45 +1803,193 @@
   /* ── 검색 ──────────────────────────────────────────────── */
   function countOcc(hay, tk) {
     var n = 0, p = 0;
+    if (!tk) return 0;
     while ((p = hay.indexOf(tk, p)) >= 0) { n++; p += tk.length; }
     return n;
   }
 
-  function searchTranscript(tk) {
-    var out = [], vids = (T && T.videos) || {};
-    for (var vid in vids) {
-      var v = vids[vid], segs = v.segs || [];
-      for (var i = 0; i < segs.length; i++) {
-        var text = segs[i][1], low = norm(text), score = 0, ok = true;
-        for (var k = 0; k < tk.length; k++) {
-          if (low.indexOf(tk[k]) < 0) { ok = false; break; }
-          score += countOcc(low, tk[k]);
-        }
-        if (!ok) continue;
-        out.push({ type: 't', vid: vid, v: v, sec: segs[i][0], text: text, score: score });
+  /* v186 · 띄어쓰기·줄바꿈을 무시하는 검색.
+     문서를 줄 배열로 보고, 줄을 공백으로 이은 문자열(big)과 공백을 모두 지운 문자열(cc)을
+     한 번 만들어 둔다(doc._p). 순위 —
+       0 한 줄 안에 구절 그대로 · 1 줄바꿈을 건너 구절 그대로 ·
+       2 공백을 지운 구절(줄바꿈·띄어쓰기 무시) ·
+       3 인접한 줄(최대 3줄) 안에 낱말이 모두 · 4 곡/영상 어디든 낱말이 모두 */
+  var MAX_SPAN = 3;
+
+  function prep(doc) {
+    if (doc._p) return doc._p;
+    var lines = doc.lines || [], n = lines.length;
+    var low = [], clin = [], jstart = [], cstart = [];
+    var j = 0, c = 0, i, l, z;
+    for (i = 0; i < n; i++) {
+      l = norm(lines[i]);
+      if (i) j += 1;                 /* 줄 사이는 공백 하나로 잇는다 */
+      low.push(l);
+      jstart.push(j);
+      j += l.length;
+      z = l.replace(/\s+/g, '');
+      cstart.push(c);
+      clin.push(z);
+      c += z.length;
+    }
+    doc._p = { low: low, jstart: jstart, clin: clin, cstart: cstart,
+      big: low.join(' '), cc: clin.join('') };
+    return doc._p;
+  }
+
+  function lineAt(P, key, pos) {
+    var a = P[key], lo = 0, hi = a.length - 1, mid;
+    while (lo < hi) {
+      mid = (lo + hi + 1) >> 1;
+      if (a[mid] <= pos) lo = mid; else hi = mid - 1;
+    }
+    return lo;
+  }
+  /* 공백을 지운 문자열에서 k번째 글자가 원래 줄의 몇 번째 글자인지 */
+  function charAt(lowLine, k) {
+    var seen = 0, i;
+    for (i = 0; i < lowLine.length; i++) {
+      if (/\s/.test(lowLine[i])) continue;
+      if (seen === k) return i;
+      seen++;
+    }
+    return lowLine.length;
+  }
+  function addRange(rng, i, a, b) {
+    if (b <= a) return;
+    (rng[i] || (rng[i] = [])).push([a, b]);
+  }
+  /* 한 줄에서 낱말이 나온 자리를 모두 표시한다 */
+  function markTokens(rng, lowLine, cline, i, tk) {
+    var k, t, p, q;
+    for (k = 0; k < tk.length; k++) {
+      t = tk[k]; p = 0;
+      if (!t) continue;
+      while ((q = cline.indexOf(t, p)) >= 0) {
+        addRange(rng, i, charAt(lowLine, q), charAt(lowLine, q + t.length - 1) + 1);
+        p = q + t.length;
       }
+    }
+  }
+
+  function findIn(doc, tk) {
+    var P = prep(doc), low = P.low, n = low.length;
+    if (!n || !tk.length) return null;
+    var phr = tk.join(' '), cphr = tk.join('');
+    var rng, start, end, pos, e, cs, ce, span, i, j, k, ok, sc, cw, at, first, last;
+
+    /* 0·1순위 — 띄어쓰기까지 그대로인 구절 (한 줄 또는 줄바꿈 직결) */
+    pos = P.big.indexOf(phr);
+    if (pos >= 0) {
+      e = pos + phr.length - 1;
+      start = lineAt(P, 'jstart', pos); end = lineAt(P, 'jstart', e);
+      rng = [];
+      if (start === end) addRange(rng, start, pos - P.jstart[start], e - P.jstart[start] + 1);
+      else {
+        addRange(rng, start, pos - P.jstart[start], low[start].length);
+        for (i = start + 1; i < end; i++) addRange(rng, i, 0, low[i].length);
+        addRange(rng, end, 0, e - P.jstart[end] + 1);
+      }
+      return { rank: start === end ? 0 : 1, score: countOcc(P.big, phr), start: start, end: end, rng: rng };
+    }
+
+    /* 2순위 — 공백을 지운 구절 (띄어쓰기·줄바꿈 모두 무시) */
+    if (cphr) {
+      pos = P.cc.indexOf(cphr);
+      if (pos >= 0) {
+        e = Math.min(P.cc.length - 1, pos + cphr.length - 1);
+        start = lineAt(P, 'cstart', pos); end = lineAt(P, 'cstart', e);
+        cs = charAt(low[start], pos - P.cstart[start]);
+        ce = charAt(low[end], e - P.cstart[end]) + 1;
+        rng = [];
+        if (start === end) addRange(rng, start, cs, ce);
+        else {
+          addRange(rng, start, cs, low[start].length);
+          for (i = start + 1; i < end; i++) addRange(rng, i, 0, low[i].length);
+          addRange(rng, end, 0, ce);
+        }
+        return { rank: 2, score: countOcc(P.cc, cphr), start: start, end: end, rng: rng };
+      }
+    }
+
+    /* 3순위 — 인접한 줄 안에 낱말이 모두 */
+    if (tk.length > 1) {
+      for (span = 2; span <= MAX_SPAN; span++) {
+        for (i = 0; i + span <= n; i++) {
+          cw = P.clin.slice(i, i + span).join('');
+          ok = true;
+          for (k = 0; k < tk.length; k++) if (cw.indexOf(tk[k]) < 0) { ok = false; break; }
+          if (!ok) continue;
+          sc = 0;
+          for (k = 0; k < tk.length; k++) sc += countOcc(cw, tk[k]);
+          rng = [];
+          for (j = i; j < i + span; j++) markTokens(rng, low[j], P.clin[j], j, tk);
+          return { rank: 3, score: sc, start: i, end: i + span - 1, rng: rng };
+        }
+      }
+    }
+
+    /* 4순위 — 곡/영상 어디든 낱말이 모두 */
+    first = -1; last = -1;
+    for (k = 0; k < tk.length; k++) {
+      at = -1;
+      for (i = 0; i < n; i++) if (P.clin[i].indexOf(tk[k]) >= 0) { at = i; break; }
+      if (at < 0) return null;
+      if (first < 0 || at < first) first = at;
+      if (at > last) last = at;
+    }
+    sc = 0;
+    for (i = 0; i < n; i++) for (k = 0; k < tk.length; k++) sc += countOcc(P.clin[i], tk[k]);
+    start = first; end = Math.min(n - 1, first + MAX_SPAN - 1);
+    rng = [];
+    for (j = start; j <= end; j++) markTokens(rng, low[j], P.clin[j], j, tk);
+    return { rank: 4, score: sc, start: start, end: end, rng: rng };
+  }
+
+  function searchTranscript(tk) {
+    var out = [], vids = (T && T.videos) || {}, i;
+    var one = { lines: [''], _p: null }, two = { lines: ['', ''], _p: null };
+    for (var vid in vids) {
+      var v = vids[vid], segs = v.segs || [], n = segs.length, solo = [], pairs = [], m, m2, off, ranges;
+      for (i = 0; i < n; i++) {
+        one.lines[0] = segs[i][1]; one._p = null;
+        m = findIn(one, tk);
+        if (!m) continue;
+        solo[i] = 1;
+        out.push({ type: 't', vid: vid, v: v, sec: segs[i][0], text: segs[i][1],
+          ranges: m.rng[0] || [], rank: m.rank, score: m.score });
+      }
+      if (tk.length < 2) continue;
+      for (i = 0; i + 1 < n; i++) {
+        if (solo[i] || solo[i + 1]) continue;   /* 한 구간만으로 다 맞으면 두 구간은 겹친 것 */
+        two.lines[0] = segs[i][1]; two.lines[1] = segs[i + 1][1]; two._p = null;
+        m2 = findIn(two, tk);
+        if (!m2) continue;
+        off = segs[i][1].length + 1;
+        ranges = (m2.rng[0] || []).slice();
+        for (var r = 0; r < (m2.rng[1] || []).length; r++) {
+          ranges.push([m2.rng[1][r][0] + off, m2.rng[1][r][1] + off]);
+        }
+        pairs.push({ type: 't', vid: vid, v: v, sec: segs[i][0],
+          text: segs[i][1] + ' ' + segs[i + 1][1], ranges: ranges, rank: m2.rank, score: m2.score });
+      }
+      /* 같은 영상에서 줄바꿈 매칭이 우수수 나오지 않게 두 곳까지만 */
+      pairs.sort(function (a, b) { return a.rank !== b.rank ? a.rank - b.rank : b.score - a.score; });
+      for (i = 0; i < pairs.length && i < 2; i++) out.push(pairs[i]);
     }
     return out;
   }
 
   function searchLyrics(tk) {
-    var out = [], songs = (L && L.songs) || {};
+    var out = [], songs = (L && L.songs) || {}, m, s;
     for (var id in songs) {
-      var s = songs[id];
+      s = songs[id];
       if (CAT === 'song' && s.kind === '피처링') continue;
       if (CAT === 'feat' && s.kind !== '피처링') continue;
-      var lines = s.lines || [], best = -1, score = 0;
-      for (var i = 0; i < lines.length; i++) {
-        var low = norm(lines[i]), sc = 0, ok = true;
-        for (var k = 0; k < tk.length; k++) {
-          if (low.indexOf(tk[k]) < 0) { ok = false; break; }
-          sc += countOcc(low, tk[k]);
-        }
-        if (!ok) continue;
-        if (sc > score || best < 0) { score = sc; best = i; }
-      }
-      if (best < 0) continue;
-      out.push({ type: 'l', id: id, s: s, idx: best, text: lines[best], score: score });
+      m = findIn(s, tk);
+      if (!m) continue;
+      out.push({ type: 'l', id: id, s: s, idx: m.start, start: m.start, end: m.end,
+        rng: m.rng, rank: m.rank, score: m.score, text: (s.lines || [])[m.start] || '' });
     }
     return out;
   }
@@ -1801,10 +2004,19 @@
       if (CAT !== 'song' && CAT !== 'feat') hits = hits.concat(searchTranscript(tk));
       if (CAT !== 'trans') hits = hits.concat(searchLyrics(tk));
       hits.sort(function (a, b) {
-        if (b.score !== a.score) return b.score - a.score;
         var da = (a.type === 't' ? a.v.date : a.s.y) || '';
         var db = (b.type === 't' ? b.v.date : b.s.y) || '';
-        if (da !== db) return db < da ? -1 : 1;
+        if (SORT === 'rel') {
+          var ra = a.rank || 0, rb = b.rank || 0;
+          if (ra !== rb) return ra - rb;
+          if (b.score !== a.score) return b.score - a.score;
+          if (da !== db) return db < da ? -1 : 1;
+        } else {
+          if (da !== db) return SORT === 'old' ? (da < db ? -1 : 1) : (da < db ? 1 : -1);
+          var sa = a.rank || 0, sb = b.rank || 0;
+          if (sa !== sb) return sa - sb;
+          if (b.score !== a.score) return b.score - a.score;
+        }
         return a.type === b.type ? 0 : (a.type === 't' ? -1 : 1);
       });
     }
@@ -1814,14 +2026,19 @@
     render(tk);
   }
 
-  function hi(text, tk) {
-    var out = esc(text);
-    tk.forEach(function (t) {
-      if (!t) return;
-      var re = new RegExp('(' + t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')', 'gi');
-      out = out.replace(re, '<mark>$1</mark>');
-    });
-    return out;
+  /* 글자 구간([시작, 끝))을 <mark>로 감싼다 — 띄어쓰기·줄바꿈을 건너 잡힌 자리도 그대로 표시 */
+  function paint(text, ranges) {
+    if (!ranges || !ranges.length) return esc(text);
+    var list = ranges.slice().sort(function (a, b) { return a[0] - b[0]; });
+    var out = '', p = 0, i, s, e;
+    for (i = 0; i < list.length; i++) {
+      s = Math.max(p, list[i][0]);
+      e = Math.min(text.length, list[i][1]);
+      if (e <= s) continue;
+      out += esc(text.slice(p, s)) + '<mark>' + esc(text.slice(s, e)) + '</mark>';
+      p = e;
+    }
+    return out + esc(text.slice(p));
   }
 
   function transCard(h, tk) {
@@ -1839,15 +2056,23 @@
         (h.v.recTitle && h.v.recTitle !== h.v.title ? '<p class="libr-rec">' + esc(h.v.recTitle) + '</p>' : '') +
         '<p class="libr-meta">' + (h.v.channel ? '<span>' + esc(h.v.channel) + '</span>' : '') +
           (date ? '<i>·</i><span>' + date + '</span>' : '') + '</p>' +
-        '<p class="libr-say">' + hi(h.text, tk) + '</p>' +
+        '<p class="libr-say">' + paint(h.text, h.ranges) + '</p>' +
         '<a class="libr-go" href="' + link + '" target="_blank" rel="noopener">▶ ' + mmss(h.sec) + ' 바로 보기 <span aria-hidden="true">↗</span></a>' +
       '</div></article>';
   }
 
   function lyricCard(h, tk) {
     var s = h.s, ls = s.lines || [];
-    var prev = h.idx > 0 ? ls[h.idx - 1] : '';
-    var next = h.idx < ls.length - 1 ? ls[h.idx + 1] : '';
+    /* 매칭된 줄들을 모두 보여 주고, 낱말이 실제로 놓인 글자만 하이라이트한다.
+       앞뒤 한 줄은 문맥으로 둔다. */
+    var start = h.start == null ? h.idx : h.start;
+    var end = h.end == null ? h.idx : h.end;
+    var from = Math.max(0, start - 1), to = Math.min(ls.length - 1, end + 1), i, parts = [];
+    for (i = from; i <= to; i++) {
+      parts.push((h.rng && h.rng[i] && h.rng[i].length)
+        ? '<span class="lyr-hit">' + paint(ls[i], h.rng[i]) + '</span>'
+        : '<span class="lyr-ctx">' + esc(ls[i]) + '</span>');
+    }
     var badge = s.kind === '피처링' ? '피처링' : (s.kind || '곡');
     var where = s.kind === '피처링'
       ? (esc(s.ar || '') + (s.album ? ' · ' + esc(s.album) : ''))
@@ -1863,11 +2088,7 @@
         '</div>' +
         '<p class="libr-meta">' + (where ? '<span>' + where + '</span>' : '') +
           (s.y ? '<i>·</i><span>' + esc(s.y) + '</span>' : '') + '</p>' +
-        '<p class="libr-say lyr-say">' +
-          (prev ? '<span class="lyr-ctx">' + esc(prev) + '</span><br>' : '') +
-          '<span class="lyr-hit">' + hi(h.text, tk) + '</span>' +
-          (next ? '<br><span class="lyr-ctx">' + esc(next) + '</span>' : '') +
-        '</p>' +
+        '<p class="libr-say lyr-say">' + parts.join('<br>') + '</p>' +
         '<a class="libr-go" href="' + esc(link) + '" target="_blank" rel="noopener">▶ 곡 듣기 <span aria-hidden="true">↗</span></a>' +
       '</div></article>';
   }
@@ -1950,6 +2171,24 @@
     paintTabs();
     run(Q);
   });
+
+  /* 정렬 — 관련성순 / 최신순 / 오래된순 */
+  var sortEl = document.getElementById('lib-sort');
+  function paintSort() {
+    if (!sortEl) return;
+    var bs = sortEl.querySelectorAll('[data-lib-sort]'), i;
+    for (i = 0; i < bs.length; i++) {
+      bs[i].setAttribute('aria-pressed', String(bs[i].getAttribute('data-lib-sort') === SORT));
+    }
+  }
+  if (sortEl) sortEl.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-lib-sort]');
+    if (!b) return;
+    SORT = b.getAttribute('data-lib-sort');
+    paintSort();
+    if (Q) run(Q);
+  });
+  paintSort();
 
   chipsEl.addEventListener('click', function (e) {
     var b = e.target.closest('[data-chip]');
