@@ -2687,7 +2687,7 @@ body:not([data-view="mobile"]) .bd-row { grid-template-columns: 40px 84px 84px m
   font-family: var(--mono); font-weight: 700; font-size: 8.5px; line-height: 1;
   letter-spacing: .16em; padding: 5px 8px 4px;
   border: 1px solid var(--hair-2); color: var(--dim);
-  transform: rotate(-3deg); transform-origin: center; background: transparent;
+  transform: none; transform-origin: center; background: transparent;
 }
 .bd-stamp.st-recv {
   font-weight: 400; letter-spacing: .14em; transform: none;
@@ -2695,16 +2695,14 @@ body:not([data-view="mobile"]) .bd-row { grid-template-columns: 40px 84px 84px m
 }
 .bd-stamp.st-check {
   color: var(--blue-ink); border-color: var(--blue-ink); font-weight: 700; letter-spacing: .14em;
-  transform: rotate(-2.5deg);
 }
 .bd-stamp.st-done {
   color: #FF6B13; border-color: #FF6B13; background: rgba(255, 107, 19, .07);
   font-weight: 800; font-size: 10px; letter-spacing: .16em; padding: 6px 11px 5px;
-  transform: rotate(-4deg);
 }
 body[data-theme="light"] .bd-stamp.st-done { color: #E55A0A; border-color: #FF6B13; background: rgba(255, 107, 19, .06); }
-.bd-stamp.st-hold { color: var(--dim); border-color: var(--hair-2); transform: rotate(-1.5deg); }
-.bd-stamp.st-reject { color: var(--dim); border-color: var(--dim); opacity: .72; transform: rotate(1.5deg); }
+.bd-stamp.st-hold { color: var(--dim); border-color: var(--hair-2); }
+.bd-stamp.st-reject { color: var(--dim); border-color: var(--dim); opacity: .72; }
 .bd-stamp.st-check::before, .bd-stamp.st-done::before,
 .bd-stamp.st-hold::before, .bd-stamp.st-reject::before {
   content: ''; position: absolute; inset: 2px; border: 1px solid currentColor; opacity: .3; pointer-events: none;
