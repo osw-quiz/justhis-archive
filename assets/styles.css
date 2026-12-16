@@ -1913,7 +1913,9 @@ body[data-view="mobile"] .ar-float-fold { padding: 13px 20px 12px; font-size: 13
 .src-plus[aria-expanded="true"] .src-plus-g i:last-child { transform: translate(-50%, -50%) rotate(90deg); opacity: 0; }
 
 .src-xp {
-  position: absolute; left: 0; right: 0; top: calc(100% + 6px); z-index: 30;
+  /* 폭을 적게 잡아 오른쪽 + 단을 가리지 않게 — 카드가 열려 있어도 아래 항목의 + 는 계속 누를 수 있다 */
+  position: absolute; left: 0; right: auto; top: calc(100% + 6px); z-index: 30;
+  width: min(320px, 100%);
   display: grid; grid-template-rows: 0fr;
   opacity: 0; transform: translateY(-6px); pointer-events: none;
   transition: grid-template-rows .3s cubic-bezier(.22, 1, .36, 1), opacity .24s ease, transform .3s cubic-bezier(.22, 1, .36, 1);
