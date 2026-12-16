@@ -1216,6 +1216,11 @@
       });
     }
 
+    try {
+      new MutationObserver(function () { resizeOpInputs(); }).observe(document.body, { attributes: true, attributeFilter: ['data-view'] });
+    } catch (e) {}
+    window.addEventListener('resize', resizeOpInputs);
+
     updateOpUI();
     if (adminPin) {
       rpcCall('admin_verify_pin', { p_pin: adminPin })
