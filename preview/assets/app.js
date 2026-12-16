@@ -1434,7 +1434,7 @@
   wire();
 
   /* 자동 버전 체크 — 새 버전 배포 시 스크롤 위치 유지하며 자동 새로고침 */
-  var SITE_VER = '183';
+  var SITE_VER = '184';
   (function restoreScrollAfterReload() {
     try {
       var savedY = sessionStorage.getItem('wthp_scroll_y');
@@ -1752,41 +1752,87 @@
     return n;
   }
 
+  /* v184 · 줄바꿈을 걸친 검색.
+     한 줄에 검색어가 다 들어 있지 않으면 인접한 줄을 공백으로 붙여(최대 3줄) 다시 본다.
+     `아빠`(N줄) + `호주머니`(N+1줄) → `아빠 호주머니`가 되므로 THISISJUSTHIS Pt. III가 잡힌다.
+     순위 — 0: 한 줄에 구절 그대로 · 1: 줄바꿈을 건너 구절 · 2: 한 줄에 토큰 모두 · 3: 줄바꿈을 건너 토큰 모두 */
+  var MAX_SPAN = 3;
+
+  function judge(low, tk, phr, multi) {
+    var sc = 0, k;
+    for (k = 0; k < tk.length; k++) {
+      if (low.indexOf(tk[k]) < 0) return null;
+      sc += countOcc(low, tk[k]);
+    }
+    var ph = low.indexOf(phr) >= 0;
+    return { rank: ph ? (multi ? 1 : 0) : (multi ? 3 : 2), score: sc };
+  }
+  /* 앞의 후보가 더 좋으면 true — 순위 → 좁은 범위 → 많이 겹친 순 */
+  function better(a, b) {
+    if (!b) return true;
+    if (a.rank !== b.rank) return a.rank < b.rank;
+    if (a.span !== b.span) return a.span < b.span;
+    return a.score > b.score;
+  }
+
   function searchTranscript(tk) {
     var out = [], vids = (T && T.videos) || {};
+    var phr = tk.join(' '), i;
     for (var vid in vids) {
-      var v = vids[vid], segs = v.segs || [];
-      for (var i = 0; i < segs.length; i++) {
-        var text = segs[i][1], low = norm(text), score = 0, ok = true;
-        for (var k = 0; k < tk.length; k++) {
-          if (low.indexOf(tk[k]) < 0) { ok = false; break; }
-          score += countOcc(low, tk[k]);
-        }
-        if (!ok) continue;
-        out.push({ type: 't', vid: vid, v: v, sec: segs[i][0], text: text, score: score });
+      var v = vids[vid], segs = v.segs || [], n = segs.length, lows = [], solo = [], pairs = [];
+      for (i = 0; i < n; i++) {
+        lows[i] = norm(segs[i][1]);
+        var c = judge(lows[i], tk, phr, false);
+        if (!c) continue;
+        solo[i] = 1;
+        out.push({ type: 't', vid: vid, v: v, sec: segs[i][0], text: segs[i][1], score: c.score, rank: c.rank, span: 1 });
       }
+      if (tk.length < 2) continue;
+      for (i = 0; i + 1 < n; i++) {
+        if (solo[i] || solo[i + 1]) continue;   /* 한 구간만으로 다 맞으면 두 구간은 겹친 것 */
+        var j = judge(lows[i] + ' ' + lows[i + 1], tk, phr, true);
+        if (!j) continue;
+        pairs.push({ type: 't', vid: vid, v: v, sec: segs[i][0],
+          text: segs[i][1] + ' ' + segs[i + 1][1], score: j.score, rank: j.rank, span: 2 });
+      }
+      /* 같은 영상에서 줄바꿈 매칭이 우수수 나오지 않게 두 곳까지만 */
+      pairs.sort(function (a, b) { return a.rank !== b.rank ? a.rank - b.rank : b.score - a.score; });
+      for (i = 0; i < pairs.length && i < 2; i++) out.push(pairs[i]);
     }
     return out;
   }
 
   function searchLyrics(tk) {
-    var out = [], songs = (L && L.songs) || {};
+    var out = [], songs = (L && L.songs) || {}, phr = tk.join(' ');
     for (var id in songs) {
       var s = songs[id];
       if (CAT === 'song' && s.kind === '피처링') continue;
       if (CAT === 'feat' && s.kind !== '피처링') continue;
-      var lines = s.lines || [], best = -1, score = 0;
-      for (var i = 0; i < lines.length; i++) {
-        var low = norm(lines[i]), sc = 0, ok = true;
-        for (var k = 0; k < tk.length; k++) {
-          if (low.indexOf(tk[k]) < 0) { ok = false; break; }
-          sc += countOcc(low, tk[k]);
-        }
-        if (!ok) continue;
-        if (sc > score || best < 0) { score = sc; best = i; }
+      var lines = s.lines || [], n = lines.length, low = [], i, j, k, best = null, c;
+      for (i = 0; i < n; i++) {
+        low[i] = norm(lines[i]);
+        c = judge(low[i], tk, phr, false);
+        if (!c) continue;
+        c.start = c.end = i; c.span = 1; c.hit = [i];
+        if (better(c, best)) best = c;
       }
-      if (best < 0) continue;
-      out.push({ type: 'l', id: id, s: s, idx: best, text: lines[best], score: score });
+      if (tk.length > 1 && (!best || best.rank > 0)) {
+        for (var span = 2; span <= MAX_SPAN; span++) {
+          for (i = 0; i + span <= n; i++) {
+            var w = judge(low.slice(i, i + span).join(' '), tk, phr, true);
+            if (!w) continue;
+            w.start = i; w.end = i + span - 1; w.span = span; w.hit = [];
+            for (j = i; j < i + span; j++) {
+              for (k = 0; k < tk.length; k++) if (low[j].indexOf(tk[k]) >= 0) { w.hit.push(j); break; }
+            }
+            if (better(w, best)) best = w;
+          }
+          if (best && best.rank === 1) break;  /* 줄바꿈을 건 구절을 찾았으면 더 넓힐 이유가 없다 */
+        }
+      }
+      if (!best) continue;
+      out.push({ type: 'l', id: id, s: s, idx: best.start, start: best.start, end: best.end,
+        hitIdx: best.hit, rank: best.rank, score: best.score, text: lines[best.start] });
     }
     return out;
   }
@@ -1801,6 +1847,8 @@
       if (CAT !== 'song' && CAT !== 'feat') hits = hits.concat(searchTranscript(tk));
       if (CAT !== 'trans') hits = hits.concat(searchLyrics(tk));
       hits.sort(function (a, b) {
+        var ra = a.rank || 0, rb = b.rank || 0;
+        if (ra !== rb) return ra - rb;
         if (b.score !== a.score) return b.score - a.score;
         var da = (a.type === 't' ? a.v.date : a.s.y) || '';
         var db = (b.type === 't' ? b.v.date : b.s.y) || '';
@@ -1846,8 +1894,17 @@
 
   function lyricCard(h, tk) {
     var s = h.s, ls = s.lines || [];
-    var prev = h.idx > 0 ? ls[h.idx - 1] : '';
-    var next = h.idx < ls.length - 1 ? ls[h.idx + 1] : '';
+    /* 한 줄 매칭이면 그 줄, 줄바꿈을 걸친 매칭이면 그 줄들(최대 3줄)을 모두 보여 주고
+       토큰이 들어 있는 줄만 하이라이트한다. 앞뒤 한 줄은 문맥으로 둔다. */
+    var start = h.start == null ? h.idx : h.start;
+    var end = h.end == null ? h.idx : h.end;
+    var hits = h.hitIdx || [h.idx];
+    var from = Math.max(0, start - 1), to = Math.min(ls.length - 1, end + 1), i, parts = [];
+    for (i = from; i <= to; i++) {
+      parts.push(hits.indexOf(i) >= 0
+        ? '<span class="lyr-hit">' + hi(ls[i], tk) + '</span>'
+        : '<span class="lyr-ctx">' + esc(ls[i]) + '</span>');
+    }
     var badge = s.kind === '피처링' ? '피처링' : (s.kind || '곡');
     var where = s.kind === '피처링'
       ? (esc(s.ar || '') + (s.album ? ' · ' + esc(s.album) : ''))
@@ -1863,11 +1920,7 @@
         '</div>' +
         '<p class="libr-meta">' + (where ? '<span>' + where + '</span>' : '') +
           (s.y ? '<i>·</i><span>' + esc(s.y) + '</span>' : '') + '</p>' +
-        '<p class="libr-say lyr-say">' +
-          (prev ? '<span class="lyr-ctx">' + esc(prev) + '</span><br>' : '') +
-          '<span class="lyr-hit">' + hi(h.text, tk) + '</span>' +
-          (next ? '<br><span class="lyr-ctx">' + esc(next) + '</span>' : '') +
-        '</p>' +
+        '<p class="libr-say lyr-say">' + parts.join('<br>') + '</p>' +
         '<a class="libr-go" href="' + esc(link) + '" target="_blank" rel="noopener">▶ 곡 듣기 <span aria-hidden="true">↗</span></a>' +
       '</div></article>';
   }
