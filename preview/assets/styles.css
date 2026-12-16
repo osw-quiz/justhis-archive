@@ -2544,6 +2544,7 @@ body[data-theme="light"] .lyr-hit mark { background: rgba(255,107,19,.26); }
    위는 진한 실선, 아래는 옅은 헤어라인, 왼쪽 정렬, 같은 상하 여백.
    검색 전에는 연관 검색어 아래, 검색하면 결과·더 보기 버튼 아래에 앉는다. */
 .lib-stats {
+  display: flex; flex-wrap: wrap; align-items: baseline;
   border-top: 1px solid var(--ink);
   border-bottom: 1px solid var(--hair);
   margin: 28px 0 22px;
@@ -2553,6 +2554,8 @@ body[data-theme="light"] .lyr-hit mark { background: rgba(255,107,19,.26); }
 }
 .lib-stats b { color: var(--ink); font-weight: 600; letter-spacing: .04em; }
 .lib-stats em { font-style: normal; color: var(--accent-ink); }
+/* PC는 한 줄 — 두 덩이 사이에 옅은 세로 구분선만 */
+.lib-stats .lstat-b::before { content: "|"; margin: 0 12px; color: var(--hair-2); }
 
 .lib-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
 .lib-chip {
@@ -2645,10 +2648,13 @@ body[data-view="mobile"] .libr-time .lyr-badge { align-self: center; }
 body[data-view="mobile"] .mbar-btn .mb-t { font-size: 9.5px; letter-spacing: -.06em; }
 body[data-view="mobile"] .mbar-btn .mb-s { font-size: 6px; letter-spacing: .1em; }
 body[data-view="mobile"] .libr-say { font-size: 13px; line-height: 1.9; }
+/* 모바일은 두 줄 — `영상 대사 …` / `가사 …` 각각 왼쪽에서 시작 */
 body[data-view="mobile"] .lib-stats {
+  flex-direction: column; align-items: flex-start; gap: 2px;
   margin: 20px 0 16px; padding: 10px 0;
   font-size: 10px; letter-spacing: .1em; line-height: 1.8;
 }
+body[data-view="mobile"] .lib-stats .lstat-b::before { content: none; }
 body[data-view="mobile"] .lib-chips { gap: 6px; }
 body[data-view="mobile"] .lib-chip { font-size: 11.5px; padding: 7px 11px; }
 body[data-view="mobile"] .lib-chip:nth-child(n+6) { display: none; }

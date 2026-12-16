@@ -24,8 +24,8 @@
 <meta name="twitter:title" content="Welcome to My HOME.page">
 <meta name="twitter:description" content="1991년 출생부터 2026년까지 — 저스디스 발언·인터뷰·생애 369건(샘플링 61곡 포함)과 연도별 시간축을 원문 영상 링크·타임코드와 함께 정리한 팬 아카이브.">
 <meta name="twitter:image" content="https://osw-quiz.github.io/welcometomyhomepage/og-image.png?v=20261214v113">
-<link rel="stylesheet" href="assets/styles.css?v=180">
-<link rel="stylesheet" href="assets/discography.css?v=180">
+<link rel="stylesheet" href="assets/styles.css?v=181">
+<link rel="stylesheet" href="assets/discography.css?v=181">
 </head>
 <body data-view="pc" data-theme="dark">
 <script>
@@ -303,7 +303,6 @@ if ('IntersectionObserver' in window && !(window.matchMedia && window.matchMedia
           <span class="s-ico" aria-hidden="true">⌕</span>
           <input id="lib-q" type="search" autocomplete="off" enterkeyhint="search" placeholder="예: 엔비디아, 아뜰리에, 1억, 사주... 영상 속 발언과 가사를 찾습니다">
         </label>
-        <p class="lib-state" id="lib-state">자막 색인 <b id="lib-n-vid">—</b>편 · 구간 <b id="lib-n-seg">—</b>개</p>
       </div>
 
       <div class="lib-chips" id="lib-chips" role="group" aria-label="대표 검색어"></div>
@@ -318,6 +317,9 @@ if ('IntersectionObserver' in window && !(window.matchMedia && window.matchMedia
           <button class="more-all" id="lib-less-btn" type="button" hidden>접기 ↑</button>
         </div>
       </div>
+
+      <!-- 검색 전에는 연관 검색어 아래, 검색하면 결과·더 보기 아래에 선다 -->
+      <p class="lib-stats" id="lib-stats" aria-live="polite"><span class="lstat-a">영상 대사 <b id="lib-n-vid">—</b>편 · <b id="lib-n-seg">—</b>구간</span><span class="lstat-b">가사 <b>—</b>곡 · <b>—</b>줄</span></p>
     </div>
   </section>
 
@@ -449,11 +451,11 @@ if ('IntersectionObserver' in window && !(window.matchMedia && window.matchMedia
   <a class="mbar-btn" href="#submit" data-focus="f-body"><span class="mb-t">제보</span><span class="mb-s">SUBMIT</span></a>
 </nav>
 
-<script src="assets/data.js?v=180"></script>
-<script src="assets/media.js?v=180"></script>
-<script src="assets/discography-data.js?v=180"></script>
-<script src="assets/featuring-data.js?v=180"></script>
-<script src="assets/discography.js?v=180"></script>
-<script src="assets/app.js?v=180"></script>
+<script src="assets/data.js?v=181"></script>
+<script src="assets/media.js?v=181"></script>
+<script src="assets/discography-data.js?v=181"></script>
+<script src="assets/featuring-data.js?v=181"></script>
+<script src="assets/discography.js?v=181"></script>
+<script src="assets/app.js?v=181"></script>
 </body>
 </html>
