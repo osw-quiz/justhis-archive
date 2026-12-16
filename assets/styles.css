@@ -760,7 +760,7 @@ body.is-stage-lit .portrait-light-tag i {
   font-size: 9px; color: var(--dim); pointer-events: none;
 }
 /* v217 — 05 닉네임 (비우면 익명). v219 — PC에서는 제보 종류 옆 1행, 모바일에서는 data-view 규칙으로 내용 아래 */
-.fld-nick { grid-column: 3 / 5; grid-row: 1; margin-top: 0; }
+.fld-nick { grid-column: 3 / 4; grid-row: 1; margin-top: 0; }
 .sform .sbtn { grid-column: 4; grid-row: 2; }
 .sbtn {
   background: var(--ink); color: var(--bg);
