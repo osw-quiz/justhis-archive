@@ -911,11 +911,11 @@ body[data-view="mobile"] #discography { scroll-margin-top: 24px; }
   grid-area: title;
   font-family: var(--display);
   font-size: 42px; line-height: 1.05; letter-spacing: -.025em;
-  font-weight: 700;
+  font-weight: 900;   /* v232 — 01~07 항목 제목을 더 두껍게 (SUIT Variable 100~900) */
   display: flex; align-items: baseline; gap: 18px; flex-wrap: wrap;
 }
 .t-num { font-family: var(--mono); font-size: 24px; font-weight: 500; letter-spacing: .02em; }
-.t-ko { font-weight: 700; }
+.t-ko { font-weight: 900; }   /* v232 — 섹션 제목 한글 굵기 */
 .sec-sub {
   grid-area: sub;
   font-size: 14px; line-height: 1.85; color: var(--ink-2);
