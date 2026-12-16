@@ -18,6 +18,18 @@
   font-style: normal;
   font-display: block;
 }
+/* ── 마스트헤드 레터링 v227 ──────────────────────────────
+   MVLD. 10 YEAR ANNIVERSARY SHOW 포스터의 레터링을 옮긴 헤드라인 전용 글꼴.
+   Poppins Black(900)에서 H O M E . 5자만 서브셋 (728B). 두껍고 단단한 지오메트릭,
+   동그란 점. 번짐·발광·그림자 없이 단색 엣지만 쓴다.
+   ────────────────────────────────────────────────────────── */
+@font-face {
+  font-family: 'MVLD Display';
+  src: url('../fonts/MVLDDisplay.woff2') format('woff2');
+  font-weight: 900;
+  font-style: normal;
+  font-display: block;
+}
 @font-face {
   font-family: 'WTHP Symbols';
   src: url('../fonts/FallbackSymbols.woff2') format('woff2');
@@ -407,10 +419,10 @@ body[data-theme="light"] .light-wall-glow {
   padding-top: 4px;
 }
 .m-word {
-  font-family: var(--sans);
-  font-size: var(--word); font-weight: 250;
+  font-family: 'MVLD Display', var(--sans);
+  font-size: var(--word); font-weight: 900;
   line-height: .78;
-  letter-spacing: -.058em;
+  letter-spacing: -.055em;
 }
 .m-tag {
   font-family: var(--mono); font-weight: 400;
@@ -2391,7 +2403,7 @@ body[data-os="win"][data-theme="light"] {
   --ink-2: #111111;
   --dim: #333333;
 }
-body[data-os="win"] .m-word { font-weight: 350; }
+body[data-os="win"] .m-word { font-weight: 900; }
 body[data-os="win"] .k-duo i,
 body[data-os="win"] .k-sq { width: 9px; height: 9px; }
 body[data-os="win"] .m-tag { font-weight: 400; }
