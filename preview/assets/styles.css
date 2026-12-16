@@ -2297,7 +2297,7 @@ body[data-view="mobile"] .foot-end { font-size: 6.5px; letter-spacing: .18em; ga
 body[data-view="mobile"] .foot-logo { margin-top: 18px; padding: 44px 0 16px; }
 body[data-view="mobile"] .foot-logo img { max-width: clamp(190px, 54vw, 290px); }
 body[data-view="mobile"] .mbar {
-  display: grid; grid-template-columns: repeat(6, 1fr);
+  display: grid; grid-template-columns: repeat(5, 1fr);
   position: fixed; left: 0; right: 0; bottom: 0; z-index: 50;
   background: var(--bg);
   border-top: 1px solid var(--hair-2);
