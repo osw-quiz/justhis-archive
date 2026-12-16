@@ -63,19 +63,34 @@
 /* v202 — 처음으로·끝으로는 PC·모바일 모두 상단 화살표 줄(.dg-nav)에 산다.
    무대 위 .dg-jump(가장자리에서 잘리던 버튼)는 이 버전에서 걷어냈다.
    PC: [←] [|← 처음으로] 카운터 [끝으로 →|] [→] — 한 덱의 끝에서만 is-show 로 켜져
-   화살표 바로 옆에 붙는다(중간 음반에서는 화살표·카운터만). */
+   화살표 바로 옆에 붙는다(중간 음반에서는 화살표·카운터만).
+   v204 — display:none↔inline-flex 로 뚝 끊기던 것을 페이드로 바꿨다.
+   PC 는 버튼을 항상 inline-flex 로 두고 투명도·폭(max-width)·바깥 여백·패딩을 함께 전환해,
+   나타나고 사라질 때 화살표와 카운터가 튀지 않고 부드럽게 밀리며 페이드된다.
+   접힌 상태는 max-width 0 + 좌우 -7px 마진(플렉스 gap 14px 상쇄)이라
+   중간 음반에서는 예전과 똑같이 화살표·카운터만 14px 간격으로 남는다. */
 .dg-navjump {
-  display: none;
+  display: inline-flex;
   align-items: center; gap: 7px;
   flex: 0 0 auto; white-space: nowrap;
-  padding: 1px 1px 4px;
+  min-width: 0; max-width: 0;
+  margin-left: -7px; margin-right: -7px;
+  padding: 0;
+  overflow: hidden;
   border: 0; background: none; box-shadow: none;
   border-bottom: 1px solid var(--hair-2);
   color: var(--dim);
-  transition: border-color .25s ease, color .25s ease, transform .18s ease;
+  opacity: 0; visibility: hidden; pointer-events: none;
+  transition: opacity .3s ease, visibility .3s ease, max-width .3s ease, margin .3s ease, padding .3s ease,
+    border-color .25s ease, color .25s ease, transform .18s ease;
   -webkit-tap-highlight-color: transparent;
 }
-.dg-navjump.is-show { display: inline-flex; }
+.dg-navjump.is-show {
+  max-width: 96px;
+  margin-left: 0; margin-right: 0;
+  padding: 1px 1px 4px;
+  opacity: 1; visibility: visible; pointer-events: auto;
+}
 .dg-navjump em { font-style: normal; font-family: var(--sans); font-size: 10.5px; letter-spacing: .04em; line-height: 1; }
 .dg-navjump .dg-jump-g { font-size: 11px; }
 .dg-navjump:hover, .dg-navjump:focus-visible { color: var(--ink); border-bottom-color: var(--accent); }
@@ -1071,19 +1086,26 @@ body[data-view="mobile"] .dg-count { font-size: 8.5px; min-width: 46px; grid-col
 body[data-view="mobile"] .dg-count b { font-size: 12px; }
 /* v202 — 모바일은 화살표를 걷어낸 자리(양 끝 칸)에 처음으로·끝으로가 뜬다.
    한 덱의 끝(01 / 15 또는 15 / 15)에 섰을 때만 JS 가 is-show 를 켠다.
-   PC 와 같은 톤(텍스트 + 밑줄, 강조색 호버)을 쓰되 한 뼘 작게. */
+   PC 와 같은 톤(텍스트 + 밑줄, 강조색 호버)을 쓰되 한 뼘 작게.
+   v204 — 세 칸 그리드(minmax(0,1fr) auto minmax(0,1fr))의 양 끝 칸에 버튼을 항상 두고
+   display 는 그대로 inline-flex 인 채 opacity·visibility 만 .3s 로 페이드한다.
+   가운데 카운터는 auto 칸 고정이라 14 / 15 ↔ 15 / 15 ↔ 01 / 15 어느 순간에도 흔들리지 않는다. */
 body[data-view="mobile"] .dg-navjump {
-  display: none;
+  display: inline-flex;
   align-items: center; gap: 5px;
   flex: 0 0 auto; white-space: nowrap;
+  min-width: 0; max-width: none;
+  margin: 0;
   padding: 4px 2px 4px;
+  overflow: visible;
   border: 0; background: none; box-shadow: none;
   border-bottom: 1px solid var(--hair-2);
   color: var(--dim);
-  transition: border-color .25s ease, color .25s ease, transform .18s ease;
+  opacity: 0; visibility: hidden; pointer-events: none;
+  transition: opacity .3s ease, visibility .3s ease, border-color .25s ease, color .25s ease, transform .18s ease;
   -webkit-tap-highlight-color: transparent;
 }
-body[data-view="mobile"] .dg-navjump.is-show { display: inline-flex; }
+body[data-view="mobile"] .dg-navjump.is-show { opacity: 1; visibility: visible; pointer-events: auto; }
 /* 양 끝 칸에 붙인다 — 왼쪽 끝 |← 처음으로, 오른쪽 끝 끝으로 →| (화살표가 있던 자리) */
 body[data-view="mobile"] .dg-navjump.is-first { grid-column: 1; justify-self: start; padding-left: 0; }
 body[data-view="mobile"] .dg-navjump.is-last { grid-column: 3; justify-self: end; padding-right: 0; }
@@ -1174,7 +1196,7 @@ body[data-view="mobile"] .dg-l-air { inset: -20%; }
 /* 모션 최소화 */
 @media (prefers-reduced-motion: reduce) {
   .dg-light, .dg-front, .dg-pop,
-  .dg-mode::after, .dg-gcell, .dg-gcell-art img { transition-duration: .01ms !important; }
+  .dg-mode::after, .dg-gcell, .dg-gcell-art img, .dg-navjump { transition-duration: .01ms !important; }
   .dg-tip, .dg-tip i { animation: none !important; }
 }
 
