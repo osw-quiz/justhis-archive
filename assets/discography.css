@@ -98,6 +98,34 @@
 .dg-navjump:active { transform: translateY(1px); }
 .dg-navjump:focus-visible { outline: 1px solid var(--accent); outline-offset: 3px; }
 
+/* ── v206 PC — 화살표 없이 모바일과 같은 3칸 그리드 ───────────────
+   "PC도 아예 화살표를 없애라니까". ← / → 화살표(#dg-prev·#dg-next)를 PC 에서도
+   display:none 으로 걷어내고, 그 자리를 모바일과 같은 세 칸 그리드로 바꾼다.
+      왼쪽 칸  |← 처음으로   (15 / 15 에서 페이드 인)
+      가운데 칸 01 / 15      (칸 폭이 고정이라 어느 상태에서도 정중앙 그대로)
+      오른쪽 칸 끝으로 →|     (01 / 15 에서 페이드 인)
+   두 라벨 칸은 라벨이 숨은 동안에도 자리를 차지하므로 01/15 · 14/15 · 15/15
+   어느 상태에서도 카운터가 흔들리지 않는다. 나타남·사라짐은 v204 의
+   opacity·visibility .3s 페이드 그대로 — 폭·여백을 같이 트는 대신 칸이 늘 잡혀 있다. */
+body[data-view="pc"] .dg-nav {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 10px;
+  width: 226px;
+  padding: 0 2px;
+}
+body[data-view="pc"] #dg-prev,
+body[data-view="pc"] #dg-next { display: none; }
+body[data-view="pc"] .dg-count { grid-column: 2; justify-self: center; }
+body[data-view="pc"] .dg-navjump {
+  overflow: visible;
+  min-width: 0; max-width: none;
+  margin: 0; padding: 1px 1px 4px;
+}
+body[data-view="pc"] .dg-navjump.is-first { grid-column: 1; justify-self: start; padding-left: 0; }
+body[data-view="pc"] .dg-navjump.is-last { grid-column: 3; justify-self: end; padding-right: 0; }
+
 /* ── 무대 (화면 폭 전체를 쓴다 — 링이 화면 밖으로 나간다) ── */
 .dg-stagewrap { position: relative; margin-top: 12px; }
 .dg-hintline {
@@ -937,9 +965,10 @@ body[data-theme="light"] .dg-stage[data-mode="shelf"]:not([data-perf="lite"]) .d
    바닥 그림자 판과 같은 평면에 앉지 않도록 z 를 조금 앞으로 민다.
    PC(다크·라이트)·모바일 다크는 건드리지 않는다. */
 .dg-mirror { display: none; }
-/* v200 — 모바일 라이트에서만 켜 두었던 반사를 라이트 전체(모바일 + PC)로 넓힌다.
-   PC 라이트는 아래 별도 블록에서 간격·흐림·페이드를 PC 무대 크기에 맞춰 다시 잡는다. */
-body[data-theme="light"] .dg-mirror {
+/* v206 — PC 라이트는 다시 바닥 그림자로 돌아갔다("PC는 다시 그림자로 바꿔").
+   v200 에서 라이트 전체로 넓혔던 반사를 다시 모바일 라이트 전용으로 되돌린다.
+   PC 라이트 셸프는 v199 이전 그대로 — 접지 그림자·스포트 그림자·바닥 그림자·바닥 톤. */
+body[data-view="mobile"][data-theme="light"] .dg-mirror {
   display: block;
   position: absolute; left: 50%; top: 50%;
   width: var(--dgl); height: var(--dgl);
@@ -975,53 +1004,16 @@ body[data-theme="light"] .dg-mirror {
   -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;
   -webkit-mask-size: 100% 100%; mask-size: 100% 100%;
 }
-body[data-theme="light"] .dg-mirror img {
+body[data-view="mobile"][data-theme="light"] .dg-mirror img {
   display: block; width: 100%; height: 100%; object-fit: cover;
 }
 
-/* ── PC 라이트 셸프 — 같은 거울 반사를 PC 무대로 ─────────────────
-   v200 — "미리보기로 PC 라이트도 밑에 반사 블러 넣어봐. 진짜 거울 처럼 커지고
-   작아질 때 반사도 크기 똑같이". 반사판은 .dg-pop 안에 있으므로 앨범이 스포트에서
-   커지고 양옆으로 가며 작아질 때 같은 배율(--ps)·원근·회전을 그대로 물려받아 1:1 로
-   따라온다. PC 는 앨범이 크고(220px) 무대가 넓어서, 모바일 값(간격 13.5%·blur 8px)을
-   그대로 쓰면 반사가 무대 밑선에 걸린다. 그래서 PC 에서는
-     · 앨범 밑변에 바로 붙이고(접지 그림자를 걷어냈으므로 사이에 띄울 것이 없다),
-     · 흐림·밀도를 조금 낮춰 흰 바닥에 자연스럽게 잇고,
-     · 페이드를 앞당겨 무대 밑선 위에서 완전히 0 에 닿게 한다(shelfFit 의 pad 와 짝). */
-body[data-view="pc"][data-theme="light"] .dg-mirror {
-  transform: translate3d(0, calc(var(--dgl) + 1px), 4px) scaleY(-1);
-  opacity: calc(.52 * var(--mop, 1));
-  filter: blur(6px) saturate(.94) brightness(1.01);
-  /* 뒤집혀 있으므로 로컬 100%(앨범에 닿는 쪽)가 진하고 0%(화면 아래로 사라지는 쪽)가
-     투명하다 — 앨범 한 변의 48% 지점(중앙 앨범 기준 약 141px)에서 0 에 닿는다.
-     shelfFit 의 PC 라이트 pad 가 무대 밑선을 그보다 아래(약 154px)에 두어 칼선이 없다.
-     가로로도 가장자리 9% 를 비워 두어 반사판의 직각 모서리가 드러나지 않게 한다. */
-  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 9%, #000 91%, transparent 100%),
-    linear-gradient(to bottom,
-      rgba(0, 0, 0, 0) 52%, rgba(0, 0, 0, .34) 63%, rgba(0, 0, 0, .68) 76%,
-      rgba(0, 0, 0, .90) 88%, #000 100%);
-  mask-image: linear-gradient(to right, transparent 0, #000 9%, #000 91%, transparent 100%),
-    linear-gradient(to bottom,
-      rgba(0, 0, 0, 0) 52%, rgba(0, 0, 0, .34) 63%, rgba(0, 0, 0, .68) 76%,
-      rgba(0, 0, 0, .90) 88%, #000 100%);
-  -webkit-mask-composite: source-in; mask-composite: intersect;
-  -webkit-mask-repeat: no-repeat, no-repeat; mask-repeat: no-repeat, no-repeat;
-  -webkit-mask-size: 100% 100%, 100% 100%; mask-size: 100% 100%, 100% 100%;
-}
+/* ── PC 라이트 셸프 — 거울 반사 철회 (v206) ─────────────────────
+   v200 에서 PC 라이트에도 걸었던 거울 반사와, 그 반사 때문에 걷어냈던 앨범 그림자
+   (접지 그림자·스포트 box-shadow·무대 바닥 그림자·바닥 톤)를 모두 되돌린다.
+   PC 라이트 셸프는 v199 이전의 바닥 그림자 상태로 복원되고,
+   거울 반사는 모바일 라이트(.dg-mirror)에만 남는다. */
 
-/* ── PC 라이트 셸프 — 그림자는 걷어내고 거울 반사만 ───────────────
-   v200 — "그림자는 없애고". 앨범 밑에 깔리던 ① 접지 그림자(타원) ② 스포트 앨범의
-   하단 box-shadow ③ 무대 바닥 그림자(.dg-shelf-shadow) ④ 바닥 톤 그라데이션을
-   PC 라이트 셸프에서만 끈다. 반사가 바닥의 역할을 대신하므로 겹치면 지저분해진다.
-   모바일 라이트(접지 그림자·바닥 톤 그대로)와 PC 다크는 건드리지 않는다. */
-body[data-view="pc"][data-theme="light"] .dg-stage[data-mode="shelf"] .dg-sitem::after { display: none; }
-body[data-view="pc"][data-theme="light"] .dg-stage[data-mode="shelf"] .dg-shelf-shadow { display: none; }
-body[data-view="pc"][data-theme="light"] .dg-stage[data-mode="shelf"] .dg-item.is-front .dg-front {
-  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .10);
-}
-body[data-view="pc"][data-theme="light"] .dg-stage[data-mode="shelf"]:not([data-perf="lite"]) {
-  background: none;
-}
 
 body[data-theme="light"] .dg-mode[aria-pressed="true"] { background: var(--panel); }
 
