@@ -874,17 +874,17 @@ body[data-view="mobile"][data-theme="light"] .dg-mirror {
   transform-origin: 50% 50%;
   pointer-events: none;
   /* --mop 은 JS가 스포트에서 멀어지는 만큼 줄여 준다 (먼 앨범의 반사는 흐림) */
-  opacity: calc(.82 * var(--mop, 1));
+  opacity: calc(.85 * var(--mop, 1));
   filter: blur(5px) saturate(.96) brightness(.99);
   /* 뒤집혀 있으므로 페이드도 뒤집힌다 — 로컬 아래(앨범에 닿는 쪽)가 진하고
      로컬 위(화면 아래로 멀어지는 쪽)가 투명하다. 무대 밑선에서 잘리는
      지점(로컬 약 47%)에서 이미 0 에 닿도록 앞당겨 페이드해 칼선을 남기지 않는다 */
   -webkit-mask-image: linear-gradient(to bottom,
-    rgba(0, 0, 0, 0) 56%, rgba(0, 0, 0, .18) 66%, rgba(0, 0, 0, .52) 78%,
-    rgba(0, 0, 0, .84) 90%, #000 100%);
+    rgba(0, 0, 0, 0) 52%, rgba(0, 0, 0, .34) 64%, rgba(0, 0, 0, .66) 78%,
+    rgba(0, 0, 0, .88) 90%, #000 100%);
   mask-image: linear-gradient(to bottom,
-    rgba(0, 0, 0, 0) 56%, rgba(0, 0, 0, .18) 66%, rgba(0, 0, 0, .52) 78%,
-    rgba(0, 0, 0, .84) 90%, #000 100%);
+    rgba(0, 0, 0, 0) 52%, rgba(0, 0, 0, .34) 64%, rgba(0, 0, 0, .66) 78%,
+    rgba(0, 0, 0, .88) 90%, #000 100%);
   -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;
   -webkit-mask-size: 100% 100%; mask-size: 100% 100%;
 }
