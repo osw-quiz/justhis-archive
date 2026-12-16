@@ -1593,8 +1593,14 @@ a.aw-row:not(.head):focus-visible { outline: 1px solid var(--accent); outline-of
 
 .tools { display: flex; align-items: center; gap: 22px; min-width: 0; }
 /* v236 — PC `03 / ARCHIVE` 정렬은 검색창 줄이 아니라 그 아래 결과 줄(`.result-row`, 두 가로 실선
-   사이) 오른쪽 끝에 붙는다. 모바일은 JS 가 `.tools`(검색창 옆)로 도로 옮긴다. */
+   사이) 오른쪽 끝에 붙는다. 모바일은 JS 가 `.tools`(검색창 쪽)로 도로 옮긴다. */
 body[data-view="pc"] #archive .toolbar .tools { flex: 1 1 100%; justify-content: space-between; }
+/* v236b — 정렬이 빠진 자리에 검색창이 작게 남아 있었다. PC 는 줄 전체 폭으로 키우고
+   글자·높이도 한 단계 올린다. */
+body[data-view="pc"] #archive .toolbar .tools .search { flex: 1 1 auto; width: 100%; min-width: 0; }
+body[data-view="pc"] #archive .toolbar .tools .search input { font-size: 14px; padding: 12px 0; }
+body[data-view="pc"] #archive .toolbar .tools .search .s-ico { font-size: 16px; }
+body[data-view="pc"] #archive .toolbar .tools .search input::placeholder { letter-spacing: -.01em; }
 .search {
   display: flex; align-items: center; gap: 9px;
   border-bottom: 1px solid var(--hair-2);
@@ -2400,9 +2406,14 @@ body[data-view="mobile"] .tabs {
   padding-bottom: 10px;
 }
 body[data-view="mobile"] .tab { white-space: nowrap; font-size: 11.5px; padding: 7px 0 9px; }
-body[data-view="mobile"] .tools { justify-content: space-between; gap: 16px; }
+body[data-view="mobile"] .tools { flex-direction: column; align-items: stretch; gap: 14px; }
 body[data-view="mobile"] .search { min-width: 0; flex: 1; }
 body[data-view="mobile"] .search input { font-size: 11.5px; padding: 8px 0; }
+/* v236b — 좁은 화면에서 `03 / ARCHIVE` 검색창이 정렬 버튼에 밀려 "검색 — LIT, 2…" 로 잘리던 것:
+   검색은 한 줄 전체, 정렬은 그 아래 오른쪽. */
+body[data-view="mobile"] #archive .toolbar .search { flex: 1 1 100%; }
+body[data-view="mobile"] #archive .toolbar .search input { font-size: 12px; padding: 9px 0; }
+body[data-view="mobile"] #archive .toolbar .sort { justify-content: flex-end; }
 body[data-view="mobile"] .result { padding: 18px 0 20px; }
 body[data-view="mobile"] .grid { grid-template-columns: 1fr; column-gap: 0; }
 body[data-view="mobile"] .card { min-height: 0; padding: 28px 0 28px; }
