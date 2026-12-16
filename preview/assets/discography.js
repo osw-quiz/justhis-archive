@@ -896,18 +896,32 @@
       '</div>';
   }
 
+  /* v232e — 띡 끊기지 않고 페이드 인/아웃. .is-open 이 opacity·visibility·transform 을
+     전환하고, hidden 은 전환이 끝난 뒤에야 붙인다(모션 최소화 설정이면 바로) */
+  var sheetFadeTimer = 0;
+
   function openSheet() {
     if (!sheetOpenAllowed()) return;
     state.sheetOpen = true;
     measureSheetBar();
-    if (mfloat) mfloat.hidden = false;
     renderSheet();
+    if (!mfloat) return;
+    clearTimeout(sheetFadeTimer);
+    mfloat.hidden = false;
+    requestAnimationFrame(function () {
+      if (state.sheetOpen && mfloat) mfloat.classList.add('is-open');
+    });
   }
 
   function closeSheet() {
     state.sheetOpen = false;
     state.sheetTracks = false;
-    if (mfloat) mfloat.hidden = true;
+    if (!mfloat) return;
+    mfloat.classList.remove('is-open');
+    clearTimeout(sheetFadeTimer);
+    sheetFadeTimer = setTimeout(function () {
+      if (!state.sheetOpen && mfloat) mfloat.hidden = true;
+    }, REDUCE ? 0 : 300);
   }
 
   function toggleSheetTracks(open) {

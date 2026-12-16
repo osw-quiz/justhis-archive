@@ -724,17 +724,24 @@ body.dg-feat-on .dg-detail, body.dg-feat-on .dg-tracks, body.dg-feat-on .dg-tip 
    시트는 화면 바닥에서 위로 자라고, 내용이 길면 시트 안에서만 스크롤된다.
    SHELF·FEATURING 에서는 display:none 이라 기존 화면을 건드리지 않는다. */
 .dg-mfloat { display: none; }
-#discography[data-dgmode="grid"] .dg-mfloat:not([hidden]) {
+#discography[data-dgmode="grid"] .dg-mfloat {
   display: flex;
   position: fixed;
   left: 0; right: 0; bottom: 0;
   z-index: 46;
   justify-content: center;
   pointer-events: none;
+  /* v232e — 띡 끊기지 않고 페이드 인/아웃. visibility 는 전환이 끝난 뒤에 꺼진다
+     (hidden 속성은 첫 페인트 전 상태로만 쓰고, 열고 닫는 것은 .is-open) */
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity .26s ease, visibility .26s ease;
 }
-body[data-view="mobile"] #discography[data-dgmode="grid"] .dg-mfloat:not([hidden]) {
+body[data-view="mobile"] #discography[data-dgmode="grid"] .dg-mfloat {
   bottom: var(--dg-bar-h, 44.8px);
 }
+#discography[data-dgmode="grid"] .dg-mfloat[hidden] { display: none; }
+#discography[data-dgmode="grid"] .dg-mfloat.is-open { opacity: 1; visibility: visible; }
 .dg-msheet {
   position: relative;
   width: 100%;
@@ -750,13 +757,12 @@ body[data-view="mobile"] #discography[data-dgmode="grid"] .dg-mfloat:not([hidden
   box-shadow: 0 -12px 30px rgba(0, 0, 0, .45);
   color: var(--ink);
   pointer-events: auto;
-  animation: dg-ms-rise .24s cubic-bezier(.22, 1, .36, 1);
+  /* 시트는 아랫변을 축으로 살짝 올라오며 나타난다 — 닫힐 때는 반대로 내려가며 사라진다 */
+  transform: translateY(10px);
+  transition: transform .26s cubic-bezier(.22, 1, .36, 1);
 }
+#discography[data-dgmode="grid"] .dg-mfloat.is-open .dg-msheet { transform: none; }
 body[data-theme="light"] .dg-msheet { box-shadow: 0 -10px 26px rgba(0, 0, 0, .14); }
-@keyframes dg-ms-rise {
-  from { opacity: 0; transform: translateY(10px); }
-  to { opacity: 1; transform: none; }
-}
 .dg-ms-head {
   display: grid;
   grid-template-columns: 46px minmax(0, 1fr) 30px;
@@ -1383,7 +1389,8 @@ body[data-view="mobile"] .dg-l-air { inset: -20%; }
   .dg-light, .dg-front, .dg-pop,
   .dg-mode::after, .dg-gcell, .dg-gcell-art img, .dg-navjump { transition-duration: .01ms !important; }
   .dg-tip, .dg-tip i { animation: none !important; }
-  .dg-msheet { animation: none !important; }
+  .dg-mfloat, .dg-msheet { transition: none !important; }
+  #discography[data-dgmode="grid"] .dg-mfloat.is-open .dg-msheet { transform: none; }
 }
 
 /* 모바일 하단 바 — 음반 항목이 늘어 5칸 */
