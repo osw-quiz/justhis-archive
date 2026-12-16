@@ -2847,3 +2847,23 @@ body[data-view="mobile"] .lib-stats { align-items: flex-end; }
 /* ④ 푸터 링크 — 오른쪽 컬럼 끝선에 맞춰 오른쪽 정렬 (PC·모바일) */
 .foot-nav { align-items: flex-end; }
 .foot-nav a { align-self: flex-end; text-align: right; }
+
+/* ⑤ v224 — 모바일 푸터: 정보(osw)와 링크 묶음 사이를 한 단계 더 띄운다 */
+body[data-view="mobile"] .foot-nav { margin-top: 30px; }
+
+/* ⑥ v224 — PC 푸터: 3열 → 2열(설명 · 정보). 정보 블록 전체를 오른쪽 끝선에 붙임 */
+body[data-view="pc"] .foot-cols { grid-template-columns: minmax(0, 1fr) 260px; }
+body[data-view="pc"] .foot-note { max-width: 470px; }
+/* PC에서는 가사 퀴즈·영상 대사 검색 링크를 빼고, '맨 위로'만 맨 아래 줄로 옮긴다 (모바일은 셋 다 유지) */
+body[data-view="pc"] .foot-nav { display: none; }
+body[data-view="mobile"] .foot-top,
+body[data-view="mobile"] .foot-end-sep { display: none; }
+
+/* 맨 아래 줄 오른쪽 — 1991—2026 · VERIFIED RECORDS · 맨 위로 ↑ */
+.foot-end-r { display: flex; align-items: baseline; gap: 11px; flex-wrap: wrap; }
+.foot-top {
+  font-family: var(--sans); font-size: 9px; letter-spacing: .06em;
+  color: var(--ink-2); border-bottom: 1px solid var(--hair); padding-bottom: 2px;
+  text-transform: none; transition: color .2s ease, border-color .2s ease;
+}
+.foot-top:hover { color: var(--ink); border-color: var(--ink); }
