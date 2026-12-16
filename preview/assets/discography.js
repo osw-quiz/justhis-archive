@@ -925,14 +925,22 @@
   /* 처음·끝 점프 — 한 덱(01…13)의 끝에 섰을 때만 반대쪽 끝 점프가 앨범 옆에 나타난다.
      모바일에서는 버튼이 앨범 위에 겹치므로 중간 구간에서는 숨긴다.
      · 첫 앨범(01) → '끝으로 →|'   · 마지막 앨범(13) → '|← 처음으로' */
-  var jumpFirstEl = null, jumpLastEl = null, jumpAt = -1;
+  /* v201 — 모바일에서는 무대 위 버튼(.dg-jump)을 CSS 로 숨기고, 같은 버튼이 상단 화살표 줄
+     (.dg-navjump)에 뜬다. 둘을 함께 켜고 끈다 — 셸프 모드의 양 끝에서만. */
+  var jumpFirstEl = null, jumpLastEl = null, navJumpFirstEl = null, navJumpLastEl = null, jumpKey = '';
   function updateJumps() {
     if (!jumpFirstEl || !jumpLastEl) return;
     var at = shelfAlbum();
-    if (at === jumpAt) return;
-    jumpAt = at;
-    jumpFirstEl.classList.toggle('is-show', at >= N - 1);
-    jumpLastEl.classList.toggle('is-show', at <= 0);
+    var shelfOn = state.mode === 'shelf';
+    var key = at + ':' + (shelfOn ? 's' : state.mode);
+    if (key === jumpKey) return;
+    jumpKey = key;
+    var showFirst = shelfOn && at >= N - 1;
+    var showLast = shelfOn && at <= 0;
+    jumpFirstEl.classList.toggle('is-show', showFirst);
+    jumpLastEl.classList.toggle('is-show', showLast);
+    if (navJumpFirstEl) navJumpFirstEl.classList.toggle('is-show', showFirst);
+    if (navJumpLastEl) navJumpLastEl.classList.toggle('is-show', showLast);
   }
 
   /* ── 루프 ────────────────────────────────────────────── */
@@ -1183,10 +1191,12 @@
     if (prev) prev.addEventListener('click', function () { go(state.focus - 1); });
     if (next) next.addEventListener('click', function () { go(state.focus + 1); });
 
-    /* 셸프 양옆 처음으로 · 끝으로 */
+    /* 셸프 양옆 처음으로 · 끝으로 — PC 는 무대 위(.dg-jump), 모바일은 상단 화살표 줄(.dg-navjump) */
     jumpFirstEl = $('.dg-jump.is-first');
     jumpLastEl = $('.dg-jump.is-last');
-    $$('.dg-jump').forEach(function (b) {
+    navJumpFirstEl = $('.dg-navjump.is-first');
+    navJumpLastEl = $('.dg-navjump.is-last');
+    $$('.dg-jump, .dg-navjump').forEach(function (b) {
       b.addEventListener('click', function (e) {
         if (e) { e.preventDefault(); e.stopPropagation(); }
         jumpTo(b.dataset.jump);

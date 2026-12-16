@@ -60,6 +60,8 @@
 }
 .dg-count b { font-size: 15px; font-weight: 600; color: var(--ink); letter-spacing: .02em; font-variant-numeric: tabular-nums; }
 .dg-count span { color: var(--hair-2); }
+/* v201 — 상단 화살표 줄의 처음으로·끝으로. 모바일 셸프에서만 켜진다(PC 는 무대 위 .dg-jump 그대로) */
+.dg-navjump { display: none; }
 
 /* ── 무대 (화면 폭 전체를 쓴다 — 링이 화면 밖으로 나간다) ── */
 .dg-stagewrap { position: relative; margin-top: 12px; }
@@ -1036,10 +1038,34 @@ body[data-view="mobile"] .dg-mode i { display: none; }
 body[data-view="mobile"] .dg-mode em { display: none; }
 body[data-view="mobile"] .dg-nav {
   width: 100%; justify-content: space-between; padding: 9px 0 0;
+  gap: 10px;
 }
-body[data-view="mobile"] .dg-arrow { width: 26px; height: 26px; font-size: 10px; }
-body[data-view="mobile"] .dg-count { font-size: 8.5px; min-width: 46px; }
+body[data-view="mobile"] .dg-arrow { width: 26px; height: 26px; font-size: 10px; flex: 0 0 auto; }
+body[data-view="mobile"] .dg-count { font-size: 8.5px; min-width: 46px; flex: 0 0 auto; }
 body[data-view="mobile"] .dg-count b { font-size: 12px; }
+/* v201 — 모바일 셸프의 처음으로·끝으로는 무대 위(|← · →|)가 아니라 이 화살표 줄에 뜬다.
+   한 덱의 끝(01 / 15 또는 15 / 15)에 섰을 때만 JS 가 is-show 를 켠다.
+   무대 위 .dg-jump 와 같은 톤(텍스트 + 밑줄, 강조색 호버)을 쓴다. */
+body[data-view="mobile"] .dg-navjump {
+  display: none;
+  align-items: center; gap: 5px;
+  flex: 0 0 auto; white-space: nowrap;
+  padding: 4px 2px 4px;
+  border: 0; background: none; box-shadow: none;
+  border-bottom: 1px solid var(--hair-2);
+  color: var(--dim);
+  transition: border-color .25s ease, color .25s ease, transform .18s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+body[data-view="mobile"] .dg-navjump.is-show { display: inline-flex; }
+body[data-view="mobile"] .dg-navjump em { font-style: normal; font-family: var(--sans); font-size: 9px; letter-spacing: 0; line-height: 1; }
+body[data-view="mobile"] .dg-navjump .dg-jump-g { font-size: 10px; }
+body[data-view="mobile"] .dg-navjump:hover,
+body[data-view="mobile"] .dg-navjump:focus-visible { color: var(--ink); border-bottom-color: var(--accent); }
+body[data-view="mobile"] .dg-navjump:hover .dg-jump-g,
+body[data-view="mobile"] .dg-navjump:focus-visible .dg-jump-g { color: var(--accent-ink); }
+body[data-view="mobile"] .dg-navjump:active { transform: translateY(1px); }
+body[data-view="mobile"] .dg-navjump:focus-visible { outline: 1px solid var(--accent); outline-offset: 3px; }
 body[data-view="mobile"] .dg-stagewrap { margin-top: 12px; }
 body[data-view="mobile"] .dg-hintline { font-size: 6.5px; letter-spacing: .1em; padding-top: 8px; }
 body[data-view="mobile"] .dg-hintline span:last-child { display: none; }
@@ -1053,10 +1079,6 @@ body[data-view="mobile"] .dg-stage {
    v142의 스포트 크기(112px)를 기준으로 퍼지게 해서 빛무리가 작아지지 않게 한다. */
 /* 모바일 셸프 — 좁은 화면에 양옆 앨범까지 보이도록 조금 작게 */
 body[data-view="mobile"] .dg-shelf { --dgw: 154px; perspective: 1400px; }
-body[data-view="mobile"] .dg-jump { padding: 0 0 4px; gap: 5px; top: 1px; }
-body[data-view="mobile"] .dg-jump.is-first { left: 2px; }
-body[data-view="mobile"] .dg-jump.is-last { right: 2px; }
-body[data-view="mobile"] .dg-jump em { font-size: 9px; letter-spacing: 0; }
 body[data-view="mobile"] .dg-jump-g { font-size: 10px; }
 body[data-view="mobile"] .dg-feat-in {
   grid-template-columns: minmax(0, 1fr); gap: 0; padding: 0 var(--gut) 20px;
@@ -1072,10 +1094,10 @@ body[data-view="mobile"] .dg-frow-art { width: 40px; height: 40px; }
 body[data-view="mobile"] .dg-frow-t { font-size: 12.5px; }
 body[data-view="mobile"] .dg-frow-a { font-size: 10px; }
 body[data-view="mobile"] .dg-frow-o { opacity: .5; transform: none; }
-/* 모바일 — 처음·끝 점프는 한 덱의 끝에 섰을 때만 앨범 옆에 뜬다(중간 구간은 숨김).
+/* v201 — 모바일에서는 무대 안의 처음·끝 점프 버튼이 무대 가장자리에서 잘려 보이던 것을
+   아예 숨기고, 같은 기능을 상단 화살표 줄(.dg-navjump)로 옮겼다.
    첫 앨범 01 → '끝으로 →|', 마지막 앨범 13 → '|← 처음으로' */
-body[data-view="mobile"] .dg-jump { opacity: 0; visibility: hidden; pointer-events: none; }
-body[data-view="mobile"] .dg-jump.is-show { opacity: 1; visibility: visible; pointer-events: auto; }
+body[data-view="mobile"] .dg-jump { display: none; }
 body[data-view="mobile"] .dg-grid { padding: 4px var(--gut) 26px; }
 body[data-view="mobile"] .dg-grid-in { grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 18px 12px; }
 body[data-view="mobile"] .dg-gcell-t { font-size: 11px; }
