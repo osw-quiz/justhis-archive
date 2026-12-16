@@ -432,8 +432,11 @@
     var pad = MOB ? 56 : 72;
     /* 모바일 라이트 — 앨범 밑 거울 반사가 무대 밑선에 칼같이 잘리지 않게 아래를 더 준다
        (v185 반사 시작을 내린 간격만큼 여유를 늘려 페이드 끝이 밑선에 닿지 않게.
-        v186에서 반사 간격을 6.5%→10%(약 +8px)로 더 내린 만큼 114→122) */
-    if (MOB && document.body.getAttribute('data-theme') === 'light') pad = 122;
+        v186에서 반사 간격을 6.5%→10%(약 +8px)로 더 내린 만큼 114→122.
+        v194 — 반사 간격을 10%→13.5%로 더 벌리면서, 무대 밑선(그 아래 단 검은 선)을
+        사용자 요청대로 조금 위로 당겨 122→105. 반사 페이드 끝은 마스크를 58%→61%로
+        앞당겨 밑선에서 약 9px 위에서 이미 0 에 닿게 했다 (픽셀 확인, 잘림 없음). */
+    if (MOB && document.body.getAttribute('data-theme') === 'light') pad = 105;
     var H = stage.clientHeight;
     var top0 = 0, bot0 = 0;
     for (var pass = 0; pass < 4; pass++) {
