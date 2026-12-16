@@ -933,6 +933,7 @@ body[data-theme="light"] .dg-gform { background: rgba(255, 255, 255, .9); color:
 .dg-d-ix b { color: var(--accent-ink); font-size: 13px; }
 .dg-d-tt {
   margin-top: 10px;
+  font-family: var(--display);
   font-size: clamp(21px, 2.1vw, 29px); line-height: 1.12; letter-spacing: -.025em;
   font-weight: 700;
   word-break: keep-all;

@@ -5,16 +5,47 @@
    색은 결정적인 곳에만: 듀얼 슬리브 표식 · 수상(오렌지) · 음악(코발트).
    ────────────────────────────────────────────────────────────── */
 
-/* ── 글꼴 조합 v226 ──────────────────────────────────────────────
-   한글·영문 본문  Wanted Sans (variable 100—1000, 한글 11,172자 + 라틴)
-   숫자·라벨·모노 IBM Plex Mono (300—700)
-   두 글꼴에 없는 기호만 Noto Sans KR에서 75자 서브셋(FallbackSymbols)으로 받아 온다.
-   합계 약 1.35MB (이전 Noto TTF 10.4MB + JetBrains 187KB → 87% 감소).
+/* ── 글꼴 조합 v230 (라이브·preview) ──────────────────────────────
+   한글·영문 본문  SUIT Variable (geometric · 잡지 느낌, wght 100—900)
+   영문 디스플레이  Space Grotesk (variable 300—700) — 섹션 타이틀·큰 숫자·앨범명
+   숫자·라벨·모노 Space Mono (400 / 700) — 개성 있는 모노
+   마스트헤드 HOME  MVLD Display (Poppins Black 서브셋)
+   어느 글꼴에도 없는 기호만 WTHP Symbols 서브셋으로 받아 온다.
+   합계 약 0.70MB.
    ────────────────────────────────────────────────────────────── */
 @font-face {
-  font-family: 'Wanted Sans';
-  src: url('../fonts/WantedSansVariable.woff2') format('woff2');
-  font-weight: 100 1000;
+  font-family: 'SUIT Variable';
+  src: url('../fonts/SUIT-Variable.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: block;
+}
+@font-face {
+  font-family: 'Space Grotesk';
+  src: url('../fonts/SpaceGrotesk-Variable.woff2') format('woff2');
+  font-weight: 300 700;
+  font-style: normal;
+  font-display: block;
+}
+@font-face {
+  font-family: 'Space Mono';
+  src: url('../fonts/SpaceMono-400.woff2') format('woff2');
+  font-weight: 300 500; font-style: normal; font-display: block;
+}
+@font-face {
+  font-family: 'Space Mono';
+  src: url('../fonts/SpaceMono-700.woff2') format('woff2');
+  font-weight: 600 700; font-style: normal; font-display: block;
+}
+/* ── 마스트헤드 레터링 v227 ──────────────────────────────
+   MVLD. 10 YEAR ANNIVERSARY SHOW 포스터의 레터링을 옮긴 헤드라인 전용 글꼴.
+   Poppins Black(900)에서 H O M E . 5자만 서브셋 (728B). 두껍고 단단한 지오메트릭,
+   동그란 점. 번짐·발광·그림자 없이 단색 엣지만 쓴다.
+   ────────────────────────────────────────────────────────── */
+@font-face {
+  font-family: 'MVLD Display';
+  src: url('../fonts/MVLDDisplay.woff2') format('woff2');
+  font-weight: 900;
   font-style: normal;
   font-display: block;
 }
@@ -24,31 +55,6 @@
   font-weight: 100 900;
   font-style: normal;
   font-display: block;
-}
-@font-face {
-  font-family: 'IBM Plex Mono';
-  src: url('../fonts/IBMPlexMono-300.woff2') format('woff2');
-  font-weight: 300; font-style: normal; font-display: block;
-}
-@font-face {
-  font-family: 'IBM Plex Mono';
-  src: url('../fonts/IBMPlexMono-400.woff2') format('woff2');
-  font-weight: 400; font-style: normal; font-display: block;
-}
-@font-face {
-  font-family: 'IBM Plex Mono';
-  src: url('../fonts/IBMPlexMono-500.woff2') format('woff2');
-  font-weight: 500; font-style: normal; font-display: block;
-}
-@font-face {
-  font-family: 'IBM Plex Mono';
-  src: url('../fonts/IBMPlexMono-600.woff2') format('woff2');
-  font-weight: 600; font-style: normal; font-display: block;
-}
-@font-face {
-  font-family: 'IBM Plex Mono';
-  src: url('../fonts/IBMPlexMono-700.woff2') format('woff2');
-  font-weight: 700; font-style: normal; font-display: block;
 }
 
 :root {
@@ -75,8 +81,9 @@
   --tone-works: #E0A164;  --tint-works: rgba(224,161,100,.13);
   --tone-source: #929DA9; --tint-source: rgba(146,157,169,.10);
 
-  --sans: 'Wanted Sans', 'WTHP Symbols', 'Malgun Gothic', -apple-system, system-ui, sans-serif;
-  --mono: 'IBM Plex Mono', 'Wanted Sans', 'WTHP Symbols', ui-monospace, SFMono-Regular, Menlo, monospace;
+  --sans: 'SUIT Variable', 'WTHP Symbols', 'Apple SD Gothic Neo', 'Malgun Gothic', -apple-system, system-ui, sans-serif;
+  --mono: 'Space Mono', 'SUIT Variable', 'WTHP Symbols', ui-monospace, SFMono-Regular, Menlo, monospace;
+  --display: 'Space Grotesk', 'SUIT Variable', 'WTHP Symbols', 'Apple SD Gothic Neo', sans-serif;
 
   --gut: 72px;
   --maxw: 1240px;
@@ -407,10 +414,10 @@ body[data-theme="light"] .light-wall-glow {
   padding-top: 4px;
 }
 .m-word {
-  font-family: var(--sans);
-  font-size: var(--word); font-weight: 250;
+  font-family: 'MVLD Display', var(--sans);
+  font-size: var(--word); font-weight: 900;
   line-height: .78;
-  letter-spacing: -.058em;
+  letter-spacing: -.055em;
 }
 .m-tag {
   font-family: var(--mono); font-weight: 400;
@@ -893,6 +900,7 @@ body[data-view="mobile"] #discography { scroll-margin-top: 24px; }
 .slash { color: var(--hair-2); margin: 0 3px; }
 .sec-title {
   grid-area: title;
+  font-family: var(--display);
   font-size: 42px; line-height: 1.05; letter-spacing: -.025em;
   font-weight: 700;
   display: flex; align-items: baseline; gap: 18px; flex-wrap: wrap;
@@ -2391,7 +2399,7 @@ body[data-os="win"][data-theme="light"] {
   --ink-2: #111111;
   --dim: #333333;
 }
-body[data-os="win"] .m-word { font-weight: 350; }
+body[data-os="win"] .m-word { font-weight: 900; }
 body[data-os="win"] .k-duo i,
 body[data-os="win"] .k-sq { width: 9px; height: 9px; }
 body[data-os="win"] .m-tag { font-weight: 400; }
