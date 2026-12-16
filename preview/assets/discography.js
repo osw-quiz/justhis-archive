@@ -236,7 +236,11 @@
       '<div class="dg-shelf-shadow" aria-hidden="true"></div><div class="dg-shelf-floor" aria-hidden="true"></div>' +
       REL.map(function (r, i) {
         return '<div class="dg-sitem dg-item" data-i="' + i + '" role="button" tabindex="0" aria-label="' +
-          esc(r.title + ', ' + r.year) + '"><div class="dg-pop">' + objHTML(r) + '</div></div>';
+          esc(r.title + ', ' + r.year) + '"><div class="dg-pop">' +
+          /* v177 — 모바일 라이트에서만 보이는 거울 반사판. 앨범과 같은 3D 평면에
+             뒤집혀 깔리고, CSS가 블러·페이드를 건다(다른 모드는 display:none) */
+          '<div class="dg-mirror" aria-hidden="true"><img src="' + r.cover + '" alt="" loading="lazy" decoding="async"></div>' +
+          objHTML(r) + '</div></div>';
       }).join('') +
       '</div>' +
       /* 처음·끝으로 점프 — 한 덱(01…13)의 양 끝으로 바로 건너뛴다 */
@@ -426,6 +430,8 @@
     /* 아래 여유 — 바닥선·바닥 그림자(.dg-shelf-shadow, 150px)가 무대 밑선에 닿아
        잘리지 않게 조금 더 넉넉하게 잡는다 */
     var pad = MOB ? 56 : 72;
+    /* 모바일 라이트 — 앨범 밑 거울 반사가 무대 밑선에 칼같이 잘리지 않게 아래를 더 준다 */
+    if (MOB && document.body.getAttribute('data-theme') === 'light') pad = 96;
     var H = stage.clientHeight;
     var top0 = 0, bot0 = 0;
     for (var pass = 0; pass < 4; pass++) {
@@ -1197,10 +1203,11 @@
     }
     window.addEventListener('resize', function () { relayout(false); });
 
-    /* PC ↔ 모바일 전환은 창 크기가 그대로여도 레이아웃·페인트 등급이 바뀐다 */
+    /* PC ↔ 모바일 전환은 창 크기가 그대로여도 레이아웃·페인트 등급이 바뀐다.
+       테마 전환(라이트/다크)도 무대 아래 여유가 달라지므로 함께 다시 잰다 */
     if (window.MutationObserver) {
       new MutationObserver(function () { relayout(true); })
-        .observe(document.body, { attributes: true, attributeFilter: ['data-view'] });
+        .observe(document.body, { attributes: true, attributeFilter: ['data-view', 'data-theme'] });
     }
 
     if ('IntersectionObserver' in window) {
