@@ -1488,7 +1488,7 @@
   wire();
 
   /* 자동 버전 체크 — 새 버전 배포 시 스크롤 위치 유지하며 자동 새로고침 */
-  var SITE_VER = '190';
+  var SITE_VER = '191';
   (function restoreScrollAfterReload() {
     try {
       var savedY = sessionStorage.getItem('wthp_scroll_y');
@@ -1951,8 +1951,26 @@
     }
     start = winStart; end = winStart + winLen - 1;
     rng = [];
-    for (j = start; j <= end; j++) markTokens(rng, low[j], P.clin[j], j, tk);
-    return { rank: 4, score: sc, start: start, end: end, rng: rng };
+    /* 그 창에 없는 낱말은 곡에서 처음 나온 줄을 따로 세워, 낱말이 떨어진 줄은 카드에서 ⋯로 잇는다 */
+    var shown = [], found, li;
+    for (i = start; i <= end; i++) {
+      for (k = 0; k < tk.length; k++) if (P.clin[i].indexOf(tk[k]) >= 0) { shown.push(i); break; }
+    }
+    for (k = 0; k < tk.length; k++) {
+      found = false;
+      for (j = 0; j < shown.length; j++) if (P.clin[shown[j]].indexOf(tk[k]) >= 0) { found = true; break; }
+      if (found) continue;
+      for (i = 0; i < n; i++) if (P.clin[i].indexOf(tk[k]) >= 0) { shown.push(i); break; }
+    }
+    shown.sort(function (a, b) { return a - b; });
+    var uniq = [];
+    for (j = 0; j < shown.length; j++) if (!j || shown[j] !== shown[j - 1]) uniq.push(shown[j]);
+    if (uniq.length > 4) uniq = uniq.slice(0, 4);
+    for (j = 0; j < uniq.length; j++) {
+      li = uniq[j];
+      markTokens(rng, low[li], P.clin[li], li, tk);
+    }
+    return { rank: 4, score: sc, start: start, end: end, rng: rng, snap: uniq };
   }
 
   function searchTranscript(tk) {
@@ -2072,15 +2090,22 @@
 
   function lyricCard(h, tk) {
     var s = h.s, ls = s.lines || [];
-    /* 매칭된 줄들을 모두 보여 주고, 낱말이 실제로 놓인 글자만 하이라이트한다.
-       앞뒤 한 줄은 문맥으로 둔다. */
+    /* 매칭된 줄들을 보여 주고, 낱말이 실제로 놓인 글자만 하이라이트한다.
+       한 줄·줄바꿈 매칭이면 그 줄들에 앞뒤 한 줄씩 문맥을 덧붙이고,
+       곡 전체에서 떨어진 낱말(4순위)은 그 줄들만 ⋯로 이어 보여 준다. */
     var start = h.start == null ? h.idx : h.start;
     var end = h.end == null ? h.idx : h.end;
-    var from = Math.max(0, start - 1), to = Math.min(ls.length - 1, end + 1), i, parts = [];
-    for (i = from; i <= to; i++) {
-      parts.push((h.rng && h.rng[i] && h.rng[i].length)
-        ? '<span class="lyr-hit">' + paint(ls[i], h.rng[i]) + '</span>'
-        : '<span class="lyr-ctx">' + esc(ls[i]) + '</span>');
+    var from = Math.max(0, start - 1), to = Math.min(ls.length - 1, end + 1), i, parts = [], idx = [];
+    if (h.snap && h.snap.length) {
+      idx = h.snap;
+    } else {
+      for (i = from; i <= to; i++) idx.push(i);
+    }
+    for (i = 0; i < idx.length; i++) {
+      if (i && idx[i] > idx[i - 1] + 1) parts.push('<span class="lyr-ctx">⋯</span>');
+      parts.push((h.rng && h.rng[idx[i]] && h.rng[idx[i]].length)
+        ? '<span class="lyr-hit">' + paint(ls[idx[i]], h.rng[idx[i]]) + '</span>'
+        : '<span class="lyr-ctx">' + esc(ls[idx[i]]) + '</span>');
     }
     var badge = s.kind === '피처링' ? '피처링' : (s.kind || '곡');
     var where = s.kind === '피처링'
