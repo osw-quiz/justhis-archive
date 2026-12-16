@@ -697,6 +697,12 @@
     return m ? m[1].replace(/^www\./, '') : '원문';
   }
 
+  /* v236 — PC 는 두 열 스택(`<ol class="src-col">`), 모바일은 한 열.
+     예전에는 CSS 다단(`columns: 2`)이었는데, 한 항목이 인라인으로 펼쳐지면 다단이
+     균형을 다시 잡아 아래 항목들이 단 사이를 건너뛰었다. 열을 따로 두면 펼친 행이
+     자기 열의 아래 항목만 밀어내므로 재배치가 일어나지 않는다. */
+  function srcCols() { return document.body.dataset.view === 'mobile' ? 1 : 2; }
+
   function buildSources(instant) {
     var ol = document.getElementById('src-list');
     if (!ol) return;
@@ -712,12 +718,20 @@
       : allLinks;
     var baseN = getSrcPage();
     var shown = (sq || srcState.all) ? matched : matched.slice(0, baseN);
-    ol.innerHTML = shown.map(function (it) {
+    var cols = srcCols();
+    var per = cols > 1 ? Math.ceil(shown.length / cols) : shown.length;
+    var html = '', start = 0;
+    for (var ci = 0; ci < cols; ci++) {
+      var part = shown.slice(start, start + per);
+      start += per;
+      if (!part.length) continue;
+      html += '<ol class="src-col">' + part.map(function (it) {
       var label = it.catKo || '';   /* 배지 = 세부 분류(인터뷰·라방·공연·라이브·예능·콘텐츠·기사·문서) */
       var vid = ytVid(it.url);
       var meta = esc(it.channel) + (label ? ' / ' + label : '');
       /* v235 — + 를 누르면 펼치는 원문 미리보기. 유튜브면 영상 썸네일, 그 밖의 링크는
-         깨진 이미지 대신 도메인 이름 판(plate)을 보여 준다. */
+         깨진 이미지 대신 도메인 이름 판(plate)을 보여 준다.
+         v236 — 겹쳐 뜨는 카드 대신 `01 / TIMELINE` + 처럼 행 아래로 인라인으로 펼친다. */
       var thumb = vid
         ? '<span class="src-thumb">' +
             '<img class="src-thumb-img" src="https://i.ytimg.com/vi/' + vid + '/hqdefault.jpg"' +
@@ -732,12 +746,15 @@
         '<em>' + meta + '</em></a>' +
         '<button class="src-plus" type="button" aria-expanded="false" aria-label="' + esc(it.title) + ' 원문 미리보기 펼치기">' +
           '<span class="src-plus-g" aria-hidden="true"><i></i><i></i></span></button>' +
-        '<div class="src-xp"><div class="src-xp-card">' +
+        '<div class="src-xp"><div class="src-xp-clip"><div class="src-xp-card">' +
           '<a class="src-xp-hit" href="' + it.url + '" target="_blank" rel="noopener">' + thumb +
             '<span class="src-xp-foot"><span class="src-xp-meta">' + meta + '</span>' +
             '<span class="src-xp-go">원문 열기 ↗</span></span></a>' +
-        '</div></div></li>';
-    }).join('');
+        '</div></div></div></li>';
+      }).join('') + '</ol>';
+    }
+    ol.className = 'src-list' + (cols > 1 ? ' is-2' : '');
+    ol.innerHTML = html;
     var srcFloatWrap = document.getElementById('src-float-wrap');
     if (srcFloatWrap) srcFloatWrap.hidden = !srcState.all || !!sq || matched.length <= baseN;
     var emptyEl = document.getElementById('src-empty');
@@ -798,10 +815,23 @@
       }
     }
 
+    /* v236 — PC 에서는 `03 / ARCHIVE` 정렬 버튼을 결과 줄(두 가로 실선 사이) 오른쪽 끝으로,
+       모바일은 지금처럼 검색창 옆(`.tools`)으로 옮긴다. 노드는 그대로 옮기므로
+       걸어 둔 클릭 리스너도 그대로 산다. */
+    function placeArchiveSort(v) {
+      var sortEl = document.getElementById('ar-sort');
+      var row = document.getElementById('result-row');
+      var tools = document.querySelector('#archive .toolbar .tools');
+      if (!sortEl || !row || !tools) return;
+      var want = v === 'mobile' ? tools : row;
+      if (sortEl.parentNode !== want) want.appendChild(sortEl);
+    }
+
     function setView(v) {
       var prevInit = getArchivePage();
       document.body.setAttribute('data-view', v);
       placeLeadLine(v);
+      placeArchiveSort(v);
       if (state.limit === prevInit) state.limit = getArchivePage();
       btns.forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.setView === v)); });
       try { localStorage.setItem('ja2_view', v); } catch (e) {}
@@ -809,10 +839,12 @@
       updateVp(v);
       buildIndex();
       render();
+      buildSources(true);   /* 열 수(PC 2 · 모바일 1)가 달라진다 */
     }
     setSearchPh(document.body.dataset.view);
     updateVp(document.body.dataset.view);
     placeLeadLine(document.body.dataset.view);
+    placeArchiveSort(document.body.dataset.view);
     btns.forEach(function (b) {
       b.setAttribute('aria-pressed', String(b.dataset.setView === document.body.dataset.view));
       b.addEventListener('click', function () { setView(b.dataset.setView); });
@@ -958,6 +990,23 @@
     var animTimer = null;
     var openTimer = null;
 
+    function resetBody() {
+      tlBody.style.height = '';
+      tlBody.style.marginTop = '';
+      tlBody.style.opacity = '';
+      tlBody.classList.remove('is-anim', 'is-opening');
+    }
+    function resetCol() {
+      tlCol.style.cssText = '';
+      tlCol.classList.remove('is-anim');
+    }
+
+    /* v236 — `핵심 타임라인 펼치기/접기` 는 본문(.tl-body)과 접힘 티저(.tl-collapsed)를
+       동시에 움직인다. 예전에는 본문만 1176→0px 로 줄고 티저는 애니메이션이 끝난 뒤에야
+       나타나서, 닫히는 마지막 순간에 페이지가 티저 높이(296 + 44px 여백 = 340px)만큼
+       아래로 뚝 튀었다. 그 한 프레임에서 아래 `02 / DISCOGRAPHY` 가 시간축 위로 겹쳐 보였다.
+       이제는 본문이 줄어드는 만큼 티저가 같은 곡선으로 자라 두 높이의 합이 매 프레임
+       연속으로 줄어들고, 끝에서 아무것도 튀지 않는다. 여는 쪽도 반대로 같다. */
     function setOpen(open, instant) {
       if (animTimer) { clearTimeout(animTimer); animTimer = null; }
       if (openTimer) { clearTimeout(openTimer); openTimer = null; }
@@ -965,41 +1014,60 @@
       ttTx.textContent = '핵심 타임라인 ' + (open ? '접기' : '펼치기');
       tlBtn.querySelector('.tt-glyph').textContent = open ? '−' : '+';
 
+      var still = instant || REDUCE || document.body.dataset.view === 'mobile';
+
       if (open) {
-        tlCol.hidden = true;
-        tlBody.hidden = false;
         buildAxisOnce();
-        if (instant || REDUCE) {
+        tlBody.hidden = false;
+        if (still) {
+          tlCol.hidden = true;
+          resetCol();
+          resetBody();
           tlBody.style.height = 'auto';
           tlBody.style.opacity = '1';
-          tlBody.classList.remove('is-anim', 'is-opening');
           return;
         }
-        tlBody.classList.remove('is-anim');
+        /* 지금 보이는 높이에서 시작한다 — 닫히는 도중에 다시 눌러도 튀지 않게 */
+        var fromH = tlBody.classList.contains('is-anim') ? tlBody.offsetHeight : 0;
+        var fromColH = tlCol.hidden ? 0 : tlCol.offsetHeight;
+        /* 본문의 자연 높이 */
+        tlBody.classList.remove('is-anim', 'is-opening');
         tlBody.style.height = 'auto';
-        var h = tlBody.scrollHeight;
-        tlBody.style.height = '0px';
-        tlBody.style.opacity = '0';
+        tlBody.style.marginTop = '';
+        var h = tlBody.offsetHeight;
+        /* 시작값 (티저는 아직 보이는 상태) */
+        tlBody.style.height = fromH + 'px';
+        tlBody.style.opacity = fromH > 0 ? '1' : '0';
+        tlCol.hidden = false;
+        tlCol.classList.remove('is-anim');
+        tlCol.style.height = fromColH + 'px';
+        tlCol.style.marginTop = '';
+        tlCol.style.opacity = fromColH > 0 ? '1' : '0';
         void tlBody.offsetHeight;
+        /* 전환 */
         tlBody.classList.add('is-anim', 'is-opening');
+        tlCol.classList.add('is-anim');
         tlBody.style.height = h + 'px';
         tlBody.style.opacity = '1';
+        tlCol.style.height = '0px';
+        tlCol.style.marginTop = '0px';
+        tlCol.style.opacity = '0';
 
         animTimer = window.setTimeout(function () {
           tlBody.style.height = 'auto';
           tlBody.classList.remove('is-anim');
+          tlCol.hidden = true;
+          resetCol();
         }, 340);
         openTimer = window.setTimeout(function () {
           tlBody.classList.remove('is-opening');
         }, 600);
       } else {
-        if (instant || REDUCE || document.body.dataset.view === 'mobile') {
+        if (still) {
           tlBody.hidden = true;
           tlCol.hidden = false;
-          tlBody.style.height = '';
-          tlBody.style.marginTop = '';
-          tlBody.style.opacity = '';
-          tlBody.classList.remove('is-anim', 'is-opening');
+          resetBody();
+          resetCol();
           if (!instant && !REDUCE) {
             tlCol.style.opacity = '0';
             tlCol.style.transition = 'opacity .22s ease';
@@ -1007,20 +1075,33 @@
           }
           return;
         }
-        tlBody.style.height = tlBody.offsetHeight + 'px';
-        tlBody.classList.add('is-anim');
+        var bodyH = tlBody.offsetHeight;
+        /* 티저의 자연 높이를 재려면 잠깐 보여야 한다 */
+        tlCol.hidden = false;
+        tlCol.classList.remove('is-anim');
+        tlCol.style.cssText = '';
+        var colH = tlCol.offsetHeight;
+        /* 시작값 — 본문은 지금 높이, 티저는 0 */
+        tlBody.classList.remove('is-anim');
+        tlBody.style.height = bodyH + 'px';
+        tlCol.style.height = '0px';
+        tlCol.style.marginTop = '0px';
+        tlCol.style.opacity = '0';
         void tlBody.offsetHeight;
+        /* 전환 — 두 높이의 합이 연속으로 줄어든다 */
+        tlBody.classList.add('is-anim');
+        tlCol.classList.add('is-anim');
         tlBody.style.height = '0px';
         tlBody.style.marginTop = '0px';
         tlBody.style.opacity = '0';
+        tlCol.style.height = colH + 'px';
+        tlCol.style.marginTop = '';
+        tlCol.style.opacity = '1';
 
         animTimer = window.setTimeout(function () {
           tlBody.hidden = true;
-          tlCol.hidden = false;
-          tlBody.style.height = '';
-          tlBody.style.marginTop = '';
-          tlBody.style.opacity = '';
-          tlBody.classList.remove('is-anim', 'is-opening');
+          resetBody();
+          resetCol();
         }, 340);
       }
     }
@@ -1874,7 +1955,7 @@
   wire();
 
   /* 자동 버전 체크 — 새 버전 배포 시 스크롤 위치 유지하며 자동 새로고침 */
-  var SITE_VER = '235c';
+  var SITE_VER = '236';
   (function restoreScrollAfterReload() {
     try {
       var savedY = sessionStorage.getItem('wthp_scroll_y');

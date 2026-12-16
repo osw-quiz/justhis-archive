@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" id="viewport-meta">
-<title>Welcome to My HOME.page — 미리보기 v233</title>
+<title>Welcome to My HOME.page — 미리보기 v236</title>
 <meta name="description" content="1991년 출생부터 2026년까지 — 저스디스 발언·인터뷰·생애 402건(샘플링 61곡 포함)과 연도별 시간축을 원문 링크·타임코드와 함께 정리한 팬 아카이브.">
 <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0C0A09" media="(prefers-color-scheme: dark)">
@@ -27,8 +27,8 @@
 <meta name="twitter:image" content="https://osw-quiz.github.io/welcometomyhomepage/og-image.png?v=20261216v197">
 <link rel="preload" href="fonts/SUIT-Variable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/SpaceMono-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/styles.css?v=235c">
-<link rel="stylesheet" href="assets/discography.css?v=235c">
+<link rel="stylesheet" href="assets/styles.css?v=236">
+<link rel="stylesheet" href="assets/discography.css?v=236">
 </head>
 <body data-view="pc" data-theme="dark">
 <script>
@@ -257,15 +257,19 @@ if ('IntersectionObserver' in window && !(window.matchMedia && window.matchMedia
             <span class="s-ico" aria-hidden="true">⌕</span>
             <input id="q" type="search" autocomplete="off" data-ph-pc="검색 — LIT, 2MH41K, 샘플링, 인디고, VIVID" data-ph-mb="검색 — LIT, 2MH41K, 샘플링, 팔로알토" placeholder="검색 — LIT, 2MH41K, 샘플링, 팔로알토">
           </label>
-          <div class="sort" id="ar-sort" role="group" aria-label="정렬">
-            <button type="button" data-sort="rel" aria-pressed="false">관련성순</button>
-            <button type="button" data-sort="desc" aria-pressed="true">최신 ↓</button>
-            <button type="button" data-sort="asc" aria-pressed="false">오래된 ↑</button>
-          </div>
         </div>
       </div>
 
-      <p class="result" id="result">—</p>
+      <!-- v236 — PC: 정렬(`#ar-sort`)은 이 줄(두 가로 실선 사이) 오른쪽 끝으로 옮겨 단다.
+           모바일은 지금처럼 검색창 옆(`.tools`)에 둔다 → JS 가 뷰에 맞춰 옮긴다. -->
+      <div class="result-row" id="result-row">
+        <p class="result" id="result">—</p>
+        <div class="sort" id="ar-sort" role="group" aria-label="정렬">
+          <button type="button" data-sort="rel" aria-pressed="false">관련성순</button>
+          <button type="button" data-sort="desc" aria-pressed="true">최신 ↓</button>
+          <button type="button" data-sort="asc" aria-pressed="false">오래된 ↑</button>
+        </div>
+      </div>
       <div class="ar-float-wrap" id="ar-float-wrap" hidden>
         <button class="ar-float-fold" id="ar-float-fold" type="button">접기 ↑</button>
       </div>
@@ -352,7 +356,7 @@ if ('IntersectionObserver' in window && !(window.matchMedia && window.matchMedia
       <div class="ar-float-wrap" id="src-float-wrap" hidden>
         <button class="ar-float-fold" id="src-float-fold" type="button">접기 ↑</button>
       </div>
-      <ol class="src-list" id="src-list"></ol>
+      <div class="src-list" id="src-list"></div>
       <p class="empty src-empty" id="src-empty" hidden>찾는 원문이 없습니다. 다른 낱말로 찾아보세요.</p>
       <div class="more src-more" id="src-more">
         <p class="more-n" id="src-more-n">—</p>
@@ -490,11 +494,11 @@ if ('IntersectionObserver' in window && !(window.matchMedia && window.matchMedia
   <a class="mbar-btn" href="#submit" data-focus="f-body"><span class="mb-t">제보</span><span class="mb-s">SUBMIT</span></a>
 </nav>
 
-<script src="assets/data.js?v=235c"></script>
-<script src="assets/media.js?v=235c"></script>
-<script src="assets/discography-data.js?v=235c"></script>
-<script src="assets/featuring-data.js?v=235c"></script>
-<script src="assets/discography.js?v=235c"></script>
-<script src="assets/app.js?v=235c"></script>
+<script src="assets/data.js?v=236"></script>
+<script src="assets/media.js?v=236"></script>
+<script src="assets/discography-data.js?v=236"></script>
+<script src="assets/featuring-data.js?v=236"></script>
+<script src="assets/discography.js?v=236"></script>
+<script src="assets/app.js?v=236"></script>
 </body>
 </html>

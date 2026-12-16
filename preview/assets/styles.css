@@ -1135,7 +1135,12 @@ body[data-theme="light"] .tl-axis {
 .tl-index li .tl-plus { right: 12px; top: 50%; transform: translateY(-50%); }
 .tl-index li.xp-wrap {
   grid-column: 1 / -1;
-  display: block;
+  /* v236 — display:block 이 .xp-wrap 의 grid 를 덮어 grid-template-rows 전환이 죽어 있었다.
+     (행 트레이가 애니메이션 없이 툭 나타나고 툭 사라졌다) grid 로 두어 0fr↔1fr 이 살게 한다. */
+  display: grid;
+  /* v236 — `.tl-index li` 의 `transition: border-color, background` 가 .xp-wrap 의
+     grid-template-rows 전환을 통째로 덮고 있었다. 여기서 되살린다. */
+  transition: grid-template-rows .28s cubic-bezier(.22, 1, .36, 1);
   padding: 0;
   border: 0;
   border-top: 1px solid var(--ink);
@@ -1587,10 +1592,9 @@ a.aw-row:not(.head):focus-visible { outline: 1px solid var(--accent); outline-of
 .tab[aria-selected="true"] .cnt { color: var(--accent-ink); }
 
 .tools { display: flex; align-items: center; gap: 22px; min-width: 0; }
-/* v235 — PC `03 / ARCHIVE` 정렬도 `04 / LIBRARY`(.lib-bar)와 같은 결로:
-   검색은 왼쪽, `관련성순 · 최신순 · 오래된순`은 줄 오른쪽 끝에 붙인다. 모바일은 그대로. */
+/* v236 — PC `03 / ARCHIVE` 정렬은 검색창 줄이 아니라 그 아래 결과 줄(`.result-row`, 두 가로 실선
+   사이) 오른쪽 끝에 붙는다. 모바일은 JS 가 `.tools`(검색창 옆)로 도로 옮긴다. */
 body[data-view="pc"] #archive .toolbar .tools { flex: 1 1 100%; justify-content: space-between; }
-body[data-view="pc"] #archive .toolbar .tools .sort { margin-left: auto; }
 .search {
   display: flex; align-items: center; gap: 9px;
   border-bottom: 1px solid var(--hair-2);
@@ -1622,12 +1626,16 @@ body[data-view="pc"] #archive .toolbar .tools .sort { margin-left: auto; }
   color: #050505; font-weight: 700;
 }
 
+.result-row {
+  display: flex; align-items: center; justify-content: space-between; gap: 28px;
+}
 .result {
   font-weight: 400;
   font-family: var(--mono); font-size: 11px; letter-spacing: .08em;
   color: var(--dim); padding: 22px 0 24px;
 }
 .result b { color: var(--ink); font-weight: 500; }
+.result-row .sort { flex: 0 0 auto; }
 
 .ar-float-wrap {
   position: sticky;
@@ -1860,24 +1868,34 @@ body[data-view="mobile"] .ar-float-fold { padding: 13px 20px 12px; font-size: 13
   margin-top: 36px;
 }
 .src-search { width: min(360px, 100%); }
+/* v236 — 두 열 스택. 예전의 CSS 다단(columns:2)은 한 항목이 인라인으로 펼쳐지면
+   균형을 다시 잡아 아래 항목이 단 사이를 건너뛰었다. 열을 나눠 두면 펼친 행이
+   자기 열의 아래 항목만 밀어낸다. */
 .src-list {
-  columns: 2; column-gap: 64px; column-rule: 1px solid var(--hair);
+  display: flex; align-items: flex-start;
+  column-gap: 64px;
   margin-top: 22px;
   border-top: 1px solid var(--ink);
   padding-top: 6px;
 }
+.src-list.is-2 { position: relative; }
+/* 두 열 사이의 1px 실 — 다단의 column-rule 자리(간격 64px 의 가운데) */
+.src-list.is-2::before {
+  content: ''; position: absolute; top: 0; bottom: 0; left: calc(50% - .5px);
+  width: 1px; background: var(--hair);
+}
+.src-col {
+  flex: 1 1 0; min-width: 0;
+  margin: 0; padding: 0; list-style: none;
+}
 .src-empty { margin-top: 12px; }
 .src-more { margin-top: 0; }
 .src-list li {
-  break-inside: avoid;
   position: relative;
   display: grid; grid-template-columns: 84px minmax(0, 1fr) 22px;
-  gap: 18px; padding: 17px 0;
+  column-gap: 18px; row-gap: 0; padding: 17px 0;
   border-bottom: 1px solid var(--hair);
 }
-/* 다단(columns)은 단마다 따로 그려서, 펼친 카드에 z-index 를 줘도 뒤 항목이 위로 올라온다.
-   펼린 항목 자체를 위로 올려야 카드가 목록을 덮는다. */
-.src-list li.is-xp-open { z-index: 5; }
 .src-d {
   font-weight: 600; font-family: var(--mono); font-size: 8.5px; letter-spacing: .04em; color: var(--dim); padding-top: 3px; }
 .src-t { font-size: 11.5px; line-height: 1.6; letter-spacing: -.008em; color: var(--ink-2); }
@@ -1889,10 +1907,9 @@ body[data-view="mobile"] .ar-float-fold { padding: 13px 20px 12px; font-size: 13
 }
 .src-list a:hover .src-t { color: var(--ink); }
 
-/* ── v235 · 원문 목록 + → 원문 썸네일 미리보기 ──────────────────
-   PC 는 신문 다단(columns:2) 안이다. 펼친 카드를 흐름에 끼우면 아래 항목이 통째로
-   다른 단으로 재배치되어 목록이 튄다. 그래서 카드는 행 아래에 겹쳐 뜨고(위치만 absolute),
-   목록 높이는 그대로 둔다. 모바일도 같은 방식이라 두 디바이스의 동작이 같다. */
+/* ── v236 · 원문 목록 + → 행 아래로 펼쳐지는 원문 미리보기 ──────────
+   `01 / TIMELINE` 의 `+` 와 같은 인라인 아코디언이다. 카드는 행 아래에 끼어들어
+   아래 항목들을 자연스럽게 밀어내고, 겹쳐 뜨지 않는다. */
 .src-plus {
   justify-self: end; align-self: start;
   width: 22px; height: 22px; margin-top: 1px;
@@ -1913,22 +1930,22 @@ body[data-view="mobile"] .ar-float-fold { padding: 13px 20px 12px; font-size: 13
 .src-plus[aria-expanded="true"] .src-plus-g i:last-child { transform: translate(-50%, -50%) rotate(90deg); opacity: 0; }
 
 .src-xp {
-  /* 폭을 적게 잡아 오른쪽 + 단을 가리지 않게 — 카드가 열려 있어도 아래 항목의 + 는 계속 누를 수 있다 */
-  position: absolute; left: 0; right: auto; top: calc(100% + 6px); z-index: 30;
-  width: min(320px, 100%);
+  grid-column: 1 / -1;   /* li 그리드의 둘째 줄을 혼자 쓴다 */
   display: grid; grid-template-rows: 0fr;
-  opacity: 0; transform: translateY(-6px); pointer-events: none;
-  transition: grid-template-rows .3s cubic-bezier(.22, 1, .36, 1), opacity .24s ease, transform .3s cubic-bezier(.22, 1, .36, 1);
+  opacity: 0; pointer-events: none;
+  transition: grid-template-rows .34s cubic-bezier(.22, 1, .36, 1), opacity .26s ease;
 }
-.src-xp.is-open { grid-template-rows: 1fr; opacity: 1; transform: none; pointer-events: auto; }
+.src-xp.is-open { grid-template-rows: 1fr; opacity: 1; pointer-events: auto; }
+/* 높이 0 일 때 카드의 테두리·여백이 남지 않도록 한 겁 더 감싸 잘라 낸다 */
+.src-xp-clip { min-height: 0; overflow: hidden; }
 .src-xp-card {
-  overflow: hidden; min-height: 0;
+  margin-top: 14px;
   background: var(--bg); border: 1px solid var(--hair-2);
   box-shadow: 0 20px 46px rgba(0, 0, 0, .24);
 }
-body[data-theme="light"] .src-xp-card { box-shadow: 0 20px 46px rgba(20, 20, 20, .13); }
+body[data-theme="light"] .src-xp-card { box-shadow: 0 6px 20px rgba(20, 20, 20, .10); }
 .src-xp-hit { display: block; }
-.src-thumb { position: relative; display: block; aspect-ratio: 16 / 9; overflow: hidden; background: var(--bg-2); }
+.src-thumb { position: relative; display: block; aspect-ratio: 16 / 9; max-height: 300px; overflow: hidden; background: var(--bg-2); }
 .src-thumb-img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .src-thumb-plate {
   position: absolute; inset: 0; display: none;
@@ -1938,6 +1955,8 @@ body[data-theme="light"] .src-xp-card { box-shadow: 0 20px 46px rgba(20, 20, 20,
 .src-thumb.is-plain .src-thumb-plate,
 .src-thumb.is-imgfail .src-thumb-plate { display: flex; }
 .src-thumb.is-imgfail .src-thumb-img { display: none; }
+/* 썸네일이 없는 링크(재생목록·지면·기사)는 빈 16:9 판 대신 얇은 띠로 */
+.src-thumb.is-plain, .src-thumb.is-imgfail { aspect-ratio: auto; height: 116px; }
 .src-thumb-plate b { font-family: var(--mono); font-size: 11px; font-weight: 600; letter-spacing: .1em; color: var(--ink-2); }
 .src-thumb-plate em { font-style: normal; font-family: var(--mono); font-size: 8px; letter-spacing: .14em; color: var(--dim); }
 .src-thumb-play {
@@ -2077,6 +2096,12 @@ body[data-theme="dark"] .foot-logo img { filter: invert(1); }
 .tl-body.is-anim {
   transition: height .32s cubic-bezier(.16, 1, .3, 1), margin-top .32s cubic-bezier(.16, 1, .3, 1), opacity .24s ease;
 }
+/* v236 — 접힘 티저도 본문과 같은 곡선·같은 길이로 함께 움직인다. 두 높이의 합이 매 프레임
+   연속으로 줄어 끝에서 340px 를 뚝 튀지 않는다. */
+.tl-collapsed.is-anim {
+  overflow: hidden;
+  transition: height .32s cubic-bezier(.16, 1, .3, 1), margin-top .32s cubic-bezier(.16, 1, .3, 1), opacity .24s ease;
+}
 .tl-body.is-opening .tl-index li {
   animation: rv-row .52s cubic-bezier(.16, 1, .3, 1) both;
 }
@@ -2108,7 +2133,7 @@ body[data-theme="dark"] .foot-logo img { filter: invert(1); }
 
 @media (prefers-reduced-motion: reduce) {
   .js-reveal [data-reveal] { opacity: 1 !important; animation: none !important; transition: none !important; }
-  .tl-body.is-anim { transition: none !important; }
+  .tl-body.is-anim, .tl-collapsed.is-anim { transition: none !important; }
   .tl-body.is-opening .tl-index li { animation: none !important; }
   *, *::before, *::after {
     animation-duration: .001ms !important; animation-iteration-count: 1 !important;
@@ -2449,8 +2474,8 @@ body[data-view="mobile"] .more-more, body[data-view="mobile"] .more-all { justif
 
 body[data-view="mobile"] .src-tools { margin-top: 24px; }
 body[data-view="mobile"] .src-search { width: 100%; }
-body[data-view="mobile"] .src-list { columns: 1; margin-top: 16px; }
-body[data-view="mobile"] .src-list li { grid-template-columns: 74px 1fr 22px; padding: 15px 0; gap: 14px; }
+body[data-view="mobile"] .src-list { margin-top: 16px; }
+body[data-view="mobile"] .src-list li { grid-template-columns: 74px 1fr 22px; padding: 15px 0; column-gap: 14px; row-gap: 0; }
 body[data-view="mobile"] .bd-row { grid-template-columns: 32px 1fr auto; gap: 6px 10px; padding: 18px 0; }
 body[data-view="mobile"] .bd-tx { grid-column: 1 / -1; font-size: 12px; line-height: 1.8; }
 body[data-view="mobile"] .bd-cat { grid-column: 2; }
