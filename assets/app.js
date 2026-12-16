@@ -720,11 +720,12 @@
     var shown = (sq || srcState.all) ? matched : matched.slice(0, baseN);
     var cols = srcCols();
     var per = cols > 1 ? Math.ceil(shown.length / cols) : shown.length;
-    var html = '', start = 0;
+    var html = '', start = 0, colsRendered = 0;
     for (var ci = 0; ci < cols; ci++) {
       var part = shown.slice(start, start + per);
       start += per;
       if (!part.length) continue;
+      colsRendered++;
       html += '<ol class="src-col">' + part.map(function (it) {
       var label = it.catKo || '';   /* 배지 = 세부 분류(인터뷰·라방·공연·라이브·예능·콘텐츠·기사·문서) */
       var vid = ytVid(it.url);
@@ -753,7 +754,7 @@
         '</div></div></div></li>';
       }).join('') + '</ol>';
     }
-    ol.className = 'src-list' + (cols > 1 ? ' is-2' : '');
+    ol.className = 'src-list' + (colsRendered > 1 ? ' is-2' : '');
     ol.innerHTML = html;
     var srcFloatWrap = document.getElementById('src-float-wrap');
     if (srcFloatWrap) srcFloatWrap.hidden = !srcState.all || !!sq || matched.length <= baseN;
