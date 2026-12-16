@@ -1434,7 +1434,7 @@
   wire();
 
   /* 자동 버전 체크 — 새 버전 배포 시 스크롤 위치 유지하며 자동 새로고침 */
-  var SITE_VER = '180';
+  var SITE_VER = '181';
   (function restoreScrollAfterReload() {
     try {
       var savedY = sessionStorage.getItem('wthp_scroll_y');
@@ -1709,7 +1709,7 @@
     });
   }
   function setState(html) {
-    var el = document.getElementById('lib-state');
+    var el = document.getElementById('lib-stats');
     if (el) el.innerHTML = html;
   }
   function paintMeta() {
