@@ -687,6 +687,16 @@
   }
 
   /* ── 03 / 원문 ──────────────────────────────────────── */
+  /* v235 — 원문 링크에서 유튜브 영상 ID를 뽑아 썸네일 주소로 쓴다 */
+  function ytVid(url) {
+    var m = /(?:youtube\.com\/(?:watch\?(?:[^#]*?&)?v=|embed\/|shorts\/|live\/|v\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/.exec(String(url || ''));
+    return m ? m[1] : '';
+  }
+  function urlHost(url) {
+    var m = /^https?:\/\/([^\/?#]+)/i.exec(String(url || ''));
+    return m ? m[1].replace(/^www\./, '') : '원문';
+  }
+
   function buildSources(instant) {
     var ol = document.getElementById('src-list');
     if (!ol) return;
@@ -704,9 +714,29 @@
     var shown = (sq || srcState.all) ? matched : matched.slice(0, baseN);
     ol.innerHTML = shown.map(function (it) {
       var label = it.catKo || '';   /* 배지 = 세부 분류(인터뷰·라방·공연·라이브·예능·콘텐츠·기사·문서) */
+      var vid = ytVid(it.url);
+      var meta = esc(it.channel) + (label ? ' / ' + label : '');
+      /* v235 — + 를 누르면 펼치는 원문 미리보기. 유튜브면 영상 썸네일, 그 밖의 링크는
+         깨진 이미지 대신 도메인 이름 판(plate)을 보여 준다. */
+      var thumb = vid
+        ? '<span class="src-thumb">' +
+            '<img class="src-thumb-img" src="https://i.ytimg.com/vi/' + vid + '/hqdefault.jpg"' +
+              ' alt="' + esc(it.title) + ' 썸네일" loading="lazy" decoding="async" width="480" height="270">' +
+            '<span class="src-thumb-plate"><b>YOUTUBE</b><em>미리보기를 불러오지 못했습니다</em></span>' +
+            '<span class="src-thumb-play" aria-hidden="true"></span>' +
+          '</span>'
+        : '<span class="src-thumb is-plain"><span class="src-thumb-plate"><b>' + esc(urlHost(it.url).toUpperCase()) +
+            '</b><em>' + esc(label || it.type || '원문 링크') + '</em></span></span>';
       return '<li' + (instant ? ' data-reveal class="is-in"' : '') + '><span class="src-d">' + (fmt(it.date) || '—') + '</span>' +
         '<a class="src-t" href="' + it.url + '" target="_blank" rel="noopener">' + esc(it.title) +
-        '<em>' + esc(it.channel) + (label ? ' / ' + label : '') + '</em></a></li>';
+        '<em>' + meta + '</em></a>' +
+        '<button class="src-plus" type="button" aria-expanded="false" aria-label="' + esc(it.title) + ' 원문 미리보기 펼치기">' +
+          '<span class="src-plus-g" aria-hidden="true"><i></i><i></i></span></button>' +
+        '<div class="src-xp"><div class="src-xp-card">' +
+          '<a class="src-xp-hit" href="' + it.url + '" target="_blank" rel="noopener">' + thumb +
+            '<span class="src-xp-foot"><span class="src-xp-meta">' + meta + '</span>' +
+            '<span class="src-xp-go">원문 열기 ↗</span></span></a>' +
+        '</div></div></li>';
     }).join('');
     var srcFloatWrap = document.getElementById('src-float-wrap');
     if (srcFloatWrap) srcFloatWrap.hidden = !srcState.all || !!sq || matched.length <= baseN;
@@ -855,6 +885,57 @@
       buildSources(true);
       var srcSec = document.getElementById('sources');
       if (srcSec) srcSec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+
+    /* v235 — 원문 목록 + : 항목 아래에 원문 썸네일 미리보기를 펼친다(PC·모바일 공통).
+       한 번에 하나만 열리고, 바깥을 누르거나 Esc 로 닫힌다. */
+    var srcListEl = document.getElementById('src-list');
+    function closeSrcXp(keep) {
+      if (!srcListEl) return;
+      $$('.src-plus[aria-expanded="true"]', srcListEl).forEach(function (b) {
+        if (b === keep) return;
+        b.setAttribute('aria-expanded', 'false');
+        var li = b.closest('li');
+        var xp = li ? li.querySelector('.src-xp') : null;
+        if (xp) xp.classList.remove('is-open');
+      });
+    }
+    if (srcListEl) {
+      srcListEl.addEventListener('click', function (e) {
+        var btn = e.target.closest ? e.target.closest('.src-plus') : null;
+        if (!btn) return;
+        var open = btn.getAttribute('aria-expanded') === 'true';
+        closeSrcXp(btn);
+        btn.setAttribute('aria-expanded', String(!open));
+        var li = btn.closest('li');
+        var xp = li ? li.querySelector('.src-xp') : null;
+        if (xp) xp.classList.toggle('is-open', !open);
+        if (!open && xp) {
+          /* 모바일처럼 카드가 화면 밖으로 넘어가면 부드럽게 끌어올린다 */
+          setTimeout(function () {
+            if (!xp.classList.contains('is-open')) return;
+            var r = xp.getBoundingClientRect();
+            if (r.bottom > window.innerHeight) {
+              xp.scrollIntoView({ behavior: REDUCE ? 'auto' : 'smooth', block: 'nearest' });
+            }
+          }, REDUCE ? 0 : 320);
+        }
+      });
+      /* 유튜브 썸네일이 없거나 막혔을 때 — 깨진 이미지 대신 도메인 판으로 바꿔 준다 */
+      srcListEl.addEventListener('error', function (e) {
+        var t = e.target;
+        if (!t || !t.classList || !t.classList.contains('src-thumb-img')) return;
+        var box = t.closest ? t.closest('.src-thumb') : null;
+        if (box) box.classList.add('is-imgfail');
+      }, true);
+    }
+    document.addEventListener('click', function (e) {
+      if (!srcListEl) return;
+      if (e.target.closest && (e.target.closest('.src-plus') || e.target.closest('.src-xp'))) return;
+      closeSrcXp(null);
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') closeSrcXp(null);
     });
     if (arSort) {
       $$('button', arSort).forEach(function (b) {
@@ -1440,6 +1521,7 @@
     /* ── 커리어 아코디언 — 점·연대기 행을 누르면 아래로 미디어 트레이 ── */
     var MEDIA = window.MEDIA || {};
     var xpOpen = null;   /* { host: 엘리먼트, node: 트레이 노드 } */
+    var sideClose = null; /* PC 패널 닫힘 뒤 정리 예약(전환 끝···안전용 타이머) */
 
     function mediaKey(ev) {
       if (ev.id) return ev.id;
@@ -1532,13 +1614,27 @@
         var axis = document.getElementById('tl-axis');
         var tlMain = stage ? stage.querySelector('.tl-main') : null;
         if (stage) stage.classList.remove('has-panel');
-        var clearSide = function () {
-          if (!xpOpen && node) node.innerHTML = '';
-          if (!xpOpen && axis) axis.style.minWidth = '';
-          if (!xpOpen && tlMain) tlMain.scrollLeft = 0;
+        var finish = function () {
+          if (sideClose) { sideClose.cancel(); sideClose = null; }
+          if (xpOpen) return;            /* 그 사이 다른 항목을 다시 열었다 — 지우지 않는다 */
+          if (node) { node.innerHTML = ''; node.style.maxHeight = ''; node.scrollTop = 0; }
+          if (axis) axis.style.minWidth = '';
+          if (tlMain) tlMain.scrollLeft = 0;
+          relayoutAxisCaptions();
         };
-        if (instant || REDUCE) { clearSide(); relayoutAxisCaptions(); }
-        else { setTimeout(function () { clearSide(); relayoutAxisCaptions(); }, 360); }
+        if (instant || REDUCE || !stage) { finish(); return; }
+        /* v235 — 폭 전환이 실제로 끝난 순간에 내용을 지운다. 고정 360ms 로 지우면
+           전환이 끝나기 전에 패널 속이 먼저 비거나(깜빡임), 늦게 도착하면 빈 패널이 한 프레임 남았다. */
+        var onEnd = function (e) {
+          if (e && (e.target !== stage || e.propertyName !== 'grid-template-columns')) return;
+          finish();
+        };
+        stage.addEventListener('transitionend', onEnd);
+        var closeTimer = window.setTimeout(function () { finish(); }, 520);
+        sideClose = { cancel: function () {
+          stage.removeEventListener('transitionend', onEnd);
+          clearTimeout(closeTimer);
+        } };
         return;
       }
       node.classList.remove('is-open');
@@ -1552,6 +1648,7 @@
       var axis = document.getElementById('tl-axis');
       var tlMain = stage ? stage.querySelector('.tl-main') : null;
       if (document.body.dataset.view !== 'mobile' && side && stage) {
+        if (sideClose) { sideClose.cancel(); sideClose = null; }
         if (xpOpen && xpOpen.host && xpOpen.host !== host) {
           xpOpen.host.setAttribute('aria-expanded', 'false');
           xpOpen.host.classList.remove('is-active');
@@ -1563,6 +1660,7 @@
           side.style.maxHeight = axis.offsetHeight + 'px';
         }
         side.innerHTML = trayInner(ev, 'side');
+        side.scrollTop = 0;
         stage.classList.add('has-panel');
         host.setAttribute('aria-expanded', 'true');
         host.classList.add('is-active');
@@ -1774,7 +1872,7 @@
   wire();
 
   /* 자동 버전 체크 — 새 버전 배포 시 스크롤 위치 유지하며 자동 새로고침 */
-  var SITE_VER = '234';
+  var SITE_VER = '235';
   (function restoreScrollAfterReload() {
     try {
       var savedY = sessionStorage.getItem('wthp_scroll_y');
