@@ -953,5 +953,5 @@ body[data-view="mobile"] .dg-l-air { inset: -20%; }
 }
 
 /* 모바일 하단 바 — 음반 항목이 늘어 5칸 */
-body[data-view="mobile"] .mbar { grid-template-columns: repeat(6, 1fr); }
+body[data-view="mobile"] .mbar { grid-template-columns: repeat(5, 1fr); }
 body[data-view="mobile"] .mb-t { font-size: 10px; }

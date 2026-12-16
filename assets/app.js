@@ -1434,7 +1434,7 @@
   wire();
 
   /* 자동 버전 체크 — 새 버전 배포 시 스크롤 위치 유지하며 자동 새로고침 */
-  var SITE_VER = '167';
+  var SITE_VER = '169';
   (function restoreScrollAfterReload() {
     try {
       var savedY = sessionStorage.getItem('wthp_scroll_y');
@@ -1694,8 +1694,8 @@
     BUSY = true; TRIES++;
     if (!T || !L) setState('색인을 불러오는 중…');
     Promise.all([
-      T ? Promise.resolve(T) : getJSON('assets/transcripts.json?v=167'),
-      L ? Promise.resolve(L) : getJSON('assets/lyrics.json?v=167')
+      T ? Promise.resolve(T) : getJSON('assets/transcripts.json?v=169'),
+      L ? Promise.resolve(L) : getJSON('assets/lyrics.json?v=169')
     ]).then(function (res) {
       BUSY = false;
       if (res[0] && res[0].videos) T = res[0];
@@ -1857,7 +1857,7 @@
       '<div class="libr-time"><span class="lyr-badge" data-kind="' + esc(badge) + '">' + esc(badge) + '</span></div>' +
       '<div class="libr-body">' +
         '<div class="libr-top">' +
-          '<span class="lib-kind">가사</span>' +
+          '<span class="lyr-kind">가사</span>' +
           '<h3 class="libr-t">' + esc(s.title || '') + '</h3>' +
         '</div>' +
         '<p class="libr-meta">' + (where ? '<span>' + where + '</span>' : '') +
