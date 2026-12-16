@@ -1488,7 +1488,7 @@
   wire();
 
   /* 자동 버전 체크 — 새 버전 배포 시 스크롤 위치 유지하며 자동 새로고침 */
-  var SITE_VER = '191';
+  var SITE_VER = '192';
   (function restoreScrollAfterReload() {
     try {
       var savedY = sessionStorage.getItem('wthp_scroll_y');
@@ -2016,7 +2016,7 @@
       m = findIn(s, tk);
       if (!m) continue;
       out.push({ type: 'l', id: id, s: s, idx: m.start, start: m.start, end: m.end,
-        rng: m.rng, rank: m.rank, score: m.score, text: (s.lines || [])[m.start] || '' });
+        rng: m.rng, snap: m.snap, rank: m.rank, score: m.score, text: (s.lines || [])[m.start] || '' });
     }
     return out;
   }
