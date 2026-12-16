@@ -1495,7 +1495,7 @@ body[data-theme="light"] .ly-sheet { box-shadow: 0 24px 60px rgba(0, 0, 0, .18);
 }
 .ly-nvi .n { font-family: var(--mono); font-size: 8px; letter-spacing: .1em; color: var(--hair-2); }
 .ly-nvi .t { font-size: 11.5px; letter-spacing: -.005em; max-width: 210px; overflow: hidden; text-overflow: ellipsis; }
-.ly-nvi .k { font-family: var(--mono); font-style: normal; font-size: 7px; letter-spacing: .12em; color: var(--hair-2); text-transform: uppercase; }
+.ly-nvi .k { font-family: var(--mono); font-style: normal; font-size: 7px; letter-spacing: .12em; color: var(--dim); text-transform: uppercase; }
 .ly-nvi.is-none .k { opacity: .6; }
 .ly-nvi:hover { color: var(--ink); }
 .ly-nvi.is-on { color: var(--ink); border-color: var(--hair-2); }
@@ -1587,7 +1587,10 @@ body[data-view="pc"] .ly-nvi {
 body[data-view="pc"] .ly-nvi .t { max-width: none; font-size: 12px; }
 body[data-view="pc"] .ly-nvi.is-on { border-left-color: var(--accent); background: var(--bg-2); border-color: transparent; border-left-color: var(--accent); }
 body[data-view="pc"] .ly-scroll { padding: 0 40px 64px; }
-body[data-view="pc"] .ly-tx { font-size: 15px; line-height: 2.02; max-width: 58ch; }
+/* 오른쪽 단은 넓다 — 가사 블록을 그 안에서 광학적으로 가운데 두어 오른쪽 빈 자리가
+   한쪽으로 쏠려 보이지 않게 한다(경계선·트랙 머리도 같은 폭을 쓴다) */
+body[data-view="pc"] .ly-trk { max-width: 720px; margin: 0 auto; }
+body[data-view="pc"] .ly-tx { font-size: 15px; line-height: 2.02; max-width: none; }
 body[data-view="pc"] .ly-trk-t { font-size: 16.5px; }
 
 /* ── 모바일 — 전면 시트 ───────────────────────────────── */
@@ -1623,6 +1626,8 @@ body[data-view="mobile"] .dg-ms-btns .dg-ms-btn { flex: 1 1 auto; justify-conten
 
 /* ── 트랙 행 — 곡명·가사 칩이 가사를 열고 끝의 ↗ 만 유튜브 ── */
 .dg-tr { grid-template-columns: 26px minmax(0, 1fr) auto auto auto; }
+/* 모바일(위 1352줄 규칙)은 4칸이라 다섯째 칸(↗)이 아랫줄로 떨어졌다 — 같은 특이도로 덮는다 */
+body[data-view="mobile"] .dg-tr { grid-template-columns: 20px minmax(0, 1fr) auto auto auto; }
 .dg-tr-go {
   min-width: 0; padding: 0; border: 0; background: none;
   text-align: left; font: inherit; font-size: 13px; line-height: 1.4;

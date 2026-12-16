@@ -1484,8 +1484,10 @@
   function lyGo(i, smooth) {
     var box = document.getElementById('ly-scroll'), sec = document.getElementById('ly-trk-' + i);
     if (!box || !sec) return;
-    var top = sec.getBoundingClientRect().top - box.getBoundingClientRect().top + box.scrollTop;
-    box.scrollTo({ top: Math.max(0, top - 1), behavior: (smooth && !REDUCE) ? 'smooth' : 'auto' });
+    var top = Math.max(0, sec.getBoundingClientRect().top - box.getBoundingClientRect().top + box.scrollTop - 1);
+    /* 멀리 건너뛸 때 부드럽게 굴리면 몇 초씩 흐른다 — 4,000px 밖은 바로 이동 */
+    var near = Math.abs(top - box.scrollTop) <= 4000;
+    box.scrollTo({ top: top, behavior: (smooth && near && !REDUCE) ? 'smooth' : 'auto' });
   }
 
   function lyOnScroll() {
