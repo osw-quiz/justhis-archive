@@ -509,6 +509,9 @@
           }
         }
         setProp(el, '--py', (-shelf.lift * near).toFixed(1) + 'px');
+        /* v178 — 모바일 라이트 거울 반사는 스포트에서 멀어지면 옅어진다.
+           반대로 부딪치는 블러 레이어 수를 줄이는 성능 가드이기도 하다(먼 앨범은 0) */
+        setProp(el, '--mop', Math.max(0, Math.min(1, 1.55 - ad * 0.52)).toFixed(3));
         setProp(el, '--pz', (104 * near).toFixed(1) + 'px');
         setProp(el, '--ps', (0.64 + 0.52 * near).toFixed(3));
         setProp(el, '--blur', bl.toFixed(2) + 'px');

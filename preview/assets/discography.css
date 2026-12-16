@@ -873,8 +873,9 @@ body[data-view="mobile"][data-theme="light"] .dg-mirror {
   transform: translate3d(0, calc(var(--dgl) + 1px), 4px) scaleY(-1);
   transform-origin: 50% 50%;
   pointer-events: none;
-  opacity: .72;
-  filter: blur(6px) saturate(.92) brightness(.99);
+  /* --mop 은 JS가 스포트에서 멀어지는 만큼 줄여 준다 (먼 앨범의 반사는 흐림) */
+  opacity: calc(.82 * var(--mop, 1));
+  filter: blur(5px) saturate(.96) brightness(.99);
   /* 뒤집혀 있으므로 페이드도 뒤집힌다 — 로컬 아래(앨범에 닿는 쪽)가 진하고
      로컬 위(화면 아래로 멀어지는 쪽)가 투명하다. 무대 밑선에서 잘리는
      지점(로컬 약 47%)에서 이미 0 에 닿도록 앞당겨 페이드해 칼선을 남기지 않는다 */
