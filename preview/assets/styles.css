@@ -778,7 +778,7 @@ body.is-stage-lit .portrait-light-tag i {
 .sbtn-duo { display: inline-flex; gap: 2px; }
 .sbtn-duo i { display: block; width: 6px; height: 6px; }
 .sbtn-duo i:first-child { background: #050505; }
-.sbtn-duo i:last-child { background: #FFFFFF; }
+.sbtn-duo i:last-child { background: #050505; opacity: .4; }
 .sbtn:hover { background: var(--ink); border-color: var(--ink); color: var(--bg); }
 .smsg {
   grid-column: 1 / -1;
