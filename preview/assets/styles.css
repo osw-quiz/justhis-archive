@@ -2562,8 +2562,11 @@ body[data-theme="light"] .lyr-hit mark { background: rgba(255,107,19,.26); }
 .lib-stats .lstat-b::before { content: "|"; margin: 0 12px; color: var(--hair-2); }
 
 /* v193 · 연관 검색어(칩)와 아래 현황 줄의 굵은 실선 사이를 넓힌다 — 칩 밑에 14px 여백을
-   두어(line box 사이라 margin 대신 padding) 실선이 칩에 붙어 답답하지 않게. */
+   두어(line box 사이라 margin 대신 padding) 실선이 칩에 붙어 답답하지 않게.
+   v196 · 검색 전(결과 없음)에는 칩 밑 14px + 현황 줄 위 40px = 54px로 시원하게 벌린다.
+   검색 중에는 결과 흐름을 따라 기존 14px 간격만 둔다. */
 .lib-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; padding-bottom: 14px; }
+.lib-count[hidden] ~ .lib-stats { margin-top: 40px; }
 .lib-chip {
   font-family: var(--sans); font-size: 12.5px; letter-spacing: -.01em;
   padding: 8px 14px; border: 1px solid var(--hair-2);
@@ -2655,12 +2658,14 @@ body[data-view="mobile"] .mbar-btn .mb-t { font-size: 9.5px; letter-spacing: -.0
 body[data-view="mobile"] .mbar-btn .mb-s { font-size: 6px; letter-spacing: .1em; }
 body[data-view="mobile"] .libr-say { font-size: 13px; line-height: 1.9; }
 /* 모바일은 두 줄 — `영상 대사 …` / `가사 …` 각각 왼쪽에서 시작
-   (v193 — 연관 검색어를 감춘 만큼 실선이 정렬 줄에 붙지 않게 위 여백 10→20px) */
+   (v193 — 연관 검색어를 감춘 만큼 실선이 정렬 줄에 붙지 않게 위 여백 10→20px)
+   (v196 — 검색 전에는 정렬 줄과 실선 사이를 44px로 더 시원하게. 검색 결과 밑은 기존 20px 그대로) */
 body[data-view="mobile"] .lib-stats {
   flex-direction: column; align-items: flex-start; gap: 2px;
   margin: 20px 0 16px; padding: 10px 0;
   font-size: 10px; letter-spacing: .1em; line-height: 1.8;
 }
+body[data-view="mobile"] .lib-count[hidden] ~ .lib-stats { margin-top: 44px; }
 body[data-view="mobile"] .lib-stats .lstat-b::before { content: none; }
 /* v193 · 연관 검색어는 PC 전용 — 모바일에서는 통째로 감춘다(칩 없이 검색창 위주). */
 body[data-view="mobile"] .lib-chips { display: none; }
