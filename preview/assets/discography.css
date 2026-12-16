@@ -436,6 +436,45 @@ body[data-view="pc"][data-theme="dark"] .dg-shelf-shadow {
   -webkit-mask-position: 0 0; mask-position: 0 0;
 }
 
+/* ── 모바일 라이트 셸프 양옆 — 흰 배경에 씻겨 날아가지 않게 ─────────
+   v198 — 흰 바탕에서는 가장자리 페이드 마스크가 곧 '흰색으로 바래는 것'이라,
+   52~176px 페이드가 옆 앨범(폭 76px)의 절반 이상을 하얗게 날려 버렸다.
+   모바일 라이트에서만 페이드 폭을 34px 안팎(최대 44px)으로 줄이고 중간 알파를
+   올려, 가장자리에서 부드럽게 스러지되 앨범의 색·명도는 남게 한다.
+   PC 다크·PC 라이트·모바일 다크는 위의 기본 마스크 그대로. */
+body[data-view="mobile"][data-theme="light"] .dg-stage[data-mode="shelf"] .dg-shelf {
+  --sfade: clamp(24px, 8.8vw, 44px);
+  -webkit-mask-image: linear-gradient(90deg,
+    transparent 0,
+    rgba(0, 0, 0, .30) calc(var(--sfade) * .20),
+    rgba(0, 0, 0, .62) calc(var(--sfade) * .46),
+    rgba(0, 0, 0, .86) calc(var(--sfade) * .74),
+    #000 var(--sfade),
+    #000 calc(100% - var(--sfade)),
+    rgba(0, 0, 0, .86) calc(100% - var(--sfade) * .74),
+    rgba(0, 0, 0, .62) calc(100% - var(--sfade) * .46),
+    rgba(0, 0, 0, .30) calc(100% - var(--sfade) * .20),
+    transparent 100%);
+  mask-image: linear-gradient(90deg,
+    transparent 0,
+    rgba(0, 0, 0, .30) calc(var(--sfade) * .20),
+    rgba(0, 0, 0, .62) calc(var(--sfade) * .46),
+    rgba(0, 0, 0, .86) calc(var(--sfade) * .74),
+    #000 var(--sfade),
+    #000 calc(100% - var(--sfade)),
+    rgba(0, 0, 0, .86) calc(100% - var(--sfade) * .74),
+    rgba(0, 0, 0, .62) calc(100% - var(--sfade) * .46),
+    rgba(0, 0, 0, .30) calc(100% - var(--sfade) * .20),
+    transparent 100%);
+}
+/* 양옆 앨범은 한 단계 가라앉혀 — 모바일 lite 모드에서는 --br 밝기 필터가 꺼져 있어
+   옆 앨범이 스포트 앨범과 같은 밝기로 떴다. 모바일 라이트에서만 옆 앨범 앞면을
+   밝기 ×.90·채도 ×.97 로 낮춰 중심과의 명도 차이를 만들고 차분하게 둔다.
+   거울 반사(.dg-mirror)는 건드리지 않는다(앞면 .dg-front 에만 적용). */
+body[data-view="mobile"][data-theme="light"] .dg-stage[data-mode="shelf"] .dg-sitem:not(.is-front) .dg-front {
+  filter: brightness(calc(var(--br, 1) * .90)) saturate(.97);
+}
+
 /* 처음으로·끝으로 — 무대 위쪽 여백에 놓는다. 박스 없이 텍스트 + 밑줄만 (셸프 모드에서만 보인다) */
 .dg-jumps { position: absolute; inset: 0; pointer-events: none; z-index: 30; }
 .dg-jump {
