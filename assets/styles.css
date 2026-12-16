@@ -49,6 +49,15 @@
   font-style: normal;
   font-display: block;
 }
+/* v231 — 디스코그래피 앨범명 전용. 다른 곳은 SUIT/Space 로 바꿨지만(v230),
+   음반 제목만 이전 글꼴(Wanted Sans)의 인상이 맞아 v226 그대로 되살린다. */
+@font-face {
+  font-family: 'Wanted Sans';
+  src: url('../fonts/WantedSansVariable.woff2') format('woff2');
+  font-weight: 100 1000;
+  font-style: normal;
+  font-display: block;
+}
 @font-face {
   font-family: 'WTHP Symbols';
   src: url('../fonts/FallbackSymbols.woff2') format('woff2');
