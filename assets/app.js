@@ -1060,7 +1060,9 @@
       fCat.addEventListener('change', function () {
         fBody.placeholder = fCat.value === '오류 제보'
           ? '어디에서 어떤 오류가 있는지 적어 주세요 (페이지·링크·오탈자 등)'
-          : '어떤 발언이 어디에 있는지, 들은 그대로 적어 주세요';
+          : fCat.value === '기능 추가'
+            ? '어떤 기능이 있으면 좋을지, 어떻게 쓰고 싶은지 적어 주세요'
+            : '어떤 발언이 어디에 있는지, 들은 그대로 적어 주세요';
       });
     }
     if (fBody && fBody.tagName === 'TEXTAREA') {
@@ -1488,7 +1490,7 @@
   wire();
 
   /* 자동 버전 체크 — 새 버전 배포 시 스크롤 위치 유지하며 자동 새로고침 */
-  var SITE_VER = '212';
+  var SITE_VER = '213';
   (function restoreScrollAfterReload() {
     try {
       var savedY = sessionStorage.getItem('wthp_scroll_y');
@@ -1749,8 +1751,8 @@
     BUSY = true; TRIES++;
     if (!T || !L) setState('색인을 불러오는 중…');
     Promise.all([
-      T ? Promise.resolve(T) : getJSON('assets/transcripts.json?v=212'),
-      L ? Promise.resolve(L) : getJSON('assets/lyrics.json?v=212')
+      T ? Promise.resolve(T) : getJSON('assets/transcripts.json?v=213'),
+      L ? Promise.resolve(L) : getJSON('assets/lyrics.json?v=213')
     ]).then(function (res) {
       BUSY = false;
       if (res[0] && res[0].videos) T = res[0];
