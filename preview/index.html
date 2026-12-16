@@ -352,6 +352,10 @@ if ('IntersectionObserver' in window && !(window.matchMedia && window.matchMedia
           <span class="s-ico" aria-hidden="true">⌕</span>
           <input id="src-q" type="search" autocomplete="off" placeholder="원문 검색 — 채널, 제목, 분류, 날짜">
         </label>
+        <div class="sort src-sort" id="src-sort" role="group" aria-label="원문 정렬">
+          <button type="button" data-src-sort="desc" aria-pressed="true">최신 ↓</button>
+          <button type="button" data-src-sort="asc" aria-pressed="false">오래된 ↑</button>
+        </div>
       </div>
       <div class="ar-float-wrap" id="src-float-wrap" hidden>
         <button class="ar-float-fold" id="src-float-fold" type="button">접기 ↑</button>

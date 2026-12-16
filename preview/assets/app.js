@@ -381,7 +381,7 @@
   /* v186 · 03/아카이브도 띄어쓰기를 무시해 찾고 관련성 순('rel')으로 세운다.
      검색어가 없을 때는 기존처럼 최신순('desc')이 기본이다. */
   var state = { cat: 'all', q: '', sort: 'desc', limit: getArchivePage(), manualSort: false };
-  var srcState = { q: '', all: false };
+  var srcState = { q: '', all: false, sort: 'desc' };
 
   function tabs() {
     var host = document.getElementById('tabs');
@@ -715,7 +715,16 @@
             ' ' + fmt(it.date) + ' ' + (it.type || '') + ' ' + (it.catKo || '') + ' ' + (it.catEn || ''))
             .toLowerCase().indexOf(sq) >= 0;
         })
-      : allLinks;
+      : allLinks.slice();
+    /* v236c — 원문도 날짜순. 기본은 최신순(`date` 내림차순), 날짜 없는 항목은 뒤로.
+       검색어와는 별개로 결과 안에서만 순서를 바꾼다. */
+    var sdir = srcState.sort === 'asc' ? 1 : -1;
+    matched.sort(function (a, b) {
+      var ad = a.date || '', bd = b.date || '';
+      if (!ad !== !bd) return ad ? -1 : 1;
+      if (ad === bd) return 0;
+      return (ad < bd ? -1 : 1) * sdir;
+    });
     var baseN = getSrcPage();
     var shown = (sq || srcState.all) ? matched : matched.slice(0, baseN);
     var cols = srcCols();
@@ -912,6 +921,25 @@
       srcState.all = !srcState.all;
       buildSources(true);
     });
+    /* v236c — 원문 목록 정렬 (최신 ↓ / 오래된 ↑) */
+    var srcSort = document.getElementById('src-sort');
+    function paintSrcSort() {
+      if (!srcSort) return;
+      $$('button', srcSort).forEach(function (x) {
+        x.setAttribute('aria-pressed', String(x.dataset.srcSort === srcState.sort));
+      });
+    }
+    if (srcSort) {
+      $$('button', srcSort).forEach(function (x) {
+        x.addEventListener('click', function () {
+          if (srcState.sort === x.dataset.srcSort) return;
+          srcState.sort = x.dataset.srcSort;
+          paintSrcSort();
+          buildSources(true);
+        });
+      });
+      paintSrcSort();
+    }
     var srcFloatFold = document.getElementById('src-float-fold');
     if (srcFloatFold) srcFloatFold.addEventListener('click', function () {
       srcState.all = false;
