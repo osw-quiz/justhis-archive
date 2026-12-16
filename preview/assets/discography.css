@@ -869,11 +869,11 @@ body[data-view="mobile"][data-theme="light"] .dg-mirror {
   margin-top: calc(var(--dgl) / -2);
   /* v185 — 거울 반사를 앨범 밑변에 붙이지 않고 바닥선 아래에서 시작하게 내린다.
      라이트 모드는 앨범이 바닥 위에 살짝 떠 있는(바닥선·접지 그림자) 컨셉이므로,
-     앨범 아랫변과 반사 시작점 사이에 앨범 한 변의 6.5%(중앙 앨범 화면 기준 약 15px)
-     여백을 두어 그 사이로 바닥선과 접지 그림자가 드러나게 한다.
+     앨범 아랫변과 반사 시작점 사이에 앨범 한 변의 10%(중앙 앨범 화면 기준 약 23px)
+     여백을 두어 그 사이로 바닥선과 접지 그림자가 드러나게 한다 (v186에서 6.5%→10%).
      반사판 높이는 앨범과 같으므로(dgl) 위에서부터 dgl 만큼 내리면 앨범 밑변에 닿고,
      거기에 간격만큼 더 내린다. */
-  transform: translate3d(0, calc(var(--dgl) + var(--dgl) * .065 + 1px), 4px) scaleY(-1);
+  transform: translate3d(0, calc(var(--dgl) + var(--dgl) * .10 + 1px), 4px) scaleY(-1);
   transform-origin: 50% 50%;
   pointer-events: none;
   /* --mop 은 JS가 스포트에서 멀어지는 만큼 줄여 준다 (먼 앨범의 반사는 흐림) */

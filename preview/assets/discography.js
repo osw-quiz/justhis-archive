@@ -431,8 +431,9 @@
        잘리지 않게 조금 더 넉넉하게 잡는다 */
     var pad = MOB ? 56 : 72;
     /* 모바일 라이트 — 앨범 밑 거울 반사가 무대 밑선에 칼같이 잘리지 않게 아래를 더 준다
-       (v185 반사 시작을 내린 간격만큼 여유를 늘려 페이드 끝이 밑선에 닿지 않게) */
-    if (MOB && document.body.getAttribute('data-theme') === 'light') pad = 114;
+       (v185 반사 시작을 내린 간격만큼 여유를 늘려 페이드 끝이 밑선에 닿지 않게.
+        v186에서 반사 간격을 6.5%→10%(약 +8px)로 더 내린 만큼 114→122) */
+    if (MOB && document.body.getAttribute('data-theme') === 'light') pad = 122;
     var H = stage.clientHeight;
     var top0 = 0, bot0 = 0;
     for (var pass = 0; pass < 4; pass++) {
