@@ -2096,14 +2096,15 @@ body[data-view="mobile"] .sform {
 body[data-view="mobile"] .fld-lb { font-size: 7px; letter-spacing: .18em; padding-bottom: 7px; }
 body[data-view="mobile"] .fld input,
 body[data-view="mobile"] .fld textarea { font-size: 12.5px; padding: 8px 0 11px; }
-body[data-view="mobile"] .fld-cat { grid-column: 1 / -1; }
+/* v219 — 모바일 순서는 DOM 대신 명시 배치. v222 — 05 닉네임을 01 제보 종류 바로 아래(2행)로 */
+body[data-view="mobile"] .fld-cat { grid-column: 1 / -1; grid-row: 1; }
 body[data-view="mobile"] .fld select { font-size: 12.5px; padding: 8px 18px 11px 0; }
-body[data-view="mobile"] .fld-url { grid-column: 1; grid-row: auto; }
-body[data-view="mobile"] .fld-ts { grid-column: 2; grid-row: auto; }
-body[data-view="mobile"] .fld-body { grid-column: 1 / -1; grid-row: auto; }
-body[data-view="mobile"] .fld-nick { grid-column: 1 / -1; grid-row: auto; margin-top: 0; }
+body[data-view="mobile"] .fld-nick { grid-column: 1 / -1; grid-row: 2; margin-top: 0; }
+body[data-view="mobile"] .fld-url { grid-column: 1; grid-row: 3; }
+body[data-view="mobile"] .fld-ts { grid-column: 2; grid-row: 3; }
+body[data-view="mobile"] .fld-body { grid-column: 1 / -1; grid-row: 4; }
 body[data-view="mobile"] .sbtn {
-  grid-column: 1 / -1; grid-row: auto; justify-content: center;
+  grid-column: 1 / -1; grid-row: 5; justify-content: center;
   padding: 14px 18px; font-size: 12px; gap: 0;
   margin-top: 4px;
 }
