@@ -25,8 +25,8 @@
 <meta name="twitter:title" content="Welcome to My HOME.page">
 <meta name="twitter:description" content="1991년 출생부터 2026년까지 — 저스디스 발언·인터뷰·생애 386건(샘플링 61곡 포함)과 연도별 시간축을 원문 영상 링크·타임코드와 함께 정리한 팬 아카이브.">
 <meta name="twitter:image" content="https://osw-quiz.github.io/welcometomyhomepage/og-image.png?v=20261216v197">
-<link rel="stylesheet" href="assets/styles.css?v=213">
-<link rel="stylesheet" href="assets/discography.css?v=213">
+<link rel="stylesheet" href="assets/styles.css?v=214">
+<link rel="stylesheet" href="assets/discography.css?v=214">
 </head>
 <body data-view="pc" data-theme="dark">
 <script>
@@ -366,7 +366,7 @@ if ('IntersectionObserver' in window && !(window.matchMedia && window.matchMedia
     <div class="wrap">
       <div class="sec-head">
         <p class="sec-no"><span class="sec-idx">06</span><span class="slash">/</span>SUBMISSIONS</p>
-        <p class="sec-meta">FILE 06 · <span id="bd-meta-count">0 ENTRIES</span></p>
+        <p class="sec-meta">FILE 06 · <span id="bd-meta-count">0 ENTRIES</span><span class="op-tools"><button class="op-toggle" id="op-toggle" type="button" aria-haspopup="dialog" aria-expanded="false" aria-pressed="false">운영자</button><button class="op-logout" id="op-logout" type="button" hidden>로그아웃</button></span></p>
         <h2 class="sec-title" id="bd-h"><span class="t-ko">제보</span> <span class="t-num">기록</span></h2>
         <p class="sec-sub">로그인 없이 누구나 빠진 라방·인터뷰 구간, 수정, 사이트 오류를 제보할 수 있습니다.</p>
       </div>
@@ -407,6 +407,29 @@ if ('IntersectionObserver' in window && !(window.matchMedia && window.matchMedia
       <ol class="bd-list" id="bd-list">
         <li class="bd-row bd-row-empty" style="grid-column:1/-1;padding:24px 12px;text-align:center;color:var(--dim);font-size:12px;list-style:none;display:block;">아직 등록된 제보가 없습니다. 첫 제보를 남겨 주세요.</li>
       </ol>
+    </div>
+
+    <!-- 운영자 PIN 입력 창 -->
+    <div class="op-modal" id="op-modal" role="dialog" aria-modal="true" aria-labelledby="op-modal-h" hidden>
+      <div class="op-modal-in">
+        <div class="submit-top" aria-hidden="true"><i></i><i></i></div>
+        <div class="op-modal-bd">
+          <p class="op-modal-en">OPERATOR ACCESS</p>
+          <h3 id="op-modal-h">운영자 PIN</h3>
+          <p class="op-modal-note">제보에 도장을 찍고 답글을 달려면 운영자 PIN을 입력해 주세요.</p>
+          <form id="op-form" novalidate>
+            <label class="fld">
+              <span class="fld-lb"><i aria-hidden="true">01</i>관리자 PIN</span>
+              <input id="op-pin" type="password" autocomplete="current-password" placeholder="PIN">
+            </label>
+            <div class="op-modal-btns">
+              <button type="button" class="op-cancel" id="op-cancel">취소</button>
+              <button type="submit" class="op-ok" id="op-submit">확인</button>
+            </div>
+            <p class="op-msg" id="op-msg" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -461,11 +484,11 @@ if ('IntersectionObserver' in window && !(window.matchMedia && window.matchMedia
   <a class="mbar-btn" href="#submit" data-focus="f-body"><span class="mb-t">제보</span><span class="mb-s">SUBMIT</span></a>
 </nav>
 
-<script src="assets/data.js?v=213"></script>
-<script src="assets/media.js?v=213"></script>
-<script src="assets/discography-data.js?v=213"></script>
-<script src="assets/featuring-data.js?v=213"></script>
-<script src="assets/discography.js?v=213"></script>
-<script src="assets/app.js?v=213"></script>
+<script src="assets/data.js?v=214"></script>
+<script src="assets/media.js?v=214"></script>
+<script src="assets/discography-data.js?v=214"></script>
+<script src="assets/featuring-data.js?v=214"></script>
+<script src="assets/discography.js?v=214"></script>
+<script src="assets/app.js?v=214"></script>
 </body>
 </html>

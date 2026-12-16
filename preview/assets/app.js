@@ -925,12 +925,39 @@
     var SB_URL = 'https://dcrrtxtwanwfhltxertv.supabase.co';
     var SB_KEY = 'sb_publishable_n-5KfL3kw81zzWgte3ipOQ_sY-diy_A';
     var TABLE = 'archive_submissions';
-    var COLS = 'id,nickname,category,source_title,source_url,source_timestamp,content,likes,status,created_at';
+    var COLS = 'id,nickname,category,source_title,source_url,source_timestamp,content,likes,status,admin_reply,replied_at,created_at';
+    /* 운영자 PIN은 이 기기의 localStorage에만 보관한다 — 코드에 하드코딩하지 않음 */
+    var ADMIN_LS_KEY = 'wthp_admin_pin';
+    var STAMPS = ['접수됨', '확인 중', '해결 완료', '보류', '반려'];
+    var STAMP_CLASS = { '접수됨': 'st-recv', '확인 중': 'st-check', '해결 완료': 'st-done', '보류': 'st-hold', '반려': 'st-reject' };
+    var subRows = [];
+    var adminPin = '';
+    var adminOn = false;
+    var opDrafts = {};
+    try { adminPin = localStorage.getItem(ADMIN_LS_KEY) || ''; } catch (e) {}
 
     function sbHeaders(extra) {
       var h = { 'apikey': SB_KEY, 'Authorization': 'Bearer ' + SB_KEY, 'Content-Type': 'application/json' };
       if (extra) for (var k in extra) h[k] = extra[k];
       return h;
+    }
+
+    function rpcCall(fn, payload) {
+      return fetch(SB_URL + '/rest/v1/rpc/' + fn, {
+        method: 'POST',
+        headers: sbHeaders(),
+        body: JSON.stringify(payload || {})
+      }).then(function (r) {
+        return r.text().then(function (t) {
+          var data = null;
+          try { data = t ? JSON.parse(t) : null; } catch (e) {}
+          if (!r.ok) {
+            var m = (data && (data.message || data.hint)) || t || ('HTTP ' + r.status);
+            throw new Error(m);
+          }
+          return data;
+        });
+      });
     }
 
     function fmtSubDate(iso) {
@@ -941,49 +968,267 @@
       return d.getFullYear() + '.' + p(d.getMonth() + 1) + '.' + p(d.getDate());
     }
 
+    function stampClass(st) { return STAMP_CLASS[st] || 'st-recv'; }
+
     function renderSubRow(s, idx) {
       var num = String(idx).padStart(3, '0');
       var dt = fmtSubDate(s.created_at);
       var cat = esc(s.category || '제보');
       var nick = esc(s.nickname || '익명');
       var body = esc(s.content || '');
+      var st = s.status || '접수됨';
       var linkHtml = '';
       if (s.source_url) {
         var label = esc(s.source_title || '출처 링크');
         var tsText = s.source_timestamp ? ' (' + esc(s.source_timestamp) + ')' : '';
         linkHtml = ' <a href="' + esc(s.source_url) + '" target="_blank" rel="noopener" style="color:var(--tone-music,#0158B9);text-decoration:underline;margin-left:6px;">🔗 ' + label + tsText + '</a>';
       }
-      return '<li class="bd-row">' +
+      var replyHtml = '';
+      if (s.admin_reply) {
+        replyHtml = '<div class="bd-reply">' +
+          '<div class="bd-reply-hd"><span class="bd-reply-tag">운영자</span>' +
+          '<span class="bd-reply-d">' + esc(fmtSubDate(s.replied_at || s.created_at)) + '</span></div>' +
+          '<p class="bd-reply-tx">' + esc(s.admin_reply) + '</p>' +
+          '</div>';
+      }
+      var opHtml = '';
+      if (adminOn) {
+        var draft = Object.prototype.hasOwnProperty.call(opDrafts, s.id) ? opDrafts[s.id] : (s.admin_reply || '');
+        opHtml = '<div class="bd-op">' +
+          '<div class="bd-op-row"><span class="bd-op-lb">STAMP</span><div class="bd-op-stamps">' +
+          STAMPS.map(function (x) {
+            return '<button type="button" class="op-stamp' + (st === x ? ' is-on' : '') + '" data-op="stamp" data-status="' + esc(x) + '" aria-pressed="' + (st === x ? 'true' : 'false') + '">' + esc(x) + '</button>';
+          }).join('') +
+          '</div></div>' +
+          '<div class="bd-op-row bd-op-reply"><span class="bd-op-lb">REPLY</span>' +
+          '<textarea class="op-reply-in" rows="1" maxlength="2000" placeholder="운영자 답글을 입력하세요" aria-label="운영자 답글">' + esc(draft) + '</textarea>' +
+          '<button type="button" class="op-save" data-op="reply">저장</button>' +
+          '</div>' +
+          '<p class="bd-op-msg" role="status" aria-live="polite"></p>' +
+          '</div>';
+      }
+      return '<li class="bd-row" data-id="' + esc(s.id) + '">' +
         '<span class="bd-n">' + num + '</span>' +
         '<span class="bd-d">' + dt + '</span>' +
         '<span class="bd-cat">' + cat + '</span>' +
         '<p class="bd-tx">' + body + linkHtml + '</p>' +
-        '<span class="bd-nick">' + nick + '</span>' +
+        '<span class="bd-side"><span class="bd-stamp ' + stampClass(st) + '" title="제보 상태: ' + esc(st) + '">' + esc(st) + '</span>' +
+        '<span class="bd-nick">' + nick + '</span></span>' +
+        replyHtml + opHtml +
         '</li>';
+    }
+
+    function resizeOpInputs() {
+      var tas = document.querySelectorAll('#bd-list .op-reply-in');
+      for (var i = 0; i < tas.length; i++) {
+        var ta = tas[i];
+        ta.style.height = 'auto';
+        ta.style.height = Math.max(34, ta.scrollHeight) + 'px';
+      }
+    }
+
+    function renderSubs() {
+      var bdList = document.getElementById('bd-list');
+      var metaCount = document.getElementById('bd-meta-count');
+      if (!bdList) return;
+      if (subRows.length > 0) {
+        bdList.innerHTML = subRows.map(function (r, i) { return renderSubRow(r, subRows.length - i); }).join('');
+        if (metaCount) metaCount.textContent = subRows.length + ' ENTRIES';
+      } else {
+        bdList.innerHTML = '<li class="bd-row bd-row-empty" style="grid-column:1/-1;padding:24px 12px;text-align:center;color:var(--dim);font-size:12px;list-style:none;display:block;">아직 등록된 제보가 없습니다. 첫 제보를 남겨 주세요.</li>';
+        if (metaCount) metaCount.textContent = '0 ENTRIES';
+      }
+      resizeOpInputs();
     }
 
     function loadSubmissions() {
       var bdList = document.getElementById('bd-list');
-      var metaCount = document.getElementById('bd-meta-count');
       if (!bdList) return;
-      var url = SB_URL + '/rest/v1/' + TABLE + '?select=' + encodeURIComponent(COLS) + '&status=eq.approved&order=created_at.desc&limit=30';
+      var url = SB_URL + '/rest/v1/' + TABLE + '?select=' + encodeURIComponent(COLS) + '&order=created_at.desc&limit=30';
       fetch(url, { headers: sbHeaders(), cache: 'no-store' })
-        .then(function (r) {
-          if (!r.ok) return null;
-          return r.json();
-        })
+        .then(function (r) { if (!r.ok) return null; return r.json(); })
         .then(function (rows) {
-          if (Array.isArray(rows) && rows.length > 0) {
-            bdList.innerHTML = rows.map(function (r, i) { return renderSubRow(r, rows.length - i); }).join('');
-            if (metaCount) metaCount.textContent = rows.length + ' ENTRIES';
-          } else {
-            bdList.innerHTML = '<li class="bd-row bd-row-empty" style="grid-column:1/-1;padding:24px 12px;text-align:center;color:var(--dim);font-size:12px;list-style:none;display:block;">아직 등록된 제보가 없습니다. 첫 제보를 남겨 주세요.</li>';
-            if (metaCount) metaCount.textContent = '0 ENTRIES';
+          if (Array.isArray(rows)) {
+            subRows = rows;
+            renderSubs();
           }
         })
         .catch(function () {});
     }
 
+    /* ── 운영자 인증·스탬프·답글 ── */
+    function updateOpUI() {
+      var btn = document.getElementById('op-toggle');
+      var out = document.getElementById('op-logout');
+      if (btn) {
+        btn.classList.toggle('is-on', adminOn);
+        btn.textContent = adminOn ? '운영자 ON' : '운영자';
+        btn.setAttribute('aria-pressed', adminOn ? 'true' : 'false');
+      }
+      if (out) out.hidden = !adminOn;
+    }
+
+    var opModal = document.getElementById('op-modal');
+    var opForm = document.getElementById('op-form');
+    var opPin = document.getElementById('op-pin');
+    var opMsg = document.getElementById('op-msg');
+    var opToggle = document.getElementById('op-toggle');
+    var opLogout = document.getElementById('op-logout');
+    var opCancel = document.getElementById('op-cancel');
+    var opOkBtn = document.getElementById('op-submit');
+
+    function openOpModal() {
+      if (!opModal) return;
+      opModal.hidden = false;
+      if (opMsg) opMsg.textContent = '';
+      if (opPin) {
+        opPin.value = '';
+        window.setTimeout(function () { try { opPin.focus(); } catch (e) {} }, 40);
+      }
+      if (opToggle) opToggle.setAttribute('aria-expanded', 'true');
+    }
+    function closeOpModal() {
+      if (!opModal) return;
+      opModal.hidden = true;
+      if (opPin) opPin.value = '';
+      if (opToggle) opToggle.setAttribute('aria-expanded', 'false');
+    }
+
+    if (opToggle) opToggle.addEventListener('click', function () {
+      if (adminOn) return;
+      openOpModal();
+    });
+    if (opLogout) opLogout.addEventListener('click', function () {
+      adminPin = ''; adminOn = false;
+      try { localStorage.removeItem(ADMIN_LS_KEY); } catch (e) {}
+      updateOpUI();
+      renderSubs();
+    });
+    if (opModal) opModal.addEventListener('click', function (e) {
+      if (e.target === opModal) closeOpModal();
+    });
+    if (opCancel) opCancel.addEventListener('click', closeOpModal);
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && opModal && !opModal.hidden) closeOpModal();
+    });
+    if (opForm) opForm.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var pin = (opPin && opPin.value ? opPin.value : '').trim();
+      if (!pin) {
+        if (opMsg) { opMsg.textContent = 'PIN을 입력해 주세요.'; opMsg.style.color = 'var(--tone-orange, #FF4800)'; }
+        if (opPin) opPin.focus();
+        return;
+      }
+      if (opOkBtn) opOkBtn.disabled = true;
+      if (opMsg) { opMsg.textContent = '확인 중…'; opMsg.style.color = 'var(--dim)'; }
+      rpcCall('admin_verify_pin', { p_pin: pin })
+        .then(function (ok) {
+          if (ok === true) {
+            adminPin = pin; adminOn = true;
+            try { localStorage.setItem(ADMIN_LS_KEY, pin); } catch (err) {}
+            updateOpUI(); renderSubs(); closeOpModal();
+          } else {
+            if (opMsg) { opMsg.textContent = 'PIN이 올바르지 않습니다. 다시 확인해 주세요.'; opMsg.style.color = 'var(--tone-orange, #FF4800)'; }
+            if (opPin) { opPin.select(); opPin.focus(); }
+          }
+        })
+        .catch(function (err) {
+          if (opMsg) { opMsg.textContent = '확인에 실패했습니다 (' + (err.message || '네트워크 오류') + ').'; opMsg.style.color = 'var(--tone-orange, #FF4800)'; }
+        })
+        .finally(function () { if (opOkBtn) opOkBtn.disabled = false; });
+    });
+
+    var bdListEl = document.getElementById('bd-list');
+    if (bdListEl) {
+      bdListEl.addEventListener('input', function (e) {
+        var ta = e.target;
+        if (!ta || !ta.classList || !ta.classList.contains('op-reply-in')) return;
+        var li = ta.closest ? ta.closest('.bd-row') : null;
+        var id = li && li.getAttribute('data-id');
+        if (id) opDrafts[id] = ta.value;
+        ta.style.height = 'auto';
+        ta.style.height = Math.max(34, ta.scrollHeight) + 'px';
+      });
+      bdListEl.addEventListener('click', function (e) {
+        if (!adminOn) return;
+        var btn = e.target && e.target.closest ? e.target.closest('button[data-op]') : null;
+        if (!btn) return;
+        var li = btn.closest('.bd-row');
+        var opEl = btn.closest('.bd-op');
+        var id = li && li.getAttribute('data-id');
+        if (!id || !opEl) return;
+        var row = null;
+        for (var i = 0; i < subRows.length; i++) { if (subRows[i].id === id) { row = subRows[i]; break; } }
+        if (!row) return;
+        var opMsgEl = opEl.querySelector('.bd-op-msg');
+        var kind = btn.getAttribute('data-op');
+        var payload = null;
+        if (kind === 'stamp') {
+          var nextStatus = btn.getAttribute('data-status');
+          if (!nextStatus || row.status === nextStatus) return;
+          payload = { p_pin: adminPin, p_id: id, p_status: nextStatus, p_reply: null };
+        } else if (kind === 'reply') {
+          var ta = opEl.querySelector('.op-reply-in');
+          var reply = ta ? ta.value.trim() : '';
+          if (reply.length > 2000) {
+            if (opMsgEl) { opMsgEl.textContent = '답글은 2,000자까지 입력할 수 있습니다.'; opMsgEl.style.color = 'var(--tone-orange, #FF4800)'; }
+            return;
+          }
+          payload = { p_pin: adminPin, p_id: id, p_status: null, p_reply: reply };
+        }
+        if (!payload) return;
+        var allBtns = opEl.querySelectorAll('button');
+        for (var b = 0; b < allBtns.length; b++) allBtns[b].disabled = true;
+        if (opMsgEl) { opMsgEl.textContent = kind === 'stamp' ? '도장을 찍는 중…' : '저장 중…'; opMsgEl.style.color = 'var(--dim)'; }
+        rpcCall('admin_update_submission', payload)
+          .then(function (res) {
+            if (!res) throw new Error('빈 응답');
+            row.status = res.status || row.status;
+            row.admin_reply = res.admin_reply;
+            row.replied_at = res.replied_at;
+            if (kind === 'reply') delete opDrafts[id];
+            var note = kind === 'stamp'
+              ? '스탬프를 「' + row.status + '」로 바꿨습니다.'
+              : (row.admin_reply ? '답글을 저장했습니다.' : '답글을 지웠습니다.');
+            renderSubs();
+            var rows = document.querySelectorAll('#bd-list .bd-row[data-id]');
+            for (var j = 0; j < rows.length; j++) {
+              if (rows[j].getAttribute('data-id') === id) {
+                var nm = rows[j].querySelector('.bd-op-msg');
+                if (nm) { nm.textContent = note; nm.style.color = 'var(--dim)'; }
+                break;
+              }
+            }
+          })
+          .catch(function (err) {
+            var m = err && err.message ? err.message : '네트워크 오류';
+            for (var b2 = 0; b2 < allBtns.length; b2++) allBtns[b2].disabled = false;
+            if (/invalid admin pin/i.test(m)) {
+              adminPin = ''; adminOn = false;
+              try { localStorage.removeItem(ADMIN_LS_KEY); } catch (e2) {}
+              updateOpUI(); renderSubs(); openOpModal();
+              if (opMsg) { opMsg.textContent = 'PIN이 만료되었거나 올바르지 않습니다. 다시 입력해 주세요.'; opMsg.style.color = 'var(--tone-orange, #FF4800)'; }
+            } else if (opMsgEl) {
+              opMsgEl.textContent = '저장에 실패했습니다 (' + m + ').';
+              opMsgEl.style.color = 'var(--tone-orange, #FF4800)';
+            }
+          });
+      });
+    }
+
+    updateOpUI();
+    if (adminPin) {
+      rpcCall('admin_verify_pin', { p_pin: adminPin })
+        .then(function (ok) {
+          if (ok === true) { adminOn = true; updateOpUI(); renderSubs(); }
+          else {
+            adminPin = ''; adminOn = false;
+            try { localStorage.removeItem(ADMIN_LS_KEY); } catch (e) {}
+            updateOpUI();
+          }
+        })
+        .catch(function () {});
+    }
     loadSubmissions();
 
     /* ── 실시간 방문자 수 (KST 기준 TODAY · TOTAL) ── */
@@ -1123,7 +1368,6 @@
         source_timestamp: sTs || null,
         content: content,
         likes: 0,
-        status: 'pending',
         created_at: new Date().toISOString()
       };
 
@@ -1490,7 +1734,7 @@
   wire();
 
   /* 자동 버전 체크 — 새 버전 배포 시 스크롤 위치 유지하며 자동 새로고침 */
-  var SITE_VER = '213';
+  var SITE_VER = '214';
   (function restoreScrollAfterReload() {
     try {
       var savedY = sessionStorage.getItem('wthp_scroll_y');
@@ -1751,8 +1995,8 @@
     BUSY = true; TRIES++;
     if (!T || !L) setState('색인을 불러오는 중…');
     Promise.all([
-      T ? Promise.resolve(T) : getJSON('assets/transcripts.json?v=213'),
-      L ? Promise.resolve(L) : getJSON('assets/lyrics.json?v=213')
+      T ? Promise.resolve(T) : getJSON('assets/transcripts.json?v=214'),
+      L ? Promise.resolve(L) : getJSON('assets/lyrics.json?v=214')
     ]).then(function (res) {
       BUSY = false;
       if (res[0] && res[0].videos) T = res[0];
