@@ -371,7 +371,8 @@
   ];
 
   var isPC = function () { return window.innerWidth >= 1020; };
-  var getArchivePage = function () { return isPC() ? 6 : 5; };
+  /* v186 · PC는 1줄 3칸만 먼저 보여 주고 '더 보기'로 한 줄씩 연다. 모바일은 5건 그대로. */
+  var getArchivePage = function () { return isPC() ? 3 : 5; };
   var getSrcPage = function () { return isPC() ? 4 : 3; };
 
   /* v186 · 03/아카이브도 띄어쓰기를 무시해 찾고 관련성 순('rel')으로 세운다.
@@ -1745,7 +1746,7 @@
   wire();
 
   /* 자동 버전 체크 — 새 버전 배포 시 스크롤 위치 유지하며 자동 새로고침 */
-  var SITE_VER = '228';
+  var SITE_VER = '229';
   (function restoreScrollAfterReload() {
     try {
       var savedY = sessionStorage.getItem('wthp_scroll_y');
@@ -1788,14 +1789,17 @@
 
   /* 뷰포트 전환 대응 — PC ↔ 모바일 전환 시 초기 노출 개수 동기화 */
   var lastIsPC = isPC();
+  var lastInitLimit = getArchivePage();
   window.addEventListener('resize', function () {
     var cur = isPC();
     if (cur !== lastIsPC) {
       lastIsPC = cur;
-      if (state.limit === 5 || state.limit === 6) {
-        state.limit = getArchivePage();
+      var nowInit = getArchivePage();
+      if (state.limit === lastInitLimit) {
+        state.limit = nowInit;
         render();
       }
+      lastInitLimit = nowInit;
       if (!srcState.all && !srcState.q.trim()) {
         buildSources(true);
       }
