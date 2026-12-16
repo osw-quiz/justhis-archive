@@ -807,26 +807,8 @@
       }
     }
 
-    /* ── v233 · PC 에서만 맨 위 두 줄의 위아래를 맞바꾼다 ────────────────
-       킥커+방문자 줄(.hero-top)을 헤더 바(.bar) 위로 올리고, 헤더 바가 그 아래
-       두 줄째가 된다. 헤더는 sticky top:0 이라 스크롤하면 화면 맨 위에 붙는다.
-       모바일은 v232 그대로 — 히어로 안 제자리에 두고 아무것도 옮기지 않는다. */
-    var heroTopEl = $('.hero-top');
-    var heroTopHome = heroTopEl ? heroTopEl.parentNode : null;
-    var heroTopNext = heroTopEl ? heroTopEl.nextSibling : null;
-    var barEl = $('.bar');
-    function placeLeadLine(v) {
-      if (!heroTopEl || !barEl || !barEl.parentNode) return;
-      if (v === 'pc') {
-        if (heroTopEl.nextSibling !== barEl) barEl.parentNode.insertBefore(heroTopEl, barEl);
-        heroTopEl.classList.add('hero-top--lead');
-      } else {
-        if (heroTopHome && heroTopEl.parentNode !== heroTopHome) {
-          heroTopHome.insertBefore(heroTopEl, heroTopNext);
-        }
-        heroTopEl.classList.remove('hero-top--lead');
-      }
-    }
+    /* v240 — 첫 화면 정리로 킥커·방문자 줄(.hero-top)을 없앴다. 예전에는 PC 에서 그 줄을
+       헤더 바 위로 옮겼지만(v233), 이제 첫 화면에 옮길 줄이 없다. */
 
     /* v238 — 모바일도 PC처럼 `03 / ARCHIVE` 정렬 버튼을 결과 줄(`.result-row`) 안에 둔다.
        (v236 에서는 모바일만 검색창 쪽 `.tools` 로 옮겼었다.) 노드는 그대로 옮기므로
@@ -841,7 +823,6 @@
     function setView(v) {
       var prevInit = getArchivePage();
       document.body.setAttribute('data-view', v);
-      placeLeadLine(v);
       placeArchiveSort(v);
       if (state.limit === prevInit) state.limit = getArchivePage();
       btns.forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.setView === v)); });
@@ -854,7 +835,6 @@
     }
     setSearchPh(document.body.dataset.view);
     updateVp(document.body.dataset.view);
-    placeLeadLine(document.body.dataset.view);
     placeArchiveSort(document.body.dataset.view);
     btns.forEach(function (b) {
       b.setAttribute('aria-pressed', String(b.dataset.setView === document.body.dataset.view));
@@ -1985,7 +1965,7 @@
   wire();
 
   /* 자동 버전 체크 — 새 버전 배포 시 스크롤 위치 유지하며 자동 새로고침 */
-  var SITE_VER = '239';
+  var SITE_VER = '240p';
   (function restoreScrollAfterReload() {
     try {
       var savedY = sessionStorage.getItem('wthp_scroll_y');
@@ -2039,7 +2019,7 @@
   });
 
   /* 첫 화면 코레오그래피 — 타이틀 → 개요 → 소개 (80ms 간격) */
-  revealWatch([$('.mast'), $('.spec'), $('.hero-foot')], 80, 400);
+  revealWatch([$('.mast'), $('.hero-name'), $('.hero-lede'), $('.spec')], 80, 400);
   /* 섹션·목록 진입 리빌 */
   revealWatch($$('.sec-head'), 0, 0);
   revealWatch([$('.awards'), $('.bd-submit'), $('.foot-in')], 0, 0);
@@ -2242,7 +2222,7 @@
     BUSY = true; TRIES++;
     if (!T || !L) setState('색인을 불러오는 중…');
     Promise.all([
-      T ? Promise.resolve(T) : getJSON('assets/transcripts.json?v=239'),
+      T ? Promise.resolve(T) : getJSON('assets/transcripts.json?v=240p'),
       L ? Promise.resolve(L) : getJSON('assets/lyrics.json?v=215')
     ]).then(function (res) {
       BUSY = false;

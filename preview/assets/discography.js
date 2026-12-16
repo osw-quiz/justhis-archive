@@ -287,9 +287,7 @@
             '<button class="more-all" id="dg-feat-fold2" type="button" hidden>접기 ↑</button>' +
           '</div>' +
         '</div>' +
-      '</div></div>' +
-
-      '<div class="dg-tip" id="dg-tip" role="status">CLICK FOR TRACKS<em>누르면 수록곡</em></div>';
+      '</div></div>';
 
     var wrap = stage.parentNode;
     if (!wrap.querySelector('.dg-hintline')) {
