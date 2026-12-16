@@ -761,6 +761,10 @@ body.is-stage-lit .portrait-light-tag i {
 }
 /* v217 — 05 닉네임 (비우면 익명). v219 — PC에서는 제보 종류 옆 1행, 모바일에서는 data-view 규칙으로 내용 아래 */
 .fld-nick { grid-column: 3 / 4; grid-row: 1; margin-top: 0; }
+/* v221 — 2행(출처·타임코드·내용·버튼)을 명시 배치해 1행 닉네임과 겹치지 않게 */
+.sform .fld-url { grid-column: 1; grid-row: 2; }
+.sform .fld-ts { grid-column: 2; grid-row: 2; }
+.sform .fld-body { grid-column: 3; grid-row: 2; }
 .sform .sbtn { grid-column: 4; grid-row: 2; }
 .sbtn {
   background: var(--ink); color: var(--bg);
@@ -2094,9 +2098,9 @@ body[data-view="mobile"] .fld input,
 body[data-view="mobile"] .fld textarea { font-size: 12.5px; padding: 8px 0 11px; }
 body[data-view="mobile"] .fld-cat { grid-column: 1 / -1; }
 body[data-view="mobile"] .fld select { font-size: 12.5px; padding: 8px 18px 11px 0; }
-body[data-view="mobile"] .fld-url { grid-column: 1; }
-body[data-view="mobile"] .fld-ts { grid-column: 2; }
-body[data-view="mobile"] .fld-body { grid-column: 1 / -1; }
+body[data-view="mobile"] .fld-url { grid-column: 1; grid-row: auto; }
+body[data-view="mobile"] .fld-ts { grid-column: 2; grid-row: auto; }
+body[data-view="mobile"] .fld-body { grid-column: 1 / -1; grid-row: auto; }
 body[data-view="mobile"] .fld-nick { grid-column: 1 / -1; grid-row: auto; margin-top: 0; }
 body[data-view="mobile"] .sbtn {
   grid-column: 1 / -1; grid-row: auto; justify-content: center;
