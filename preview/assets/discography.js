@@ -819,11 +819,46 @@
     syncModeBar();
   }
 
-  /* ── v212 모바일 GRID 플로팅 설명 시트 ──────────────────
-     모바일 GRID 에서 앨범을 탭하면 하단 고정 바(.mbar) 바로 위에 선택한 앨범의
-     설명이 뜬다. 래퍼(.dg-mfloat)는 #discography 안에서 sticky — 디스코그래피
-     영역을 벗어나면 함께 사라진다. 앨범을 탭하기 전에는 닫혀 있다. */
-  function sheetOpenAllowed() { return isMobileView() && state.mode === 'grid'; }
+  /* ── v212 GRID 플로팅 설명 시트 ─────────────────────────
+     GRID 에서 앨범을 탭하면 화면 바닥(모바일은 하단 바 바로 위)에 선택한 앨범의
+     설명이 뜬다. v232 부터 PC 도 같은 시트를 쓴다 — 화면 바닥에 빈 틈 없이 붙고
+     본문 폭에 맞춰 가운데 선다. SHELF·FEATURING 에서는 뜨지 않는다.
+     스크롤해서 격자 끝을 지나거나 디스코그래피 영역을 벗어나면 스스로 닫힌다. */
+  function sheetOpenAllowed() { return state.mode === 'grid'; }
+
+  /* 하단 바(.mbar) 실제 높이를 재서 CSS 로 넘긴다 — 시트 아랫변을 바 위에 틈 0 으로 */
+  function measureSheetBar() {
+    var bar = document.querySelector('.mbar');
+    var h = (isMobileView() && bar) ? bar.getBoundingClientRect().height : 0;
+    document.documentElement.style.setProperty('--dg-bar-h', (h || 0) + 'px');
+  }
+
+  function sheetBarTop() {
+    if (isMobileView()) {
+      var bar = document.querySelector('.mbar');
+      if (bar && bar.getBoundingClientRect().height) return bar.getBoundingClientRect().top;
+    }
+    return window.innerHeight;
+  }
+
+  /* 시트가 더는 화면 아래에 붙어 있을 자리가 없으면 닫는다 — 격자가 모두 시트 위로
+     올라갔거나(영역 끝 도달), 디스코그래피 섹션의 바닥이 하단 선을 지나갔다면 */
+  function checkSheetBounds() {
+    if (!state.sheetOpen || !msheet || !views.grid) return;
+    if (mfloat && mfloat.hidden) return;
+    var line = sheetBarTop();
+    var sh = msheet.getBoundingClientRect();
+    var g = views.grid.getBoundingClientRect();
+    var sec = dgSec ? dgSec.getBoundingClientRect() : null;
+    if (g.bottom <= sh.top + 1 || g.top >= line - 1 || (sec && sec.bottom <= line + 1)) closeSheet();
+  }
+
+  var sheetTick = false;
+  function onSheetScroll() {
+    if (!state.sheetOpen || sheetTick) return;
+    sheetTick = true;
+    requestAnimationFrame(function () { sheetTick = false; checkSheetBounds(); });
+  }
 
   function renderSheet() {
     if (!msheet) return;
@@ -841,7 +876,14 @@
         '</div>' +
         '<button class="dg-ms-close" id="dg-ms-close" type="button" aria-label="설명 닫기"><span aria-hidden="true">✕</span></button>' +
       '</div>' +
-      '<p class="dg-ms-note">' + esc(r.note) + '</p>' +
+      '<div class="dg-ms-mid">' +
+        '<p class="dg-ms-note">' + esc(r.note) + '</p>' +
+        '<dl class="dg-ms-spec">' +
+          '<dt>발매</dt><dd>' + r.date.replace(/-/g, '.') + ' · ' + esc(r.label) + '</dd>' +
+          '<dt>수록</dt><dd>' + r.tracks.length + '곡 · ' + runtime(r) + (lk ? ' · 유튜브 ' + lk + '곡 연결' : '') + '</dd>' +
+          '<dt>판본</dt><dd>' + esc(r.edShort || (r.editions || []).join(' · ')) + '</dd>' +
+        '</dl>' +
+      '</div>' +
       '<div class="dg-ms-acts">' +
         '<p class="dg-ms-meta">수록 ' + r.tracks.length + '곡' + (lk ? ' · 유튜브 ' + lk + '곡 연결' : '') + '</p>' +
         '<button class="dg-cta dg-ms-btn" id="dg-ms-tracks" type="button" aria-expanded="' + open + '">' +
@@ -857,6 +899,7 @@
   function openSheet() {
     if (!sheetOpenAllowed()) return;
     state.sheetOpen = true;
+    measureSheetBar();
     if (mfloat) mfloat.hidden = false;
     renderSheet();
   }
@@ -1212,9 +1255,9 @@
       toggleTracks(!state.open);
       return;
     }
-    /* v212 — 모바일 GRID: 탭하면 하단 바 위 플로팅 설명 시트를 연다. 같은 앨범을
+    /* v212 — GRID: 탭하면 화면 바닥의 설명 시트를 연다(모바일·PC 공통). 같은 앨범을
        다시 탭하면 시트 안 트랙리스트를 펼치고 접는다 (아래 .dg-detail 로 스크롤 불필요) */
-    if (state.mode === 'grid' && isMobileView()) {
+    if (state.mode === 'grid') {
       if (!state.sheetOpen || state.focus !== i) {
         state.sheetTracks = false;
         if (state.focus !== i) setFocus(i, true);
@@ -1335,6 +1378,17 @@
     if (featFold2Btn) featFold2Btn.addEventListener('click', function () { setFeatOpen(false, true); });
     applyFeatChrome();
 
+    /* 시트는 화면 바닥에 고정 — 스크롤해서 격자 끝을 지나거나 영역을 벗어나면 닫는다.
+       iOS 주소창이 접히고 펴질 때도 높이를 다시 잰다 */
+    window.addEventListener('scroll', onSheetScroll, { passive: true });
+    window.addEventListener('resize', function () { measureSheetBar(); onSheetScroll(); });
+    window.addEventListener('orientationchange', function () { measureSheetBar(); onSheetScroll(); });
+    if (window.visualViewport) {
+      window.visualViewport.addEventListener('resize', function () { measureSheetBar(); onSheetScroll(); });
+    }
+    measureSheetBar();
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(measureSheetBar).catch(function () {});
+
     stage.addEventListener('pointerdown', onPointerDown);
     stage.addEventListener('wheel', onWheel, { passive: false });
     stage.setAttribute('tabindex', '0');
@@ -1350,7 +1404,7 @@
        테마 전환(라이트/다크)도 무대 아래 여유가 달라지므로 함께 다시 잰다 */
     if (window.MutationObserver) {
       new MutationObserver(function () {
-        if (!isMobileView() && state.sheetOpen) closeSheet();
+        measureSheetBar();
         relayout(true);
       }).observe(document.body, { attributes: true, attributeFilter: ['data-view', 'data-theme'] });
     }

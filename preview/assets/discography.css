@@ -717,30 +717,33 @@ body.dg-feat-on .dg-detail, body.dg-feat-on .dg-tracks, body.dg-feat-on .dg-tip 
 
 /* ── v212 모바일 GRID 플로팅 설명 시트 ────────────────────────
    모바일 GRID 에서 앨범을 탭하면 .mbar 바로 위에 설명이 뜬다.
-   래퍼(.dg-mfloat)는 #discography 첫 자식으로 position: sticky — 섹션 안에서만
-   따라다니고 섹션을 벗어나면 함께 사라진다(아카이브 '접기 ↑' 와 같은 방식).
-   높이 0 으로 두고 시트를 그 위(아래에서 자라는 absolute)로 얹어, 트랙리스트를
-   펼쳐도 시트의 아랫변이 늘 .mbar 바로 위에 붙어 있게 한다.
-   PC·SHELF·FEATURING 에서는 display:none 이라 기존 화면을 건드리지 않는다. */
+   v232 — sticky(화면 아래 56px) 대신 화면에 고정된 시트로 바꿔 하단에 빈 틈 없이
+   딱 붙인다. 아래 여백은 --dg-bar-h — JS 가 실제 .mbar 높이를 재서 넣는다
+   (기기·글꼴·확대 설정에 따라 바 높이가 달라도 틈이 0). PC 는 화면 바닥에 그대로
+   붙고, 본문 폭(격자와 같은 폭)에 맞춰 가운데 선다.
+   시트는 화면 바닥에서 위로 자라고, 내용이 길면 시트 안에서만 스크롤된다.
+   SHELF·FEATURING 에서는 display:none 이라 기존 화면을 건드리지 않는다. */
 .dg-mfloat { display: none; }
-body[data-view="mobile"] #discography[data-dgmode="grid"] .dg-mfloat:not([hidden]) {
+#discography[data-dgmode="grid"] .dg-mfloat:not([hidden]) {
   display: flex;
-  position: sticky;
-  top: calc(100vh - 56px);
-  top: calc(100dvh - 56px);   /* .mbar 44.8px + 11px 여백 */
+  position: fixed;
+  left: 0; right: 0; bottom: 0;
   z-index: 46;
-  height: 0;
-  overflow: visible;
   justify-content: center;
   pointer-events: none;
 }
+body[data-view="mobile"] #discography[data-dgmode="grid"] .dg-mfloat:not([hidden]) {
+  bottom: var(--dg-bar-h, 44.8px);
+}
 .dg-msheet {
-  position: absolute;
-  left: 0; right: 0; bottom: 0;
+  position: relative;
   width: 100%;
   max-width: 430px;
   margin: 0 auto;
   padding: 11px 14px 11px;
+  display: flex;
+  flex-direction: column;
+  max-height: calc(100dvh - var(--dg-bar-h, 44.8px));
   background: var(--bg);
   border-top: 2px solid var(--accent);
   border-bottom: 1px solid var(--hair-2);
@@ -795,13 +798,15 @@ body[data-theme="light"] .dg-msheet { box-shadow: 0 -10px 26px rgba(0, 0, 0, .14
 }
 .dg-ms-close:hover, .dg-ms-close:focus-visible { background: var(--ink); color: var(--bg); border-color: var(--ink); }
 .dg-ms-close:focus-visible { outline: 1px solid var(--accent); outline-offset: 2px; }
+.dg-ms-mid { margin-top: 8px; }
 .dg-ms-note {
-  margin-top: 8px;
   font-size: 11.5px; line-height: 1.62; color: var(--ink-2);
   word-break: keep-all; overflow-wrap: anywhere;
   max-height: 6.5em; overflow-y: auto; overscroll-behavior: contain;
   -webkit-overflow-scrolling: touch;
 }
+/* 모바일 시트에는 발매·수록·판본 세 줄을 두지 않는다 — 위 .dg-ms-meta 한 줄로 대신 */
+.dg-ms-spec { display: none; }
 .dg-ms-acts {
   display: flex; align-items: center; justify-content: space-between; gap: 10px;
   margin-top: 8px;
@@ -813,6 +818,8 @@ body[data-theme="light"] .dg-msheet { box-shadow: 0 -10px 26px rgba(0, 0, 0, .14
 .dg-ms-tr {
   margin-top: 9px;
   border-top: 1px solid var(--hair);
+  flex: 1 1 auto;
+  min-height: 0;
   max-height: 34vh;
   max-height: 34dvh;
   overflow-y: auto;
@@ -829,6 +836,57 @@ body[data-theme="light"] .dg-msheet { box-shadow: 0 -10px 26px rgba(0, 0, 0, .14
 .dg-ms-tr .dg-tr-list { display: block; padding: 0 0 4px; }
 .dg-ms-tr .dg-tr { padding: 7px 0; }
 .dg-ms-tr .dg-tr:last-child { border-bottom: 0; }
+
+/* ── v232 PC GRID 플로팅 설명 시트 ───────────────────────
+   모바일과 같은 시트를 PC 화면 바닥에 붙인다. 폭은 격자·본문과 같은 폭이고,
+   한 줄에 정보를 넓게 꺼내 놓는다 — 왼쪽 커버·제목, 오른쪽 소개·발매·수록·판본.
+   트랙을 펼쳐도 시트 안에서만 스크롤되고 시트 아랫변은 화면 바닥에 그대로 붙는다. */
+body[data-view="pc"] .dg-msheet {
+  max-width: calc(var(--maxw) - var(--gut) * 2);
+  max-height: calc(100dvh - 16px);
+  padding: 16px 24px 14px;
+  border-bottom: 0;
+}
+body[data-view="pc"] .dg-ms-head {
+  grid-template-columns: 64px minmax(0, 1fr) auto;
+  gap: 18px;
+  align-items: center;
+}
+body[data-view="pc"] .dg-ms-cover { width: 64px; height: 64px; }
+body[data-view="pc"] .dg-ms-ix { font-size: 8px; letter-spacing: .18em; gap: 8px; }
+body[data-view="pc"] .dg-ms-ix b { font-size: 11px; }
+body[data-view="pc"] .dg-ms-tt { font-size: 20px; line-height: 1.16; -webkit-line-clamp: 1; }
+body[data-view="pc"] .dg-ms-sub { font-size: 12.5px; }
+body[data-view="pc"] .dg-ms-close { width: 34px; height: 34px; font-size: 12px; }
+body[data-view="pc"] .dg-ms-mid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: 6px 40px;
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--hair);
+  align-items: start;
+}
+body[data-view="pc"] .dg-ms-note {
+  font-size: 13px; line-height: 1.72;
+  max-height: none; overflow: visible;
+}
+body[data-view="pc"] .dg-ms-spec {
+  display: grid;
+  grid-template-columns: 42px minmax(0, 1fr);
+  gap: 4px 14px;
+  margin: 0;
+  font-size: 12px; line-height: 1.55; color: var(--ink-2);
+}
+body[data-view="pc"] .dg-ms-spec dt {
+  font-family: var(--mono); font-size: 8.5px; letter-spacing: .14em; color: var(--dim);
+  text-transform: uppercase; padding-top: 3px;
+}
+body[data-view="pc"] .dg-ms-spec dd { margin: 0; }
+body[data-view="pc"] .dg-ms-acts { margin-top: 12px; }
+body[data-view="pc"] .dg-ms-meta { font-size: 9px; }
+body[data-view="pc"] .dg-ms-tr { max-height: 30vh; max-height: 30dvh; margin-top: 12px; }
+body[data-view="pc"] .dg-ms-trh { font-size: 8px; padding: 11px 0 7px; }
 
 /* ── 04 GRID ─────────────────────────────────────────── */
 .dg-grid {
