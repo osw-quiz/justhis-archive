@@ -898,6 +898,7 @@
         var li = b.closest('li');
         var xp = li ? li.querySelector('.src-xp') : null;
         if (xp) xp.classList.remove('is-open');
+        if (li) li.classList.remove('is-xp-open');
       });
     }
     if (srcListEl) {
@@ -910,6 +911,7 @@
         var li = btn.closest('li');
         var xp = li ? li.querySelector('.src-xp') : null;
         if (xp) xp.classList.toggle('is-open', !open);
+        if (li) li.classList.toggle('is-xp-open', !open);
         if (!open && xp) {
           /* 모바일처럼 카드가 화면 밖으로 넘어가면 부드럽게 끌어올린다 */
           setTimeout(function () {
@@ -1872,7 +1874,7 @@
   wire();
 
   /* 자동 버전 체크 — 새 버전 배포 시 스크롤 위치 유지하며 자동 새로고침 */
-  var SITE_VER = '235';
+  var SITE_VER = '235b';
   (function restoreScrollAfterReload() {
     try {
       var savedY = sessionStorage.getItem('wthp_scroll_y');

@@ -1875,6 +1875,9 @@ body[data-view="mobile"] .ar-float-fold { padding: 13px 20px 12px; font-size: 13
   gap: 18px; padding: 17px 0;
   border-bottom: 1px solid var(--hair);
 }
+/* 다단(columns)은 단마다 따로 그려서, 펼친 카드에 z-index 를 줘도 뒤 항목이 위로 올라온다.
+   펼린 항목 자체를 위로 올려야 카드가 목록을 덮는다. */
+.src-list li.is-xp-open { z-index: 5; }
 .src-d {
   font-weight: 600; font-family: var(--mono); font-size: 8.5px; letter-spacing: .04em; color: var(--dim); padding-top: 3px; }
 .src-t { font-size: 11.5px; line-height: 1.6; letter-spacing: -.008em; color: var(--ink-2); }
