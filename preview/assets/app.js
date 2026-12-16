@@ -1329,9 +1329,11 @@
       var body = document.getElementById('f-body');
       var urlInput = document.getElementById('f-url');
       var tsInput = document.getElementById('f-ts');
+      var nickInput = document.getElementById('f-nick');
       var content = (body.value || '').trim();
       var sUrl = (urlInput ? urlInput.value : '').trim();
       var sTs = (tsInput ? tsInput.value : '').trim();
+      var sNick = (nickInput ? nickInput.value : '').trim().slice(0, 20);
 
       if (!content) {
         msg.textContent = '제보 내용을 적어주세요.';
@@ -1366,7 +1368,7 @@
       msg.style.color = 'var(--fg-dim)';
 
       var payload = {
-        nickname: '익명',
+        nickname: sNick || '익명',
         category: fCat && fCat.value ? fCat.value : '아카이브 제보',
         source_title: sUrl ? '출처 링크' : null,
         source_url: sUrl || null,
@@ -1390,6 +1392,10 @@
         msg.textContent = '제보가 정상 접수되었습니다. 검토 후 아카이브에 반영됩니다 🙏';
         msg.style.color = '#10B981';
         form.reset();
+        if (nickInput) nickInput.value = '';
+        if (body) body.value = '';
+        if (urlInput) urlInput.value = '';
+        if (tsInput) tsInput.value = '';
         if (fBody) fBody.style.height = '';
         loadSubmissions();
       })
@@ -1739,7 +1745,7 @@
   wire();
 
   /* 자동 버전 체크 — 새 버전 배포 시 스크롤 위치 유지하며 자동 새로고침 */
-  var SITE_VER = '215';
+  var SITE_VER = '217';
   (function restoreScrollAfterReload() {
     try {
       var savedY = sessionStorage.getItem('wthp_scroll_y');
