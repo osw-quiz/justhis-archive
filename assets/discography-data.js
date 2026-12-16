@@ -337,6 +337,39 @@ window.DISCO = {
    ]
   },
   {
+   "id": "venividi",
+   "cover": "assets/covers/venividi.jpg",
+   "title": "Veni, Vidi, Bitch",
+   "artist": "JUSTHIS",
+   "date": "2015-08-11",
+   "year": "2015",
+   "kind": "single",
+   "form": "digital",
+   "label": "JUSTHIS (Universal Music)",
+   "note": "정규 1집의 두 번째 선공개 싱글. 앨범 버전과는 편곡도 벌스 순서도 모두 다르다 — 팔로알토, 오케이션, 저스디스 순으로 앉았다.",
+   "editions": [
+    "실물 판본 없음 — 디지털 싱글"
+   ],
+   "edShort": "실물 없음 · 디지털 싱글",
+   "lp": null,
+   "pal": {
+    "l": "#B8B483",
+    "r": "#BBB780",
+    "d": "#ADA56D",
+    "pale": "#CFD5C3",
+    "pale2": "#C8D4C5"
+   },
+   "tracks": [
+    {
+     "title": "Veni, Vidi, Bitch (feat. 팔로알토 & 오케이션)",
+     "dur": "3:53",
+     "yt": "https://www.youtube.com/watch?v=ksAf4OnpZxI",
+     "ytTitle": "Veni, Vidi, Bitch",
+     "ytCh": "THISISJUSTHIS"
+    }
+   ]
+  },
+  {
    "id": "twomh",
    "cover": "assets/covers/twomh.jpg",
    "title": "2 MANY HOMES 4 1 KID",
@@ -522,8 +555,8 @@ window.DISCO = {
     {
      "title": "Sell The Soul (feat. Suda & Illinit) [Remix]",
      "dur": "5:05",
-     "yt": "https://www.youtube.com/watch?v=b22iMQXV3xA",
-     "ytTitle": "[ENG SUB] JUSTHIS X The Green Knight - Sell The Soul (2021 Remix Version) (Official Video)",
+     "yt": "https://www.youtube.com/watch?v=XAT4NqcjXk8",
+     "ytTitle": "Sell The Soul (Remix)",
      "ytCh": "THISISJUSTHIS"
     },
     {
@@ -838,6 +871,39 @@ window.DISCO = {
    ]
   },
   {
+   "id": "momo",
+   "cover": "assets/covers/momo.jpg",
+   "title": "Momo",
+   "artist": "JUSTHIS",
+   "date": "2019-09-28",
+   "year": "2019",
+   "kind": "single",
+   "form": "digital",
+   "label": "Indigo Music (Kakao M)",
+   "note": "리쌍 길(개리)이 피처링한 싱글. 1theK 공식 뮤직비디오와 함께 나왔고, JUSTHIS가 작곡·편곡까지 직접 했다.",
+   "editions": [
+    "실물 판본 없음 — 디지털 싱글"
+   ],
+   "edShort": "실물 없음 · 디지털 싱글",
+   "lp": null,
+   "pal": {
+    "l": "#F81536",
+    "r": "#F91F3D",
+    "d": "#E6001A",
+    "pale": "#E0B6B5",
+    "pale2": "#D2C2BD"
+   },
+   "tracks": [
+    {
+     "title": "Momo (feat. 개리)",
+     "dur": "2:58",
+     "yt": "https://www.youtube.com/watch?v=SCKJJrfpZ3A",
+     "ytTitle": "[MV] JUSTHIS(저스디스) _ Momo (Feat. GARY(개리))",
+     "ytCh": "1theK (원더케이)"
+    }
+   ]
+  },
+  {
    "id": "thataint",
    "cover": "assets/covers/thataint.jpg",
    "title": "That Ain't Real",
@@ -866,6 +932,133 @@ window.DISCO = {
      "dur": "3:16",
      "yt": "https://www.youtube.com/watch?v=XUxq95dBFlA",
      "ytTitle": "That Ain't Real (That Ain't Real)",
+     "ytCh": "THISISJUSTHIS"
+    }
+   ]
+  },
+  {
+   "id": "just2",
+   "cover": "assets/covers/just2.jpg",
+   "title": "THISISJUSTHIS Pt. II",
+   "artist": "JUSTHIS",
+   "date": "2020-10-16",
+   "year": "2020",
+   "kind": "single",
+   "form": "digital",
+   "label": "Indigo Music (Kakao M)",
+   "note": "2018년 9분짜리 〈THISISJUSTHIS〉의 후속. 쇼미더머니9 프로듀서로 합류한 시기에 낸 4분 11초짜리 싱글이다.",
+   "editions": [
+    "실물 판본 없음 — 디지털 싱글"
+   ],
+   "edShort": "실물 없음 · 디지털 싱글",
+   "lp": null,
+   "pal": {
+    "l": "#0E0B81",
+    "r": "#760036",
+    "d": "#4A105B",
+    "pale": "#B3AFB7",
+    "pale2": "#B7BDBE"
+   },
+   "tracks": [
+    {
+     "title": "THISISJUSTHIS Pt. II",
+     "dur": "4:11",
+     "yt": "https://www.youtube.com/watch?v=FJFvzLlMY4I",
+     "ytTitle": "THISISJUSTHIS Pt. II",
+     "ytCh": "THISISJUSTHIS"
+    }
+   ]
+  },
+  {
+   "id": "gjus",
+   "cover": "assets/covers/gjus.jpg",
+   "title": "굴젓 (G+Jus)",
+   "artist": "GroovyRoom & JUSTHIS & MUSHVENOM",
+   "date": "2021-01-12",
+   "year": "2021",
+   "kind": "single",
+   "form": "digital",
+   "label": "H1GHR MUSIC · Indigo Music · 멋이밴놈",
+   "note": "쇼미더머니9 팀 ‘굴젓’의 그루비룸·저스디스·머쉬베놈이 낸 합작 싱글. 신곡 〈옜다 (Take It)〉에 VVS 하이어 뮤직 리믹스, 21명이 붙은 11분짜리 〈Achoo Remix〉를 얹었다.",
+   "editions": [
+    "실물 판본 없음 — 디지털 싱글 (3곡 · 21분)"
+   ],
+   "edShort": "실물 없음 · 디지털 싱글 (3곡)",
+   "lp": null,
+   "pal": {
+    "l": "#9C3665",
+    "r": "#A9446F",
+    "d": "#8A0A48",
+    "pale": "#C5B2B8",
+    "pale2": "#C2BFBF"
+   },
+   "tracks": [
+    {
+     "title": "옜다 (Take It) (feat. 머쉬베놈)",
+     "dur": "3:55",
+     "yt": "https://www.youtube.com/watch?v=THRvS3lHIAo",
+     "ytTitle": "머쉬베놈 (MUSHVENOM) , 저스디스 (JUSTHIS) - 옜다 (Take it) (Prod. GroovyRoom) MV",
+     "ytCh": "머쉬베놈"
+    },
+    {
+     "title": "VVS (H1GHR Remix) (feat. pH-1, BIG Naughty, TRADE L, Woodie Gochild, 박재범 & 키드킹)",
+     "dur": "5:49",
+     "yt": "https://www.youtube.com/watch?v=nMsC6YStHD0",
+     "ytTitle": "VVS (H1GHR Remix) (Feat. JUSTHIS) (Prod. GroovyRoom) (Official Audio)",
+     "ytCh": "H1GHR MUSIC"
+    },
+    {
+     "title": "Achoo Remix (feat. Various Artists)",
+     "dur": "11:30",
+     "yt": "https://www.youtube.com/watch?v=ine7Tc0ikQM",
+     "ytTitle": "'Achoo Remix' - 그루비룸(GroovyRoom), 저스디스(JUSTHIS) (Official Lyric Video)",
+     "ytCh": "H1GHR MUSIC"
+    }
+   ]
+  },
+  {
+   "id": "youthfr",
+   "cover": "assets/covers/youthfr.jpg",
+   "title": "4 the Youth: Freestyle & Remix",
+   "artist": "JUSTHIS & Paloalto",
+   "date": "2021-03-28",
+   "year": "2021",
+   "kind": "remix",
+   "form": "digital",
+   "label": "Hi-Lite Records",
+   "note": "〈4 the Youth〉 발매 3주년 기념 리믹스. 붐뱁 위에서 두 사람이 5분을 주고받는 신곡 〈4 the Youth Freestyle〉에 〈잠궈〉·〈Wayne〉 리믹스를 더해 3곡 12분.",
+   "editions": [
+    "실물 판본 없음 — 디지털 음원 (3곡 · 12분)"
+   ],
+   "edShort": "실물 없음 · 디지털 리믹스 (3곡)",
+   "lp": null,
+   "pal": {
+    "l": "#224D12",
+    "r": "#254F16",
+    "d": "#3A6F23",
+    "pale": "#B2C4AE",
+    "pale2": "#B7CAB9"
+   },
+   "tracks": [
+    {
+     "title": "4 the Youth Freestyle",
+     "dur": "5:07",
+     "yt": "https://www.youtube.com/watch?v=IDIqjvAFL7s",
+     "ytTitle": "[4K] JUSTHIS & Paloalto - 4 the Youth Freestyle [Official Video]",
+     "ytCh": "Hi-Lite Records 하이라이트레코즈"
+    },
+    {
+     "title": "잠궈 (Lock Up) Remix (feat. Swervy, Kid Milli, DON MALIK & REDDY)",
+     "dur": "4:49",
+     "yt": "https://www.youtube.com/watch?v=ll-FEPeCrxg",
+     "ytTitle": "Lock Up Remix (feat. Swervy, Kid Milli, Don Malik & REDDY)",
+     "ytCh": "THISISJUSTHIS"
+    },
+    {
+     "title": "Wayne Remix (feat. G2, Huckleberry P & P-TYPE)",
+     "dur": "2:14",
+     "yt": "https://www.youtube.com/watch?v=w0XqsBGl7Rg",
+     "ytTitle": "Wayne Remix (feat. G2, Huckleberry P & P-Type)",
      "ytCh": "THISISJUSTHIS"
     }
    ]
@@ -906,6 +1099,72 @@ window.DISCO = {
      "dur": "6:03",
      "yt": "https://www.youtube.com/watch?v=WeWSBJ0Fgbg",
      "ytTitle": "[Audio] [ENG/CC] JUSTHIS - Quarantine Freestyle (Feat. The Quiett)",
+     "ytCh": "THISISJUSTHIS"
+    }
+   ]
+  },
+  {
+   "id": "sellsoul21",
+   "cover": "assets/covers/sellsoul21.jpg",
+   "title": "Sell The Soul (2021 Remix Ver.)",
+   "artist": "JUSTHIS",
+   "date": "2021-07-29",
+   "year": "2021",
+   "kind": "single",
+   "form": "digital",
+   "label": "Indigo Music (Kakao Entertainment)",
+   "note": "1집 〈2 MANY HOMES 4 1 KID〉의 ‘Sell The Soul’을 2021년의 시점으로 다시 쓴 버전. 영화 〈그린 나이트〉와의 콜라보레이션 싱글이다.",
+   "editions": [
+    "실물 판본 없음 — 디지털 싱글"
+   ],
+   "edShort": "실물 없음 · 디지털 싱글",
+   "lp": null,
+   "pal": {
+    "l": "#3F0060",
+    "r": "#5C007A",
+    "d": "#530079",
+    "pale": "#B7ABC0",
+    "pale2": "#B9BBC4"
+   },
+   "tracks": [
+    {
+     "title": "Sell The Soul (2021 Remix Ver.)",
+     "dur": "3:48",
+     "yt": "https://www.youtube.com/watch?v=b22iMQXV3xA",
+     "ytTitle": "[ENG SUB] JUSTHIS X The Green Knight - Sell The Soul (2021 Remix Version) (Official Video)",
+     "ytCh": "THISISJUSTHIS"
+    }
+   ]
+  },
+  {
+   "id": "you",
+   "cover": "assets/covers/you.jpg",
+   "title": "You",
+   "artist": "JUSTHIS",
+   "date": "2021-11-16",
+   "year": "2021",
+   "kind": "single",
+   "form": "digital",
+   "label": "Indigo Music (Kakao Entertainment)",
+   "note": "목소리를 노래로 풀어낸 싱잉랩 싱글. 음원 수익 지분을 41개의 NFT 증권으로 쪼갠 실험과 함께 나왔고, 이듬해 딩고뮤직과 발라드 버전으로 다시 만들어졌다.",
+   "editions": [
+    "실물 판본 없음 — 디지털 싱글"
+   ],
+   "edShort": "실물 없음 · 디지털 싱글",
+   "lp": null,
+   "pal": {
+    "l": "#F6EF18",
+    "r": "#F6EF18",
+    "d": "#DED700",
+    "pale": "#DEE3A0",
+    "pale2": "#D1DDB0"
+   },
+   "tracks": [
+    {
+     "title": "You",
+     "dur": "3:13",
+     "yt": "https://www.youtube.com/watch?v=ovVrmbDfqnk",
+     "ytTitle": "You (You)",
      "ytCh": "THISISJUSTHIS"
     }
    ]
@@ -973,6 +1232,237 @@ window.DISCO = {
      "dur": "2:38",
      "yt": "https://www.youtube.com/watch?v=GksPVwORkUo",
      "ytTitle": "[ENG SUB] 저스디스(JUSTHIS) - 2022 Fr33styl3 (Prod. Simo of Y2K92) (Official Audio)",
+     "ytCh": "THISISJUSTHIS"
+    }
+   ]
+  },
+  {
+   "id": "youremix",
+   "cover": "assets/covers/youremix.jpg",
+   "title": "찢어졌다 붙었다 다시 (You Remix)",
+   "artist": "JUSTHIS",
+   "date": "2022-08-03",
+   "year": "2022",
+   "kind": "single",
+   "form": "digital",
+   "label": "Indigo Music · Dingo Music (Dreamus)",
+   "note": "〈You〉를 딩고뮤직과 함께 정통 발라드로 다시 편곡한 리믹스. 프로듀서 DOKO가 편곡과 믹스를 맡았다.",
+   "editions": [
+    "실물 판본 없음 — 디지털 싱글"
+   ],
+   "edShort": "실물 없음 · 디지털 싱글",
+   "lp": null,
+   "pal": {
+    "l": "#585F3A",
+    "r": "#445742",
+    "d": "#595D37",
+    "pale": "#B7BEB0",
+    "pale2": "#B9C7BA"
+   },
+   "tracks": [
+    {
+     "title": "찢어졌다 붙었다 다시 (You Remix)",
+     "dur": "3:13",
+     "yt": "https://www.youtube.com/watch?v=bmranLyq7DU",
+     "ytTitle": "[MV] 저스디스 - 찢어졌다 붙었다 다시 (You Remix) | JUSTHIS - Broke Up, Met Again",
+     "ytCh": "df 디에프"
+    }
+   ]
+  },
+  {
+   "id": "arewedone",
+   "cover": "assets/covers/arewedone.jpg",
+   "title": "우리 헤어지니 (Prod. 로코베리)",
+   "artist": "JUSTHIS",
+   "date": "2022-08-28",
+   "year": "2022",
+   "kind": "single",
+   "form": "digital",
+   "label": "Indigo Music · Dingo Music (Dreamus)",
+   "note": "딩고뮤직과 함께 낸 발라드 싱글. 드라마 OST 프로듀서 로코베리가 프로듀스했고, 임한별이 보컬 디렉팅을 맡았다.",
+   "editions": [
+    "실물 판본 없음 — 디지털 싱글"
+   ],
+   "edShort": "실물 없음 · 디지털 싱글",
+   "lp": null,
+   "pal": {
+    "l": "#CFA661",
+    "r": "#D7AF77",
+    "d": "#B28745",
+    "pale": "#D1CFBB",
+    "pale2": "#C9D1C1"
+   },
+   "tracks": [
+    {
+     "title": "우리 헤어지니 (Prod. 로코베리)",
+     "dur": "3:25",
+     "yt": "https://www.youtube.com/watch?v=bezyxDUjDks",
+     "ytTitle": "[MV] 저스디스 - 우리 헤어지니 (Prod. 로코베리) | JUSTHIS - Are we done? (Prod. Rocoberry)",
+     "ytCh": "df 디에프"
+    }
+   ]
+  },
+  {
+   "id": "farewell",
+   "cover": "assets/covers/farewell.jpg",
+   "title": "나는 이별이에요 (feat. 소유)",
+   "artist": "JUSTHIS",
+   "date": "2022-09-05",
+   "year": "2022",
+   "kind": "single",
+   "form": "digital",
+   "label": "Indigo Music · Dingo Music (Dreamus)",
+   "note": "로코베리가 프로듀스한 두 번째 발라드 싱글. 소유가 피처링했고, 사흘 뒤 〈THIS Is My Life〉가 이어졌다.",
+   "editions": [
+    "실물 판본 없음 — 디지털 싱글"
+   ],
+   "edShort": "실물 없음 · 디지털 싱글",
+   "lp": null,
+   "pal": {
+    "l": "#CAAB92",
+    "r": "#C8A991",
+    "d": "#9D714D",
+    "pale": "#CAC9BB",
+    "pale2": "#C5CDC1"
+   },
+   "tracks": [
+    {
+     "title": "나는 이별이에요 (feat. 소유) (Prod. 로코베리)",
+     "dur": "3:18",
+     "yt": "https://www.youtube.com/watch?v=ebb4puvjCrc",
+     "ytTitle": "나는 이별이에요 (feat. SOYOU) (prod. ROCOBERRY)",
+     "ytCh": "THISISJUSTHIS"
+    }
+   ]
+  },
+  {
+   "id": "thisismylife",
+   "cover": "assets/covers/thisismylife.jpg",
+   "title": "THIS Is My Life",
+   "artist": "JUSTHIS",
+   "date": "2022-09-08",
+   "year": "2022",
+   "kind": "single",
+   "form": "digital",
+   "label": "Indigo Music · Dingo Music (Dreamus)",
+   "note": "태산과 JUSTHIS가 함께 만들고 태산이 편곡한 싱글. 딩고뮤직과의 세 번째 연속 발매다.",
+   "editions": [
+    "실물 판본 없음 — 디지털 싱글"
+   ],
+   "edShort": "실물 없음 · 디지털 싱글",
+   "lp": null,
+   "pal": {
+    "l": "#460004",
+    "r": "#4A0007",
+    "d": "#600003",
+    "pale": "#B8A7A1",
+    "pale2": "#BAB9B1"
+   },
+   "tracks": [
+    {
+     "title": "THIS Is My Life",
+     "dur": "2:57",
+     "yt": "https://www.youtube.com/watch?v=3CcyhtYPje4",
+     "ytTitle": "[MV] 저스디스 - THIS Is My Life",
+     "ytCh": "df 디에프"
+    }
+   ]
+  },
+  {
+   "id": "sse2",
+   "cover": "assets/covers/sse2.jpg",
+   "title": "SsEeOoUuLl Pt. II (feat. 양홍원)",
+   "artist": "JUSTHIS",
+   "date": "2024-05-07",
+   "year": "2024",
+   "kind": "single",
+   "form": "digital",
+   "label": "GROOVL1N",
+   "note": "2014년 〈서울 (SsEeOoUuLl)〉 10주년 기념 속편. 양홍원이 피처링했고, 공식 뮤직비디오가 함께 나왔다.",
+   "editions": [
+    "실물 판본 없음 — 디지털 싱글"
+   ],
+   "edShort": "실물 없음 · 디지털 싱글",
+   "lp": null,
+   "pal": {
+    "l": "#DF725E",
+    "r": "#DF725E",
+    "d": "#BB2206",
+    "pale": "#D3BCAF",
+    "pale2": "#CAC5BA"
+   },
+   "tracks": [
+    {
+     "title": "SsEeOoUuLl Pt. II (feat. 양홍원)",
+     "dur": "3:45",
+     "yt": "https://www.youtube.com/watch?v=5tbFpqham0M",
+     "ytTitle": "저스디스(JUSTHIS) - SsEeOoUuLl Pt. II (Official Video) ft. 양홍원",
+     "ytCh": "THISISJUSTHIS"
+    }
+   ]
+  },
+  {
+   "id": "dissapoint",
+   "cover": "assets/covers/dissapoint.jpg",
+   "title": "Diss-a-point",
+   "artist": "JUSTHIS",
+   "date": "2024-06-14",
+   "year": "2024",
+   "kind": "single",
+   "form": "digital",
+   "label": "GROOVL1N",
+   "note": "DEEZ와 소울 피쉬가 프로듀스한 싱글. 공식 유튜브 채널에 뮤직비디오가 함께 올라왔다.",
+   "editions": [
+    "실물 판본 없음 — 디지털 싱글"
+   ],
+   "edShort": "실물 없음 · 디지털 싱글",
+   "lp": null,
+   "pal": {
+    "l": "#FFFFFF",
+    "r": "#FFFFFF",
+    "d": "#FCFCFC",
+    "pale": "#E7EEE7",
+    "pale2": "#D6E3DB"
+   },
+   "tracks": [
+    {
+     "title": "Diss-a-point",
+     "dur": "3:04",
+     "yt": "https://www.youtube.com/watch?v=3Lbv_YsWNpA",
+     "ytTitle": "저스디스(JUSTHIS) - Diss-a-point",
+     "ytCh": "THISISJUSTHIS"
+    }
+   ]
+  },
+  {
+   "id": "goat",
+   "cover": "assets/covers/goat.jpg",
+   "title": "GOAT",
+   "artist": "JUSTHIS",
+   "date": "2024-08-05",
+   "year": "2024",
+   "kind": "single",
+   "form": "digital",
+   "label": "GROOVL1N",
+   "note": "머쉬베놈과 다이나믹 듀오가 피처링한 싱글. 2024년 여름에 낸 3분짜리 곡이다.",
+   "editions": [
+    "실물 판본 없음 — 디지털 싱글"
+   ],
+   "edShort": "실물 없음 · 디지털 싱글",
+   "lp": null,
+   "pal": {
+    "l": "#9B8469",
+    "r": "#957D5F",
+    "d": "#856B4A",
+    "pale": "#C3C5B7",
+    "pale2": "#C1CBBF"
+   },
+   "tracks": [
+    {
+     "title": "GOAT (feat. 머쉬베놈 & 다이나믹 듀오)",
+     "dur": "3:04",
+     "yt": "https://www.youtube.com/watch?v=z0Yzh84B3XA",
+     "ytTitle": "GOAT",
      "ytCh": "THISISJUSTHIS"
     }
    ]
@@ -1183,7 +1673,40 @@ window.DISCO = {
      "ytCh": "THISISJUSTHIS"
     }
    ]
+  },
+  {
+   "id": "saljjak",
+   "cover": "assets/covers/saljjak.jpg",
+   "title": "살짝 Freestyle",
+   "artist": "JUSTHIS",
+   "date": "2026-11-10",
+   "year": "2026",
+   "kind": "single",
+   "form": "digital",
+   "label": "ALL CAPS ENT. (Universal Music)",
+   "note": "정규 2집 《LIT》 이후 첫 싱글. 릴러말즈(Leellamarz)가 피처링했고, ALL CAPS 이름으로 나온 첫 싱글이다.",
+   "editions": [
+    "실물 판본 없음 — 디지털 싱글"
+   ],
+   "edShort": "실물 없음 · 디지털 싱글",
+   "lp": null,
+   "pal": {
+    "l": "#986034",
+    "r": "#9C6432",
+    "d": "#885833",
+    "pale": "#C4C2B3",
+    "pale2": "#C1C9BC"
+   },
+   "tracks": [
+    {
+     "title": "살짝 Freestyle (feat. Leellamarz)",
+     "dur": "2:47",
+     "yt": "https://www.youtube.com/watch?v=v1Z9hrGrJ00",
+     "ytTitle": "SALJJAK Freestyle",
+     "ytCh": "THISISJUSTHIS"
+    }
+   ]
   }
  ],
- "total": 15
+ "total": 30
 };
