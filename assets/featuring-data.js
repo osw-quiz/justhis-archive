@@ -1,6 +1,7 @@
 /* 저스디스 피처링 — 원곡 아티스트 발매작에서 확인한 참여곡
    데이터: iTunes·VIBE·Melon 메타(앨범·발매일·커버) + 유튜브 공식 영상(없으면 음원 링크)
-   v157: 나무위키 참여 목록·음원 사이트로 누락 60곡 보강 (86 → 146곡) */
+   v157: 나무위키 참여 목록·음원 사이트로 누락 60곡 보강 (86 → 146곡)
+   v172: 웨이체드 〈나만큼만〉·〈Wish You Bad〉 동일곡 중복 통합 → 145곡 */
 window.FEATURING = [
  {
   "id": "peacemaker-shirosky",
@@ -1334,21 +1335,11 @@ window.FEATURING = [
  },
  {
   "id": "as-much-as-me-way-ched",
-  "title": "나만큼만",
+  "title": "나만큼만 (Wish You Bad)",
   "artist": "웨이체드",
   "album": "BLEND",
   "year": "2024",
   "cover": "assets/covers/feat/as-much-as-me-way-ched.jpg",
-  "url": "https://vibe.naver.com/track/85528305",
-  "src": "vibe"
- },
- {
-  "id": "wish-you-bad-way-ched",
-  "title": "Wish You Bad",
-  "artist": "웨이체드",
-  "album": "BLEND - EP",
-  "year": "2024",
-  "cover": "assets/covers/feat/wish-you-bad-way-ched.jpg",
   "url": "https://www.youtube.com/watch?v=tXREOhbxMRM",
   "src": "yt"
  },
