@@ -601,9 +601,8 @@ body.is-stage-lit .portrait-light-tag i {
 /* 02 / ARCHIVE 수록 규모 스트립 (RECORDS · SOURCES · TIMECODES) */
 .ar-spec {
   display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
-  border-top: 1px solid var(--ink);
   border-bottom: 1px solid var(--hair);
-  margin: 28px 0 22px 0;
+  margin: 14px 0 22px 0;
 }
 .ar-spec li {
   display: flex; flex-direction: column; gap: 5px;
@@ -1745,6 +1744,9 @@ body[data-view="mobile"] .ar-float-fold { padding: 13px 20px 12px; font-size: 13
   border-bottom: 1px solid var(--hair);
   padding: 30px 0;
 }
+/* v182 · `더 보기` 칸과 그 아래 요약 줄(03 아카이브·04 라이브러리) 사이의 실선을 없애고
+   그만큼 위로 당긴다 — 남는 선은 요약 줄의 아래 헤어라인 하나뿐 */
+#more, .lib-more { border-bottom: 0; padding-bottom: 0; }
 .more-n {
   font-weight: 500; font-family: var(--mono); font-size: 11px; letter-spacing: .08em; color: var(--dim); }
 .more-n b { color: var(--ink); font-weight: 500; }
@@ -2023,7 +2025,7 @@ body[data-view="mobile"] .spec li {
   border-bottom: 0;
   gap: 4px;
 }
-body[data-view="mobile"] .ar-spec { margin-top: 20px; margin-bottom: 16px; }
+body[data-view="mobile"] .ar-spec { margin-top: 10px; margin-bottom: 16px; }
 body[data-view="mobile"] .ar-spec li { padding: 9px 10px; gap: 3px; }
 body[data-view="mobile"] .ar-spec span { font-size: 6.5px; letter-spacing: .2em; }
 body[data-view="mobile"] .ar-spec b { font-size: 13px; }
@@ -2545,9 +2547,8 @@ body[data-theme="light"] .lyr-hit mark { background: rgba(255,107,19,.26); }
    검색 전에는 연관 검색어 아래, 검색하면 결과·더 보기 버튼 아래에 앉는다. */
 .lib-stats {
   display: flex; flex-wrap: wrap; align-items: baseline;
-  border-top: 1px solid var(--ink);
   border-bottom: 1px solid var(--hair);
-  margin: 28px 0 22px;
+  margin: 14px 0 22px;
   padding: 12px 0;
   font-family: var(--mono); font-size: 10.5px; letter-spacing: .12em;
   color: var(--dim); text-transform: uppercase; line-height: 1.9; text-align: left;
@@ -2651,7 +2652,7 @@ body[data-view="mobile"] .libr-say { font-size: 13px; line-height: 1.9; }
 /* 모바일은 두 줄 — `영상 대사 …` / `가사 …` 각각 왼쪽에서 시작 */
 body[data-view="mobile"] .lib-stats {
   flex-direction: column; align-items: flex-start; gap: 2px;
-  margin: 20px 0 16px; padding: 10px 0;
+  margin: 10px 0 16px; padding: 10px 0;
   font-size: 10px; letter-spacing: .1em; line-height: 1.8;
 }
 body[data-view="mobile"] .lib-stats .lstat-b::before { content: none; }
