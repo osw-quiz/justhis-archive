@@ -5,12 +5,12 @@
    색은 결정적인 곳에만: 듀얼 슬리브 표식 · 수상(오렌지) · 음악(코발트).
    ────────────────────────────────────────────────────────────── */
 
-/* ── 글꼴 조합 v244p (preview 전용) ──────────────────────────────
+/* ── 글꼴 조합 v245p (preview 전용) ──────────────────────────────
    한글·영문 본문  IBM Plex Sans KR (400·500·600·700) — 인쇄물 같은
                     유사휴먼 화면 서체. 획이 조금 좁으며 ‘0’에 점·생흼이 없다.
-   한글 디스플레이 Paperlogy (700) — 획이 또렷한 현대 고딕. Gmarket Sans 를
-                    바탕으로 다듬은 서체라 큰 제목에서도 획과 카운터가 살아 있다.
-                    섹션 타이틀 전용. v243p 의 Gasoek One 은 너무 두껍고 뭉개져 걷어냈다.
+   한글 디스플레이 나눔스퀘어 네오 ExtraBold — 직선을 그대로 살린 각진 네모꼴.
+                    획 끝이 칼로 벤 듯 각지고 카운터가 좁아 제목에서 가장 예리하다.
+                    섹션 타이틀 전용. v244p 의 Paperlogy 700 은 둥글고 무른 결이라 걷어냈다.
    숫자·라벨·모노 Azeret Mono (variable 100—900) — 네모반듯한 모노,
                     ‘0’이 비어 있다(점·생뼕 없음).
    마스트헤드 HOME  MVLD Display (Poppins Black 서브셋) — 그대로.
@@ -19,8 +19,8 @@
    모두 한글 상용 2,350자 + 실제 쓰는 글자만 서브셋했다. 합계 약 1.1MB.
    ────────────────────────────────────────────────────────────────── */
 @font-face {
-  font-family: 'Paperlogy';
-  src: url('../fonts/Paperlogy-700.woff2') format('woff2');
+  font-family: 'NanumSquare Neo';
+  src: url('../fonts/NanumSquareNeo-ExtraBold.woff2') format('woff2');
   font-weight: 700;
   font-style: normal;
   font-display: block;
@@ -115,7 +115,7 @@
 
   --sans: 'IBM Plex Sans KR', 'WTHP Symbols', 'Apple SD Gothic Neo', 'Malgun Gothic', -apple-system, system-ui, sans-serif;
   --mono: 'Azeret Mono', 'IBM Plex Sans KR', 'WTHP Symbols', ui-monospace, SFMono-Regular, Menlo, monospace;
-  --display: 'Paperlogy', 'IBM Plex Sans KR', 'WTHP Symbols', 'Apple SD Gothic Neo', sans-serif;
+  --display: 'NanumSquare Neo', 'IBM Plex Sans KR', 'WTHP Symbols', 'Apple SD Gothic Neo', sans-serif;
 
   --gut: 72px;
   --maxw: 1240px;
@@ -939,11 +939,11 @@ body[data-view="mobile"] #discography { scroll-margin-top: 24px; }
   grid-area: title;
   font-family: var(--display);
   font-size: 42px; line-height: 1.05; letter-spacing: -.025em;
-  font-weight: 700;   /* v244p — Paperlogy 700. v232 의 900 은 Gasoek One 에서 뭉개져 걷어냈다 */
+  font-weight: 700;   /* v245p — NanumSquare Neo ExtraBold. v244p 의 Paperlogy 700 은 둥글고 무뎌 걷어냈다 */
   display: flex; align-items: baseline; gap: 18px; flex-wrap: wrap;
 }
 .t-num { font-family: var(--mono); font-size: 24px; font-weight: 500; letter-spacing: .02em; }
-.t-ko { font-weight: 700; }   /* v244p — 섹션 제목 한글 굵기 (Paperlogy 700) */
+.t-ko { font-weight: 700; }   /* v245p — 섹션 제목 한글 굵기 (NanumSquare Neo ExtraBold) */
 .sec-sub {
   grid-area: sub;
   font-size: 14px; line-height: 1.85; color: var(--ink-2);
