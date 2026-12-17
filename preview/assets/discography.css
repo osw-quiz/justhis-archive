@@ -2484,3 +2484,34 @@ body[data-view="mobile"] .la-px { font-size: 17px; padding: 0 2px 4px; }
 .ly-l.is-gap { margin: 6px 0; }
 body[data-view="mobile"] .ly-l.is-sec { margin-top: 22px; font-size: 9.5px; letter-spacing: .12em; }
 body[data-view="mobile"] .ly-l.is-gap { margin: 5px 0; }
+
+/* ══════════════════════════════════════════════════════════════
+   v257p (#22939) · 전환 바의 드롭다운은 움직이지 않는다
+   이전/다음 제목 길이가 달라질 때마다 가운데가 좌우로 흔들리던 것을
+   `minmax(0,1fr) auto minmax(0,1fr)` 세 칸 그리드로 고정한다.
+   ══════════════════════════════════════════════════════════════ */
+.ly-albs {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  column-gap: 10px;
+}
+.ly-albs .ly-albbtn { min-width: 0; }
+.ly-albs .ly-albbtn.is-prev { justify-self: start; overflow: hidden; }
+.ly-albs .ly-albbtn.is-next { justify-self: end; overflow: hidden; }
+.ly-albs .ly-albbtn .t { flex: 0 1 auto; min-width: 0; max-width: 168px; }
+.ly-albs .ly-albsel {
+  flex: 0 0 auto;
+  justify-self: center;
+  justify-content: center;
+  width: auto;
+  max-width: 100%;
+}
+.ly-albs .ly-albsel .selwrap { max-width: min(100%, 380px); }
+
+body[data-view="mobile"] .ly-albs {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  column-gap: 4px;
+}
+body[data-view="mobile"] .ly-albs .ly-albbtn { overflow: hidden; }
