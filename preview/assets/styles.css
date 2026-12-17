@@ -934,7 +934,11 @@ body[data-view="mobile"] #discography { scroll-margin-top: 24px; }
   font-size: 42px; line-height: 1.05; letter-spacing: -.025em;
   font-weight: 900;
 }
-.t-ko { font-weight: 900; }   /* v240 그대로 — 섹션 제목 한글 굵기 */
+.t-ko, .t-en { font-weight: 900; }   /* v240 그대로 — 섹션 제목 굵기 */
+/* v251p — 01~07 제목이 한글이서 영문(Space Grotesk 300—700 변수라 900은 700으로 떨어진다)으로
+   바뀌었다. 긴 낱말(DISCOGRAPHY·SUBMISSIONS)이 모바일 390에서 접히지 않도록
+   제목은 한 줄 고정·가로 넘침 없음으로 둔다. */
+.sec-title { white-space: nowrap; }
 .sec-sub {
   grid-area: sub;
   font-size: 14px; line-height: 1.85; color: var(--ink-2);

@@ -984,15 +984,12 @@
      (v247p: 제목 옆 옆말(.t-num)을 걷어 이제 제목은 건드리지 않는다) */
   var secTxt = null;
   function cacheSecText() {
-    var pc = $('.dg .sec-sub .sub-pc'), mb = $('.dg .sec-sub .sub-mb');
-    secTxt = {
-      pc: pc, mb: mb,
-      pc0: pc ? pc.innerHTML : '', mb0: mb ? mb.innerHTML : ''
-    };
+    var el = $('.dg .sec-sub');
+    secTxt = { el: el, el0: el ? el.innerHTML : '' };
   }
-  var FEAT_PC = '2010년부터 2026년까지 다른 아티스트 앨범에 피처링으로 참여한 145곡.<br>' +
-    '앨범·발매일·커버는 iTunes·VIBE·Melon 발매 정보, 링크는 유튜브 공식 영상.';
-  var FEAT_MB = '2010~2026년 다른 아티스트 앨범에 피처링으로 참여한 145곡.';
+  /* v251p — 부연설명이 PC·모바일 한 문장으로 통일돼(.sub-pc/.sub-mb 없음)
+     피처링 모드에서도 같은 한 줄 톤으로만 바꾼다 */
+  var FEAT_SUB = '피처링 참여곡 목록.';
 
   /* 피처링 모드에서는 좌우 화살표·카운터가 의미가 없다 — 감추고 머리말 숫자·설명문을 바꿔 단다 */
   function syncFeatChrome() {
@@ -1001,8 +998,7 @@
     if (nav) nav.hidden = feat;
     var meta = document.getElementById('dg-meta');
     if (meta) meta.textContent = feat ? (FEAT.length + ' FEATURING TRACKS') : (N + ' RELEASES');
-    if (secTxt && secTxt.pc) secTxt.pc.innerHTML = feat ? FEAT_PC : secTxt.pc0;
-    if (secTxt && secTxt.mb) secTxt.mb.innerHTML = feat ? FEAT_MB : secTxt.mb0;
+    if (secTxt && secTxt.el) secTxt.el.innerHTML = feat ? FEAT_SUB : secTxt.el0;
     document.body.classList.toggle('dg-feat-on', feat);
   }
 
