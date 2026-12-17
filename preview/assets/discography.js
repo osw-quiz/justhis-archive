@@ -1878,6 +1878,13 @@
   function laOpen(mode) {
     var p = laPanelEl();
     if (!p) return;
+    /* 제보 게시판에서 이미 운영자로 들어와 있으면(localStorage PIN) 한 번만 조용히 확인한다 */
+    if (AN.pin && !AN.adminOk && !AN.pinChecked) {
+      AN.pinChecked = true;
+      laRpc('admin_verify_pin', { p_pin: AN.pin }).then(function (ok) {
+        if (ok === true) { AN.adminOk = true; if (LA_ON && AN.mode === 'view') laRender(); }
+      }).catch(function () {});
+    }
     LA_ON = true;
     AN.mode = mode || 'view';
     p.hidden = false;
