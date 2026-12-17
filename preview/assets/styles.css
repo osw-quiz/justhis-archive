@@ -987,6 +987,8 @@ body:not([data-view="mobile"]) .sec-sub { max-width: none; }
 .tl-toggle {
   grid-area: toggle;
   align-self: end;
+  /* v252p (#22207) — “— Motherfucker —” 밑에서 너무 붙어 있던 버튼을 28px 띄운다 */
+  margin-top: 28px;
   display: inline-flex; align-items: center; justify-content: space-between; gap: 28px;
   border: 1px solid var(--accent);
   background: var(--accent); color: #050505;
