@@ -2565,7 +2565,10 @@ body[data-view="mobile"] .la-item { grid-template-columns: auto minmax(0, 1fr) a
    ══════════════════════════════════════════════════════════════ */
 .feat-sort {
   display: flex; align-items: baseline; gap: 22px;
-  padding: 2px 2px 14px;
+  /* 목록(.dg-feat-in)과 같은 폭·여백 위에 서야 탭 아래에서 좌우가 맞는다 */
+  max-width: calc(var(--maxw) - var(--gut) * 2);
+  width: 100%; margin: 0 auto; box-sizing: border-box;
+  padding: 2px calc(var(--gut) + 2px) 12px;
 }
 .feat-sort button,
 .ly-fsort button {
