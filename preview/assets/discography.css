@@ -1872,8 +1872,8 @@ body[data-view="pc"].la-on .ly-scroll { padding-right: 28px; }
 /* 모바일 — 화면 아래 시트 */
 body[data-view="mobile"].la-on .ly-scroll { padding-bottom: calc(58vh + 20px); }
 body[data-view="mobile"] .la-panel {
-  position: fixed; left: 0; right: 0; bottom: 0; z-index: 80;
-  max-height: 58vh;
+  position: fixed; left: 0; right: 0; bottom: var(--la-kb, 0px); z-index: 80;
+  max-height: min(58vh, calc(100% - 96px));
   border-left: 0; border-top: 1px solid var(--ink);
   box-shadow: 0 -18px 40px rgba(0, 0, 0, .34);
   transform: translateY(14px);

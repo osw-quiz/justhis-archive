@@ -1890,7 +1890,7 @@
     p.hidden = false;
     document.body.classList.add('la-on');
     laRender();
-    requestAnimationFrame(function () { p.classList.add('is-open'); });
+    requestAnimationFrame(function () { p.classList.add('is-open'); laKeyboard(); });
   }
   function laClose(keepSel) {
     var p = laPanelEl();
@@ -1903,6 +1903,7 @@
     if (!keepSel) { AN.sel = null; laSelPaint(); }
     var box = document.getElementById('ly-scroll');
     if (box) box.classList.remove('la-sel-on');
+    laKeyboard();
   }
 
   function laSelect(key, s, e) {
@@ -2191,9 +2192,27 @@
     });
   }
 
+  /* 모바일 키보드가 올라오면 시트가 그 위로 올라오게 — iOS/안드로이드 공통
+     (visualViewport 가 줄어든 만큼만큼 bottom 을 띄운다. 키보드가 없으면 0) */
+  function laKeyboard() {
+    var root = document.documentElement;
+    if (!root || document.body.dataset.view !== 'mobile' || !window.visualViewport) {
+      if (root) root.style.setProperty('--la-kb', '0px');
+      return;
+    }
+    var vv = window.visualViewport;
+    var kb = Math.round(window.innerHeight - (vv.height + vv.offsetTop));
+    root.style.setProperty('--la-kb', (kb > 90 && LA_ON) ? kb + 'px' : '0px');
+  }
+
   function laInitPanel() {
     var p = laPanelEl();
     if (!p) return;
+    if (window.visualViewport && !window._laKbBound) {
+      window._laKbBound = true;
+      window.visualViewport.addEventListener('resize', laKeyboard);
+      window.visualViewport.addEventListener('scroll', laKeyboard);
+    }
     var px = document.getElementById('la-px');
     if (px) px.addEventListener('click', function () { laClose(false); });
     var cnt = document.getElementById('ly-count');
