@@ -2054,3 +2054,54 @@ body[data-theme="light"] .la-cat.c-punch { background: rgba(255, 107, 19, .14); 
 
 body[data-view="mobile"] .la-tx { font-size: 12px; line-height: 1.68; }
 body[data-view="mobile"] .la-item { grid-template-columns: auto auto; }
+
+/* ══════════════════════════════════════════════════════════════
+   v256p (#22727) · 해석을 달 수 있다는 걸 처음부터 보이게
+   해석이 하나도 없는 곡에서도 ① 트랙 머리에 `+ 해석 달기` 상시 버튼,
+   ② 가사 본문 맨 위 얇은 안내 1줄, ③ PC 줄 hover 끝의 은은한 `+`.
+   기존 톤(모서리 0·헤어라인·모노 라벨·#FF6B13 포인트)만 쓴다.
+   ══════════════════════════════════════════════════════════════ */
+
+/* ── ① 트랙 머리 — 제목·시간·↗ 옆 상시 버튼 ─────────────── */
+.ly-trkh .ly-trk-add {
+  flex: 0 0 auto; align-self: center;
+  display: inline-flex; align-items: center; gap: 3px;
+  height: 22px; padding: 0 7px 1px;
+  margin-left: 2px;
+  border: 1px solid var(--hair-2); background: none;
+  font-family: var(--mono); font-size: 8.5px; letter-spacing: .02em;
+  color: var(--dim); white-space: nowrap;
+  transition: background .18s ease, color .18s ease, border-color .18s ease;
+}
+.ly-trk-add > span { font-size: 10px; line-height: 1; margin-top: -1px; color: var(--accent-ink); transition: color .18s ease; }
+.ly-trk-add:hover, .ly-trk-add:focus-visible { background: var(--accent); border-color: var(--accent); color: #050505; }
+.ly-trk-add:hover > span, .ly-trk-add:focus-visible > span { color: #050505; }
+.ly-trk-add:focus-visible { outline: 1px solid var(--accent); outline-offset: 2px; }
+body[data-view="mobile"] .ly-trk-add { height: 21px; padding: 0 5px 1px; font-size: 8px; letter-spacing: 0; }
+
+/* ── ② 가사 본문 맨 위 안내 1줄 ─────────────────────────── */
+.ly-tx.has-hint { padding-top: 10px; }
+.ly-hint {
+  display: flex; align-items: center; gap: 7px;
+  margin: 0 0 13px;
+  font-family: var(--mono); font-size: 9px; letter-spacing: -.01em; line-height: 1.7;
+  color: var(--dim);
+}
+.ly-hint::before { content: ''; flex: 0 0 auto; width: 14px; height: 1px; background: var(--accent); opacity: .55; }
+.ly-hint-mb { display: none; }
+body[data-view="mobile"] .ly-tx.has-hint { padding-top: 9px; }
+body[data-view="mobile"] .ly-hint { margin-bottom: 11px; font-size: 8.5px; letter-spacing: -.01em; }
+body[data-view="mobile"] .ly-hint-pc { display: none; }
+body[data-view="mobile"] .ly-hint-mb { display: inline; }
+
+/* ── ③ PC — 줄 hover 끝의 `+` ──────────────────────────── */
+body[data-view="pc"] .ly-l { position: relative; }
+body[data-view="pc"] .ly-l::after {
+  content: '+';
+  position: absolute; top: 1px; right: -14px;
+  font-family: var(--mono); font-size: 10px; line-height: 1.9;
+  color: var(--accent-ink); opacity: 0;
+  transition: opacity .16s ease; pointer-events: none;
+}
+body[data-view="pc"] .ly-l:hover::after { opacity: .62; }
+@media (hover: none) { body[data-view="pc"] .ly-l::after { display: none; } }

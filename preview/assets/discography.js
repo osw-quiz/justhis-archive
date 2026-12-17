@@ -1376,7 +1376,7 @@
      가사를 한 창에서 이어 읽는다. 연주·인터미션처럼 가사가 없는 트랙은 `가사 없음`.
      ────────────────────────────────────────────────────────────── */
   var LY = null, LYWAIT = null, LYREL = -1, LYBACK = null;
-  var lyTick = false, LYCUR = -1;
+  var lyTick = false, LYCUR = -1, LYHINT = '';
 
   /* 제목 정규화 — 두 단계로 맞춘다.
      full: 괄호 안 feat 만 떼고 (Interlude) 같은 표기는 남긴다 → Slump ↔ Slump (Interlude) 구분
@@ -1498,17 +1498,24 @@
   function lyTrackHTML(t, i) {
     var s = t._ly ? LY[t._ly] : null;
     var lines = (s && s.lines && s.lines.length) ? s.lines : null;
+    var isHint = !!t._ly && t._ly === LYHINT;
     var out = '<section class="ly-trk" id="ly-trk-' + i + '">' +
       '<header class="ly-trkh">' +
         '<span class="ly-trk-n">' + String(i + 1).padStart(2, '0') + '</span>' +
         '<h3 class="ly-trk-t">' + esc(t.title) + '</h3>' +
         '<span class="ly-trk-d">' + esc(t.dur || '') + '</span>' +
         (t.yt ? '<a class="ly-trk-a" href="' + esc(t.yt) + '" target="_blank" rel="noopener noreferrer" aria-label="유튜브에서 듣기">↗</a>' : '') +
+        /* v256p (#22727) — 해석이 하나도 없는 곡에서도 바로 보이게, 트랙 머리에 상시 버튼 */
+        (lines ? '<button class="ly-trk-add" type="button" data-la-add="' + i + '" aria-label="' + esc(t.title) + ' 가사에 해석 달기">' +
+          '<span aria-hidden="true">+</span> 해석 달기</button>' : '') +
       '</header>';
     if (lines) {
       /* v255p — 줄마다 스팬으로 나눠 해석 하이라이트·클릭·구간 선택의 단위로 쓴다.
-         빈 줄은 제로폭 문자로 높이를 지킨다(가사 줄 간격 그대로). */
-      out += '<div class="ly-tx" data-key="' + esc(t._ly || '') + '">' +
+         빈 줄은 제로폭 문자로 높이를 지킨다(가사 줄 간격 그대로).
+         v256p — 가사 본문 맨 위에 얇은 안내 1줄(앨범당 한 번, 첫 가사 트랙). */
+      out += '<div class="ly-tx' + (isHint ? ' has-hint' : '') + '" data-key="' + esc(t._ly || '') + '">' +
+        (isHint ? '<p class="ly-hint"><span class="ly-hint-pc">가사 줄을 클릭·드래그해 해석 보기·작성</span>' +
+          '<span class="ly-hint-mb">가사 줄을 탭해 해석 보기·작성</span></p>' : '') +
         lines.map(function (ln, j) {
           return '<span class="ly-l" data-l="' + (j + 1) + '">' + esc(ln || '\u200b') + '</span>';
         }).join('') + '</div>';
@@ -1532,6 +1539,12 @@
 
     function paint() {
       lyData(r);
+      /* v256p — 안내 1줄은 앨범에서 첫 번째로 가사가 있는 트랙 위에만 둔다(곡마다 반복하면 시끄럽다) */
+      LYHINT = '';
+      for (var hi = 0; hi < r.tracks.length; hi++) {
+        var ht = r.tracks[hi];
+        if (ht._ly && LY[ht._ly] && LY[ht._ly].lines && LY[ht._ly].lines.length) { LYHINT = ht._ly; break; }
+      }
       /* v254 (#22566) — 머리 줄은 아티스트·발매일만(오른쪽 정렬), `수록 N곡 중 N곡 가사` 제거 */
       if (sub) sub.textContent = r.artist + ' · ' + r.date.replace(/-/g, '.');
       if (nav) {
@@ -1663,6 +1676,8 @@
       if (t.closest('#ly-close') || t.closest('.ly-back')) { lyClose(); return; }
       if (t.closest('#ly-prev-alb')) { lyAlbumGo(LYREL - 1); return; }
       if (t.closest('#ly-next-alb')) { lyAlbumGo(LYREL + 1); return; }
+      var addBtn = t.closest('[data-la-add]');
+      if (addBtn) { laAddTrack(+addBtn.getAttribute('data-la-add')); return; }
       var go = t.closest('[data-ly-go]');
       if (go) {
         var i = +go.getAttribute('data-ly-go');
@@ -1906,14 +1921,54 @@
     laKeyboard();
   }
 
-  function laSelect(key, s, e) {
+  function laSelect(key, s, e, mode) {
     if (!key) return;
     AN.sel = { key: key, s: Math.max(1, Math.min(s, e)), e: Math.max(s, e) };
     laSelPaint();
-    laOpen('view');
+    if (mode === 'form' && !AN.form) AN.form = { cat: '비하인드', nick: '', body: '', busy: false, msg: '' };
+    laOpen(mode || 'view');
     /* 패널(모바일 시트)이 자리를 잡은 뒤에 고른 줄이 가려지지 않게 다시 맞춘다 */
     requestAnimationFrame(function () { laReveal(false); });
     setTimeout(function () { laReveal(true); }, 90);
+  }
+
+  /* v256p (#22727) — 트랙 머리의 `+ 해석 달기`.
+     지금 보고 있는 줄(헤더에 가리지 않은 첫 줄)이 이 곡의 것이면 그 줄,
+     아니면 이 곡의 첫 가사 줄을 골라 바로 작성 폼을 연다. */
+  function laVisibleLine(key) {
+    var box = document.getElementById('ly-scroll');
+    if (!box) return 0;
+    var tx = box.querySelector('.ly-tx[data-key="' + String(key).replace(/"/g, '\\"') + '"]');
+    if (!tx) return 0;
+    var els = $$('.ly-l', tx), line = box.getBoundingClientRect().top + 56, i;
+    if (!els.length) return 0;
+    for (i = 0; i < els.length; i++) if (els[i].getBoundingClientRect().bottom > line) break;
+    if (i >= els.length) i = els.length - 1;
+    /* 가리지 않은 첫 줄 — 구간이 걸쳐 있거나 고른 줄이 보이면 그쪽을 따른다 */
+    if (AN.sel && AN.sel.key === key && AN.sel.s >= 1) {
+      var cur = els[AN.sel.s - 1];
+      if (cur && cur.getBoundingClientRect().bottom > box.getBoundingClientRect().top + 8) return AN.sel.s;
+    }
+    return i + 1;
+  }
+
+  function laAddTrack(i) {
+    var r = REL[LYREL];
+    if (!r || !r.tracks[i]) return;
+    var t = r.tracks[i], sec = t._ly ? LY[t._ly] : null;
+    var lines = (sec && sec.lines) ? sec.lines : null;
+    if (!lines || !lines.length) return;
+    var n = laVisibleLine(t._ly);
+    /* 빈 줄이 걸리면 위아래로 가장 가까운 가사 줄로 옮긴다 */
+    var j;
+    if (!String(lines[n - 1] || '').trim()) {
+      var found = 0;
+      for (j = n - 1; j < lines.length && !found; j++) if (String(lines[j] || '').trim()) found = j + 1;
+      for (j = n - 2; j >= 0 && !found; j--) if (String(lines[j] || '').trim()) found = j + 1;
+      n = found || 1;
+    }
+    AN.form = { cat: '비하인드', nick: '', body: '', busy: false, msg: '' };
+    laSelect(t._ly, n, n, 'form');
   }
 
   /* 고른 줄을 지금 보이는 가사 영역 안으로 — 모바일에서는 시트 위쪽까지만 유효 */
