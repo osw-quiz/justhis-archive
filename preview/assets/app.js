@@ -376,7 +376,7 @@
   var getArchivePage = function () {
     return document.body.dataset.view === 'mobile' ? 5 : 3;
   };
-  var getSrcPage = function () { return isPC() ? 6 : 3; };
+  var getSrcPage = function () { return isPC() ? 4 : 3; };
 
   /* v186 · 03/아카이브도 띄어쓰기를 무시해 찾고 관련성 순('rel')으로 세운다.
      검색어가 없을 때는 기존처럼 최신순('desc')이 기본이다. */
@@ -532,7 +532,7 @@
                 '<span class="xp-veil" aria-hidden="true"></span>' +
                 '<span class="xp-top"><i class="xp-ava" aria-hidden="true">▶</i><span class="xp-ch">' + esc(it.channel || 'YouTube') + '</span></span>' +
               '</span>' +
-              '<span class="xp-sub">' + esc(src) + ', ' + footLabel(it) + ' 열기</span>' +
+              '<span class="xp-sub">' + esc(src) + ' · ' + footLabel(it) + ' 열기 ↗</span>' +
             '</a>'
           : '<a class="card-mob-ext" href="' + href + '" target="_blank" rel="noopener">' +
               '<span>' + esc(src) + '</span>' +
@@ -574,9 +574,9 @@
         '<div class="c-top"><span class="c-n">[' + it.n + ']</span>' +
         '<span class="c-cat">' + (it.catKo || it.catEn || '') + '</span>' +
         (it.ev ? '<span class="c-ev">' + it.ev + '</span>' : '') +
-        thumbHtml +
         '</div>' +
         '<h3>' + esc(it.title) + '</h3>' +
+        thumbHtml +
         (isMeta
           ? '<p class="c-kind">' + esc(kind) + '</p>'
           : '<p class="c-q">' + (it.quote ? '“' : '') + sentLines(body).map(esc).join('<br>') + (it.quote ? '”' : '') + '</p>') +
@@ -613,7 +613,7 @@
       for (var i = 0; i < rest; i++) {
         var f = document.createElement('div');
         f.className = 'cfiller';
-        f.textContent = i === rest - 1 ? list.length + '건 중 ' + sliced.length + '건' : '';
+        f.textContent = i === rest - 1 ? '— ' + list.length + '건 중 ' + sliced.length + '건 —' : '';
         grid.appendChild(f);
       }
     }
@@ -648,10 +648,10 @@
       /* v237 — `q` 는 이 함수의 지역 변수가 아니라 #q 입력 요소를 가리키는 전역이었다.
          그래서 검색어가 비어도 `‘’ 검색 ·` 이 늘 붙었다. 지금 검색어로만 판단한다. */
       var hasQ = !!state.q.trim();
-      res.innerHTML = (hasQ ? '‘<b>' + esc(state.q.trim()) + '</b>’ 검색 ' : '') +
+      res.innerHTML = (hasQ ? '‘<b>' + esc(state.q.trim()) + '</b>’ 검색 · ' : '') +
         '<b>' + list.length + '</b>건' +
-        (state.cat === 'all' && !hasQ ? '' : '<span class="rs-part">전체 ' + counts.all + '건</span>') +
-        ' <span class="rs-part">' + (state.sort === 'rel' ? '관련성순' : state.sort === 'desc' ? '최신순' : '오래된순') + '</span>';
+        (state.cat === 'all' && !hasQ ? '' : ' / 전체 ' + counts.all + '건') +
+        ' · ' + (state.sort === 'rel' ? '관련성순' : state.sort === 'desc' ? '최신순' : '오래된순');
     }
     syncMobileMeta(list.length);
     /* 새로 렌더된 카드도 같은 페이드 리듬으로 (28ms 스태거) */
@@ -762,7 +762,7 @@
         '<div class="src-xp"><div class="src-xp-clip"><div class="src-xp-card">' +
           '<a class="src-xp-hit" href="' + it.url + '" target="_blank" rel="noopener">' + thumb +
             '<span class="src-xp-foot"><span class="src-xp-meta">' + meta + '</span>' +
-            '<span class="src-xp-go">원문 열기</span></span></a>' +
+            '<span class="src-xp-go">원문 열기 ↗</span></span></a>' +
         '</div></div></div></li>';
       }).join('') + '</ol>';
     }
@@ -1041,7 +1041,7 @@
       if (animTimer) { clearTimeout(animTimer); animTimer = null; }
       if (openTimer) { clearTimeout(openTimer); openTimer = null; }
       tlBtn.setAttribute('aria-expanded', String(open));
-      ttTx.textContent = '연대기 ' + (open ? '접기' : '펼치기');
+      ttTx.textContent = '핵심 타임라인 ' + (open ? '접기' : '펼치기');
       tlBtn.querySelector('.tt-glyph').textContent = open ? '−' : '+';
 
       var still = instant || REDUCE || document.body.dataset.view === 'mobile';
@@ -1157,6 +1157,7 @@
     var adminPin = '';
     var adminOn = false;
     var opDrafts = {};
+    var opOpen = {};               /* v243p — 지금 운영자 패널이 열린 제보 id */
     try { adminPin = localStorage.getItem(ADMIN_LS_KEY) || ''; } catch (e) {}
 
     function sbHeaders(extra) {
@@ -1176,7 +1177,9 @@
           try { data = t ? JSON.parse(t) : null; } catch (e) {}
           if (!r.ok) {
             var m = (data && (data.message || data.hint)) || t || ('HTTP ' + r.status);
-            throw new Error(m);
+            var err = new Error(m);
+            if (data && data.code) err.code = data.code;
+            throw err;
           }
           return data;
         });
@@ -1204,7 +1207,7 @@
       if (s.source_url) {
         var label = esc(s.source_title || '출처 링크');
         var tsText = s.source_timestamp ? ' (' + esc(s.source_timestamp) + ')' : '';
-        linkHtml = ' <a class="bd-link" href="' + esc(s.source_url) + '" target="_blank" rel="noopener">' + label + tsText + '</a>';
+        linkHtml = ' <a href="' + esc(s.source_url) + '" target="_blank" rel="noopener" style="color:var(--tone-music,#0158B9);text-decoration:underline;margin-left:6px;">🔗 ' + label + tsText + '</a>';
       }
       var replyHtml = '';
       if (s.admin_reply) {
@@ -1215,17 +1218,28 @@
           '</div>';
       }
       var opHtml = '';
+      var opHint = '';
+      var opOpenNow = adminOn && !!opOpen[s.id];
       if (adminOn) {
+        opHint = '<button class="bd-op-hint" type="button" data-op="toggle" aria-expanded="' + (opOpenNow ? 'true' : 'false') + '">' + (opOpenNow ? '닫기' : '관리') + '</button>';
         var draft = Object.prototype.hasOwnProperty.call(opDrafts, s.id) ? opDrafts[s.id] : (s.admin_reply || '');
-        opHtml = '<div class="bd-op">' +
-          '<div class="bd-op-row"><span class="bd-op-lb">도장</span><div class="bd-op-stamps">' +
+        opHtml = '<div class="bd-op"' + (opOpenNow ? '' : ' hidden') + '>' +
+          '<div class="bd-op-row"><span class="bd-op-lb">STAMP</span><div class="bd-op-stamps">' +
           STAMPS.map(function (x) {
             return '<button type="button" class="op-stamp' + (st === x ? ' is-on' : '') + '" data-op="stamp" data-status="' + esc(x) + '" aria-pressed="' + (st === x ? 'true' : 'false') + '">' + esc(x) + '</button>';
           }).join('') +
           '</div></div>' +
-          '<div class="bd-op-row bd-op-reply"><span class="bd-op-lb">답글</span>' +
+          '<div class="bd-op-row bd-op-reply"><span class="bd-op-lb">REPLY</span>' +
           '<textarea class="op-reply-in" rows="1" maxlength="2000" placeholder="운영자 답글을 입력하세요" aria-label="운영자 답글">' + esc(draft) + '</textarea>' +
           '<button type="button" class="op-save" data-op="reply">저장</button>' +
+          '</div>' +
+          '<div class="bd-op-row bd-op-del"><span class="bd-op-lb">DELETE</span>' +
+          '<button type="button" class="op-del" data-op="del">삭제</button>' +
+          '<span class="op-del-confirm" hidden>' +
+            '<span class="op-del-q">정말 삭제?</span>' +
+            '<button type="button" class="op-del-yes" data-op="del-yes">삭제 확인</button>' +
+            '<button type="button" class="op-del-no" data-op="del-no">취소</button>' +
+          '</span>' +
           '</div>' +
           '<p class="bd-op-msg" role="status" aria-live="polite"></p>' +
           '</div>';
@@ -1236,7 +1250,7 @@
         '<span class="bd-cat">' + cat + '</span>' +
         '<p class="bd-tx">' + body + linkHtml + '</p>' +
         '<span class="bd-side"><span class="bd-stamp ' + stampClass(st) + '" title="제보 상태: ' + esc(st) + '">' + esc(st) + '</span>' +
-        '<span class="bd-nick">' + nick + '</span></span>' +
+        '<span class="bd-nick">' + nick + '</span>' + opHint + '</span>' +
         replyHtml + opHtml +
         '</li>';
     }
@@ -1245,21 +1259,49 @@
       var tas = document.querySelectorAll('#bd-list .op-reply-in');
       for (var i = 0; i < tas.length; i++) {
         var ta = tas[i];
+        var panel = ta.closest ? ta.closest('.bd-op') : null;
+        if (panel && panel.hidden) continue;   /* 접힌 패널의 입력칸은 재지 않는다 */
         ta.style.height = 'auto';
         ta.style.height = Math.max(34, ta.scrollHeight) + 'px';
       }
     }
 
+    /* v243p — 운영자 패널은 제보 행을 눌렀을 때 그 항목만 연다(다시 누르거나 다른 항목을 누르면 접힘).
+       접혀 있어도 입력 중인 초안은 opDrafts 에 남고, 다시 열면 그대로 돌아온다. */
+    function setOpOpen(id, open) {
+      var rows = document.querySelectorAll('#bd-list .bd-row[data-id]');
+      for (var i = 0; i < rows.length; i++) {
+        var rid = rows[i].getAttribute('data-id');
+        var on = !!open && rid === id;
+        if (on) opOpen[rid] = true; else delete opOpen[rid];
+        var panel = rows[i].querySelector('.bd-op');
+        if (panel) panel.hidden = !on;
+        rows[i].classList.toggle('is-op-open', on);
+        var hint = rows[i].querySelector('.bd-op-hint');
+        if (hint) {
+          hint.setAttribute('aria-expanded', on ? 'true' : 'false');
+          hint.textContent = on ? '닫기' : '관리';
+        }
+        if (on) {
+          var ta = rows[i].querySelector('.op-reply-in');
+          if (ta) { ta.style.height = 'auto'; ta.style.height = Math.max(34, ta.scrollHeight) + 'px'; }
+        }
+      }
+    }
+
+    function toggleOp(id) { setOpOpen(id, !opOpen[id]); }
+
     function renderSubs() {
       var bdList = document.getElementById('bd-list');
       var metaCount = document.getElementById('bd-meta-count');
       if (!bdList) return;
+      if (!adminOn) opOpen = {};
       if (subRows.length > 0) {
         bdList.innerHTML = subRows.map(function (r, i) { return renderSubRow(r, subRows.length - i); }).join('');
-        if (metaCount) metaCount.textContent = subRows.length;
+        if (metaCount) metaCount.textContent = subRows.length + ' ENTRIES';
       } else {
         bdList.innerHTML = '<li class="bd-row bd-row-empty" style="grid-column:1/-1;padding:24px 12px;text-align:center;color:var(--dim);font-size:12px;list-style:none;display:block;">아직 등록된 제보가 없습니다. 첫 제보를 남겨 주세요.</li>';
-        if (metaCount) metaCount.textContent = '0';
+        if (metaCount) metaCount.textContent = '0 ENTRIES';
       }
       resizeOpInputs();
     }
@@ -1283,6 +1325,7 @@
     function updateOpUI() {
       var btn = document.getElementById('op-toggle');
       var out = document.getElementById('op-logout');
+      document.body.classList.toggle('admin-on', !!adminOn);
       if (btn) {
         btn.classList.toggle('is-on', adminOn);
         btn.textContent = adminOn ? '운영자 ON' : '운영자';
@@ -1374,6 +1417,19 @@
       });
       bdListEl.addEventListener('click', function (e) {
         if (!adminOn) return;
+        var tgt = e.target;
+        var row = tgt && tgt.closest ? tgt.closest('.bd-row[data-id]') : null;
+        if (!row) return;
+        var id = row.getAttribute('data-id');
+        if (!id) return;
+        var tg = tgt.closest ? tgt.closest('[data-op="toggle"]') : null;
+        if (tg) { toggleOp(id); return; }
+        /* 패널 안의 버튼·입력칸·링크, 본문 링크를 누를 때는 접지 않는다 */
+        if (tgt.closest('a, button, input, textarea, select, label')) return;
+        toggleOp(id);
+      });
+      bdListEl.addEventListener('click', function (e) {
+        if (!adminOn) return;
         var btn = e.target && e.target.closest ? e.target.closest('button[data-op]') : null;
         if (!btn) return;
         var li = btn.closest('.bd-row');
@@ -1385,6 +1441,60 @@
         if (!row) return;
         var opMsgEl = opEl.querySelector('.bd-op-msg');
         var kind = btn.getAttribute('data-op');
+        if (kind === 'del' || kind === 'del-no') {
+          var delBtn0 = opEl.querySelector('.op-del');
+          var delConfirm = opEl.querySelector('.op-del-confirm');
+          if (kind === 'del') {
+            if (delBtn0) delBtn0.hidden = true;
+            if (delConfirm) delConfirm.hidden = false;
+            if (opMsgEl) opMsgEl.textContent = '';
+            var delYes0 = opEl.querySelector('.op-del-yes');
+            if (delYes0) { try { delYes0.focus(); } catch (e0) {} }
+          } else {
+            if (delConfirm) delConfirm.hidden = true;
+            if (delBtn0) { delBtn0.hidden = false; try { delBtn0.focus(); } catch (e1) {} }
+            if (opMsgEl) opMsgEl.textContent = '';
+          }
+          return;
+        }
+        if (kind === 'del-yes') {
+          var delAll = opEl.querySelectorAll('button');
+          for (var db = 0; db < delAll.length; db++) delAll[db].disabled = true;
+          btn.textContent = '삭제 중…';
+          if (opMsgEl) { opMsgEl.textContent = '삭제 중…'; opMsgEl.style.color = 'var(--dim)'; }
+          rpcCall('admin_delete_submission', { p_pin: adminPin, p_id: id })
+            .then(function (res) {
+              if (!res || res.deleted !== true || String(res.id) !== id) throw new Error('빈 응답');
+              var kept = [];
+              for (var n = 0; n < subRows.length; n++) { if (subRows[n].id !== id) kept.push(subRows[n]); }
+              subRows = kept;
+              delete opDrafts[id];
+              renderSubs();
+            })
+            .catch(function (err) {
+              var m = err && err.message ? err.message : '네트워크 오류';
+              var code = err && err.code ? err.code : '';
+              if (code === '42501' || /invalid admin pin/i.test(m)) {
+                adminPin = ''; adminOn = false;
+                try { localStorage.removeItem(ADMIN_LS_KEY); } catch (e2) {}
+                updateOpUI(); renderSubs(); openOpModal();
+                if (opMsg) { opMsg.textContent = 'PIN이 만료되었거나 올바르지 않습니다. 다시 입력해 주세요.'; opMsg.style.color = 'var(--tone-orange, #FF4800)'; }
+                return;
+              }
+              if (code === 'P0002' || /submission not found/i.test(m)) {
+                var left = [];
+                for (var n2 = 0; n2 < subRows.length; n2++) { if (subRows[n2].id !== id) left.push(subRows[n2]); }
+                subRows = left;
+                delete opDrafts[id];
+                renderSubs();
+                return;
+              }
+              for (var b3 = 0; b3 < delAll.length; b3++) delAll[b3].disabled = false;
+              btn.textContent = '삭제 확인';
+              if (opMsgEl) { opMsgEl.textContent = '삭제에 실패했습니다 (' + m + ').'; opMsgEl.style.color = 'var(--tone-orange, #FF4800)'; }
+            });
+          return;
+        }
         var payload = null;
         if (kind === 'stamp') {
           var nextStatus = btn.getAttribute('data-status');
@@ -1873,7 +1983,7 @@
       if (!awMore) return;
       awMore.setAttribute('aria-expanded', String(open));
       var tx = document.getElementById('aw-more-tx');
-      if (tx) tx.textContent = open ? '5건만 보기' : '전적 전체 보기';
+      if (tx) tx.textContent = open ? '수상 5건만 보기' : '수상·후보 전적 전체 보기';
       var gl = awMore.querySelector('.aw-more-glyph');
       if (gl) gl.textContent = open ? '−' : '+';
     }
@@ -1985,7 +2095,7 @@
   wire();
 
   /* 자동 버전 체크 — 새 버전 배포 시 스크롤 위치 유지하며 자동 새로고침 */
-  var SITE_VER = '242p';
+  var SITE_VER = '243p';
   (function restoreScrollAfterReload() {
     try {
       var savedY = sessionStorage.getItem('wthp_scroll_y');
@@ -2088,7 +2198,7 @@
     document.getElementById('tl-body').hidden = !openByDefault;
     document.getElementById('tl-collapsed').hidden = openByDefault;
     document.getElementById('tt-tx').textContent =
-      '연대기 ' + (openByDefault ? '접기' : '펼치기');
+      '핵심 타임라인 ' + (openByDefault ? '접기' : '펼치기');
     tlBtn.querySelector('.tt-glyph').textContent = openByDefault ? '−' : '+';
     if (openByDefault) buildAxis();
   }
@@ -2272,11 +2382,9 @@
     }
     var pending = tm.pendingVideos || 0;
     /* 두 덩이로 나눠 둔다 — PC는 `|`로 한 줄, 모바일은 두 줄로 각각 왼쪽에서 시작 */
-    setState('<span class="fig"><b>' + nfmt(vid) + '</b><em>편 영상 대사' +
-      (pending ? ' <em class="pend">색인 전 ' + nfmt(pending) + '편</em>' : '') + '</em></span>' +
-      '<span class="fig"><b>' + nfmt(seg) + '</b><em>구간</em></span>' +
-      '<span class="fig"><b>' + nfmt(songs) + '</b><em>곡 가사</em></span>' +
-      '<span class="fig"><b>' + nfmt(lines) + '</b><em>줄</em></span>');
+    setState('<span class="lstat-a">영상 대사 <b>' + nfmt(vid) + '</b>편 · <b>' + nfmt(seg) + '</b>구간' +
+      (pending ? ' <em>· 색인 전 ' + nfmt(pending) + '편</em>' : '') + '</span>' +
+      '<span class="lstat-b">가사 <b>' + nfmt(songs) + '</b>곡 · <b>' + nfmt(lines) + '</b>줄</span>');
   }
   function paintTabs() {
     if (!tabsEl) return;
@@ -2636,10 +2744,11 @@
       if (HITS[i].type === 't') { nv[HITS[i].vid] = 1; ntr++; } else { nl++; }
     }
     countEl.hidden = false;
-    countEl.innerHTML = '‘<b>' + esc(Q) + '</b>’ 검색' +
-       (ntr ? ' <span class="rs-part">영상 <b>' + Object.keys(nv).length + '</b>편, 순간 <b>' + ntr + '</b>곳</span>' : '') +
-      (nl ? ' <span class="rs-part">가사 <b>' + nl + '</b>곡</span>' : '') +
-      ' <span class="rs-part">' + ELAPSED + 'ms</span>';
+    countEl.innerHTML = '“<b>' + esc(Q) + '</b>” — ' +
+      (ntr ? '영상 <b>' + Object.keys(nv).length + '</b>편 · 순간 <b>' + ntr + '</b>곳' : '') +
+      (ntr && nl ? ' · ' : '') +
+      (nl ? '가사 <b>' + nl + '</b>곡' : '') +
+      ' <span style="opacity:.7">(' + ELAPSED + 'ms)</span>';
 
     if (!HITS.length) {
       resEl.innerHTML = '';

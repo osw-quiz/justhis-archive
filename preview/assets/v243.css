@@ -1,0 +1,236 @@
+/* Hallmark v2.0.0 · stamp
+   ════════════════════════════════════════════════════════════════════════
+   case      preview/ v243p — 라이브 v240 레이아웃을 그대로 두고, v242p 에서
+             좋았던 것만 옮긴 판. 구조·간격·색은 라이브가 기준이고 이 파일은
+             글꼴·타이포·컨트롤 표현·운영자 패널만 덮는다.
+   genre     atmospheric (dark, music, archive)
+   theme     custom — 사이트의 잉크·LIT 오렌지·코발트 그대로.
+   type      본문 IBM Plex Sans KR · 제목 Gasoek One · 숫자 Azeret Mono.
+             SUIT / Space Grotesk / Space Mono(AI 기본값) 걷어냄.
+   floor     숫자 0 에 점·빗금 없음 · 라벨은 본문 서체 · 박스 대신 밑줄 ·
+             호버 하나에 신호 하나 · focus-visible 유지.
+   waive     37 — 다섯 얼굴이 각자 한 가지 일만 한다(본문·제목·숫자·워드마크·앨범명).
+   ════════════════════════════════════════════════════════════════════════ */
+
+/* ────────────────────────────────────────────────────────────────────────
+   0. 글꼴 합성 금지 — 없는 굵기를 가짜로 만들지 않는다.
+   ──────────────────────────────────────────────────────────────────────── */
+html { font-synthesis: none; }
+
+/* ────────────────────────────────────────────────────────────────────────
+   1. 03 / ARCHIVE — 카드 머리와 출처 줄
+   번호와 분류는 배지가 아니라 색인 항목의 머리글이다. 분류의 톤(tone)은
+   남기되 바탕 상자를 걷고, 아래 출처는 버튼이 아니라 글자와 링크로.
+   ──────────────────────────────────────────────────────────────────────── */
+.c-top {
+  gap: 10px;
+  align-items: baseline;
+  padding-bottom: 14px;
+}
+.c-n {
+  font-family: var(--mono); font-size: 10.5px; font-weight: 400;
+  letter-spacing: .04em; color: var(--dim);
+}
+.c-cat {
+  margin-left: auto;
+  padding: 0; border: 0; background: transparent;
+  font-family: var(--sans); font-size: 11.5px; font-weight: 500;
+  letter-spacing: -.01em; color: var(--tone);
+  white-space: nowrap;
+}
+.card:hover .c-cat { background: transparent; filter: none; }
+.c-ev {
+  font-family: var(--sans); font-size: 11px; font-weight: 400;
+  letter-spacing: -.01em; color: var(--dim);
+  border: 0; border-left: 1px solid var(--hair-2);
+  padding: 0 0 0 10px; margin-left: 0;
+}
+
+.c-foot {
+  border-top: 1px solid var(--hair);
+  padding-top: 14px;
+  gap: 14px;
+  align-items: baseline;
+}
+.c-src {
+  font-family: var(--sans); font-size: 11.5px; font-weight: 400;
+  letter-spacing: -.005em; color: var(--dim);
+}
+/* 출처 바로가기 — 테두리·바탕 없이 글자만. 호버에서 밑줄이 생긴다. */
+.c-go {
+  border: 0; background: transparent; padding: 0;
+  color: var(--ink-2);
+}
+.c-go-tx {
+  font-family: var(--sans); font-size: 11.5px; font-weight: 500;
+  letter-spacing: -.005em;
+}
+.c-go-ar { display: none; }
+.card:hover .c-go { border: 0; background: transparent; color: var(--ink); }
+.card:hover .c-go-ar { transform: none; }
+.card .c-go:hover { border: 0; background: transparent; color: var(--ink); }
+.card .c-go:hover .c-go-tx,
+.c-go:focus-visible .c-go-tx {
+  text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px;
+}
+
+/* 모바일 아코디언 카드 머리도 같은 결로 */
+.card-mob-meta { gap: 10px; align-items: baseline; }
+.card-mob-meta .c-n { font-family: var(--mono); font-size: 10px; color: var(--dim); }
+.card-mob-meta .c-cat {
+  margin-left: 0; padding: 0; border: 0; background: transparent;
+  font-family: var(--sans); font-size: 11.5px; font-weight: 500;
+  letter-spacing: -.01em; color: var(--tone);
+}
+.card-mob-meta .c-ev {
+  font-family: var(--sans); font-size: 10.5px; letter-spacing: -.01em;
+  border-left: 1px solid var(--hair-2); padding-left: 9px;
+}
+
+/* ────────────────────────────────────────────────────────────────────────
+   2. 컨트롤 — 정렬·탭·필터·연관 검색어에서 상자를 걷고 밑줄만 남긴다.
+   (입력칸·제출 버튼·도장·운영자·화면 모드 스위치는 상자를 유지한다)
+   ──────────────────────────────────────────────────────────────────────── */
+.sort { gap: 20px; align-items: baseline; }
+.sort button {
+  padding: 0 0 3px;
+  border: 0; border-bottom: 1px solid transparent; background: transparent;
+  font-family: var(--sans); font-size: 12px; font-weight: 400;
+  letter-spacing: -.005em; color: var(--dim);
+  transition: color .16s ease, border-color .16s ease;
+}
+.sort button:hover { color: var(--ink); border-bottom-color: var(--hair-2); }
+.sort button:focus-visible { outline: 1px solid var(--accent); outline-offset: 3px; }
+.sort button[aria-pressed="true"] {
+  background: transparent; border-color: transparent; border-bottom-color: var(--ink);
+  color: var(--ink); font-weight: 600;
+}
+
+.lib-chips { gap: 6px 22px; padding-bottom: 12px; }
+.lib-chip {
+  padding: 0 0 3px;
+  border: 0; border-bottom: 1px solid transparent; background: transparent;
+  font-family: var(--sans); font-size: 12.5px; font-weight: 400;
+  letter-spacing: -.01em; color: var(--ink-2);
+  transition: color .16s ease, border-color .16s ease;
+}
+.lib-chip:hover { color: var(--ink); border-bottom-color: var(--hair-2); }
+.lib-chip:focus-visible { outline: 1px solid var(--accent); outline-offset: 3px; }
+.lib-chip[aria-pressed="true"] {
+  background: transparent; border-color: transparent; border-bottom-color: var(--ink);
+  color: var(--ink); font-weight: 600;
+}
+
+/* 04 카테고리 탭 — 얇은 실선 하나로 */
+.lib-tabs { gap: 0 24px; border-bottom: 1px solid var(--hair); }
+.lib-tab {
+  padding: 10px 0 11px;
+  font-size: 12.5px; letter-spacing: -.01em;
+  border-bottom: 1px solid transparent;
+}
+.lib-tab + .lib-tab { margin-left: 0; }
+.lib-tab:hover { border-bottom-color: var(--hair-2); }
+.lib-tab.on { border-bottom-color: var(--ink); }
+
+/* 02 보기 탭(스파인·그리드·피처링) — 상자와 세로 칸막이를 걷는다 */
+.dg-bar { border-bottom: 0; padding-bottom: 6px; }
+.dg-modes { gap: 26px; align-items: baseline; }
+.dg-mode,
+.dg-mode:first-child {
+  padding: 14px 0 7px;
+  border: 0; border-bottom: 1px solid transparent;
+  background: transparent;
+  font-family: var(--sans); font-size: 12.5px; font-weight: 400;
+  letter-spacing: -.01em; text-transform: none;
+  gap: 7px; color: var(--dim);
+  transition: color .16s ease, border-color .16s ease;
+}
+.dg-mode i { display: none; }
+.dg-mode em { font-family: var(--sans); font-size: 12.5px; letter-spacing: -.01em; opacity: 1; }
+.dg-mode::after { display: none; }
+.dg-mode:hover { color: var(--ink); border-bottom-color: var(--hair-2); }
+.dg-mode[aria-pressed="true"] {
+  background: transparent; color: var(--ink);
+  font-weight: 600; border-bottom-color: var(--ink);
+}
+.dg-mode:focus-visible { outline: 1px solid var(--accent); outline-offset: 3px; }
+
+/* 화살표(← →)도 테두리 없이 */
+.dg-arrow { border: 0; background: transparent; color: var(--ink-2); }
+.dg-arrow:hover { border: 0; background: transparent; color: var(--ink); }
+
+/* 모바일 보기 탭 — 같은 밑줄 문법, 칸막이 없이 */
+body[data-view="mobile"] .dg-modes { width: 100%; border-bottom: 0; gap: 0 16px; }
+body[data-view="mobile"] .dg-mode,
+body[data-view="mobile"] .dg-mode:first-child {
+  flex: 0 0 auto; justify-content: flex-start;
+  padding: 11px 0 8px;
+  border: 0; border-bottom: 1px solid transparent;
+  font-size: 11.5px; letter-spacing: -.01em; gap: 6px;
+}
+body[data-view="mobile"] .dg-mode em { display: inline; font-size: 11.5px; letter-spacing: -.01em; }
+body[data-view="mobile"] .dg-mode[aria-pressed="true"] { border-bottom-color: var(--ink); }
+
+/* 더 보기 · 전체 펼치기 */
+.more-more, .more-all {
+  border: 0; border-bottom: 1px solid var(--hair-2);
+  background: transparent; color: var(--ink-2);
+  padding: 0 0 4px; font-size: 12.5px; font-weight: 500; letter-spacing: -.01em;
+}
+.more-more { gap: 8px; }
+.more-more span { font-family: var(--mono); font-size: 9.5px; opacity: .8; }
+.more-more:hover, .more-all:hover {
+  background: transparent; border-color: transparent;
+  border-bottom-color: var(--ink); color: var(--ink);
+}
+
+/* ────────────────────────────────────────────────────────────────────────
+   3. 검색창 — 라이브의 툴바·섹션 배치는 그대로 두고 글자만 키운다.
+   ──────────────────────────────────────────────────────────────────────── */
+#archive .search input { font-size: 17px; padding: 9px 0; letter-spacing: -.015em; }
+#archive .search .s-ico { font-size: 16px; }
+.lib-search input { font-size: 20px; padding: 10px 0; letter-spacing: -.02em; }
+.lib-search input::placeholder { font-size: 15px; }
+body[data-view="pc"] #archive .toolbar .tools .search input { font-size: 20px; padding: 12px 0; }
+body[data-view="pc"] #archive .toolbar .tools .search .s-ico { font-size: 18px; }
+body[data-view="mobile"] #archive .search input { font-size: 15.5px; padding: 8px 0; }
+body[data-view="mobile"] .lib-search input { font-size: 18px; padding: 9px 0; }
+body[data-view="mobile"] .lib-search input::placeholder { font-size: 13px; }
+body[data-os="win"] #archive .search input { font-size: 17.5px; }
+body[data-os="win"][data-view="pc"] #archive .toolbar .tools .search input { font-size: 20px; }
+
+/* ────────────────────────────────────────────────────────────────────────
+   4. 06 / SUBMISSIONS — 운영자 패널은 클릭한 제보에만
+   ──────────────────────────────────────────────────────────────────────── */
+.bd-op-hint {
+  margin-left: 10px;
+  padding: 0 0 2px;
+  border: 0; border-bottom: 1px solid var(--hair-2); background: transparent;
+  font-family: var(--sans); font-size: 10.5px; font-weight: 500; letter-spacing: -.01em;
+  color: var(--dim); cursor: pointer;
+}
+.bd-op-hint:hover { color: var(--ink); border-bottom-color: var(--ink); }
+.bd-op-hint[aria-expanded="true"] { color: var(--accent-ink); border-bottom-color: var(--accent-ink); }
+.bd-op-hint:focus-visible { outline: 1px solid var(--accent); outline-offset: 3px; }
+
+body.admin-on .bd-row[data-id] { cursor: pointer; }
+body.admin-on .bd-row[data-id] .bd-tx,
+body.admin-on .bd-row[data-id] .bd-d,
+body.admin-on .bd-row[data-id] .bd-cat { cursor: pointer; }
+body.admin-on .bd-row[data-id].is-op-open { background: linear-gradient(180deg, rgba(255,255,255,.022), transparent); }
+
+/* ────────────────────────────────────────────────────────────────────────
+   5. 02 / DISCOGRAPHY — 앨범 설명 문단을 걷은 자리 정리
+   ──────────────────────────────────────────────────────────────────────── */
+.dg-detail .dg-d-spec { margin-top: 0; }
+.dg-ms-mid .dg-ms-spec { margin-top: 0; }
+/* 설명 문단을 걷은 뒤 PC 시트의 두 칸 중 한 칸이 비어 보인다 — 스펙이 한 줄로 가로지르게 */
+body[data-view="pc"] .dg-ms-mid { grid-template-columns: minmax(0, 1fr); }
+
+/* ────────────────────────────────────────────────────────────────────────
+   6. 글꼴 교체에 따른 자리 보정
+   Gasoek One 은 SUIT 보다 폭이 좀 좁고, Plex KR 은 SUIT 보다 살짝 넓다.
+   ──────────────────────────────────────────────────────────────────────── */
+.sec-title { letter-spacing: -.02em; font-weight: 700; }
+.t-ko { font-weight: 700; }
+.sec-no, .sec-meta { letter-spacing: .1em; }

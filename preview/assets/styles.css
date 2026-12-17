@@ -5,37 +5,59 @@
    색은 결정적인 곳에만: 듀얼 슬리브 표식 · 수상(오렌지) · 음악(코발트).
    ────────────────────────────────────────────────────────────── */
 
-/* ── 글꼴 조합 v230 (라이브·preview) ──────────────────────────────
-   한글·영문 본문  SUIT Variable (geometric · 잡지 느낌, wght 100—900)
-   영문 디스플레이  Space Grotesk (variable 300—700) — 섹션 타이틀·큰 숫자·앨범명
-   숫자·라벨·모노 Space Mono (400 / 700) — 개성 있는 모노
-   마스트헤드 HOME  MVLD Display (Poppins Black 서브셋)
+/* ── 글꼴 조합 v243p (preview 전용) ──────────────────────────────
+   한글·영문 본문  IBM Plex Sans KR (400·500·600·700) — 인쇄물 같은
+                    유사휴먼 화면 서체. 획이 조금 좁으며 ‘0’에 점·생흼이 없다.
+   한글 디스플레이 Gasoek One (400—900) — 앨범커버 같은 두꺼운 판본.
+                    섹션 타이틀·큰 한글 제목 전용. 글꼴이 하나라 굵기를 합성하지 않는다.
+   숫자·라벨·모노 Azeret Mono (variable 100—900) — 네모반듯한 모노,
+                    ‘0’이 비어 있다(점·생흼 없음).
+   마스트헤드 HOME  MVLD Display (Poppins Black 서브셋) — 그대로.
+   디스코그래피 앨범명  Wanted Sans — 그대로.
    어느 글꼴에도 없는 기호만 WTHP Symbols 서브셋으로 받아 온다.
-   합계 약 0.70MB.
-   ────────────────────────────────────────────────────────────── */
+   모두 한글 상용 2,350자 + 실제 쓰는 글자만 서브셋했다. 합계 약 1.1MB.
+   ────────────────────────────────────────────────────────────────── */
 @font-face {
-  font-family: 'SUIT Variable';
-  src: url('../fonts/SUIT-Variable.woff2') format('woff2');
+  font-family: 'Gasoek One';
+  src: url('../fonts/GasoekOne-Subset.woff2') format('woff2');
+  font-weight: 400 900;
+  font-style: normal;
+  font-display: block;
+}
+@font-face {
+  font-family: 'IBM Plex Sans KR';
+  src: url('../fonts/IBMPlexSansKR-Regular.woff2') format('woff2');
+  font-weight: 400 499;
+  font-style: normal;
+  font-display: block;
+}
+@font-face {
+  font-family: 'IBM Plex Sans KR';
+  src: url('../fonts/IBMPlexSansKR-Medium.woff2') format('woff2');
+  font-weight: 500 599;
+  font-style: normal;
+  font-display: block;
+}
+@font-face {
+  font-family: 'IBM Plex Sans KR';
+  src: url('../fonts/IBMPlexSansKR-SemiBold.woff2') format('woff2');
+  font-weight: 600 699;
+  font-style: normal;
+  font-display: block;
+}
+@font-face {
+  font-family: 'IBM Plex Sans KR';
+  src: url('../fonts/IBMPlexSansKR-Bold.woff2') format('woff2');
+  font-weight: 700 900;
+  font-style: normal;
+  font-display: block;
+}
+@font-face {
+  font-family: 'Azeret Mono';
+  src: url('../fonts/AzeretMono-Variable.woff2') format('woff2');
   font-weight: 100 900;
   font-style: normal;
   font-display: block;
-}
-@font-face {
-  font-family: 'Space Grotesk';
-  src: url('../fonts/SpaceGrotesk-Variable.woff2') format('woff2');
-  font-weight: 300 700;
-  font-style: normal;
-  font-display: block;
-}
-@font-face {
-  font-family: 'Space Mono';
-  src: url('../fonts/SpaceMono-400.woff2') format('woff2');
-  font-weight: 300 500; font-style: normal; font-display: block;
-}
-@font-face {
-  font-family: 'Space Mono';
-  src: url('../fonts/SpaceMono-700.woff2') format('woff2');
-  font-weight: 600 700; font-style: normal; font-display: block;
 }
 /* ── 마스트헤드 레터링 v227 ──────────────────────────────
    MVLD. 10 YEAR ANNIVERSARY SHOW 포스터의 레터링을 옮긴 헤드라인 전용 글꼴.
@@ -90,9 +112,9 @@
   --tone-works: #E0A164;  --tint-works: rgba(224,161,100,.13);
   --tone-source: #929DA9; --tint-source: rgba(146,157,169,.10);
 
-  --sans: 'SUIT Variable', 'WTHP Symbols', 'Apple SD Gothic Neo', 'Malgun Gothic', -apple-system, system-ui, sans-serif;
-  --mono: 'Space Mono', 'SUIT Variable', 'WTHP Symbols', ui-monospace, SFMono-Regular, Menlo, monospace;
-  --display: 'Space Grotesk', 'SUIT Variable', 'WTHP Symbols', 'Apple SD Gothic Neo', sans-serif;
+  --sans: 'IBM Plex Sans KR', 'WTHP Symbols', 'Apple SD Gothic Neo', 'Malgun Gothic', -apple-system, system-ui, sans-serif;
+  --mono: 'Azeret Mono', 'IBM Plex Sans KR', 'WTHP Symbols', ui-monospace, SFMono-Regular, Menlo, monospace;
+  --display: 'Gasoek One', 'IBM Plex Sans KR', 'WTHP Symbols', 'Apple SD Gothic Neo', sans-serif;
 
   --gut: 72px;
   --maxw: 1240px;
@@ -2985,6 +3007,32 @@ body[data-theme="light"] .bd-reply-tag { color: #FFFFFF; }
 .bd-op-msg { margin: 0; font-family: var(--mono); font-size: 10.5px; letter-spacing: .02em; color: var(--dim); }
 .bd-op-msg:empty { display: none; }
 
+/* ── v240 · 운영자 제보 삭제 (2단계 확인) ─────────────────── */
+.bd-op-del { border-top: 1px dashed var(--hair); padding-top: 10px; }
+.op-del {
+  font-family: var(--mono); font-size: 9px; font-weight: 500; letter-spacing: .1em;
+  color: #FF5A1F; border: 1px solid rgba(255, 72, 0, .55); background: transparent;
+  padding: 6px 10px 5px; line-height: 1.1; white-space: nowrap;
+  transition: border-color .14s ease, color .14s ease, background .14s ease;
+}
+.op-del:hover { color: #FF4800; border-color: #FF4800; background: rgba(255, 72, 0, .10); }
+.op-del-confirm { display: inline-flex; align-items: center; flex-wrap: wrap; gap: 6px; }
+.op-del-q { font-family: var(--mono); font-size: 9px; letter-spacing: .04em; color: var(--ink-2); }
+.op-del-yes, .op-del-no {
+  font-family: var(--mono); font-size: 9px; letter-spacing: .1em;
+  padding: 6px 10px 5px; line-height: 1.1; white-space: nowrap;
+  transition: border-color .14s ease, color .14s ease, background .14s ease;
+}
+.op-del-yes { font-weight: 700; color: #050505; background: #FF4800; border: 1px solid #FF4800; }
+.op-del-yes:hover { background: #FF6B13; border-color: #FF6B13; }
+.op-del-no { font-weight: 500; color: var(--ink-2); border: 1px solid var(--hair-2); background: transparent; }
+.op-del-no:hover { border-color: var(--ink); color: var(--ink); }
+.op-del:disabled, .op-del-yes:disabled, .op-del-no:disabled { opacity: .5; cursor: default; }
+body[data-theme="light"] .op-del { color: #B93A00; border-color: rgba(185, 58, 0, .45); }
+body[data-theme="light"] .op-del:hover { color: #A33300; border-color: #B93A00; background: rgba(185, 58, 0, .07); }
+body[data-theme="light"] .op-del-yes { color: #FFFFFF; background: #C93A00; border-color: #C93A00; }
+body[data-theme="light"] .op-del-yes:hover { background: #A93300; border-color: #A93300; }
+
 .op-modal {
   position: fixed; inset: 0; z-index: 200;
   display: flex; align-items: center; justify-content: center; padding: 20px;
@@ -3019,6 +3067,8 @@ body[data-view="mobile"] .bd-op { padding: 10px 10px 12px; gap: 9px; }
 body[data-view="mobile"] .bd-op-row { gap: 8px; }
 body[data-view="mobile"] .bd-op-lb { flex-basis: 100%; }
 body[data-view="mobile"] .op-stamp { font-size: 8.5px; padding: 6px 8px 5px; }
+body[data-view="mobile"] .op-del, body[data-view="mobile"] .op-del-yes, body[data-view="mobile"] .op-del-no { font-size: 8.5px; padding: 6px 8px 5px; }
+body[data-view="mobile"] .op-del-q { font-size: 8.5px; }
 body[data-view="mobile"] .op-reply-in { flex: 1 1 100%; }
 body[data-view="mobile"] .op-save { flex: 1 1 100%; padding: 10px 12px; }
 body[data-view="mobile"] .op-tools { margin-left: 8px; }
