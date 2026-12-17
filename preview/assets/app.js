@@ -2636,7 +2636,7 @@
       if (HITS[i].type === 't') { nv[HITS[i].vid] = 1; ntr++; } else { nl++; }
     }
     countEl.hidden = false;
-    countEl.innerHTML = '‘<b>' + esc(Q) + '</b>’ 검색 ' +
+    countEl.innerHTML = '‘<b>' + esc(Q) + '</b>’ 검색' +
        (ntr ? ' <span class="rs-part">영상 <b>' + Object.keys(nv).length + '</b>편, 순간 <b>' + ntr + '</b>곳</span>' : '') +
       (nl ? ' <span class="rs-part">가사 <b>' + nl + '</b>곡</span>' : '') +
       ' <span class="rs-part">' + ELAPSED + 'ms</span>';
