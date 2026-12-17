@@ -1176,7 +1176,9 @@
           try { data = t ? JSON.parse(t) : null; } catch (e) {}
           if (!r.ok) {
             var m = (data && (data.message || data.hint)) || t || ('HTTP ' + r.status);
-            throw new Error(m);
+            var err = new Error(m);
+            if (data && data.code) err.code = data.code;
+            throw err;
           }
           return data;
         });
@@ -1226,6 +1228,14 @@
           '<div class="bd-op-row bd-op-reply"><span class="bd-op-lb">REPLY</span>' +
           '<textarea class="op-reply-in" rows="1" maxlength="2000" placeholder="운영자 답글을 입력하세요" aria-label="운영자 답글">' + esc(draft) + '</textarea>' +
           '<button type="button" class="op-save" data-op="reply">저장</button>' +
+          '</div>' +
+          '<div class="bd-op-row bd-op-del"><span class="bd-op-lb">DELETE</span>' +
+          '<button type="button" class="op-del" data-op="del">삭제</button>' +
+          '<span class="op-del-confirm" hidden>' +
+            '<span class="op-del-q">정말 삭제?</span>' +
+            '<button type="button" class="op-del-yes" data-op="del-yes">삭제 확인</button>' +
+            '<button type="button" class="op-del-no" data-op="del-no">취소</button>' +
+          '</span>' +
           '</div>' +
           '<p class="bd-op-msg" role="status" aria-live="polite"></p>' +
           '</div>';
@@ -1385,6 +1395,60 @@
         if (!row) return;
         var opMsgEl = opEl.querySelector('.bd-op-msg');
         var kind = btn.getAttribute('data-op');
+        if (kind === 'del' || kind === 'del-no') {
+          var delBtn0 = opEl.querySelector('.op-del');
+          var delConfirm = opEl.querySelector('.op-del-confirm');
+          if (kind === 'del') {
+            if (delBtn0) delBtn0.hidden = true;
+            if (delConfirm) delConfirm.hidden = false;
+            if (opMsgEl) opMsgEl.textContent = '';
+            var delYes0 = opEl.querySelector('.op-del-yes');
+            if (delYes0) { try { delYes0.focus(); } catch (e0) {} }
+          } else {
+            if (delConfirm) delConfirm.hidden = true;
+            if (delBtn0) { delBtn0.hidden = false; try { delBtn0.focus(); } catch (e1) {} }
+            if (opMsgEl) opMsgEl.textContent = '';
+          }
+          return;
+        }
+        if (kind === 'del-yes') {
+          var delAll = opEl.querySelectorAll('button');
+          for (var db = 0; db < delAll.length; db++) delAll[db].disabled = true;
+          btn.textContent = '삭제 중…';
+          if (opMsgEl) { opMsgEl.textContent = '삭제 중…'; opMsgEl.style.color = 'var(--dim)'; }
+          rpcCall('admin_delete_submission', { p_pin: adminPin, p_id: id })
+            .then(function (res) {
+              if (!res || res.deleted !== true || String(res.id) !== id) throw new Error('빈 응답');
+              var kept = [];
+              for (var n = 0; n < subRows.length; n++) { if (subRows[n].id !== id) kept.push(subRows[n]); }
+              subRows = kept;
+              delete opDrafts[id];
+              renderSubs();
+            })
+            .catch(function (err) {
+              var m = err && err.message ? err.message : '네트워크 오류';
+              var code = err && err.code ? err.code : '';
+              if (code === '42501' || /invalid admin pin/i.test(m)) {
+                adminPin = ''; adminOn = false;
+                try { localStorage.removeItem(ADMIN_LS_KEY); } catch (e2) {}
+                updateOpUI(); renderSubs(); openOpModal();
+                if (opMsg) { opMsg.textContent = 'PIN이 만료되었거나 올바르지 않습니다. 다시 입력해 주세요.'; opMsg.style.color = 'var(--tone-orange, #FF4800)'; }
+                return;
+              }
+              if (code === 'P0002' || /submission not found/i.test(m)) {
+                var left = [];
+                for (var n2 = 0; n2 < subRows.length; n2++) { if (subRows[n2].id !== id) left.push(subRows[n2]); }
+                subRows = left;
+                delete opDrafts[id];
+                renderSubs();
+                return;
+              }
+              for (var b3 = 0; b3 < delAll.length; b3++) delAll[b3].disabled = false;
+              btn.textContent = '삭제 확인';
+              if (opMsgEl) { opMsgEl.textContent = '삭제에 실패했습니다 (' + m + ').'; opMsgEl.style.color = 'var(--tone-orange, #FF4800)'; }
+            });
+          return;
+        }
         var payload = null;
         if (kind === 'stamp') {
           var nextStatus = btn.getAttribute('data-status');
@@ -1985,7 +2049,7 @@
   wire();
 
   /* 자동 버전 체크 — 새 버전 배포 시 스크롤 위치 유지하며 자동 새로고침 */
-  var SITE_VER = '239';
+  var SITE_VER = '240';
   (function restoreScrollAfterReload() {
     try {
       var savedY = sessionStorage.getItem('wthp_scroll_y');
