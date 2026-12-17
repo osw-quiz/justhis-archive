@@ -287,15 +287,13 @@
             '<button class="more-all" id="dg-feat-fold2" type="button" hidden>접기 ↑</button>' +
           '</div>' +
         '</div>' +
-      '</div></div>';
+      '</div></div>' +
+
+      /* v241p — 무대 위에 떠다니던 `CLICK FOR TRACKS` 배지와 `DRAG · 터치로 서가 넘기기`
+         안내줄은 걷어냈다(지면의 설명은 섹션 캡션 한 줄로 충분하다). */
+      '';
 
     var wrap = stage.parentNode;
-    if (!wrap.querySelector('.dg-hintline')) {
-      var hintEl = document.createElement('div');
-      hintEl.className = 'dg-hintline';
-      hintEl.innerHTML = '<span id="dg-hint"><b>DRAG</b> · <b>터치</b>로 서가 넘기기</span><span id="dg-hint2">앨범을 누르면 바로 트랙리스트</span>';
-      wrap.insertBefore(hintEl, stage);
-    }
 
     views.shelf = $('#dg-shelf');
     views.grid = $('#dg-grid');

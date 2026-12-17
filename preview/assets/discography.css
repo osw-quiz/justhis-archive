@@ -36,13 +36,12 @@
 .dg-mode em { font-style: normal; font-family: var(--sans); font-size: 10.5px; letter-spacing: .02em; color: inherit; opacity: .75; }
 .dg-mode::after {
   content: ''; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px;
-  background: var(--accent-2);   /* v240 — 음반은 코발트 */
-  transform: scaleX(0); transform-origin: left center;
+  background: var(--accent); transform: scaleX(0); transform-origin: left center;
   transition: transform .45s cubic-bezier(.16, 1, .3, 1);
 }
 .dg-mode:hover { color: var(--ink); }
 .dg-mode[aria-pressed="true"] { color: var(--ink); background: var(--bg-2); }
-.dg-mode[aria-pressed="true"] i { color: var(--blue-ink); }
+.dg-mode[aria-pressed="true"] i { color: var(--accent-ink); }
 .dg-mode[aria-pressed="true"]::after { transform: scaleX(1); }
 
 .dg-nav { display: flex; align-items: center; gap: 14px; padding: 0 2px; }
@@ -143,7 +142,7 @@ body[data-view="pc"] .dg-navjump.is-last { grid-column: 3; justify-self: end; pa
   color: var(--dim); text-transform: uppercase;
   pointer-events: none;
 }
-.dg-hintline b { font-weight: 400; color: var(--ink-2); }
+.dg-hintline b { font-weight: 400; color: var(--accent-ink); }
 .dg-stage {
   position: relative; z-index: 1;
   width: 100%;
@@ -714,7 +713,7 @@ body[data-view="mobile"] .dg-feat-fl-in { padding: 0 var(--gut); }
 .dg-frow:focus-visible { outline: 1px solid var(--accent); outline-offset: 2px; }
 .dg-feat-empty { font-family: var(--mono); font-size: 11px; color: var(--dim); padding: 20px 0; }
 /* 피처링 모드에서는 앨범 상세·카운터가 의미 없다 */
-body.dg-feat-on .dg-detail, body.dg-feat-on .dg-tracks { display: none !important; }
+body.dg-feat-on .dg-detail, body.dg-feat-on .dg-tracks, body.dg-feat-on .dg-tip { display: none !important; }
 
 /* ── v212 모바일 GRID 플로팅 설명 시트 ────────────────────────
    모바일 GRID 에서 앨범을 탭하면 .mbar 바로 위에 설명이 뜬다.
@@ -968,8 +967,27 @@ body[data-view="pc"] .dg-ms-tr .dg-tr-a { width: 30px; height: 30px; font-size: 
 }
 body[data-theme="light"] .dg-gform { background: rgba(255, 255, 255, .9); color: #050505; border: 1px solid var(--hair); border-width: 0 0 1px 1px; }
 
-/* v240 — 무대 위 floating 안내(.dg-tip)는 위 머리줄(.dg-hintline)의 같은 안내와 중복이고
-   상시 떠다니는 모션이라 걷어냈다. */
+/* ── 안내 — 아주 옅은 모노 한 줄 (박스 없음) ────────── */
+.dg-tip {
+  position: absolute; left: 50%; bottom: 22px; z-index: 30;
+  padding: 0; margin: 0;
+  background: none; border: 0; box-shadow: none;
+  font-family: var(--mono); font-size: 8.5px; letter-spacing: .24em;
+  color: var(--dim); text-transform: uppercase; opacity: .62;
+  white-space: nowrap;
+  transform: translate(-50%, 0);
+  animation: dg-tip-float 5s ease-in-out infinite;
+  pointer-events: none;
+  transition: opacity .5s ease, transform .5s ease;
+}
+.dg-tip em { font-style: normal; letter-spacing: .12em; opacity: .72; margin-left: 9px; text-transform: none; }
+.dg-tip i { display: none; }
+.dg-stage[data-mode="shelf"] .dg-tip { bottom: 7%; }
+.dg-tip.is-off { opacity: 0; animation: none; transform: translate(-50%, 6px); }
+@keyframes dg-tip-float {
+  0%, 100% { transform: translate(-50%, 0); }
+  50% { transform: translate(-50%, -3px); }
+}
 
 /* ── 상세 패널 ───────────────────────────────────────── */
 .dg-detail {
@@ -1327,12 +1345,15 @@ body[data-view="mobile"] .dg-grid-in { grid-template-columns: repeat(auto-fill, 
 body[data-view="mobile"] .dg-gcell-t { font-size: 11px; }
 body[data-view="mobile"] .dg-detail { margin-top: 16px; padding-top: 14px; min-height: 0; }
 body[data-view="mobile"] .dg-d-tt { font-size: 20px; }
-body[data-view="mobile"] .dg-d-note { font-size: 12.5px; line-height: 1.68; min-height: 6.72em; }body[data-view="mobile"] .dg-d-spec { grid-template-columns: max-content minmax(0, 1fr); gap: 6px 10px; font-size: 10.5px; min-height: 78px; }
+body[data-view="mobile"] .dg-d-note { font-size: 12.5px; line-height: 1.68; min-height: 6.72em; }
+body[data-view="mobile"] .dg-d-spec { grid-template-columns: max-content minmax(0, 1fr); gap: 6px 10px; font-size: 10.5px; min-height: 78px; }
 body[data-view="mobile"] .dg-d-spec dd { text-align: right; }
 body[data-view="mobile"] .dg-cta, body[data-view="mobile"] .dg-ghost { padding: 9px 12px; font-size: 8.5px; letter-spacing: .12em; }
 body[data-view="mobile"] .dg-tr { grid-template-columns: 20px minmax(0, 1fr) auto auto; gap: 8px; font-size: 12px; padding: 8px 0; }
 body[data-view="mobile"] .dg-tr-list { padding: 6px 0 12px; }
 body[data-view="mobile"] .dg-tr-head { padding: 12px 0 10px; }
+body[data-view="mobile"] .dg-tip { bottom: 52%; padding: 9px 14px 8px; font-size: 11.5px; }
+body[data-view="mobile"] .dg-tip em { display: none; }
 
 /* ── 성능 등급 lite (모바일) ───────────────────────────
    회전 중 스타일 재계산·리페인트를 만들던 필터·블러·그림자를 끄고
@@ -1356,12 +1377,18 @@ body[data-view="mobile"] .dg-light { transition-duration: .36s, .36s; }
 /* 모바일은 빛이 무대 밖으로 너무 번지지 않게 공기층을 조금 당겨 앨범 뒤에 모은다 */
 body[data-view="mobile"] .dg-l-air { inset: -20%; }
 .dg-stage[data-perf="lite"] .dg-pop { transition-duration: .22s; }
+/* 떠 있는 말풍선의 backdrop-filter + 무한 바운스는 정지 상태에서도 매 프레임 비용을 낸다 */
+.dg-stage[data-perf="lite"] .dg-tip {
+  backdrop-filter: none; -webkit-backdrop-filter: none;
+  animation: none; box-shadow: 0 8px 20px rgba(0, 0, 0, .18);
+}
 .dg-stage[data-perf="lite"] .dg-gform { backdrop-filter: none; -webkit-backdrop-filter: none; }
 
 /* 모션 최소화 */
 @media (prefers-reduced-motion: reduce) {
   .dg-light, .dg-front, .dg-pop,
   .dg-mode::after, .dg-gcell, .dg-gcell-art img, .dg-navjump { transition-duration: .01ms !important; }
+  .dg-tip, .dg-tip i { animation: none !important; }
   .dg-mfloat, .dg-msheet { transition: none !important; }
   #discography[data-dgmode="grid"] .dg-mfloat.is-open .dg-msheet { transform: none; }
 }
@@ -1636,3 +1663,21 @@ body[data-view="pc"] .dg-ms-tr .dg-tr-ly { font-size: 9px; padding: 4px 8px 3px;
   .ly-sheet, .ly-back, .ly-nvi, .dg-tr-ly { transition-duration: .01ms !important; }
   .ly-scroll { scroll-behavior: auto; }
 }
+
+/* ══════════════════════════════════════════════════════════════════════
+   v241p — 02 / DISCOGRAPHY 머리·모드 바를 다른 섹션과 같은 지면 문법으로.
+   (앵커 위치가 이 섹션만 padding-top 32px 에 맞춰져 있어 그 값은 그대로 둔다.)
+   ══════════════════════════════════════════════════════════════════════ */
+.dg .sec-title { font-size: 48px; }
+.dg .sec-sub { max-width: 76ch; }
+/* 01/02/03 세 겹 라벨을 두 겹으로 — 숫자 인덱스를 걷어낸다 */
+.dg-mode i { display: none; }
+.dg-mode { padding: 13px 20px 12px; letter-spacing: .22em; }
+.dg-mode em { opacity: .6; margin-left: 2px; }
+.dg-mode::after { height: 1px; }
+.dg-mode[aria-pressed="true"] { background: transparent; }
+.dg-mode[aria-pressed="true"] em { opacity: 1; color: var(--ink-2); }
+.dg-bar { margin-top: 26px; }
+body[data-view="mobile"] .dg .sec-title { font-size: 36px; }
+body[data-view="mobile"] .dg-mode { padding: 11px 12px 10px; letter-spacing: .16em; }
+body[data-view="mobile"] .dg-bar { margin-top: 22px; }
