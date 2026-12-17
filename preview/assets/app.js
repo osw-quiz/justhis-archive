@@ -2099,7 +2099,7 @@
   wire();
 
   /* 자동 버전 체크 — 새 버전 배포 시 스크롤 위치 유지하며 자동 새로고침 */
-  var SITE_VER = '251p';
+  var SITE_VER = '252p';
   (function restoreScrollAfterReload() {
     try {
       var savedY = sessionStorage.getItem('wthp_scroll_y');
@@ -2316,6 +2316,8 @@
   var moreEl = document.getElementById('lib-more');
   var moreBtn = document.getElementById('lib-more-btn');
   var lessBtn = document.getElementById('lib-less-btn');
+  var libFloatWrap = document.getElementById('lib-float-wrap');
+  var libFloatFold = document.getElementById('lib-float-fold');
   var moreNEl = document.getElementById('lib-more-n');
   var metaEl = document.getElementById('lib-meta');
   var stVid = document.getElementById('lib-n-vid');
@@ -2740,6 +2742,7 @@
       countEl.hidden = true;
       emptyEl.hidden = true;
       moreEl.hidden = true;
+      syncLibraryFloat();
       renderChips([]);
       return;
     }
@@ -2758,6 +2761,7 @@
       resEl.innerHTML = '';
       emptyEl.hidden = false;
       moreEl.hidden = true;
+      syncLibraryFloat();
       return;
     }
     emptyEl.hidden = true;
@@ -2780,6 +2784,24 @@
       moreEl.hidden = true;
       moreBtn.hidden = false;
       if (lessBtn) lessBtn.hidden = true;
+    }
+    syncLibraryFloat();
+  }
+
+  /* v252p (#22109) — 펼친 상태(EXPANDED)에서만 플로팅 `접기 ↑` 노출 (03 ARCHIVE·06 SOURCES와 같은 방식).
+     검색어 변경·초기화·카테고리 전환 때도 render()가 매번 이 상태를 다시 맞춘다. */
+  function syncLibraryFloat() {
+    if (libFloatWrap) libFloatWrap.hidden = !EXPANDED || HITS.length <= PER;
+  }
+
+  /* 하단 접기 버튼과 플로팅 접기 버튼이 같은 동작을 쓴다 */
+  function foldLibrary() {
+    EXPANDED = false;
+    render(tokens());
+    var sec = document.getElementById('library');
+    if (sec) {
+      var y = sec.getBoundingClientRect().top;
+      if (y < 0) window.scrollTo({ top: window.pageYOffset + y - 16, behavior: 'smooth' });
     }
   }
 
@@ -2844,15 +2866,8 @@
     EXPANDED = true;
     render(tokens());
   });
-  if (lessBtn) lessBtn.addEventListener('click', function () {
-    EXPANDED = false;
-    render(tokens());
-    var sec = document.getElementById('library');
-    if (sec) {
-      var y = sec.getBoundingClientRect().top;
-      if (y < 0) window.scrollTo({ top: window.pageYOffset + y - 16, behavior: 'smooth' });
-    }
-  });
+  if (lessBtn) lessBtn.addEventListener('click', foldLibrary);
+  if (libFloatFold) libFloatFold.addEventListener('click', foldLibrary);
 
   function idle(fn) {
     if ('requestIdleCallback' in window) requestIdleCallback(fn, { timeout: 2200 });
