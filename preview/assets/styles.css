@@ -934,16 +934,11 @@ body[data-view="mobile"] #discography { scroll-margin-top: 24px; }
   font-family: var(--display);
   /* v246p — 힘 뺀 제목: 두께 600, 크기를 한 단 올리고 자간을 조여 차갑게.
      획을 굵혀 날카로움을 만들던 v245p(ExtraBold)와 반대 방향 — 예민함은
-     두께가 아니라 크기·자간·옆말과의 대비에서 나온다. */
+     두께가 아니라 크기·자간에서 나온다.
+     v247p — 제목 옆 옆말(.t-num — 음반·기록·링크…)을 전부 걷었다. 제목은
+     한 낱말만 남으므로 flex·gap 도 두지 않는다. */
   font-size: 46px; line-height: 1.03; letter-spacing: -.045em;
   font-weight: 600;
-  display: flex; align-items: baseline; gap: 18px; flex-wrap: wrap;
-}
-/* 옆말(음반·기록·링크…) — 제목 안의 메타데이터. 작게, 400, 자간을 열고 dim 으로
-   물러나 제목과의 대비를 만든다. */
-.t-num {
-  font-family: var(--mono); font-size: 19px; font-weight: 400;
-  letter-spacing: .1em; color: var(--dim);
 }
 .t-ko { font-weight: 600; }   /* v246p — 섹션 제목 한글 굵기 (IBM Plex Sans KR 600) */
 .sec-sub {
@@ -2332,7 +2327,6 @@ body[data-view="mobile"] .sec-meta {
 body[data-view="mobile"] .sec-no { font-size: 8.5px; padding-bottom: 14px; }
 body[data-view="mobile"] .sec-no::after { width: 20px; }
 body[data-view="mobile"] .sec-title { font-size: 29px; letter-spacing: -.038em; line-height: 1.06; gap: 10px; }
-body[data-view="mobile"] .t-num { font-size: 15px; letter-spacing: .08em; }
 .sub-mb { display: none; }
 body[data-view="mobile"] .sub-pc { display: none; }
 body[data-view="mobile"] .sub-mb { display: inline; }
