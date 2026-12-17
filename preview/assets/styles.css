@@ -5,22 +5,23 @@
    색은 결정적인 곳에만: 듀얼 슬리브 표식 · 수상(오렌지) · 음악(코발트).
    ────────────────────────────────────────────────────────────── */
 
-/* ── 글꼴 조합 v243p (preview 전용) ──────────────────────────────
+/* ── 글꼴 조합 v244p (preview 전용) ──────────────────────────────
    한글·영문 본문  IBM Plex Sans KR (400·500·600·700) — 인쇄물 같은
                     유사휴먼 화면 서체. 획이 조금 좁으며 ‘0’에 점·생흼이 없다.
-   한글 디스플레이 Gasoek One (400—900) — 앨범커버 같은 두꺼운 판본.
-                    섹션 타이틀·큰 한글 제목 전용. 글꼴이 하나라 굵기를 합성하지 않는다.
+   한글 디스플레이 Paperlogy (700) — 획이 또렷한 현대 고딕. Gmarket Sans 를
+                    바탕으로 다듬은 서체라 큰 제목에서도 획과 카운터가 살아 있다.
+                    섹션 타이틀 전용. v243p 의 Gasoek One 은 너무 두껍고 뭉개져 걷어냈다.
    숫자·라벨·모노 Azeret Mono (variable 100—900) — 네모반듯한 모노,
-                    ‘0’이 비어 있다(점·생흼 없음).
+                    ‘0’이 비어 있다(점·생뼕 없음).
    마스트헤드 HOME  MVLD Display (Poppins Black 서브셋) — 그대로.
    디스코그래피 앨범명  Wanted Sans — 그대로.
    어느 글꼴에도 없는 기호만 WTHP Symbols 서브셋으로 받아 온다.
    모두 한글 상용 2,350자 + 실제 쓰는 글자만 서브셋했다. 합계 약 1.1MB.
    ────────────────────────────────────────────────────────────────── */
 @font-face {
-  font-family: 'Gasoek One';
-  src: url('../fonts/GasoekOne-Subset.woff2') format('woff2');
-  font-weight: 400 900;
+  font-family: 'Paperlogy';
+  src: url('../fonts/Paperlogy-700.woff2') format('woff2');
+  font-weight: 700;
   font-style: normal;
   font-display: block;
 }
@@ -114,7 +115,7 @@
 
   --sans: 'IBM Plex Sans KR', 'WTHP Symbols', 'Apple SD Gothic Neo', 'Malgun Gothic', -apple-system, system-ui, sans-serif;
   --mono: 'Azeret Mono', 'IBM Plex Sans KR', 'WTHP Symbols', ui-monospace, SFMono-Regular, Menlo, monospace;
-  --display: 'Gasoek One', 'IBM Plex Sans KR', 'WTHP Symbols', 'Apple SD Gothic Neo', sans-serif;
+  --display: 'Paperlogy', 'IBM Plex Sans KR', 'WTHP Symbols', 'Apple SD Gothic Neo', sans-serif;
 
   --gut: 72px;
   --maxw: 1240px;
@@ -445,11 +446,6 @@ body[data-view="pc"] .hero-top--lead {
   color: var(--dim); white-space: nowrap;
 }
 .m-rule { display: block; flex: 1 1 auto; height: 1px; background: var(--hair); }
-.m-no {
-  font-family: var(--mono); font-weight: 400;
-  font-size: 11.5px; letter-spacing: .24em; text-transform: uppercase;
-  color: var(--dim); white-space: nowrap;
-}
 .m-core {
   display: flex; align-items: flex-end; gap: 4px;
   padding-top: 4px;
@@ -943,11 +939,11 @@ body[data-view="mobile"] #discography { scroll-margin-top: 24px; }
   grid-area: title;
   font-family: var(--display);
   font-size: 42px; line-height: 1.05; letter-spacing: -.025em;
-  font-weight: 900;   /* v232 — 01~07 항목 제목을 더 두껍게 (SUIT Variable 100~900) */
+  font-weight: 700;   /* v244p — Paperlogy 700. v232 의 900 은 Gasoek One 에서 뭉개져 걷어냈다 */
   display: flex; align-items: baseline; gap: 18px; flex-wrap: wrap;
 }
 .t-num { font-family: var(--mono); font-size: 24px; font-weight: 500; letter-spacing: .02em; }
-.t-ko { font-weight: 900; }   /* v232 — 섹션 제목 한글 굵기 */
+.t-ko { font-weight: 700; }   /* v244p — 섹션 제목 한글 굵기 (Paperlogy 700) */
 .sec-sub {
   grid-area: sub;
   font-size: 14px; line-height: 1.85; color: var(--ink-2);
@@ -2229,7 +2225,6 @@ body[data-view="mobile"] .mast {
 }
 body[data-view="mobile"] .m-kick { justify-content: space-between; padding-bottom: 10px; }
 body[data-view="mobile"] .m-tx { font-size: 7px; letter-spacing: .3em; }
-body[data-view="mobile"] .m-no { font-size: 6.5px; letter-spacing: .18em; }
 body[data-view="mobile"] .m-core { gap: 3px; }
 body[data-view="mobile"] .m-word { padding-bottom: 0; }
 body[data-view="mobile"] .m-tag { padding-bottom: 0; }
@@ -2587,7 +2582,6 @@ body[data-os="win"] .k-duo i,
 body[data-os="win"] .k-sq { width: 9px; height: 9px; }
 body[data-os="win"] .m-tag { font-weight: 400; }
 body[data-os="win"] .m-tx,
-body[data-os="win"] .m-no,
 body[data-os="win"] .bar-link,
 body[data-os="win"] .bar-quiz,
 body[data-os="win"] .viewsw-btn,
