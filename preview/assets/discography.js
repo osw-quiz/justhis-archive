@@ -1387,8 +1387,10 @@
      ────────────────────────────────────────────────────────────── */
   var LY = null, LYWAIT = null, LYREL = -1, LYBACK = null;
   var lyTick = false, LYCUR = -1, LYHINT = '';
-  /* v256p — 피처링 곡을 같은 가사 모달에서 열기 위한 가상 릴리스(앨범 하나) */
+  /* v256p — 피처링 곡을 같은 가사 모달에서 열기 위한 가상 릴리스(앨범 하나)
+     v257p (#22917) — 그 가상 릴리스도 145곡 사이를 상단 전환 바로 오간다 */
   var LYFEAT = null;
+  var FEATI = -1;                     /* 피처링 모드에서 지금 보고 있는 곡의 순번 */
   function lyRel(i) { return (i >= 0 ? REL[i] : LYFEAT) || null; }
 
   /* 제목 정규화 — 두 단계로 맞춘다.
@@ -1411,7 +1413,7 @@
   function lyLoad() {
     if (LY) return Promise.resolve(LY);
     if (LYWAIT) return LYWAIT;
-    LYWAIT = fetch('assets/lyrics.json?v=254p', { cache: 'force-cache' })
+    LYWAIT = fetch('assets/lyrics.json?v=257p', { cache: 'force-cache' })
       .then(function (r) { return r.ok ? r.json() : null; })
       .then(function (d) { LYWAIT = null; if (d && d.songs) LY = d.songs; return LY; })
       .catch(function () { LYWAIT = null; return null; });
@@ -1460,6 +1462,17 @@
   function lyBarBuild() {
     var sel = document.getElementById('ly-alb-sel');
     if (!sel) return null;
+    /* v257p (#22917) — 피처링 모드에서는 145곡(발매순)이 이 드롭다운에 들어간다 */
+    if (LYREL < 0) {
+      if (sel.options.length !== FEAT.length) {
+        sel.innerHTML = FEAT.map(function (f, i) {
+          return '<option value="' + i + '">' +
+            String(i + 1).padStart(3, '0') + ' / ' + FEAT.length + ' · ' +
+            esc(f.title) + ' (' + esc(f.artist) + ')</option>';
+        }).join('');
+      }
+      return sel;
+    }
     if (!sel.options.length || sel.options.length !== N) {
       sel.innerHTML = REL.map(function (r, i) {
         return '<option value="' + i + '">' +
@@ -1472,10 +1485,29 @@
   function lyBar(i) {
     var r = lyRel(i);
     if (!r) return;
+    var feat = i < 0;
     var albs = document.querySelector('.ly-albs');
-    if (albs) albs.hidden = i < 0;      /* v256p — 피처링 모드에는 앨범 전환 바가 없다 */
-    if (i < 0) return;
+    if (albs) albs.hidden = !r;        /* v257p (#22917) — 피처링도 전환 바를 그대로 쓴다 */
     var sel = lyBarBuild();
+    var pb = document.getElementById('ly-prev-alb'), nb = document.getElementById('ly-next-alb');
+    var ptx = document.getElementById('ly-prev-t'), ntx = document.getElementById('ly-next-t');
+    var lab = document.querySelector('.ly-albsel .lab');
+    var mt = document.getElementById('ly-mode-tx'), mb = document.getElementById('ly-mode');
+    var pem = pb ? pb.querySelector('em') : null, nem = nb ? nb.querySelector('em') : null;
+    if (mt) mt.textContent = feat ? 'DISCOGRAPHY →' : 'FEATURING →';
+    if (mb) mb.setAttribute('aria-label', feat ? '디스코그래피 가사로 전환' : '피처링 가사로 전환');
+    if (lab) lab.textContent = feat ? 'FEATURING' : 'ALBUM';
+    if (pem) pem.textContent = feat ? '이전 곡' : '이전 앨범';
+    if (nem) nem.textContent = feat ? '다음 곡' : '다음 앨범';
+    if (feat) {
+      var last = FEAT.length - 1;
+      if (sel) { sel.value = String(FEATI); lyFitSel(sel); }
+      if (ptx) ptx.textContent = FEATI > 0 ? FEAT[FEATI - 1].title : '';
+      if (ntx) ntx.textContent = FEATI < last ? FEAT[FEATI + 1].title : '';
+      if (pb) { pb.classList.toggle('is-edge', FEATI <= 0); pb.setAttribute('aria-disabled', String(FEATI <= 0)); }
+      if (nb) { nb.classList.toggle('is-edge', FEATI >= last); nb.setAttribute('aria-disabled', String(FEATI >= last)); }
+      return;
+    }
     if (sel) {
       sel.value = String(i);
       lyFitSel(sel);
@@ -1510,6 +1542,49 @@
     lyPaint(i, -1);
   }
 
+  /* v257p (#22917) — 피처링 곡 하나를 가상 릴리스로(가사가 없으면 `가사 없음`) */
+  function featRelAt(i) {
+    var f = FEAT[i];
+    if (!f) return null;
+    return {
+      title: f.title, artist: f.artist,
+      sub: f.artist + ' · ' + f.album + ' · ' + featDate(f),
+      date: f.date || f.year,
+      tracks: [{ title: f.title, dur: '', yt: f.url, _ly: featLyKey(f) || '' }]
+    };
+  }
+
+  function lyFeatGo(i) {
+    if (!(i >= 0 && i < FEAT.length) || i === FEATI) return;
+    var rel = featRelAt(i);
+    if (!rel) return;
+    FEATI = i;
+    LYFEAT = rel;
+    var box = document.getElementById('ly-scroll');
+    if (box) box.scrollTop = 0;
+    lyPaint(-1, 0);
+  }
+
+  /* v257p (#22928) — 앨범 가사 창과 피처링 가사 창을 서로 오간다.
+     해석 패널은 다른 곡의 선택을 들고 있으면 안 되니 닫고 넘어간다. */
+  function lyModeSwitch() {
+    var box = document.getElementById('ly-scroll');
+    if (LA_ON) laClose(false);
+    if (LYREL >= 0) {
+      var rel = featRelAt(0);
+      if (!rel) return;
+      LYREL = -1; FEATI = 0; LYFEAT = rel;
+      document.body.classList.add('ly-feat');
+      if (box) box.scrollTop = 0;
+      lyPaint(-1, 0);
+    } else {
+      LYFEAT = null; FEATI = -1; LYREL = 0;
+      document.body.classList.remove('ly-feat');
+      if (box) box.scrollTop = 0;
+      lyPaint(0, -1);
+    }
+  }
+
   /* 가사 한 트랙 — 머리(번호·제목·시간·원문)는 스크롤해도 위에 붙는다 */
   function lyTrackHTML(t, i) {
     var s = t._ly ? LY[t._ly] : null;
@@ -1533,7 +1608,10 @@
         (isHint ? '<p class="ly-hint"><span class="ly-hint-pc">가사 줄을 클릭·드래그해 해석 보기·작성</span>' +
           '<span class="ly-hint-mb">가사 줄을 탭해 해석 보기·작성</span></p>' : '') +
         lines.map(function (ln, j) {
-          return '<span class="ly-l" data-l="' + (j + 1) + '">' + esc(ln || '\u200b') + '</span>';
+          /* v257p (#22901) — `[Verse 1]`·`[Hook]` 같은 구간 머리와 빈 줄을 구분해
+             단락이 한눈에 갈라져 보이게 한다(줄 번호는 그대로 둔다). */
+          var sec = /^\s*\[[^\]]+\]\s*$/.test(ln || '');
+          return '<span class="ly-l' + (sec ? ' is-sec' : '') + (ln ? '' : ' is-gap') + '" data-l="' + (j + 1) + '">' + esc(ln || '\u200b') + '</span>';
         }).join('') + '</div>';
     } else {
       out += '<p class="ly-none"><em>가사 없음</em><span>' +
@@ -1552,7 +1630,7 @@
     if (tt) tt.textContent = r.title;
     if (ix) ix.textContent = relIdx >= 0
       ? '02 / DISCOGRAPHY · ' + String(relIdx + 1).padStart(2, '0') + ' / ' + N
-      : '02 / DISCOGRAPHY · FEATURING';
+      : '02 / DISCOGRAPHY · FEATURING ' + (FEATI + 1) + ' / ' + FEAT.length;
     if (sub) sub.textContent = r.sub || (r.artist + ' · ' + String(r.date || '').replace(/-/g, '.'));
 
     function paint() {
@@ -1708,23 +1786,21 @@
     return '';
   }
 
-  /* 피처링 탭의 `가사` — 같은 가사 모달을 한 곡짜리 릴리스로 연다.
+  /* 피처링 탭의 `가사` — 같은 가사 모달을 한 곡짜리 릴리스로 열고,
+     v257p (#22917) 부터는 상단 전환 바로 145곡 사이를 오간다.
      안에서는 지니어스식 줄별 해석도 그대로 달린다. */
   function lyOpenFeat(f) {
     if (!f) return;
     function open() {
-      var key = featLyKey(f);
-      if (!key) return;
-      LYFEAT = {
-        title: f.title, artist: f.artist,
-        sub: f.artist + ' · ' + f.album + ' · ' + featDate(f),
-        date: f.date || f.year,
-        tracks: [{ title: f.title, dur: '', yt: f.url, _ly: key }]
-      };
+      var idx = FEAT.indexOf(f);
+      FEATI = idx >= 0 ? idx : 0;
+      var rel = featRelAt(FEATI);
+      if (!rel) return;
+      LYFEAT = rel;
       document.body.classList.add('ly-feat');
       lyOpen(-1, 0);
     }
-    if (LY && LY[f.ly]) { open(); return; }
+    if (LY) { open(); return; }
     lyLoad().then(function (L) { if (L) open(); });
   }
 
@@ -1735,8 +1811,9 @@
       var t = e.target;
       if (!t || !t.closest) return;
       if (t.closest('#ly-close') || t.closest('.ly-back')) { lyClose(); return; }
-      if (t.closest('#ly-prev-alb')) { lyAlbumGo(LYREL - 1); return; }
-      if (t.closest('#ly-next-alb')) { lyAlbumGo(LYREL + 1); return; }
+      if (t.closest('#ly-mode')) { lyModeSwitch(); return; }
+      if (t.closest('#ly-prev-alb')) { if (LYREL >= 0) lyAlbumGo(LYREL - 1); else lyFeatGo(FEATI - 1); return; }
+      if (t.closest('#ly-next-alb')) { if (LYREL >= 0) lyAlbumGo(LYREL + 1); else lyFeatGo(FEATI + 1); return; }
       var addBtn = t.closest('[data-la-add]');
       if (addBtn) { laAddTrack(+addBtn.getAttribute('data-la-add')); return; }
       var go = t.closest('[data-ly-go]');
@@ -1750,7 +1827,9 @@
     });
     /* 상세 트랙리스트 — 곡명이나 `가사` 칩을 누르면 그 트랙 가사로 연다 */
     var lsel = document.getElementById('ly-alb-sel');
-    if (lsel) lsel.addEventListener('change', function () { lyAlbumGo(+lsel.value); });
+    if (lsel) lsel.addEventListener('change', function () {
+      if (LYREL >= 0) lyAlbumGo(+lsel.value); else lyFeatGo(+lsel.value);
+    });
     if (tracksBox) {
       tracksBox.addEventListener('click', function (e) {
         var t = e.target;
@@ -2158,9 +2237,12 @@
     var s = AN.sel;
     if (!s) return '';
     var hits = laHit(s.key, s.s, s.e);
-    var title = laTrackOf(s.key);
+    /* v257p (#22881) — 곡명은 패널 머리(.la-ptt)에 이미 있다. 여기서는 구간과
+       고른 가사 한 줄만 — 같은 곡명을 두 번 보여 주지 않는다. */
+    var snip = laLineText(s.key, s.s, s.e);
+    if (snip.length > 46) snip = snip.slice(0, 46).replace(/\s+$/, '') + '…';
     var out = '<div class="la-vh"><span class="la-fk">' + laSelRange(s.s, s.e) + '</span>' +
-      (title ? '<span class="la-vt">' + esc(title) + '</span>' : '') + '</div>';
+      (snip ? '<span class="la-vt">' + esc(snip) + '</span>' : '') + '</div>';
     if (hits.length) {
       out += hits.map(laCard).join('');
       out += '<button type="button" class="la-add" data-act="form">+ 해석 달기</button>';

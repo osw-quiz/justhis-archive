@@ -2133,7 +2133,9 @@ body[data-view="pc"] .ly-l:hover::after { opacity: .62; }
 body[data-view="mobile"] .dg-frow-ly { padding: 3px 5px 2px; font-size: 7.5px; letter-spacing: .04em; }
 
 /* ── 가사 모달 — 피처링 한 곡 모드 ─────────────────────────── */
-body.ly-feat .ly-albs { display: none !important; }
+/* v257p (#22917) — 피처링 모드도 앨범 모달과 같은 상단 전환 바를 쓴다(145곡 사이 이동).
+   수록곡 목록만 한 곡짜리라 숨긴다. */
+body.ly-feat .ly-albs { display: flex !important; }
 body[data-view="pc"].ly-feat .ly-main { grid-template-columns: minmax(0, 1fr); }
 body[data-view="pc"].ly-feat.la-on .ly-main { grid-template-columns: minmax(0, 1fr) 360px; }
 body.ly-feat .ly-nav { display: none !important; }
@@ -2431,6 +2433,31 @@ body[data-view="mobile"] .la-up { font-size: 11px; padding: 0 0 2px; }
 body[data-view="mobile"] .dg-frow-ly { padding: 0 0 2px; font-size: 10px; letter-spacing: -.01em; }
 body[data-view="mobile"] .dg-tr-ly { font-size: 10.5px; }
 
+/* ── `×` 닫기 · 모드 전환 (#22928) ─────────────────────────── */
+.ly-mode {
+  flex: 0 0 auto; align-self: flex-start;
+  display: inline-flex; align-items: center;
+  padding: 0 0 4px; margin-right: 6px;
+  border: 0; border-bottom: 1px solid transparent; background: none;
+  font-family: var(--mono); font-size: 8.5px; letter-spacing: .14em;
+  color: var(--dim); white-space: nowrap;
+  transition: color .18s ease, border-color .18s ease;
+}
+.ly-mode:hover, .ly-mode:focus-visible {
+  color: var(--accent-ink); border-bottom-color: var(--accent);
+}
+.ly-mode:focus-visible { outline: 1px solid var(--accent); outline-offset: 2px; }
+
+/* 닫기 `✕ ESC` — 박스 없이, 글자만 크게 */
+.ly-close span { font-size: 17px; line-height: 1; }
+.ly-close { font-size: 10.5px; letter-spacing: .14em; }
+.ly-close em { font-size: 8.5px; }
+
+body[data-view="mobile"] .ly-mode { font-size: 8px; letter-spacing: .1em; padding: 0 0 3px; margin-right: 2px; }
+body[data-view="mobile"] .ly-close span { font-size: 19px; }
+body[data-view="mobile"] .la-px { font-size: 17px; padding: 0 2px 4px; }
+.la-px { font-size: 15px; padding: 0 2px 4px; }
+
 /* ── v257p (#22870) — PC 가사 줄 hover `+` 를 한 뼘 키운다 ──── */
 @media (hover: hover) {
   body[data-view="pc"] .ly-l::after {
@@ -2440,3 +2467,20 @@ body[data-view="mobile"] .dg-tr-ly { font-size: 10.5px; }
   }
   body[data-view="pc"] .ly-l:hover::after { opacity: .82; }
 }
+
+/* ══════════════════════════════════════════════════════════════
+   v257p (#22901) · 벌스·코러스 사이를 띄운다
+   `[Verse 1]`·`[Hook]` 처럼 대괄호로만 된 줄은 구간 머리로 보고 위를 넉넉히
+   띄우고 모노 라벨로 죽인다. 빈 줄(.is-gap)도 높이를 조금 더 준다.
+   ══════════════════════════════════════════════════════════════ */
+.ly-l.is-sec {
+  margin-top: 28px; margin-bottom: 3px;
+  font-family: var(--mono); font-size: 10.5px; letter-spacing: .16em;
+  color: var(--dim); text-transform: uppercase;
+  line-height: 1.5;
+}
+.ly-l.is-sec:first-child { margin-top: 2px; }
+.ly-l.is-sec.has-an { color: var(--ink-2); }
+.ly-l.is-gap { margin: 6px 0; }
+body[data-view="mobile"] .ly-l.is-sec { margin-top: 22px; font-size: 9.5px; letter-spacing: .12em; }
+body[data-view="mobile"] .ly-l.is-gap { margin: 5px 0; }
