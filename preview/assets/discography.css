@@ -2597,9 +2597,10 @@ body[data-view="mobile"] .ly-fsort { order: 9; width: 100%; margin: 9px 0 0; gap
 body[data-view="mobile"] .ly-fsort button { font-size: 11px; }
 
 /* ── v257p (#23145) — 다섯 번째 분류 `뇌피셜` ─────────────── */
-/* v258 (#23212) — `뇌피셜`은 사이트 기본 블루(라이트 #0158B9 · 다크 #4A9BE8 = --blue-ink).
-   라벨·밑줄은 .la-cat 의 currentColor 를 따라간다 */
-body { --guess-ink: var(--blue-ink); }
+/* v258 (#23262) — `뇌피셜`은 레드. 오렌지(--accent-ink)와 구분되는 선명한 레드.
+   작성 폼 칩(미선택·선택) · 해석 카드 라벨 · `해석 N개` 목록 라벨이 모두 이 변수를 쓴다 */
+body { --guess-ink: #F05252; }
+body[data-theme="light"] { --guess-ink: #C92A2A; }
 .la-cat.c-guess { color: var(--guess-ink); }
 
 /* v258 (#23225 · #23236) — 고를 때 보이는 칩 색 = 등록 뒤 카드·목록 라벨 색, 5종 1:1
