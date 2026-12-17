@@ -1939,6 +1939,16 @@ body[data-view="mobile"] .ar-float-fold { padding: 13px 20px 12px; font-size: 13
   padding-top: 6px;
 }
 .src-list.is-2 { position: relative; }
+/* v257 (#23088 · #23105) — 원문 두 칸은 하나의 목록을 행 우선(1 2 / 3 4)으로 흘린다.
+   같은 행의 두 항목은 그리드라 높이가 자동으로 같아져 아래 실선이 좌우로 맞물린다. */
+.src-list.is-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: stretch;
+  column-gap: 64px;
+  row-gap: 0;
+}
+.src-list.is-2 > li { grid-column: auto; }
 /* 두 열 사이의 1px 실 — 다단의 column-rule 자리(간격 64px 의 가운데) */
 .src-list.is-2::before {
   content: ''; position: absolute; top: 0; bottom: 0; left: calc(50% - .5px);

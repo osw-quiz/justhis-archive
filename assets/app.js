@@ -730,21 +730,15 @@
     });
     var baseN = getSrcPage();
     var shown = (sq || srcState.all) ? matched : matched.slice(0, baseN);
+    /* v257 (#23088 · #23105) — 두 `<ol class="src-col">` 로 반씩 나누면 1·N+1 이 같은 줄에
+       서서 세로(열 우선)로 읽히고, 좌우 행 높이도 어긋난다. 하나의 목록에 순서대로 넣고
+       CSS 두 칸 그리드로 흘려서 `1 2 / 3 4` 행 우선 + 같은 행 높이 일치로 바꾼다. */
     var cols = srcCols();
-    var per = cols > 1 ? Math.ceil(shown.length / cols) : shown.length;
-    var html = '', start = 0, colsRendered = 0;
-    for (var ci = 0; ci < cols; ci++) {
-      var part = shown.slice(start, start + per);
-      start += per;
-      if (!part.length) continue;
-      colsRendered++;
-      html += '<ol class="src-col">' + part.map(function (it) {
+    var html = '<li-placeholder>';
+    html = shown.map(function (it) {
       var label = it.catKo || '';   /* 배지 = 세부 분류(인터뷰·라방·공연·라이브·예능·콘텐츠·기사·문서) */
       var vid = ytVid(it.url);
       var meta = esc(it.channel) + (label ? ' / ' + label : '');
-      /* v235 — + 를 누르면 펼치는 원문 미리보기. 유튜브면 영상 썸네일, 그 밖의 링크는
-         깨진 이미지 대신 도메인 이름 판(plate)을 보여 준다.
-         v236 — 겹쳐 뜨는 카드 대신 `01 / TIMELINE` + 처럼 행 아래로 인라인으로 펼친다. */
       var thumb = vid
         ? '<span class="src-thumb">' +
             '<img class="src-thumb-img" src="https://i.ytimg.com/vi/' + vid + '/hqdefault.jpg"' +
@@ -764,9 +758,9 @@
             '<span class="src-xp-foot"><span class="src-xp-meta">' + meta + '</span>' +
             '<span class="src-xp-go">원문 열기 ↗</span></span></a>' +
         '</div></div></div></li>';
-      }).join('') + '</ol>';
-    }
-    ol.className = 'src-list' + (colsRendered > 1 ? ' is-2' : '');
+    }).join('');
+    var colsRendered = cols;
+    ol.className = 'src-list' + (cols > 1 ? ' is-2' : '');
     ol.innerHTML = html;
     var srcFloatWrap = document.getElementById('src-float-wrap');
     if (srcFloatWrap) srcFloatWrap.hidden = !srcState.all || !!sq || matched.length <= baseN;
@@ -2358,7 +2352,7 @@
     if (!T || !L) setState('색인을 불러오는 중…');
     Promise.all([
       T ? Promise.resolve(T) : getJSON('assets/transcripts.json?v=239'),
-      L ? Promise.resolve(L) : getJSON('assets/lyrics.json?v=257')
+      L ? Promise.resolve(L) : getJSON('assets/lyrics.json?v=257a')
     ]).then(function (res) {
       BUSY = false;
       if (res[0] && res[0].videos) T = res[0];
