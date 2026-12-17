@@ -254,9 +254,9 @@
       /* 처음·끝으로 점프 — 한 덱(01…13)의 양 끝으로 바로 건너뛴다 */
       '<div class="dg-jumps">' +
         '<button class="dg-jump is-first" type="button" data-jump="first" aria-label="처음 앨범으로" title="처음 앨범(01)으로">' +
-          '<span class="dg-jump-g" aria-hidden="true">|←</span><em>처음으로</em></button>' +
+          '<span class="dg-jump-g" aria-hidden="true">|←</span><em>Earliest</em></button>' +
         '<button class="dg-jump is-last" type="button" data-jump="last" aria-label="마지막 앨범으로" title="마지막 앨범(13)으로">' +
-          '<em>끝으로</em><span class="dg-jump-g" aria-hidden="true">→|</span></button>' +
+          '<em>Latest</em><span class="dg-jump-g" aria-hidden="true">→|</span></button>' +
       '</div></div>' +
 
       '<div class="dg-view dg-grid" id="dg-grid"><div class="dg-grid-in">' +
@@ -292,12 +292,7 @@
       '<div class="dg-tip" id="dg-tip" role="status">CLICK FOR TRACKS<em>누르면 수록곡</em></div>';
 
     var wrap = stage.parentNode;
-    if (!wrap.querySelector('.dg-hintline')) {
-      var hintEl = document.createElement('div');
-      hintEl.className = 'dg-hintline';
-      hintEl.innerHTML = '<span id="dg-hint"><b>DRAG</b> · <b>터치</b>로 서가 넘기기</span><span id="dg-hint2">앨범을 누르면 바로 트랙리스트</span>';
-      wrap.insertBefore(hintEl, stage);
-    }
+
 
     views.shelf = $('#dg-shelf');
     views.grid = $('#dg-grid');
@@ -739,20 +734,17 @@
     if (!detail) return;
     var r = REL[state.focus];
     var num = String(state.focus + 1).padStart(2, '0');
-    var lk = r.tracks.filter(function (t) { return t.yt; }).length;
     detail.innerHTML =
       '<div class="dg-d-l">' +
-        '<p class="dg-d-ix"><b>' + num + '</b>RELEASE / ' + N + ' · ' + (FORM[r.form]) + ' · ' + esc(TYPE[r.kind] || r.kind) + '</p>' +
+        /* v253p — 사용자 지시(#22227): 숫자 옆 `RELEASE / 30` 을 지우고 `01 · DIGITAL · 믹스테입` 만 */
+        '<p class="dg-d-ix"><b>' + num + '</b><span>' + (FORM[r.form]) + ' · ' + esc(TYPE[r.kind] || r.kind) + '</span></p>' +
         '<h3 class="dg-d-tt">' + esc(r.title) + '</h3>' +
         '<p class="dg-d-ko">' + esc(r.artist) + '</p>' +
       '</div>' +
       '<div class="dg-d-r">' +
-        '<p class="dg-d-note">' + (isMobileView()
-            ? esc(r.note)
-            : sentLines(r.note).map(esc).join('<br>')) + '</p>' +
         '<dl class="dg-d-spec">' +
           '<dt>발매</dt><dd>' + r.date.replace(/-/g, '.') + ' · ' + esc(r.label) + '</dd>' +
-          '<dt>수록</dt><dd>' + r.tracks.length + '곡 · ' + runtime(r) + (lk ? ' · 유튜브 ' + lk + '곡 연결' : '') + '</dd>' +
+          '<dt>수록</dt><dd>' + r.tracks.length + '곡 · ' + runtime(r) + '</dd>' +
           '<dt>판본</dt><dd>' + esc(r.edShort || (r.editions || []).join(' · ')) + '</dd>' +
         '</dl>' +
         '<div class="dg-d-acts">' +
@@ -852,11 +844,22 @@
     return window.innerHeight;
   }
 
+  /* v253p (#22487) — GRID 에서 아래 상세 패널이 이미 화면 안(하단 바 위)에 들어와 있는지.
+     들어와 있으면 플로팅 시트를 띄우지 않는다 — 마지막 줄 앨범을 누르거나 스크롤로
+     상세가 올라오면 같은 앨범 설명이 한 화면에 두 번 보였다. */
+  function detailInView() {
+    if (!detail) return false;
+    var r = detail.getBoundingClientRect();
+    return r.height > 0 && r.top < sheetBarTop() - 2;
+  }
+
   /* 시트가 더는 화면 아래에 붙어 있을 자리가 없으면 닫는다 — 격자가 모두 시트 위로
-     올라갔거나(영역 끝 도달), 디스코그래피 섹션의 바닥이 하단 선을 지나갔다면 */
+     올라갔거나(영역 끝 도달), 디스크그래피 섹션의 바닥이 하단 선을 지나갔다면.
+     상세 패널이 화면에 들어와도 접는다 (#22487) */
   function checkSheetBounds() {
     if (!state.sheetOpen || !msheet || !views.grid) return;
     if (mfloat && mfloat.hidden) return;
+    if (detailInView()) { closeSheet(); return; }
     var line = sheetBarTop();
     var sh = msheet.getBoundingClientRect();
     var g = views.grid.getBoundingClientRect();
@@ -881,22 +884,22 @@
       '<div class="dg-ms-head">' +
         '<span class="dg-ms-cover"><img src="' + r.cover + '" alt="" loading="lazy" decoding="async"></span>' +
         '<div class="dg-ms-tx">' +
-          '<p class="dg-ms-ix"><b>' + num + '</b><span>/ ' + N + '</span><span>' + esc(FORM[r.form] || r.form) + '</span><span>' + esc(typeLabel(r)) + '</span></p>' +
+          /* v253p — GRID 시트도 `01 · DIGITAL · 믹스테입` (`/ 30` 제거) */
+          '<p class="dg-ms-ix"><b>' + num + '</b><span>' + esc(FORM[r.form] || r.form) + '</span><span>' + esc(typeLabel(r)) + '</span></p>' +
           '<h3 class="dg-ms-tt">' + esc(r.title) + '</h3>' +
           '<p class="dg-ms-sub">' + esc(r.artist) + ' · ' + r.date.replace(/-/g, '.') + '</p>' +
         '</div>' +
         '<button class="dg-ms-close" id="dg-ms-close" type="button" aria-label="설명 닫기"><span aria-hidden="true">✕</span></button>' +
       '</div>' +
       '<div class="dg-ms-mid">' +
-        '<p class="dg-ms-note">' + esc(r.note) + '</p>' +
         '<dl class="dg-ms-spec">' +
           '<dt>발매</dt><dd>' + r.date.replace(/-/g, '.') + ' · ' + esc(r.label) + '</dd>' +
-          '<dt>수록</dt><dd>' + r.tracks.length + '곡 · ' + runtime(r) + (lk ? ' · 유튜브 ' + lk + '곡 연결' : '') + '</dd>' +
+          '<dt>수록</dt><dd>' + r.tracks.length + '곡 · ' + runtime(r) + '</dd>' +
           '<dt>판본</dt><dd>' + esc(r.edShort || (r.editions || []).join(' · ')) + '</dd>' +
         '</dl>' +
       '</div>' +
       '<div class="dg-ms-acts">' +
-        '<p class="dg-ms-meta">수록 ' + r.tracks.length + '곡' + (lk ? ' · 유튜브 ' + lk + '곡 연결' : '') + '</p>' +
+        '<p class="dg-ms-meta">수록 ' + r.tracks.length + '곡</p>' +
         '<div class="dg-ms-btns">' +
           '<button class="dg-ghost dg-lybtn" id="dg-ms-ly" type="button">가사 전체보기</button>' +
           '<button class="dg-cta dg-ms-btn" id="dg-ms-tracks" type="button" aria-expanded="' + open + '">' +
@@ -916,6 +919,9 @@
 
   function openSheet() {
     if (!sheetOpenAllowed()) return;
+    /* v253p (#22487) — 아래 상세(.dg-detail)가 이미 화면에 걸쳐 있으면 같은 앨범 정보를
+       한 화면에 두 번 띄우지 않는다. 시트를 열지 않고, 열려 있으면 접는다 */
+    if (detailInView()) { if (state.sheetOpen) closeSheet(); return; }
     state.sheetOpen = true;
     measureSheetBar();
     renderSheet();
@@ -983,47 +989,32 @@
     /* 피처링 모드에서는 앨범용 상세 패널·트랙리스트를 걷어낸다 */
     if (m === 'feat' && state.open) { toggleTracks(false); }
     placeLightSettled();
-    var hint = $('#dg-hint'), hint2 = $('#dg-hint2');
-    if (hint) {
-      hint.innerHTML = m === 'shelf' ? '<b>DRAG</b> · <b>터치</b>로 서가 넘기기'
-        : (m === 'grid' ? '<b>CLICK</b> 이면 바로 트랙리스트' : '<b>CLICK</b> 이면 원문이 열립니다');
-    }
-    if (hint2) {
-      var fy0 = FEAT.length ? FEAT[0].year : '', fy1 = FEAT.length ? FEAT[FEAT.length - 1].year : '';
-      hint2.textContent = m === 'feat'
-        ? (FEAT.length + ' TRACKS' + (fy0 ? ' · ' + fy0 + '—' + fy1 : ''))
-        : '앨범을 누르면 바로 트랙리스트';
-    }
     syncModeBar();
     syncFeatChrome();
     updateJumps();
+    syncNavPlace();
     kick();
   }
 
-  /* 섹션 머리말 — 모드에 따라 '음반' ↔ '피처링' 으로 바뀐다 */
+  /* 섹션 설명문 — 모드에 따라 앨범용 ↔ 피처링용으로 바뀐다
+     (v247p: 제목 옆 옆말(.t-num)을 걷어 이제 제목은 건드리지 않는다) */
   var secTxt = null;
   function cacheSecText() {
-    var tn = $('.dg .sec-title .t-num'), pc = $('.dg .sec-sub .sub-pc'), mb = $('.dg .sec-sub .sub-mb');
-    secTxt = {
-      tn: tn, pc: pc, mb: mb,
-      tn0: tn ? tn.textContent : '', pc0: pc ? pc.innerHTML : '', mb0: mb ? mb.innerHTML : ''
-    };
+    var el = $('.dg .sec-sub');
+    secTxt = { el: el, el0: el ? el.innerHTML : '' };
   }
-  var FEAT_PC = '저스디스가 다른 아티스트의 앨범에 피처링으로 참여한 곡만 모았습니다.<br>' +
-    '작은 커버 아이콘을 누르면 원문 — 대개 유튜브 공식 영상 — 이 새 창에서 열립니다.<br>' +
-    '앨범·발매일·커버는 실제 발매 정보로 하나씩 확인했습니다.';
-  var FEAT_MB = '다른 아티스트의 앨범에 피처링으로 참여한 곡만 모았습니다. 커버를 누르면 원문이 새 창에서 열립니다.';
+  /* v251p — 부연설명이 PC·모바일 한 문장으로 통일돼(.sub-pc/.sub-mb 없음)
+     피처링 모드에서도 같은 한 줄 톤으로만 바꾼다 */
+  var FEAT_SUB = '피처링 참여곡 목록.';
 
-  /* 피처링 모드에서는 좌우 화살표·카운터가 의미가 없다 — 감추고 머리말 숫자를 바꿔 단다 */
+  /* 피처링 모드에서는 좌우 화살표·카운터가 의미가 없다 — 감추고 머리말 숫자·설명문을 바꿔 단다 */
   function syncFeatChrome() {
     var feat = state.mode === 'feat';
     var nav = $('.dg-nav');
     if (nav) nav.hidden = feat;
     var meta = document.getElementById('dg-meta');
     if (meta) meta.textContent = feat ? (FEAT.length + ' FEATURING TRACKS') : (N + ' RELEASES');
-    if (secTxt && secTxt.tn) secTxt.tn.textContent = feat ? '피처링' : secTxt.tn0;
-    if (secTxt && secTxt.pc) secTxt.pc.innerHTML = feat ? FEAT_PC : secTxt.pc0;
-    if (secTxt && secTxt.mb) secTxt.mb.innerHTML = feat ? FEAT_MB : secTxt.mb0;
+    if (secTxt && secTxt.el) secTxt.el.innerHTML = feat ? FEAT_SUB : secTxt.el0;
     document.body.classList.toggle('dg-feat-on', feat);
   }
 
@@ -1103,6 +1094,36 @@
       navJumpLastEl.classList.toggle('is-edge', atLast);
       navJumpLastEl.setAttribute('aria-disabled', atLast ? 'true' : 'false');
     }
+    syncNavPlace();
+  }
+
+  /* ── v253p · 모바일에서 `|← Earliest` · `Latest →|` 두 버튼만 무대 아래로 ──
+     사용자 지시(#22237 · #22240 → #22258 정정).
+       · 모바일 SHELF: 두 버튼은 앨범 커버 무대(.dg-stage) 아래, 상세 시작 전
+         가로 실선(.dg-detail 의 border-top) 바로 위 `#dg-navb` 양 끝에 선다.
+         `01 / 30` 카운터는 위쪽(`SHELF GRID FEATURING` 아래) 그대로.
+       · PC: 두 버튼은 지금처럼 `.dg-nav` 안 카운터 양옆 그대로.
+     버튼 자체를 옮기므로 참조(jumpFirstEl 등)와 리스너는 그대로 살아 있다. */
+  var navBarEl = null;
+  function syncNavPlace() {
+    var nav = $('.dg-nav');
+    navBarEl = navBarEl || document.getElementById('dg-navb');
+    if (!nav || !navBarEl || !navJumpFirstEl || !navJumpLastEl) return;
+    var mob = isMobileView();
+    if (mob) {
+      if (navJumpFirstEl.parentNode !== navBarEl) {
+        navBarEl.appendChild(navJumpFirstEl);
+        navBarEl.appendChild(navJumpLastEl);
+      }
+    } else if (navJumpFirstEl.parentNode !== nav) {
+      var cnt = $('.dg-count', nav);
+      if (cnt) {
+        nav.insertBefore(navJumpFirstEl, cnt);
+        nav.insertBefore(navJumpLastEl, cnt.nextSibling);
+      }
+    }
+    /* SHELF 가 아닐 때(GRID·FEATURING)는 예전처럼 두 버튼이 숨어 줄도 사라진다 */
+    navBarEl.hidden = !(mob && state.mode === 'shelf');
   }
 
   /* ── 루프 ────────────────────────────────────────────── */
@@ -1418,6 +1439,61 @@
     });
   }
 
+  /* ── v253p · 상자 안 앨범 전환 바 ───────────────────────────────
+     사용자 지시(#22218) "가사 전체보기에서 다른 앨범끼리 오갈 수 있게 리릭스 상자 안
+     상단바". 상자를 닫지 않고 30개 음반을 오간다 — 왼쪽 `← 이전 앨범`, 가운데
+     앨범 선택(드롭다운), 오른쪽 `다음 앨범 →`. 양 끝에서는 그 방향이 잠긴다.
+     바는 `.ly-scroll` 밖에 있어 가사를 스크롤해도 위에 그대로 남는다. */
+  function lyBarBuild() {
+    var sel = document.getElementById('ly-alb-sel');
+    if (!sel) return null;
+    if (!sel.options.length || sel.options.length !== N) {
+      sel.innerHTML = REL.map(function (r, i) {
+        return '<option value="' + i + '">' +
+          String(i + 1).padStart(2, '0') + ' · ' + esc(r.title) + '</option>';
+      }).join('');
+    }
+    return sel;
+  }
+
+  function lyBar(i) {
+    var r = REL[i];
+    if (!r) return;
+    var sel = lyBarBuild();
+    if (sel) {
+      sel.value = String(i);
+      lyFitSel(sel);
+    }
+    var pb = document.getElementById('ly-prev-alb'), nb = document.getElementById('ly-next-alb');
+    var ptx = document.getElementById('ly-prev-t'), ntx = document.getElementById('ly-next-t');
+    if (ptx) ptx.textContent = i > 0 ? REL[i - 1].title : '';
+    if (ntx) ntx.textContent = i < N - 1 ? REL[i + 1].title : '';
+    if (pb) { pb.classList.toggle('is-edge', i <= 0); pb.setAttribute('aria-disabled', String(i <= 0)); }
+    if (nb) { nb.classList.toggle('is-edge', i >= N - 1); nb.setAttribute('aria-disabled', String(i >= N - 1)); }
+  }
+
+  /* 선택된 제목 길이에 밑줄을 맞춘다 — 짧은 제목 뒤로 빈 밑줄만 길게 남지 않게.
+     (칸은 CSS max-width:100% 가 좁은 화면에서 다시 잡아 준다) */
+  function lyFitSel(sel) {
+    var meas = document.getElementById('ly-alb-measure');
+    var wrap = sel && sel.closest ? sel.closest('.selwrap') : null;
+    if (!meas || !wrap || sel.selectedIndex < 0) return;
+    meas.textContent = sel.options[sel.selectedIndex].textContent;
+    var w = Math.ceil(meas.getBoundingClientRect().width);
+    wrap.style.width = Math.max(140, Math.min(w + 28, 380)) + 'px';
+  }
+
+  /* 다른 앨범으로 — 제목·수록곡·가사를 그 자리에서 갈아 끼운다(창은 그대로) */
+  function lyAlbumGo(i) {
+    if (!(i >= 0 && i < N) || i === LYREL) return;
+    LYREL = i;
+    var box = document.getElementById('ly-scroll');
+    if (box) box.scrollTop = 0;
+    var nav = document.getElementById('ly-nav');
+    if (nav) nav.scrollLeft = 0;
+    lyPaint(i, -1);
+  }
+
   /* 가사 한 트랙 — 머리(번호·제목·시간·원문)는 스크롤해도 위에 붙는다 */
   function lyTrackHTML(t, i) {
     var s = t._ly ? LY[t._ly] : null;
@@ -1444,6 +1520,7 @@
     if (!r) return;
     var box = document.getElementById('ly-scroll'), nav = document.getElementById('ly-nav');
     var tt = document.getElementById('ly-tt'), sub = document.getElementById('ly-sub'), ix = document.getElementById('ly-ix');
+    lyBar(relIdx);
     if (tt) tt.textContent = r.title;
     if (ix) ix.textContent = '02 / DISCOGRAPHY · ' + String(relIdx + 1).padStart(2, '0') + ' / ' + N;
     if (sub) sub.textContent = r.artist + ' · ' + r.date.replace(/-/g, '.');
@@ -1574,6 +1651,8 @@
       var t = e.target;
       if (!t || !t.closest) return;
       if (t.closest('#ly-close') || t.closest('.ly-back')) { lyClose(); return; }
+      if (t.closest('#ly-prev-alb')) { lyAlbumGo(LYREL - 1); return; }
+      if (t.closest('#ly-next-alb')) { lyAlbumGo(LYREL + 1); return; }
       var go = t.closest('[data-ly-go]');
       if (go) {
         var i = +go.getAttribute('data-ly-go');
@@ -1584,6 +1663,8 @@
       }
     });
     /* 상세 트랙리스트 — 곡명이나 `가사` 칩을 누르면 그 트랙 가사로 연다 */
+    var lsel = document.getElementById('ly-alb-sel');
+    if (lsel) lsel.addEventListener('change', function () { lyAlbumGo(+lsel.value); });
     if (tracksBox) {
       tracksBox.addEventListener('click', function (e) {
         var t = e.target;
@@ -1690,6 +1771,7 @@
     if (window.MutationObserver) {
       new MutationObserver(function () {
         measureSheetBar();
+        syncNavPlace();
         relayout(true);
       }).observe(document.body, { attributes: true, attributeFilter: ['data-view', 'data-theme'] });
     }
@@ -1706,6 +1788,7 @@
     setMode(state.mode, true);
     setFocus(state.focus, false);
     setIdle(true);
+    syncNavPlace();
     initLy();
     views.grid.classList.remove('is-in');
     setTimeout(function () { views.grid.classList.add('is-in'); }, 80);

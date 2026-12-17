@@ -19,7 +19,7 @@
 
   /* 시간축은 4개 핵심 트랙(생애·음악·수상·사상)만 — 나머지 기록은 아카이브 카드에 그대로 */
   var CORE_TL = (D.timeline || []).filter(function (e) { return !!trackMeta[e.track]; });
-  [['tl-scenes', CORE_TL.length], ['tlc-scenes', CORE_TL.length]].forEach(function (p) {
+  [['tl-scenes', CORE_TL.length]].forEach(function (p) {
     var el = document.getElementById(p[0]); if (el) el.textContent = CORE_TL.length;
   });
 
@@ -520,7 +520,7 @@
         isMeta = true;
       }
       if (!body && !kind && it.channel) body = it.channel + (it.date ? ' · ' + fmt(it.date) : '');
-      var src = [it.channel, fmt(it.date), it.ts].filter(Boolean).join(' · ');
+      var src = [it.channel, fmt(it.date), it.ts].filter(Boolean).join(', ');
       var href = it.url || '#archive';
       var vid = ytVid(href);
       var isMob = document.body.dataset.view === 'mobile';
@@ -545,7 +545,7 @@
           '<button class="card-mob-btn" type="button" aria-expanded="false">' +
             thumbMini +
             '<span class="card-mob-info">' +
-              '<span class="card-mob-meta"><span class="c-n">[' + it.n + ']</span><span class="c-cat">' + (it.catEn || '') + '</span>' + (it.ev ? '<span class="c-ev">' + it.ev + '</span>' : '') + '</span>' +
+              '<span class="card-mob-meta"><span class="c-n">[' + it.n + ']</span><span class="c-cat">' + (it.catKo || it.catEn || '') + '</span>' + (it.ev ? '<span class="c-ev">' + it.ev + '</span>' : '') + '</span>' +
               '<span class="card-mob-tt">' + esc(it.title) + '</span>' +
             '</span>' +
             '<span class="tl-plus card-mob-plus" aria-hidden="true"><i></i><i></i></span>' +
@@ -572,7 +572,7 @@
         : '';
       return '<a class="card" data-cat="' + (it.cat || '') + '" id="card-' + it.id + '" href="' + href + '" target="_blank" rel="noopener">' +
         '<div class="c-top"><span class="c-n">[' + it.n + ']</span>' +
-        '<span class="c-cat">' + (it.catEn || '') + '</span>' +
+        '<span class="c-cat">' + (it.catKo || it.catEn || '') + '</span>' +
         (it.ev ? '<span class="c-ev">' + it.ev + '</span>' : '') +
         '</div>' +
         '<h3>' + esc(it.title) + '</h3>' +
@@ -790,10 +790,14 @@
     /* 화면 모드 */
     var btns = $$('.viewsw-btn');
     var qEl = document.getElementById('q');
+    var libQEl = document.getElementById('lib-q');
     function setSearchPh(v) {
-      if (!qEl) return;
-      var ph = v === 'mobile' ? qEl.dataset.phMb : qEl.dataset.phPc;
-      if (ph) qEl.setAttribute('placeholder', ph);
+      /* v243p — 검색창이 커진 만큼 모바일에서는 짧은 안내문을 쓴다 */
+      [qEl, libQEl].forEach(function (el) {
+        if (!el) return;
+        var ph = v === 'mobile' ? el.dataset.phMb : el.dataset.phPc;
+        if (ph) el.setAttribute('placeholder', ph);
+      });
     }
     function updateVp(v) {
       var vp = document.getElementById('viewport-meta');
@@ -1140,9 +1144,9 @@
     if (tlBtn) tlBtn.addEventListener('click', function () {
       setOpen(tlBtn.getAttribute('aria-expanded') !== 'true');
     });
-    $$('a[href="#timeline"]').forEach(function (a) {
-      a.addEventListener('click', function () { setOpen(true); });
-    });
+    /* v253p — 사용자 지시(#22277): 상단 바·모바일 하단 바의 `시간축` 링크로 들어오면
+       섹션으로 스크롤만 하고 핵심 타임라인을 저절로 페지지 않는다. 펼치는 것은
+       `핵심 타임라인 펼치기 +` 버튼(#tl-toggle)이나 연대기 행을 누를 때만. */
 
     /* ── 제보 게시판 실시간 연동 (Supabase archive_submissions) ── */
     var SB_URL = 'https://dcrrtxtwanwfhltxertv.supabase.co';
@@ -1157,6 +1161,7 @@
     var adminPin = '';
     var adminOn = false;
     var opDrafts = {};
+    var opOpen = {};               /* v243p — 지금 운영자 패널이 열린 제보 id */
     try { adminPin = localStorage.getItem(ADMIN_LS_KEY) || ''; } catch (e) {}
 
     function sbHeaders(extra) {
@@ -1217,9 +1222,12 @@
           '</div>';
       }
       var opHtml = '';
+      var opHint = '';
+      var opOpenNow = adminOn && !!opOpen[s.id];
       if (adminOn) {
+        opHint = '<button class="bd-op-hint" type="button" data-op="toggle" aria-expanded="' + (opOpenNow ? 'true' : 'false') + '">' + (opOpenNow ? '닫기' : '관리') + '</button>';
         var draft = Object.prototype.hasOwnProperty.call(opDrafts, s.id) ? opDrafts[s.id] : (s.admin_reply || '');
-        opHtml = '<div class="bd-op">' +
+        opHtml = '<div class="bd-op"' + (opOpenNow ? '' : ' hidden') + '>' +
           '<div class="bd-op-row"><span class="bd-op-lb">STAMP</span><div class="bd-op-stamps">' +
           STAMPS.map(function (x) {
             return '<button type="button" class="op-stamp' + (st === x ? ' is-on' : '') + '" data-op="stamp" data-status="' + esc(x) + '" aria-pressed="' + (st === x ? 'true' : 'false') + '">' + esc(x) + '</button>';
@@ -1246,7 +1254,7 @@
         '<span class="bd-cat">' + cat + '</span>' +
         '<p class="bd-tx">' + body + linkHtml + '</p>' +
         '<span class="bd-side"><span class="bd-stamp ' + stampClass(st) + '" title="제보 상태: ' + esc(st) + '">' + esc(st) + '</span>' +
-        '<span class="bd-nick">' + nick + '</span></span>' +
+        '<span class="bd-nick">' + nick + '</span>' + opHint + '</span>' +
         replyHtml + opHtml +
         '</li>';
     }
@@ -1255,15 +1263,43 @@
       var tas = document.querySelectorAll('#bd-list .op-reply-in');
       for (var i = 0; i < tas.length; i++) {
         var ta = tas[i];
+        var panel = ta.closest ? ta.closest('.bd-op') : null;
+        if (panel && panel.hidden) continue;   /* 접힌 패널의 입력칸은 재지 않는다 */
         ta.style.height = 'auto';
         ta.style.height = Math.max(34, ta.scrollHeight) + 'px';
       }
     }
 
+    /* v243p — 운영자 패널은 제보 행을 눌렀을 때 그 항목만 연다(다시 누르거나 다른 항목을 누르면 접힘).
+       접혀 있어도 입력 중인 초안은 opDrafts 에 남고, 다시 열면 그대로 돌아온다. */
+    function setOpOpen(id, open) {
+      var rows = document.querySelectorAll('#bd-list .bd-row[data-id]');
+      for (var i = 0; i < rows.length; i++) {
+        var rid = rows[i].getAttribute('data-id');
+        var on = !!open && rid === id;
+        if (on) opOpen[rid] = true; else delete opOpen[rid];
+        var panel = rows[i].querySelector('.bd-op');
+        if (panel) panel.hidden = !on;
+        rows[i].classList.toggle('is-op-open', on);
+        var hint = rows[i].querySelector('.bd-op-hint');
+        if (hint) {
+          hint.setAttribute('aria-expanded', on ? 'true' : 'false');
+          hint.textContent = on ? '닫기' : '관리';
+        }
+        if (on) {
+          var ta = rows[i].querySelector('.op-reply-in');
+          if (ta) { ta.style.height = 'auto'; ta.style.height = Math.max(34, ta.scrollHeight) + 'px'; }
+        }
+      }
+    }
+
+    function toggleOp(id) { setOpOpen(id, !opOpen[id]); }
+
     function renderSubs() {
       var bdList = document.getElementById('bd-list');
       var metaCount = document.getElementById('bd-meta-count');
       if (!bdList) return;
+      if (!adminOn) opOpen = {};
       if (subRows.length > 0) {
         bdList.innerHTML = subRows.map(function (r, i) { return renderSubRow(r, subRows.length - i); }).join('');
         if (metaCount) metaCount.textContent = subRows.length + ' ENTRIES';
@@ -1293,6 +1329,7 @@
     function updateOpUI() {
       var btn = document.getElementById('op-toggle');
       var out = document.getElementById('op-logout');
+      document.body.classList.toggle('admin-on', !!adminOn);
       if (btn) {
         btn.classList.toggle('is-on', adminOn);
         btn.textContent = adminOn ? '운영자 ON' : '운영자';
@@ -1381,6 +1418,19 @@
         if (id) opDrafts[id] = ta.value;
         ta.style.height = 'auto';
         ta.style.height = Math.max(34, ta.scrollHeight) + 'px';
+      });
+      bdListEl.addEventListener('click', function (e) {
+        if (!adminOn) return;
+        var tgt = e.target;
+        var row = tgt && tgt.closest ? tgt.closest('.bd-row[data-id]') : null;
+        if (!row) return;
+        var id = row.getAttribute('data-id');
+        if (!id) return;
+        var tg = tgt.closest ? tgt.closest('[data-op="toggle"]') : null;
+        if (tg) { toggleOp(id); return; }
+        /* 패널 안의 버튼·입력칸·링크, 본문 링크를 누를 때는 접지 않는다 */
+        if (tgt.closest('a, button, input, textarea, select, label')) return;
+        toggleOp(id);
       });
       bdListEl.addEventListener('click', function (e) {
         if (!adminOn) return;
@@ -2036,8 +2086,9 @@
       toggleFrom(t);
     });
 
-    /* 해시로 들어오면 시간축 펼침 */
-    if (location.hash === '#timeline' && tlBtn) setOpen(true, true);
+    /* v253p (#22458) — 해시(#timeline)로 들어와도 핵심 타임라인은 접힌 채로 시작한다.
+       예전에는 새로고침할 때마다 저절로 펼쳐졌다(해시가 남아 있어서).
+       이제 펼치는 것은 `핵심 타임라인 펼치기 +` 버튼이나 연대기 행을 누를 때만. */
   }
 
   /* ── 시작 ───────────────────────────────────────────── */
@@ -2049,7 +2100,7 @@
   wire();
 
   /* 자동 버전 체크 — 새 버전 배포 시 스크롤 위치 유지하며 자동 새로고침 */
-  var SITE_VER = '240';
+  var SITE_VER = '253';
   (function restoreScrollAfterReload() {
     try {
       var savedY = sessionStorage.getItem('wthp_scroll_y');
@@ -2109,7 +2160,7 @@
   revealWatch([$('.awards'), $('.bd-submit'), $('.foot-in')], 0, 0);
   revealWatch($$('#src-list li'), 22, 180);
   revealWatch($$('.bd-list li'), 26, 160);
-  revealWatch($$('#nt-list li'), 26, 160);
+  /* v251p (#22056) — 07 NOTES 섹션 제거로 #nt-list 는 더 이상 없다 */
 
   var portrait = document.getElementById('hero-portrait');
   if (portrait) {
@@ -2145,16 +2196,14 @@
 
   var tlBtn = document.getElementById('tl-toggle');
   if (tlBtn) {
-    /* v150 — PC·모바일 모두 처음에는 접힌 상태로 통일 (#timeline 해시 진입 시에만 펼침) */
-    var openByDefault = false;
-    if (location.hash === '#timeline') openByDefault = true;
-    tlBtn.setAttribute('aria-expanded', String(openByDefault));
-    document.getElementById('tl-body').hidden = !openByDefault;
-    document.getElementById('tl-collapsed').hidden = openByDefault;
-    document.getElementById('tt-tx').textContent =
-      '핵심 타임라인 ' + (openByDefault ? '접기' : '펼치기');
-    tlBtn.querySelector('.tt-glyph').textContent = openByDefault ? '−' : '+';
-    if (openByDefault) buildAxis();
+    /* v253p (#22458) — 처음엔 항상 접힌 상태로 시작한다.
+       예전에는 `#timeline` 해시로 들어오거나 새로고침하면 저절로 펼쳐졌다.
+       이제 펼치는 것은 `핵심 타임라인 펼치기 +` 버튼이나 연대기 행을 누를 때만. */
+    tlBtn.setAttribute('aria-expanded', 'false');
+    document.getElementById('tl-body').hidden = true;
+    document.getElementById('tl-collapsed').hidden = false;
+    document.getElementById('tt-tx').textContent = '핵심 타임라인 펼치기';
+    tlBtn.querySelector('.tt-glyph').textContent = '+';
   }
 
   /* ── 방문자 행동·인기 클릭 분석 수집 (abacus.jasoncameron.dev) ── */
@@ -2266,6 +2315,8 @@
   var moreEl = document.getElementById('lib-more');
   var moreBtn = document.getElementById('lib-more-btn');
   var lessBtn = document.getElementById('lib-less-btn');
+  var libFloatWrap = document.getElementById('lib-float-wrap');
+  var libFloatFold = document.getElementById('lib-float-fold');
   var moreNEl = document.getElementById('lib-more-n');
   var metaEl = document.getElementById('lib-meta');
   var stVid = document.getElementById('lib-n-vid');
@@ -2690,6 +2741,7 @@
       countEl.hidden = true;
       emptyEl.hidden = true;
       moreEl.hidden = true;
+      syncLibraryFloat();
       renderChips([]);
       return;
     }
@@ -2708,6 +2760,7 @@
       resEl.innerHTML = '';
       emptyEl.hidden = false;
       moreEl.hidden = true;
+      syncLibraryFloat();
       return;
     }
     emptyEl.hidden = true;
@@ -2730,6 +2783,24 @@
       moreEl.hidden = true;
       moreBtn.hidden = false;
       if (lessBtn) lessBtn.hidden = true;
+    }
+    syncLibraryFloat();
+  }
+
+  /* v252p (#22109) — 펼친 상태(EXPANDED)에서만 플로팅 `접기 ↑` 노출 (03 ARCHIVE·06 SOURCES와 같은 방식).
+     검색어 변경·초기화·카테고리 전환 때도 render()가 매번 이 상태를 다시 맞춘다. */
+  function syncLibraryFloat() {
+    if (libFloatWrap) libFloatWrap.hidden = !EXPANDED || HITS.length <= PER;
+  }
+
+  /* 하단 접기 버튼과 플로팅 접기 버튼이 같은 동작을 쓴다 */
+  function foldLibrary() {
+    EXPANDED = false;
+    render(tokens());
+    var sec = document.getElementById('library');
+    if (sec) {
+      var y = sec.getBoundingClientRect().top;
+      if (y < 0) window.scrollTo({ top: window.pageYOffset + y - 16, behavior: 'smooth' });
     }
   }
 
@@ -2794,15 +2865,8 @@
     EXPANDED = true;
     render(tokens());
   });
-  if (lessBtn) lessBtn.addEventListener('click', function () {
-    EXPANDED = false;
-    render(tokens());
-    var sec = document.getElementById('library');
-    if (sec) {
-      var y = sec.getBoundingClientRect().top;
-      if (y < 0) window.scrollTo({ top: window.pageYOffset + y - 16, behavior: 'smooth' });
-    }
-  });
+  if (lessBtn) lessBtn.addEventListener('click', foldLibrary);
+  if (libFloatFold) libFloatFold.addEventListener('click', foldLibrary);
 
   function idle(fn) {
     if ('requestIdleCallback' in window) requestIdleCallback(fn, { timeout: 2200 });

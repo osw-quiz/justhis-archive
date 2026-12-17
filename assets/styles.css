@@ -5,14 +5,18 @@
    색은 결정적인 곳에만: 듀얼 슬리브 표식 · 수상(오렌지) · 음악(코발트).
    ────────────────────────────────────────────────────────────── */
 
-/* ── 글꼴 조합 v230 (라이브·preview) ──────────────────────────────
-   한글·영문 본문  SUIT Variable (geometric · 잡지 느낌, wght 100—900)
-   영문 디스플레이  Space Grotesk (variable 300—700) — 섹션 타이틀·큰 숫자·앨범명
-   숫자·라벨·모노 Space Mono (400 / 700) — 개성 있는 모노
-   마스트헤드 HOME  MVLD Display (Poppins Black 서브셋)
+/* ── 글꼴 조합 v248p (preview 전용) — 라이브 v240 과 같은 세 얼굴 ──────
+   한글·영문 본문  SUIT Variable (variable 100—900) — geometric, 잡지 느낌.
+   영문 디스플레이  Space Grotesk (variable 300—700) — 섹션 제목·큰 숫자.
+                    한글 제목은 스택 두 번째(SUIT Variable)로 떨어진다.
+   숫자·라벨·모노 Azeret Mono (variable 100—900) — 네모반듯한 모노,
+                    ‘0’이 비어 있다(점·빗금 없음). 사용자 요청(#21601)으로
+                    Space Mono 대신 이 얼굴을 그대로 유지한다.
+   마스트헤드 HOME  MVLD Display (Poppins Black 서브셋) — 그대로.
+   디스코그래피 앨범명  Wanted Sans — 그대로.
    어느 글꼴에도 없는 기호만 WTHP Symbols 서브셋으로 받아 온다.
-   합계 약 0.70MB.
-   ────────────────────────────────────────────────────────────── */
+   v246p~v247p 의 IBM Plex Sans KR(본문·제목 600)은 사용자 지시로 걷어냈다.
+   ────────────────────────────────────────────────────────────────── */
 @font-face {
   font-family: 'SUIT Variable';
   src: url('../fonts/SUIT-Variable.woff2') format('woff2');
@@ -27,6 +31,15 @@
   font-style: normal;
   font-display: block;
 }
+@font-face {
+  font-family: 'Azeret Mono';
+  src: url('../fonts/AzeretMono-Variable.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: block;
+}
+/* v250p — 히어로 .page(.m-tag)만 라이브(v240)와 똑같이 Space Mono 로 렌더하기 위한 글꼴.
+   숫자·라벨의 --mono 는 Azeret Mono 그대로 두고 .m-tag 에서만 이 글꼴을 먼저 쓴다. */
 @font-face {
   font-family: 'Space Mono';
   src: url('../fonts/SpaceMono-400.woff2') format('woff2');
@@ -91,7 +104,7 @@
   --tone-source: #929DA9; --tint-source: rgba(146,157,169,.10);
 
   --sans: 'SUIT Variable', 'WTHP Symbols', 'Apple SD Gothic Neo', 'Malgun Gothic', -apple-system, system-ui, sans-serif;
-  --mono: 'Space Mono', 'SUIT Variable', 'WTHP Symbols', ui-monospace, SFMono-Regular, Menlo, monospace;
+  --mono: 'Azeret Mono', 'SUIT Variable', 'WTHP Symbols', ui-monospace, SFMono-Regular, Menlo, monospace;
   --display: 'Space Grotesk', 'SUIT Variable', 'WTHP Symbols', 'Apple SD Gothic Neo', sans-serif;
 
   --gut: 72px;
@@ -423,11 +436,6 @@ body[data-view="pc"] .hero-top--lead {
   color: var(--dim); white-space: nowrap;
 }
 .m-rule { display: block; flex: 1 1 auto; height: 1px; background: var(--hair); }
-.m-no {
-  font-family: var(--mono); font-weight: 400;
-  font-size: 11.5px; letter-spacing: .24em; text-transform: uppercase;
-  color: var(--dim); white-space: nowrap;
-}
 .m-core {
   display: flex; align-items: flex-end; gap: 4px;
   padding-top: 4px;
@@ -439,7 +447,7 @@ body[data-view="pc"] .hero-top--lead {
   letter-spacing: -.055em;
 }
 .m-tag {
-  font-family: var(--mono); font-weight: 400;
+  font-family: 'Space Mono', 'SUIT Variable', 'WTHP Symbols', ui-monospace, SFMono-Regular, Menlo, monospace; font-weight: 400;
   font-size: calc(var(--word) * .23);
   line-height: .96;
   letter-spacing: .06em;
@@ -878,6 +886,9 @@ body[data-view="mobile"] #discography { scroll-margin-top: 24px; }
   align-self: end;
 }
 .tl-lede b { color: var(--ink); font-weight: 700; }
+/* v253p (#22312) — 인용문의 세로 중앙을 왼쪽 `TIMELINE` 옆 가로 실선(.sec-rule)의 y 에
+   맞춘다. 격자 행 높이와 아래 버튼·실선 자리는 그대로 두고 글자만 살짝 내린다. */
+body[data-view="pc"] .tl-lede { position: relative; top: 6px; }
 .tl-lede-song {
   display: block;
   margin-top: 6px;
@@ -905,9 +916,8 @@ body[data-view="mobile"] #discography { scroll-margin-top: 24px; }
   text-underline-offset: 4px;
   text-decoration-thickness: 1.5px;
 }
-.sec-no::after {
-  content: ''; display: block; width: 28px; height: 1px; background: var(--hair-2);
-}
+/* v251p (#22069) — 번호 줄의 영어 라벨·슬래시와 그 밑 28px 작대기를 걷었다.
+   번호(01~06)만 남기고, 작대기는 아래 큰 제목 옆으로 옮겼다(`.sec-rule`). */
 .sec-meta {
   font-weight: 400;
   grid-area: meta;
@@ -919,13 +929,28 @@ body[data-view="mobile"] #discography { scroll-margin-top: 24px; }
 .slash { color: var(--hair-2); margin: 0 3px; }
 .sec-title {
   grid-area: title;
-  font-family: var(--display);
+  /* v252p (#22143) — 01~06 큰 제목 글꼴을 디스코그래피 앨범 제목과 같은 'Wanted Sans'로.
+     크기(42px · 모바일 28px)·자간(-.025em)은 그대로. */
+  font-family: 'Wanted Sans', var(--sans);
   font-size: 42px; line-height: 1.05; letter-spacing: -.025em;
-  font-weight: 900;   /* v232 — 01~07 항목 제목을 더 두껍게 (SUIT Variable 100~900) */
-  display: flex; align-items: baseline; gap: 18px; flex-wrap: wrap;
+  font-weight: 800;
+  /* v251p — 제목 오른쪽에 헤어라인을 같은 줄로 붙인다(flex). 낱말은 접지 않고,
+     선만 남는 폭을 먹는다. */
+  display: flex; align-items: center; gap: 22px;
 }
-.t-num { font-family: var(--mono); font-size: 24px; font-weight: 500; letter-spacing: .02em; }
-.t-ko { font-weight: 900; }   /* v232 — 섹션 제목 한글 굵기 */
+.sec-rule {
+  flex: 1 1 auto; min-width: 24px; height: 1px;
+  background: var(--hair-2);
+}
+/* v251p — 02~06 은 제목 줄을 머리 폭 끝까지 펴서, 작대기 끝이 아래 부연설명의
+   오른쪽 끝과 같은 자리에 선다(01 은 오른쪽 열에 인용문·버튼이 있어 1fr 칸 안에서 끝난다). */
+#discography .sec-title, #archive .sec-title, #library .sec-title,
+#sources .sec-title, #submit .sec-title { grid-column: 1 / -1; }
+.t-ko, .t-en { font-weight: 800; }   /* v252p (#22143) — Wanted Sans 굵기(앨범 제목 700~800) */
+/* v251p — 01~07 제목이 한글이서 영문(Space Grotesk 300—700 변수라 900은 700으로 떨어진다)으로
+   바뀌었다. 긴 낱말(DISCOGRAPHY·SUBMISSIONS)이 모바일 390에서 접히지 않도록
+   제목은 한 줄 고정·가로 넘침 없음으로 둔다. */
+.sec-title { white-space: nowrap; }
 .sec-sub {
   grid-area: sub;
   font-size: 14px; line-height: 1.85; color: var(--ink-2);
@@ -936,6 +961,22 @@ body[data-view="mobile"] #discography { scroll-margin-top: 24px; }
    한 줄에 그대로 떨어지게 한다. 한 낱말만 다음 줄로 꺾이는 일이 없다.
    (모바일은 아래 data-view="mobile" 규칙대로 자연 줄바꿈 유지) */
 body:not([data-view="mobile"]) .sec-sub { max-width: none; }
+/* v248p — 02~07 부연설명은 오른쪽 정렬(사용자 지시 #21889 "오.정" = 오른쪽 정렬).
+   `01 / TIMELINE` 만 왼쪽 정렬로 둔다.
+   .sec-head 격자는 "no meta" / "title toggle" / "sub toggle" 세 줄이라
+   설명문이 첫 칸(1fr)에만 앉는다. 그대로 right 를 주면 오른쪽 칸 폭·56px gap
+   만큼 떨어져 끝이 맞지 않으므로, 격자 폭을 끝까지 펴고(1 / -1) 오른쪽에 붙인다.
+   이 여섯 섹션의 셋째 줄 둘째 칸(구 toggle 자리)은 비어 있어 겹치지 않는다. */
+#discography .sec-sub,
+#archive .sec-sub,
+#library .sec-sub,
+#sources .sec-sub,
+#submit .sec-sub,
+.nt .sec-sub {
+  grid-column: 1 / -1;
+  max-width: none;
+  text-align: right;
+}
 .preview-tag {
   font-weight: 300;
   font-family: var(--mono); font-size: 7.5px; letter-spacing: .2em;
@@ -949,6 +990,8 @@ body:not([data-view="mobile"]) .sec-sub { max-width: none; }
 .tl-toggle {
   grid-area: toggle;
   align-self: end;
+  /* v252p (#22207) — “— Motherfucker —” 밑에서 너무 붙어 있던 버튼을 28px 띄운다 */
+  margin-top: 28px;
   display: inline-flex; align-items: center; justify-content: space-between; gap: 28px;
   border: 1px solid var(--accent);
   background: var(--accent); color: #050505;
@@ -1543,20 +1586,27 @@ a.aw-row:not(.head):focus-visible { outline: 1px solid var(--accent); outline-of
   border-top: 1px solid var(--ink);
   border-bottom: 1px solid var(--hair);
 }
-.tlc-hd {
-  font-weight: 300;
-  font-family: var(--mono); font-size: 7.5px; letter-spacing: .3em;
-  color: var(--dim);
-  padding: 20px 0 18px;
-  border-bottom: 1px solid var(--hair);
-}
+/* v252p (#22132) — 접힌 요약: 년도는 조금만(11→13px), 옆 설명은 확실히 크게(12.5→18px)
+   v253p — #22288 옆 설명 획을 두껍게(400→600), #22299 설명만 오른쪽 끝 정렬
+   v253p (#22371·#22395) — 년도와 정보 사이에 짧은 가로 실선(PC 32px · 모바일 24px).
+   실선은 둘째 칸에 두고 연도·정보는 양 끝에 그대로 둔다. */
 .tlc-row {
-  display: grid; grid-template-columns: 64px 1fr; gap: 22px;
-  padding: 20px 0; border-bottom: 1px solid var(--hair);
+  display: grid; grid-template-columns: auto 32px minmax(0, 1fr);
+  column-gap: 22px; row-gap: 0; align-items: baseline;
+  padding: 26px 0; border-bottom: 1px solid var(--hair);
+}
+.tlc-row::before {
+  content: ''; grid-column: 2; grid-row: 1;
+  align-self: center; height: 1px; background: var(--hair-2);
 }
 .tlc-row:last-child { border-bottom: 0; }
-.tlc-y { font-family: var(--mono); font-size: 11px; font-weight: 500; color: var(--ink); letter-spacing: .06em; }
-.tlc-l { font-size: 12.5px; color: var(--ink-2); letter-spacing: -.012em; }
+.tlc-y { grid-column: 1; grid-row: 1; font-family: var(--mono); font-size: 13px; line-height: 1.2; font-weight: 500; color: var(--ink); letter-spacing: .06em; white-space: nowrap; }
+.tlc-l {
+  grid-column: 3; grid-row: 1;
+  font-size: 18px; line-height: 1.5; color: var(--ink-2); letter-spacing: -.012em;
+  font-weight: 600;
+  text-align: right; word-break: keep-all; overflow-wrap: anywhere;
+}
 
 /* ── 아카이브 ───────────────────────────────────────────── */
 .ar { padding-bottom: 80px; }
@@ -2207,7 +2257,6 @@ body[data-view="mobile"] .mast {
 }
 body[data-view="mobile"] .m-kick { justify-content: space-between; padding-bottom: 10px; }
 body[data-view="mobile"] .m-tx { font-size: 7px; letter-spacing: .3em; }
-body[data-view="mobile"] .m-no { font-size: 6.5px; letter-spacing: .18em; }
 body[data-view="mobile"] .m-core { gap: 3px; }
 body[data-view="mobile"] .m-word { padding-bottom: 0; }
 body[data-view="mobile"] .m-tag { padding-bottom: 0; }
@@ -2312,8 +2361,7 @@ body[data-view="mobile"] .sec-meta {
 }
 body[data-view="mobile"] .sec-no { font-size: 8.5px; padding-bottom: 14px; }
 body[data-view="mobile"] .sec-no::after { width: 20px; }
-body[data-view="mobile"] .sec-title { font-size: 28px; gap: 10px; }
-body[data-view="mobile"] .t-num { font-size: 17px; }
+body[data-view="mobile"] .sec-title { font-size: 28px; gap: 16px; }   /* v251p — 제목 옆 작대기와의 간격 */
 .sub-mb { display: none; }
 body[data-view="mobile"] .sub-pc { display: none; }
 body[data-view="mobile"] .sub-mb { display: inline; }
@@ -2333,6 +2381,21 @@ body[data-view="mobile"] #notes .sec-sub {
   text-align: left;
   letter-spacing: -.01em;
 }
+/* v248p — 모바일에서도 02~07 은 오른쪽 정렬(위 기본 정렬·justify·01 예외 규칙을 덮어쓴다).
+   자간은 섹션별로 쓰던 값을 그대로 둔다 — 정렬만 바뀌고 글자 결은 같다. */
+body[data-view="mobile"] #discography .sec-sub,
+body[data-view="mobile"] #archive .sec-sub,
+body[data-view="mobile"] #library .sec-sub,
+body[data-view="mobile"] #submit .sec-sub {
+  text-align: right;
+  letter-spacing: -.02em;
+}
+body[data-view="mobile"] #sources .sec-sub,
+body[data-view="mobile"] #notes .sec-sub,
+body[data-view="mobile"] .nt .sec-sub {
+  text-align: right;
+  letter-spacing: -.01em;
+}
 body[data-view="mobile"] .tl-lede {
   font-size: 15px;
   line-height: 1.45;
@@ -2346,6 +2409,17 @@ body[data-view="mobile"] .tl-toggle {
   width: 100%; margin-top: 0; padding: 20px 18px;
   font-size: 14px; letter-spacing: -.03em; min-width: 0;
 }
+/* v253p (#22371) — 모바일: 연도와 정보 사이에 짧은 가로 실선 한 칸을 둔다(위 기본 규칙과 같고,
+   칸 폭만 24px 로 줄인다). 글씨는 16 → 13.5px 로 한 단계 줄여 한 줄에 깔끔히 들어간다. */
+body[data-view="mobile"] .tlc-row {
+  grid-template-columns: auto 24px minmax(0, 1fr);
+  column-gap: 10px;
+  padding: 22px 0;
+}
+body[data-view="mobile"] .tlc-y { font-size: 12.5px; }
+body[data-view="mobile"] .tlc-l { font-size: 13.5px; line-height: 1.55; }
+/* v253p (#22406) — PC 요약은 한 단계 더 두껍게 (SUIT Variable) */
+body[data-view="pc"] .tlc-l { font-weight: 650; }
 
 body[data-view="mobile"] .tl-axis { display: none; }
 body[data-view="mobile"] .tl-stage,
@@ -2565,7 +2639,6 @@ body[data-os="win"] .k-duo i,
 body[data-os="win"] .k-sq { width: 9px; height: 9px; }
 body[data-os="win"] .m-tag { font-weight: 400; }
 body[data-os="win"] .m-tx,
-body[data-os="win"] .m-no,
 body[data-os="win"] .bar-link,
 body[data-os="win"] .bar-quiz,
 body[data-os="win"] .viewsw-btn,
