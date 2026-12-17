@@ -790,10 +790,14 @@
     /* 화면 모드 */
     var btns = $$('.viewsw-btn');
     var qEl = document.getElementById('q');
+    var libQEl = document.getElementById('lib-q');
     function setSearchPh(v) {
-      if (!qEl) return;
-      var ph = v === 'mobile' ? qEl.dataset.phMb : qEl.dataset.phPc;
-      if (ph) qEl.setAttribute('placeholder', ph);
+      /* v243p — 검색창이 커진 만큼 모바일에서는 짧은 안내문을 쓴다 */
+      [qEl, libQEl].forEach(function (el) {
+        if (!el) return;
+        var ph = v === 'mobile' ? el.dataset.phMb : el.dataset.phPc;
+        if (ph) el.setAttribute('placeholder', ph);
+      });
     }
     function updateVp(v) {
       var vp = document.getElementById('viewport-meta');
