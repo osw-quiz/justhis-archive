@@ -1464,7 +1464,7 @@
   function lyLoad() {
     if (LY) return Promise.resolve(LY);
     if (LYWAIT) return LYWAIT;
-    LYWAIT = fetch('assets/lyrics.json?v=257pa', { cache: 'force-cache' })
+    LYWAIT = fetch('assets/lyrics.json?v=258p', { cache: 'force-cache' })
       .then(function (r) { return r.ok ? r.json() : null; })
       .then(function (d) { LYWAIT = null; if (d && d.songs) LY = d.songs; return LY; })
       .catch(function () { LYWAIT = null; return null; });

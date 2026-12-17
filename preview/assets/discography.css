@@ -2565,7 +2565,9 @@ body[data-view="mobile"] .la-item { grid-template-columns: auto minmax(0, 1fr) a
    ══════════════════════════════════════════════════════════════ */
 .feat-sort {
   display: flex; align-items: baseline; gap: 22px;
-  /* 목록(.dg-feat-in)과 같은 폭·여백 위에 서야 탭 아래에서 좌우가 맞는다 */
+  /* v258 (#23200) — 정렬 줄은 목록 오른쪽 끝선에 붙인다(PC·모바일 모두).
+     폭·여백은 목록(.dg-feat-in)과 같게 두므로 오른쪽 끝이 곡 목록의 오른쪽 끝과 정확히 선다. */
+  justify-content: flex-end; text-align: right;
   max-width: calc(var(--maxw) - var(--gut) * 2);
   width: 100%; margin: 0 auto; box-sizing: border-box;
   padding: 2px calc(var(--gut) + 2px) 12px;
@@ -2588,15 +2590,16 @@ body[data-view="mobile"] .la-item { grid-template-columns: auto minmax(0, 1fr) a
 .ly-fsort { display: inline-flex; align-items: baseline; gap: 14px; flex: 0 0 auto; align-self: flex-start; margin-right: 4px; }
 .ly-fsort[hidden] { display: none !important; }
 .ly-fsort button { font-size: 10.5px; }
-body[data-view="mobile"] .feat-sort { gap: 16px; padding-bottom: 12px; }
+body[data-view="mobile"] .feat-sort { gap: 16px; padding: 2px var(--gut) 12px; justify-content: flex-end; }
 body[data-view="mobile"] .feat-sort button { font-size: 11.5px; }
 body[data-view="mobile"] .ly-head { flex-wrap: wrap; }
 body[data-view="mobile"] .ly-fsort { order: 9; width: 100%; margin: 9px 0 0; gap: 16px; }
 body[data-view="mobile"] .ly-fsort button { font-size: 11px; }
 
 /* ── v257p (#23145) — 다섯 번째 분류 `뇌피셜` ─────────────── */
-body { --guess-ink: #C6A6FF; }
-body[data-theme="light"] { --guess-ink: #6B46C1; }
+/* v258 (#23212) — `뇌피셜`은 사이트 기본 블루. 다크·라이트 각각의 --blue-ink 를 그대로 쓴다
+   (라이트 #0158B9 · 다크 #4A9BE8) — 라벨 밑줄은 .la-cat 의 currentColor 를 따라간다 */
+body { --guess-ink: var(--blue-ink); }
 .la-cat.c-guess { color: var(--guess-ink); }
 .la-chip.c-guess { color: var(--dim); }
 .la-chip.c-guess.is-on { color: var(--guess-ink); border-bottom-color: var(--guess-ink); }
