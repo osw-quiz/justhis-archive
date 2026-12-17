@@ -2597,10 +2597,21 @@ body[data-view="mobile"] .ly-fsort { order: 9; width: 100%; margin: 9px 0 0; gap
 body[data-view="mobile"] .ly-fsort button { font-size: 11px; }
 
 /* ── v257p (#23145) — 다섯 번째 분류 `뇌피셜` ─────────────── */
-/* v258 (#23212) — `뇌피셜`은 사이트 기본 블루. 다크·라이트 각각의 --blue-ink 를 그대로 쓴다
-   (라이트 #0158B9 · 다크 #4A9BE8) — 라벨 밑줄은 .la-cat 의 currentColor 를 따라간다 */
+/* v258 (#23212) — `뇌피셜`은 사이트 기본 블루(라이트 #0158B9 · 다크 #4A9BE8 = --blue-ink).
+   라벨·밑줄은 .la-cat 의 currentColor 를 따라간다 */
 body { --guess-ink: var(--blue-ink); }
 .la-cat.c-guess { color: var(--guess-ink); }
-.la-chip.c-guess { color: var(--dim); }
-.la-chip.c-guess.is-on { color: var(--guess-ink); border-bottom-color: var(--guess-ink); }
+
+/* v258 (#23225 · #23236) — 고를 때 보이는 칩 색 = 등록 뒤 카드·목록 라벨 색, 5종 1:1
+   · 미선택: 그 분류의 색을 은은하게(같은 색 밑줄 · 투명도 .8)
+   · 선택  : 같은 색 그대로 + 굵게 + 같은 색 밑줄
+   카드·목록 라벨(.la-cat.c-*)과 같은 변수를 쓰므로 두 자리의 색이 어긋날 수 없다 */
+.la-chip.c-punch { color: var(--accent-ink); }
+.la-chip.c-sample { color: var(--blue-ink); }
+.la-chip.c-homage { color: var(--tone-life); }
+.la-chip.c-behind { color: var(--dim); }
+.la-chip.c-guess { color: var(--guess-ink); }
+.la-cats .la-chip { border-bottom-color: currentColor; opacity: .8; }
+.la-cats .la-chip:hover, .la-cats .la-chip:focus-visible { opacity: 1; }
+.la-cats .la-chip[aria-pressed="true"] { opacity: 1; font-weight: 700; border-bottom-color: currentColor; }
 .la-cats { gap: 12px; flex-wrap: wrap; }

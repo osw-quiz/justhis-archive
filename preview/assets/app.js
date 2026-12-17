@@ -2352,7 +2352,7 @@
     if (!T || !L) setState('색인을 불러오는 중…');
     Promise.all([
       T ? Promise.resolve(T) : getJSON('assets/transcripts.json?v=239'),
-      L ? Promise.resolve(L) : getJSON('assets/lyrics.json?v=258p')
+      L ? Promise.resolve(L) : getJSON('assets/lyrics.json?v=258pb')
     ]).then(function (res) {
       BUSY = false;
       if (res[0] && res[0].videos) T = res[0];
