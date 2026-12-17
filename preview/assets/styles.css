@@ -3424,3 +3424,7 @@ body[data-view="mobile"] .tl-plus { right: 0; }
   padding: 4px 8px 3px;
 }
 body[data-theme="light"] .lib-kind { background: rgba(0, 0, 0, .05); }
+
+/* v241p — 제보·운영자 폼의 항목 이름은 지면의 작은 표제로 읽히게 (7.5 → 9px) */
+.fld-lb { font-size: 9px; letter-spacing: .2em; color: var(--dim); }
+.fld-lb i { font-size: 8px; }
