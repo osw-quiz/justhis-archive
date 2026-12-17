@@ -844,11 +844,22 @@
     return window.innerHeight;
   }
 
+  /* v253p (#22487) — GRID 에서 아래 상세 패널이 이미 화면 안(하단 바 위)에 들어와 있는지.
+     들어와 있으면 플로팅 시트를 띄우지 않는다 — 마지막 줄 앨범을 누르거나 스크롤로
+     상세가 올라오면 같은 앨범 설명이 한 화면에 두 번 보였다. */
+  function detailInView() {
+    if (!detail) return false;
+    var r = detail.getBoundingClientRect();
+    return r.height > 0 && r.top < sheetBarTop() - 2;
+  }
+
   /* 시트가 더는 화면 아래에 붙어 있을 자리가 없으면 닫는다 — 격자가 모두 시트 위로
-     올라갔거나(영역 끝 도달), 디스코그래피 섹션의 바닥이 하단 선을 지나갔다면 */
+     올라갔거나(영역 끝 도달), 디스크그래피 섹션의 바닥이 하단 선을 지나갔다면.
+     상세 패널이 화면에 들어와도 접는다 (#22487) */
   function checkSheetBounds() {
     if (!state.sheetOpen || !msheet || !views.grid) return;
     if (mfloat && mfloat.hidden) return;
+    if (detailInView()) { closeSheet(); return; }
     var line = sheetBarTop();
     var sh = msheet.getBoundingClientRect();
     var g = views.grid.getBoundingClientRect();
@@ -908,6 +919,9 @@
 
   function openSheet() {
     if (!sheetOpenAllowed()) return;
+    /* v253p (#22487) — 아래 상세(.dg-detail)가 이미 화면에 걸쳐 있으면 같은 앨범 정보를
+       한 화면에 두 번 띄우지 않는다. 시트를 열지 않고, 열려 있으면 접는다 */
+    if (detailInView()) { if (state.sheetOpen) closeSheet(); return; }
     state.sheetOpen = true;
     measureSheetBar();
     renderSheet();
