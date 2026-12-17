@@ -83,13 +83,20 @@
   var persp = 2600;
 
   /* ── 03 FEATURING ─────────────────────────────────────── */
+  /* v256p — 행 전체가 유튜브 링크이던 구조를 그대로 두고, 링크를 행을 덮는
+     투명 a(.dg-frow-hit)로 바꿔 `가사` 버튼을 링크 안에 넣지 않게 했다. */
+  function featDate(f) {
+    var d = String(f.date || '');
+    return d ? d.replace(/-/g, '.') : String(f.year || '');
+  }
   function featRow(f, i) {
     var yt = /youtube\.com/.test(f.url || '');
     var SRCNAME = { yt: 'YouTube', am: 'Apple Music', vibe: 'VIBE', melon: 'Melon' };
     var srcName = SRCNAME[f.src] || (yt ? 'YouTube' : 'Apple Music');
-    return '<a class="dg-frow" href="' + esc(f.url) + '" target="_blank" rel="noopener noreferrer"' +
-      ' data-src="' + (yt ? 'yt' : 'am') + '" aria-label="' + esc(f.title + ', ' + f.artist + ', ' + f.year + ' — 새 창에서 열기') + '"' +
-      ' title="' + esc(f.album + ' · ' + f.year + ' · ' + srcName) + '">' +
+    return '<div class="dg-frow" data-frow="' + i + '">' +
+      '<a class="dg-frow-hit" href="' + esc(f.url) + '" target="_blank" rel="noopener noreferrer"' +
+        ' data-src="' + (yt ? 'yt' : 'am') + '" aria-label="' + esc(f.title + ', ' + f.artist + ', ' + f.year + ' — 새 창에서 원본 열기') + '"' +
+        ' title="' + esc(f.album + ' · ' + featDate(f) + ' · ' + srcName) + '"></a>' +
       '<span class="dg-frow-art">' +
         (f.cover ? '<img src="' + f.cover + '" alt="" width="44" height="44" loading="lazy" decoding="async"' +
           ' style="transition-delay:' + ((i % 24) * 12) + 'ms">' : '') +
@@ -97,8 +104,11 @@
       '<span class="dg-frow-tx"><span class="dg-frow-t">' + esc(f.title) + '</span>' +
         '<span class="dg-frow-a">' + esc(f.artist) + '</span></span>' +
       '<span class="dg-frow-y">' + esc(f.year) + '</span>' +
+      (f.ly
+        ? '<button class="dg-frow-ly" type="button" data-feat-ly="' + i + '" aria-label="' + esc(f.title) + ' 가사·해석 보기">가사</button>'
+        : '<span class="dg-frow-ly is-off" aria-hidden="true">가사</span>') +
       '<span class="dg-frow-o" aria-hidden="true">' + (yt ? '▶' : '↗') + '</span>' +
-    '</a>';
+    '</div>';
   }
 
   /* ── 03 FEATURING — 접기/펼치기 (v149) ─────────────────
@@ -1377,6 +1387,9 @@
      ────────────────────────────────────────────────────────────── */
   var LY = null, LYWAIT = null, LYREL = -1, LYBACK = null;
   var lyTick = false, LYCUR = -1, LYHINT = '';
+  /* v256p — 피처링 곡을 같은 가사 모달에서 열기 위한 가상 릴리스(앨범 하나) */
+  var LYFEAT = null;
+  function lyRel(i) { return (i >= 0 ? REL[i] : LYFEAT) || null; }
 
   /* 제목 정규화 — 두 단계로 맞춘다.
      full: 괄호 안 feat 만 떼고 (Interlude) 같은 표기는 남긴다 → Slump ↔ Slump (Interlude) 구분
@@ -1457,8 +1470,11 @@
   }
 
   function lyBar(i) {
-    var r = REL[i];
+    var r = lyRel(i);
     if (!r) return;
+    var albs = document.querySelector('.ly-albs');
+    if (albs) albs.hidden = i < 0;      /* v256p — 피처링 모드에는 앨범 전환 바가 없다 */
+    if (i < 0) return;
     var sel = lyBarBuild();
     if (sel) {
       sel.value = String(i);
@@ -1528,14 +1544,16 @@
   }
 
   function lyPaint(relIdx, trackIdx) {
-    var r = REL[relIdx];
+    var r = lyRel(relIdx);
     if (!r) return;
     var box = document.getElementById('ly-scroll'), nav = document.getElementById('ly-nav');
     var tt = document.getElementById('ly-tt'), sub = document.getElementById('ly-sub'), ix = document.getElementById('ly-ix');
     lyBar(relIdx);
     if (tt) tt.textContent = r.title;
-    if (ix) ix.textContent = '02 / DISCOGRAPHY · ' + String(relIdx + 1).padStart(2, '0') + ' / ' + N;
-    if (sub) sub.textContent = r.artist + ' · ' + r.date.replace(/-/g, '.');
+    if (ix) ix.textContent = relIdx >= 0
+      ? '02 / DISCOGRAPHY · ' + String(relIdx + 1).padStart(2, '0') + ' / ' + N
+      : '02 / DISCOGRAPHY · FEATURING';
+    if (sub) sub.textContent = r.sub || (r.artist + ' · ' + String(r.date || '').replace(/-/g, '.'));
 
     function paint() {
       lyData(r);
@@ -1546,7 +1564,7 @@
         if (ht._ly && LY[ht._ly] && LY[ht._ly].lines && LY[ht._ly].lines.length) { LYHINT = ht._ly; break; }
       }
       /* v254 (#22566) — 머리 줄은 아티스트·발매일만(오른쪽 정렬), `수록 N곡 중 N곡 가사` 제거 */
-      if (sub) sub.textContent = r.artist + ' · ' + r.date.replace(/-/g, '.');
+      if (sub) sub.textContent = r.sub || (r.artist + ' · ' + String(r.date || '').replace(/-/g, '.'));
       if (nav) {
         /* v254 (#22592) — 곡명 옆 `가사` 라벨 제거. 가사가 없는 트랙만 흐리게 `—`. */
         nav.innerHTML = r.tracks.map(function (t, i) {
@@ -1637,7 +1655,11 @@
 
   function lyOpen(relIdx, trackIdx) {
     var el = document.getElementById('ly');
-    if (!el || !REL[relIdx]) return;
+    if (!el || !lyRel(relIdx)) return;
+    if (relIdx >= 0) {
+      LYFEAT = null;
+      document.body.classList.remove('ly-feat');
+    }
     LYREL = relIdx;
     LYBACK = document.activeElement;
     document.body.classList.add('ly-on');
@@ -1665,6 +1687,45 @@
     el._t = setTimeout(function () { if (!el.classList.contains('is-open')) el.hidden = true; }, REDUCE ? 0 : 260);
     if (LYBACK && LYBACK.focus) { try { LYBACK.focus({ preventScroll: true }); } catch (e) { } }
     LYBACK = null;
+  }
+
+  /* v256p — 피처링 곡 → 가사 키. 데이터에 적힌 ly 를 먼저 쓰고,
+     색인이 바뀌었으면 커버·제목+아티스트로 다시 찾는다. */
+  function featLyKey(f) {
+    if (!f || !LY) return '';
+    if (f.ly && LY[f.ly] && LY[f.ly].lines && LY[f.ly].lines.length) return f.ly;
+    var k, s;
+    for (k in LY) {
+      s = LY[k];
+      if (s && s.cover && s.cover === f.cover && s.lines && s.lines.length) return k;
+    }
+    var t = String(f.title || '').trim().toLowerCase(), a = String(f.artist || '').trim().toLowerCase();
+    for (k in LY) {
+      s = LY[k];
+      if (s && String(s.title || '').trim().toLowerCase() === t &&
+        String(s.ar || '').trim().toLowerCase() === a && s.lines && s.lines.length) return k;
+    }
+    return '';
+  }
+
+  /* 피처링 탭의 `가사` — 같은 가사 모달을 한 곡짜리 릴리스로 연다.
+     안에서는 지니어스식 줄별 해석도 그대로 달린다. */
+  function lyOpenFeat(f) {
+    if (!f) return;
+    function open() {
+      var key = featLyKey(f);
+      if (!key) return;
+      LYFEAT = {
+        title: f.title, artist: f.artist,
+        sub: f.artist + ' · ' + f.album + ' · ' + featDate(f),
+        date: f.date || f.year,
+        tracks: [{ title: f.title, dur: '', yt: f.url, _ly: key }]
+      };
+      document.body.classList.add('ly-feat');
+      lyOpen(-1, 0);
+    }
+    if (LY && LY[f.ly]) { open(); return; }
+    lyLoad().then(function (L) { if (L) open(); });
   }
 
   function initLy() {
@@ -1801,7 +1862,7 @@
   function laSelRange(s, e) { return s === e ? 'L.' + laNum(s) : 'L.' + laNum(s) + '–' + laNum(e); }
 
   function laTrackOf(key) {
-    var r = REL[LYREL];
+    var r = lyRel(LYREL);
     if (!r) return '';
     for (var i = 0; i < r.tracks.length; i++) if (r.tracks[i]._ly === key) return r.tracks[i].title;
     return '';
@@ -1925,7 +1986,7 @@
     if (!key) return;
     AN.sel = { key: key, s: Math.max(1, Math.min(s, e)), e: Math.max(s, e) };
     laSelPaint();
-    if (mode === 'form' && !AN.form) AN.form = { cat: '비하인드', nick: '', body: '', busy: false, msg: '' };
+    if (mode === 'form' && !AN.form) AN.form = { cat: '비하인드', nick: '', src: '', body: '', busy: false, msg: '' };
     laOpen(mode || 'view');
     /* 패널(모바일 시트)이 자리를 잡은 뒤에 고른 줄이 가려지지 않게 다시 맞춘다 */
     requestAnimationFrame(function () { laReveal(false); });
@@ -1967,7 +2028,7 @@
       for (j = n - 2; j >= 0 && !found; j--) if (String(lines[j] || '').trim()) found = j + 1;
       n = found || 1;
     }
-    AN.form = { cat: '비하인드', nick: '', body: '', busy: false, msg: '' };
+    AN.form = { cat: '비하인드', nick: '', src: '', body: '', busy: false, msg: '' };
     laSelect(t._ly, n, n, 'form');
   }
 
@@ -2003,6 +2064,18 @@
     return cat === '펀치라인' ? 'c-punch' : cat === '샘플링·인용' ? 'c-sample' : cat === '오마주' ? 'c-homage' : 'c-behind';
   }
 
+  /* v256p (#22780) — 출처는 URL 이 아니어도 된다(인터뷰·라방 같은 텍스트 근거).
+     URL 이면 링크로, 아니면 짧게 줄인 텍스트로 보여 준다. */
+  function laSrcHTML(u) {
+    if (!u) return '';
+    var s = String(u).trim();
+    if (/^https?:\/\//i.test(s)) {
+      return '<a class="la-src" href="' + esc(s) + '" target="_blank" rel="noopener noreferrer">출처 ↗</a>';
+    }
+    var short = s.length > 34 ? s.slice(0, 34) + '…' : s;
+    return '<span class="la-src is-text" title="' + esc(s) + '">출처 · ' + esc(short) + '</span>';
+  }
+
   function laCard(a) {
     var voted = !!AN.voted[a.id];
     return '<article class="la-card" data-card="' + esc(a.id) + '">' +
@@ -2013,13 +2086,13 @@
       '<span class="la-dt">' + esc(laDate(a.created_at)) + '</span>' +
       '<button class="la-up' + (voted ? ' is-voted' : '') + '" type="button" data-up="' + esc(a.id) + '"' +
       (voted ? ' disabled' : '') + ' aria-label="이 해석 추천">▲ <b>' + (a.upvotes || 0) + '</b></button>' +
-      (a.source_url ? '<a class="la-src" href="' + esc(a.source_url) + '" target="_blank" rel="noopener noreferrer">출처 ↗</a>' : '') +
+      (a.source_url ? laSrcHTML(a.source_url) : '') +
       (AN.adminOk ? '<button class="la-del" type="button" data-del="' + esc(a.id) + '">삭제</button>' : '') +
       '</div></article>';
   }
 
   function laListHTML() {
-    var r = REL[LYREL];
+    var r = lyRel(LYREL);
     if (!r) return '';
     var total = AN.list.length;
     var out = '<div class="la-listhead"><span>이 앨범의 해석</span><b>' + total + '</b></div>';
@@ -2044,7 +2117,7 @@
   function laFormHTML() {
     var s = AN.sel;
     if (!s) return '';
-    var f = AN.form || (AN.form = { cat: '비하인드', nick: '', body: '', busy: false, msg: '' });
+    var f = AN.form || (AN.form = { cat: '비하인드', nick: '', src: '', body: '', busy: false, msg: '' });
     return '<div class="la-form">' +
       '<div class="la-fh"><span class="la-fk">LINE</span><b class="la-fr">' + laSelRange(s.s, s.e) + '</b>' +
       '<span class="la-fstep"><button type="button" data-step="-1" aria-label="한 줄 줄이기">−</button>' +
@@ -2053,6 +2126,7 @@
         return '<button type="button" class="la-chip ' + laCatClass(c) + (f.cat === c ? ' is-on' : '') + '" data-cat="' + esc(c) + '" aria-pressed="' + (f.cat === c) + '">' + esc(c) + '</button>';
       }).join('') + '</div>' +
       '<input class="la-nick" type="text" maxlength="24" placeholder="닉네임 (선택)" value="' + esc(f.nick) + '" aria-label="닉네임">' +
+      '<input class="la-src-in" type="text" maxlength="400" placeholder="출처 — URL 또는 근거 (필수)" value="' + esc(f.src || '') + '" aria-label="출처 (필수)" required>' +
       '<textarea class="la-body" maxlength="1200" rows="4" placeholder="이 줄에 대한 해석을 적어 주세요. (2~1,200자)" aria-label="해석 본문">' + esc(f.body) + '</textarea>' +
       '<div class="la-fa"><span class="la-msg" role="status" aria-live="polite">' + esc(f.msg) + '</span>' +
       '<button type="button" class="la-cancel" data-act="cancel">취소</button>' +
@@ -2097,7 +2171,7 @@
     var ix = document.getElementById('la-pix'), tt = document.getElementById('la-ptt');
     if (AN.mode === 'list') {
       if (ix) ix.textContent = 'ANNOTATIONS';
-      if (tt) tt.textContent = (REL[LYREL] ? REL[LYREL].title : '') + ' · ' + AN.list.length;
+      if (tt) tt.textContent = (lyRel(LYREL) ? lyRel(LYREL).title : '') + ' · ' + AN.list.length;
       b.innerHTML = laListHTML();
     } else {
       var key = AN.sel ? AN.sel.key : '';
@@ -2150,14 +2224,24 @@
     if (!s || !f) return;
     var body = String(f.body || '').trim();
     var nick = String(f.nick || '').trim();
+    var src = String(f.src || '').trim();
     if (body.length < 2) { f.msg = '해석은 두 글자 이상 적어 주세요.'; laRender(); return; }
     if (body.length > 1200) { f.msg = '해석은 1,200자까지 쓸 수 있습니다.'; laRender(); return; }
+    if (src.length < 2) {
+      f.msg = '출처(URL 또는 근거)를 적어 주세요 — 확인할 수 없는 해석은 올릴 수 없습니다.';
+      laRender();
+      var si = laBodyEl() ? laBodyEl().querySelector('.la-src-in') : null;
+      if (si) setTimeout(function () { try { si.focus({ preventScroll: true }); } catch (e) { } }, 30);
+      return;
+    }
+    if (src.length > 400) { f.msg = '출처는 400자까지 쓸 수 있습니다.'; laRender(); return; }
     f.busy = true; f.msg = '등록 중…';
     laRender();
     var payload = {
       track_key: s.key, line_start: s.s, line_end: s.e,
       selected_text: laLineText(s.key, s.s, s.e),
-      category: f.cat, body: body, nickname: nick || null
+      category: f.cat, body: body, nickname: nick || null,
+      source_url: src
     };
     fetch(LA_URL + '/rest/v1/lyric_annotations', {
       method: 'POST',
@@ -2305,7 +2389,7 @@
       if (!act) return;
       var kind = act.getAttribute('data-act');
       if (kind === 'form') {
-        AN.form = { cat: '비하인드', nick: '', body: '', busy: false, msg: '' };
+        AN.form = { cat: '비하인드', nick: '', src: '', body: '', busy: false, msg: '' };
         AN.mode = 'form'; laRender(); return;
       }
       if (kind === 'cancel') { AN.form = null; AN.mode = 'view'; laRender(); return; }
@@ -2328,6 +2412,7 @@
       if (!t || !AN.form) return;
       if (t.classList.contains('la-body')) AN.form.body = t.value;
       else if (t.classList.contains('la-nick')) AN.form.nick = t.value;
+      else if (t.classList.contains('la-src-in')) AN.form.src = t.value;
     });
     p.addEventListener('keydown', function (e) {
       if (e.key === 'Enter' && (e.metaKey || e.ctrlKey)) {
@@ -2453,6 +2538,16 @@
     }
 
     /* 피처링 접기/펼치기 — 펼치기(하단) · 접기(하단·플로팅) */
+    if (views.feat) {
+      views.feat.addEventListener('click', function (e) {
+        var t = e.target;
+        if (!t || !t.closest) return;
+        var ly = t.closest('[data-feat-ly]');
+        if (!ly) return;
+        e.preventDefault(); e.stopPropagation();
+        lyOpenFeat(FEAT[+ly.getAttribute('data-feat-ly')]);
+      });
+    }
     var featMoreBtn = document.getElementById('dg-feat-more');
     if (featMoreBtn) featMoreBtn.addEventListener('click', function () { setFeatOpen(true, false); });
     var featFoldBtn = document.getElementById('dg-feat-fold');
