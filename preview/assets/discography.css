@@ -2135,7 +2135,7 @@ body[data-view="mobile"] .dg-frow-ly { padding: 3px 5px 2px; font-size: 7.5px; l
 /* ── 가사 모달 — 피처링 한 곡 모드 ─────────────────────────── */
 /* v257p (#22917) — 피처링 모드도 앨범 모달과 같은 상단 전환 바를 쓴다(145곡 사이 이동).
    수록곡 목록만 한 곡짜리라 숨긴다. */
-body.ly-feat .ly-albs { display: flex !important; }
+body.ly-feat .ly-albs { display: grid !important; }
 body[data-view="pc"].ly-feat .ly-main { grid-template-columns: minmax(0, 1fr); }
 body[data-view="pc"].ly-feat.la-on .ly-main { grid-template-columns: minmax(0, 1fr) 360px; }
 body.ly-feat .ly-nav { display: none !important; }
