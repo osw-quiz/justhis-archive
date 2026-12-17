@@ -55,6 +55,7 @@
     return TYPE[r.kind] || r.kind;
   }
   var FORM = { lp: 'LP', cd: 'CD', digital: 'DIGITAL' };
+  var FORM_KO = { lp: 'LP', cd: 'CD', digital: '디지털' };
 
   var state = {
     mode: 'shelf',
@@ -265,7 +266,7 @@
           esc(r.title + ', ' + r.year) + '"><span class="dg-gcell-art"><img src="' + r.cover +
           '" alt="' + esc(r.title + ' — ' + r.artist) + '" loading="lazy" decoding="async" style="transition-delay:' + (i * 26) + 'ms"><span class="dg-gform">' +
           esc(TYPE[r.kind] || r.kind) + '</span></span><span class="dg-gcell-meta"><span>' + r.year + '</span><span>' +
-          esc(FORM[r.form]) + '</span></span><span class="dg-gcell-t">' + esc(r.title) + '</span></div>';
+          esc(FORM_KO[r.form] || FORM[r.form]) + '</span></span><span class="dg-gcell-t">' + esc(r.title) + '</span></div>';
       }).join('') +
       '</div></div>' +
 
@@ -289,11 +290,15 @@
         '</div>' +
       '</div></div>' +
 
-      /* v241p — 무대 위에 떠다니던 `CLICK FOR TRACKS` 배지와 `DRAG · 터치로 서가 넘기기`
-         안내줄은 걷어냈다(지면의 설명은 섹션 캡션 한 줄로 충분하다). */
       '';
 
     var wrap = stage.parentNode;
+    if (!wrap.querySelector('.dg-hintline')) {
+      var hintEl = document.createElement('div');
+      hintEl.className = 'dg-hintline';
+      hintEl.innerHTML = '<span id="dg-hint">좌우로 넘겨 서가를 넘깁니다</span><span id="dg-hint2"></span>';
+      wrap.insertBefore(hintEl, stage);
+    }
 
     views.shelf = $('#dg-shelf');
     views.grid = $('#dg-grid');
@@ -738,7 +743,7 @@
     var lk = r.tracks.filter(function (t) { return t.yt; }).length;
     detail.innerHTML =
       '<div class="dg-d-l">' +
-        '<p class="dg-d-ix"><b>' + num + '</b>RELEASE / ' + N + ' · ' + (FORM[r.form]) + ' · ' + esc(TYPE[r.kind] || r.kind) + '</p>' +
+        '<p class="dg-d-ix"><b>' + num + '</b><span>' + N + '장 가운데 ' + (FORM_KO[r.form] || '') + ' ' + esc(TYPE[r.kind] || r.kind) + '</span></p>' +
         '<h3 class="dg-d-tt">' + esc(r.title) + '</h3>' +
         '<p class="dg-d-ko">' + esc(r.artist) + '</p>' +
       '</div>' +
@@ -753,9 +758,9 @@
         '</dl>' +
         '<div class="dg-d-acts">' +
           '<button class="dg-ghost dg-lybtn" type="button" id="dg-ly">가사 전체보기</button>' +
-          '<button class="dg-cta" type="button" id="dg-open">트랙 ' + r.tracks.length + '곡 보기 <span aria-hidden="true">→</span></button>' +
-          '<button class="dg-ghost" type="button" id="dg-prev2">← 이전</button>' +
-          '<button class="dg-ghost" type="button" id="dg-next2">다음 →</button>' +
+          '<button class="dg-cta" type="button" id="dg-open">트랙 ' + r.tracks.length + '곡 보기</button>' +
+          '<button class="dg-ghost" type="button" id="dg-prev2">이전</button>' +
+          '<button class="dg-ghost" type="button" id="dg-next2">다음</button>' +
         '</div>' +
       '</div>';
     var o = $('#dg-open', detail);
@@ -779,8 +784,8 @@
         : '<span class="dg-tr-ly is-off">가사 없음</span>';
       var right = t.yt
         ? '<a class="dg-tr-a" href="' + esc(t.yt) + '" target="_blank" rel="noopener" title="' +
-            esc((t.ytTitle || t.title) + (t.ytCh ? ' — ' + t.ytCh : '')) + '" aria-label="유튜브에서 듣기">↗</a>'
-        : '<span class="dg-tr-a is-off" aria-hidden="true">·</span>';
+            esc((t.ytTitle || t.title) + (t.ytCh ? ', ' + t.ytCh : '')) + '" aria-label="유튜브에서 듣기">유튜브</a>'
+        : '<span class="dg-tr-a is-off" aria-hidden="true"></span>';
       return '<div class="dg-tr">' +
         '<span class="dg-tr-n">' + n + '</span>' +
         '<button class="dg-tr-t dg-tr-go" type="button" data-lygo="' + i + '" title="가사 보기">' + esc(t.title) + '</button>' +
@@ -798,7 +803,7 @@
     var half = Math.ceil(r.tracks.length / 2);
     tracksBox.innerHTML =
       '<div class="dg-tr-head">' +
-        '<p class="dg-tr-h"><em>TRACKLIST</em>' + esc(r.title) + '</p>' +
+        '<p class="dg-tr-h"><em>수록곡</em>' + esc(r.title) + '</p>' +
         '<p class="dg-tr-sub">' + r.tracks.length + '곡 · 유튜브 ' + lk + '곡 연결</p>' +
       '</div>' +
       '<div class="dg-tr-list" style="--rows:' + half + '">' + rows + '</div>';
@@ -815,12 +820,12 @@
         tracksBox.style.maxHeight = tracksBox.scrollHeight + 'px';
       });
       var o = $('#dg-open', detail);
-      if (o) o.textContent = '트랙 접기 ↑';
+      if (o) o.textContent = '트랙 접기';
     } else {
       tracksBox.style.maxHeight = '0px';
       tracksBox.classList.remove('is-open');
       var b = $('#dg-open', detail);
-      if (b) b.innerHTML = '트랙 ' + REL[state.focus].tracks.length + '곡 보기 <span aria-hidden="true">→</span>';
+      if (b) b.innerHTML = '트랙 ' + REL[state.focus].tracks.length + '곡 보기';
       setTimeout(function () { if (!state.open) tracksBox.hidden = true; }, 640);
     }
     syncModeBar();
@@ -901,7 +906,7 @@
         '</div>' +
       '</div>' +
       '<div class="dg-ms-tr" id="dg-ms-tr"' + (open ? '' : ' hidden') + '>' +
-        '<p class="dg-ms-trh"><span><em>TRACKLIST</em>' + r.tracks.length + '곡</span><span>유튜브 ' + lk + '곡</span></p>' +
+        '<p class="dg-ms-trh"><span><em>수록곡</em>' + r.tracks.length + '곡</span><span>유튜브 ' + lk + '곡</span></p>' +
         '<div class="dg-tr-list">' + trackRowsHTML(r) + '</div>' +
       '</div>';
   }
@@ -981,14 +986,14 @@
     placeLightSettled();
     var hint = $('#dg-hint'), hint2 = $('#dg-hint2');
     if (hint) {
-      hint.innerHTML = m === 'shelf' ? '<b>DRAG</b> · <b>터치</b>로 서가 넘기기'
-        : (m === 'grid' ? '<b>CLICK</b> 이면 바로 트랙리스트' : '<b>CLICK</b> 이면 원문이 열립니다');
+      hint.textContent = m === 'shelf' ? '좌우로 넘겨 서가를 넘깁니다'
+        : (m === 'grid' ? '앨범을 누르면 수록곡이 열립니다' : '커버를 누르면 원문이 열립니다');
     }
     if (hint2) {
       var fy0 = FEAT.length ? FEAT[0].year : '', fy1 = FEAT.length ? FEAT[FEAT.length - 1].year : '';
       hint2.textContent = m === 'feat'
-        ? (FEAT.length + ' TRACKS' + (fy0 ? ' · ' + fy0 + '—' + fy1 : ''))
-        : '앨범을 누르면 바로 트랙리스트';
+        ? (FEAT.length + '곡' + (fy0 ? ', ' + fy0 + '—' + fy1 : ''))
+        : '';
     }
     syncModeBar();
     syncFeatChrome();
@@ -1005,9 +1010,9 @@
       tn0: tn ? tn.textContent : '', pc0: pc ? pc.innerHTML : '', mb0: mb ? mb.innerHTML : ''
     };
   }
-  var FEAT_PC = '저스디스가 다른 아티스트의 앨범에 피처링으로 참여한 곡만 모았습니다.<br>' +
-    '작은 커버 아이콘을 누르면 원문 — 대개 유튜브 공식 영상 — 이 새 창에서 열립니다.<br>' +
-    '앨범·발매일·커버는 실제 발매 정보로 하나씩 확인했습니다.';
+  var FEAT_PC = '다른 아티스트의 앨범에 피처링으로 참여한 곡만 모았습니다. ' +
+    '작은 커버를 누르면 원문이 새 창에서 열립니다. ' +
+    '앨범과 발매일, 커버는 실제 발매 정보로 하나씩 확인했습니다.';
   var FEAT_MB = '다른 아티스트의 앨범에 피처링으로 참여한 곡만 모았습니다. 커버를 누르면 원문이 새 창에서 열립니다.';
 
   /* 피처링 모드에서는 좌우 화살표·카운터가 의미가 없다 — 감추고 머리말 숫자를 바꿔 단다 */
@@ -1016,7 +1021,7 @@
     var nav = $('.dg-nav');
     if (nav) nav.hidden = feat;
     var meta = document.getElementById('dg-meta');
-    if (meta) meta.textContent = feat ? (FEAT.length + ' FEATURING TRACKS') : (N + ' RELEASES');
+    if (meta) meta.textContent = feat ? (FEAT.length + '곡') : (N + '장');
     if (secTxt && secTxt.tn) secTxt.tn.textContent = feat ? '피처링' : secTxt.tn0;
     if (secTxt && secTxt.pc) secTxt.pc.innerHTML = feat ? FEAT_PC : secTxt.pc0;
     if (secTxt && secTxt.mb) secTxt.mb.innerHTML = feat ? FEAT_MB : secTxt.mb0;
@@ -1441,8 +1446,8 @@
     var box = document.getElementById('ly-scroll'), nav = document.getElementById('ly-nav');
     var tt = document.getElementById('ly-tt'), sub = document.getElementById('ly-sub'), ix = document.getElementById('ly-ix');
     if (tt) tt.textContent = r.title;
-    if (ix) ix.textContent = '02 / DISCOGRAPHY · ' + String(relIdx + 1).padStart(2, '0') + ' / ' + N;
-    if (sub) sub.textContent = r.artist + ' · ' + r.date.replace(/-/g, '.');
+    if (ix) ix.textContent = '가사 ' + String(relIdx + 1).padStart(2, '0') + ' / ' + N;
+    if (sub) sub.textContent = r.artist + ', ' + r.date.replace(/-/g, '.');
 
     function paint() {
       lyData(r);
@@ -1604,7 +1609,7 @@
     build();
     cacheSecText();
     var meta = document.getElementById('dg-meta');
-    if (meta) meta.textContent = N + ' RELEASES';
+    if (meta) meta.textContent = N + '장';
     var nn = document.getElementById('dg-n');
     if (nn) nn.textContent = N;
 

@@ -376,7 +376,7 @@
   var getArchivePage = function () {
     return document.body.dataset.view === 'mobile' ? 5 : 3;
   };
-  var getSrcPage = function () { return isPC() ? 4 : 3; };
+  var getSrcPage = function () { return isPC() ? 6 : 3; };
 
   /* v186 · 03/아카이브도 띄어쓰기를 무시해 찾고 관련성 순('rel')으로 세운다.
      검색어가 없을 때는 기존처럼 최신순('desc')이 기본이다. */
@@ -520,7 +520,7 @@
         isMeta = true;
       }
       if (!body && !kind && it.channel) body = it.channel + (it.date ? ' · ' + fmt(it.date) : '');
-      var src = [it.channel, fmt(it.date), it.ts].filter(Boolean).join(' · ');
+      var src = [it.channel, fmt(it.date), it.ts].filter(Boolean).join(', ');
       var href = it.url || '#archive';
       var vid = ytVid(href);
       var isMob = document.body.dataset.view === 'mobile';
@@ -532,7 +532,7 @@
                 '<span class="xp-veil" aria-hidden="true"></span>' +
                 '<span class="xp-top"><i class="xp-ava" aria-hidden="true">▶</i><span class="xp-ch">' + esc(it.channel || 'YouTube') + '</span></span>' +
               '</span>' +
-              '<span class="xp-sub">' + esc(src) + ' · ' + footLabel(it) + ' 열기 ↗</span>' +
+              '<span class="xp-sub">' + esc(src) + ', ' + footLabel(it) + ' 열기</span>' +
             '</a>'
           : '<a class="card-mob-ext" href="' + href + '" target="_blank" rel="noopener">' +
               '<span>' + esc(src) + '</span>' +
@@ -545,7 +545,7 @@
           '<button class="card-mob-btn" type="button" aria-expanded="false">' +
             thumbMini +
             '<span class="card-mob-info">' +
-              '<span class="card-mob-meta"><span class="c-n">[' + it.n + ']</span><span class="c-cat">' + (it.catEn || '') + '</span>' + (it.ev ? '<span class="c-ev">' + it.ev + '</span>' : '') + '</span>' +
+              '<span class="card-mob-meta"><span class="c-n">[' + it.n + ']</span><span class="c-cat">' + (it.catKo || it.catEn || '') + '</span>' + (it.ev ? '<span class="c-ev">' + it.ev + '</span>' : '') + '</span>' +
               '<span class="card-mob-tt">' + esc(it.title) + '</span>' +
             '</span>' +
             '<span class="tl-plus card-mob-plus" aria-hidden="true"><i></i><i></i></span>' +
@@ -572,11 +572,11 @@
         : '';
       return '<a class="card" data-cat="' + (it.cat || '') + '" id="card-' + it.id + '" href="' + href + '" target="_blank" rel="noopener">' +
         '<div class="c-top"><span class="c-n">[' + it.n + ']</span>' +
-        '<span class="c-cat">' + (it.catEn || '') + '</span>' +
+        '<span class="c-cat">' + (it.catKo || it.catEn || '') + '</span>' +
         (it.ev ? '<span class="c-ev">' + it.ev + '</span>' : '') +
+        thumbHtml +
         '</div>' +
         '<h3>' + esc(it.title) + '</h3>' +
-        thumbHtml +
         (isMeta
           ? '<p class="c-kind">' + esc(kind) + '</p>'
           : '<p class="c-q">' + (it.quote ? '“' : '') + sentLines(body).map(esc).join('<br>') + (it.quote ? '”' : '') + '</p>') +
@@ -613,7 +613,7 @@
       for (var i = 0; i < rest; i++) {
         var f = document.createElement('div');
         f.className = 'cfiller';
-        f.textContent = i === rest - 1 ? '— ' + list.length + '건 중 ' + sliced.length + '건 —' : '';
+        f.textContent = i === rest - 1 ? list.length + '건 중 ' + sliced.length + '건' : '';
         grid.appendChild(f);
       }
     }
@@ -648,10 +648,10 @@
       /* v237 — `q` 는 이 함수의 지역 변수가 아니라 #q 입력 요소를 가리키는 전역이었다.
          그래서 검색어가 비어도 `‘’ 검색 ·` 이 늘 붙었다. 지금 검색어로만 판단한다. */
       var hasQ = !!state.q.trim();
-      res.innerHTML = (hasQ ? '‘<b>' + esc(state.q.trim()) + '</b>’ 검색 · ' : '') +
+      res.innerHTML = (hasQ ? '‘<b>' + esc(state.q.trim()) + '</b>’ 검색 ' : '') +
         '<b>' + list.length + '</b>건' +
-        (state.cat === 'all' && !hasQ ? '' : ' / 전체 ' + counts.all + '건') +
-        ' · ' + (state.sort === 'rel' ? '관련성순' : state.sort === 'desc' ? '최신순' : '오래된순');
+        (state.cat === 'all' && !hasQ ? '' : '<span class="rs-part">전체 ' + counts.all + '건</span>') +
+        ' <span class="rs-part">' + (state.sort === 'rel' ? '관련성순' : state.sort === 'desc' ? '최신순' : '오래된순') + '</span>';
     }
     syncMobileMeta(list.length);
     /* 새로 렌더된 카드도 같은 페이드 리듬으로 (28ms 스태거) */
@@ -762,7 +762,7 @@
         '<div class="src-xp"><div class="src-xp-clip"><div class="src-xp-card">' +
           '<a class="src-xp-hit" href="' + it.url + '" target="_blank" rel="noopener">' + thumb +
             '<span class="src-xp-foot"><span class="src-xp-meta">' + meta + '</span>' +
-            '<span class="src-xp-go">원문 열기 ↗</span></span></a>' +
+            '<span class="src-xp-go">원문 열기</span></span></a>' +
         '</div></div></div></li>';
       }).join('') + '</ol>';
     }
@@ -1204,7 +1204,7 @@
       if (s.source_url) {
         var label = esc(s.source_title || '출처 링크');
         var tsText = s.source_timestamp ? ' (' + esc(s.source_timestamp) + ')' : '';
-        linkHtml = ' <a href="' + esc(s.source_url) + '" target="_blank" rel="noopener" style="color:var(--tone-music,#0158B9);text-decoration:underline;margin-left:6px;">🔗 ' + label + tsText + '</a>';
+        linkHtml = ' <a class="bd-link" href="' + esc(s.source_url) + '" target="_blank" rel="noopener">' + label + tsText + '</a>';
       }
       var replyHtml = '';
       if (s.admin_reply) {
@@ -1218,12 +1218,12 @@
       if (adminOn) {
         var draft = Object.prototype.hasOwnProperty.call(opDrafts, s.id) ? opDrafts[s.id] : (s.admin_reply || '');
         opHtml = '<div class="bd-op">' +
-          '<div class="bd-op-row"><span class="bd-op-lb">STAMP</span><div class="bd-op-stamps">' +
+          '<div class="bd-op-row"><span class="bd-op-lb">도장</span><div class="bd-op-stamps">' +
           STAMPS.map(function (x) {
             return '<button type="button" class="op-stamp' + (st === x ? ' is-on' : '') + '" data-op="stamp" data-status="' + esc(x) + '" aria-pressed="' + (st === x ? 'true' : 'false') + '">' + esc(x) + '</button>';
           }).join('') +
           '</div></div>' +
-          '<div class="bd-op-row bd-op-reply"><span class="bd-op-lb">REPLY</span>' +
+          '<div class="bd-op-row bd-op-reply"><span class="bd-op-lb">답글</span>' +
           '<textarea class="op-reply-in" rows="1" maxlength="2000" placeholder="운영자 답글을 입력하세요" aria-label="운영자 답글">' + esc(draft) + '</textarea>' +
           '<button type="button" class="op-save" data-op="reply">저장</button>' +
           '</div>' +
@@ -1256,10 +1256,10 @@
       if (!bdList) return;
       if (subRows.length > 0) {
         bdList.innerHTML = subRows.map(function (r, i) { return renderSubRow(r, subRows.length - i); }).join('');
-        if (metaCount) metaCount.textContent = subRows.length + ' ENTRIES';
+        if (metaCount) metaCount.textContent = subRows.length;
       } else {
         bdList.innerHTML = '<li class="bd-row bd-row-empty" style="grid-column:1/-1;padding:24px 12px;text-align:center;color:var(--dim);font-size:12px;list-style:none;display:block;">아직 등록된 제보가 없습니다. 첫 제보를 남겨 주세요.</li>';
-        if (metaCount) metaCount.textContent = '0 ENTRIES';
+        if (metaCount) metaCount.textContent = '0';
       }
       resizeOpInputs();
     }
@@ -1873,7 +1873,7 @@
       if (!awMore) return;
       awMore.setAttribute('aria-expanded', String(open));
       var tx = document.getElementById('aw-more-tx');
-      if (tx) tx.textContent = open ? '수상 5건만 보기' : '수상·후보 전적 전체 보기';
+      if (tx) tx.textContent = open ? '5건만 보기' : '전적 전체 보기';
       var gl = awMore.querySelector('.aw-more-glyph');
       if (gl) gl.textContent = open ? '−' : '+';
     }
@@ -1985,7 +1985,7 @@
   wire();
 
   /* 자동 버전 체크 — 새 버전 배포 시 스크롤 위치 유지하며 자동 새로고침 */
-  var SITE_VER = '241p';
+  var SITE_VER = '242p';
   (function restoreScrollAfterReload() {
     try {
       var savedY = sessionStorage.getItem('wthp_scroll_y');
@@ -2272,9 +2272,11 @@
     }
     var pending = tm.pendingVideos || 0;
     /* 두 덩이로 나눠 둔다 — PC는 `|`로 한 줄, 모바일은 두 줄로 각각 왼쪽에서 시작 */
-    setState('<span class="lstat-a">영상 대사 <b>' + nfmt(vid) + '</b>편 · <b>' + nfmt(seg) + '</b>구간' +
-      (pending ? ' <em>· 색인 전 ' + nfmt(pending) + '편</em>' : '') + '</span>' +
-      '<span class="lstat-b">가사 <b>' + nfmt(songs) + '</b>곡 · <b>' + nfmt(lines) + '</b>줄</span>');
+    setState('<span class="fig"><b>' + nfmt(vid) + '</b><em>편 영상 대사' +
+      (pending ? ' <em class="pend">색인 전 ' + nfmt(pending) + '편</em>' : '') + '</em></span>' +
+      '<span class="fig"><b>' + nfmt(seg) + '</b><em>구간</em></span>' +
+      '<span class="fig"><b>' + nfmt(songs) + '</b><em>곡 가사</em></span>' +
+      '<span class="fig"><b>' + nfmt(lines) + '</b><em>줄</em></span>');
   }
   function paintTabs() {
     if (!tabsEl) return;
@@ -2634,11 +2636,10 @@
       if (HITS[i].type === 't') { nv[HITS[i].vid] = 1; ntr++; } else { nl++; }
     }
     countEl.hidden = false;
-    countEl.innerHTML = '“<b>' + esc(Q) + '</b>” — ' +
-      (ntr ? '영상 <b>' + Object.keys(nv).length + '</b>편 · 순간 <b>' + ntr + '</b>곳' : '') +
-      (ntr && nl ? ' · ' : '') +
-      (nl ? '가사 <b>' + nl + '</b>곡' : '') +
-      ' <span style="opacity:.7">(' + ELAPSED + 'ms)</span>';
+    countEl.innerHTML = '‘<b>' + esc(Q) + '</b>’ 검색 ' +
+       (ntr ? ' <span class="rs-part">영상 <b>' + Object.keys(nv).length + '</b>편, 순간 <b>' + ntr + '</b>곳</span>' : '') +
+      (nl ? ' <span class="rs-part">가사 <b>' + nl + '</b>곡</span>' : '') +
+      ' <span class="rs-part">' + ELAPSED + 'ms</span>';
 
     if (!HITS.length) {
       resEl.innerHTML = '';

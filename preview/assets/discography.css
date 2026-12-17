@@ -1663,21 +1663,3 @@ body[data-view="pc"] .dg-ms-tr .dg-tr-ly { font-size: 9px; padding: 4px 8px 3px;
   .ly-sheet, .ly-back, .ly-nvi, .dg-tr-ly { transition-duration: .01ms !important; }
   .ly-scroll { scroll-behavior: auto; }
 }
-
-/* ══════════════════════════════════════════════════════════════════════
-   v241p — 02 / DISCOGRAPHY 머리·모드 바를 다른 섹션과 같은 지면 문법으로.
-   (앵커 위치가 이 섹션만 padding-top 32px 에 맞춰져 있어 그 값은 그대로 둔다.)
-   ══════════════════════════════════════════════════════════════════════ */
-.dg .sec-title { font-size: 48px; }
-.dg .sec-sub { max-width: 76ch; }
-/* 01/02/03 세 겹 라벨을 두 겹으로 — 숫자 인덱스를 걷어낸다 */
-.dg-mode i { display: none; }
-.dg-mode { padding: 13px 20px 12px; letter-spacing: .22em; }
-.dg-mode em { opacity: .6; margin-left: 2px; }
-.dg-mode::after { height: 1px; }
-.dg-mode[aria-pressed="true"] { background: transparent; }
-.dg-mode[aria-pressed="true"] em { opacity: 1; color: var(--ink-2); }
-.dg-bar { margin-top: 26px; }
-body[data-view="mobile"] .dg .sec-title { font-size: 36px; }
-body[data-view="mobile"] .dg-mode { padding: 11px 12px 10px; letter-spacing: .16em; }
-body[data-view="mobile"] .dg-bar { margin-top: 22px; }
