@@ -913,9 +913,8 @@ body[data-view="mobile"] #discography { scroll-margin-top: 24px; }
   text-underline-offset: 4px;
   text-decoration-thickness: 1.5px;
 }
-.sec-no::after {
-  content: ''; display: block; width: 28px; height: 1px; background: var(--hair-2);
-}
+/* v251p (#22069) — 번호 줄의 영어 라벨·슬래시와 그 밑 28px 작대기를 걷었다.
+   번호(01~06)만 남기고, 작대기는 아래 큰 제목 옆으로 옮겼다(`.sec-rule`). */
 .sec-meta {
   font-weight: 400;
   grid-area: meta;
@@ -933,7 +932,18 @@ body[data-view="mobile"] #discography { scroll-margin-top: 24px; }
      v247p 의 flex 제거는 사용자 지시로 걷어냈다. */
   font-size: 42px; line-height: 1.05; letter-spacing: -.025em;
   font-weight: 900;
+  /* v251p — 제목 오른쪽에 헤어라인을 같은 줄로 붙인다(flex). 낱말은 접지 않고,
+     선만 남는 폭을 먹는다. */
+  display: flex; align-items: center; gap: 22px;
 }
+.sec-rule {
+  flex: 1 1 auto; min-width: 24px; height: 1px;
+  background: var(--hair-2);
+}
+/* v251p — 02~06 은 제목 줄을 머리 폭 끝까지 펴서, 작대기 끝이 아래 부연설명의
+   오른쪽 끝과 같은 자리에 선다(01 은 오른쪽 열에 인용문·버튼이 있어 1fr 칸 안에서 끝난다). */
+#discography .sec-title, #archive .sec-title, #library .sec-title,
+#sources .sec-title, #submit .sec-title { grid-column: 1 / -1; }
 .t-ko, .t-en { font-weight: 900; }   /* v240 그대로 — 섹션 제목 굵기 */
 /* v251p — 01~07 제목이 한글이서 영문(Space Grotesk 300—700 변수라 900은 700으로 떨어진다)으로
    바뀌었다. 긴 낱말(DISCOGRAPHY·SUBMISSIONS)이 모바일 390에서 접히지 않도록
@@ -2340,7 +2350,7 @@ body[data-view="mobile"] .sec-meta {
 }
 body[data-view="mobile"] .sec-no { font-size: 8.5px; padding-bottom: 14px; }
 body[data-view="mobile"] .sec-no::after { width: 20px; }
-body[data-view="mobile"] .sec-title { font-size: 28px; gap: 10px; }
+body[data-view="mobile"] .sec-title { font-size: 28px; gap: 16px; }   /* v251p — 제목 옆 작대기와의 간격 */
 .sub-mb { display: none; }
 body[data-view="mobile"] .sub-pc { display: none; }
 body[data-view="mobile"] .sub-mb { display: inline; }
