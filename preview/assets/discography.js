@@ -2172,7 +2172,7 @@
       '<div class="la-cf"><span class="la-nk">' + esc(a.nickname || '익명') + '</span>' +
       '<span class="la-dt">' + esc(laDate(a.created_at)) + '</span>' +
       '<button class="la-up' + (voted ? ' is-voted' : '') + '" type="button" data-up="' + esc(a.id) + '"' +
-      (voted ? ' disabled' : '') + ' aria-label="이 해석 추천">▲ <b>' + (a.upvotes || 0) + '</b></button>' +
+      ' aria-pressed="' + (voted ? 'true' : 'false') + '" aria-label="' + (voted ? '추천 취소' : '이 해석 추천') + '">▲ <b>' + (a.upvotes || 0) + '</b></button>' +
       (a.source_url ? laSrcHTML(a.source_url) : '') +
       (AN.adminOk ? '<button class="la-del" type="button" data-del="' + esc(a.id) + '">삭제</button>' : '') +
       '</div></article>';
@@ -2281,22 +2281,24 @@
     el.classList.toggle('is-bad', !!bad);
   }
 
+  /* v257p (#22950) — 추천은 토글. 이미 추천한 카드를 다시 누르면 취소(-1)된다. */
   function laVote(id) {
-    if (!id || AN.voted[id]) return;
+    if (!id) return;
+    var voted = !!AN.voted[id];
     var btn = laBodyEl() ? laBodyEl().querySelector('[data-up="' + id + '"]') : null;
-    if (btn) btn.disabled = true;
-    laRpc('upvote_annotation', { p_id: id }).then(function (n) {
-      AN.voted[id] = 1;
+    if (btn) { btn.disabled = true; btn.classList.add('is-busy'); }
+    laRpc(voted ? 'unvote_annotation' : 'upvote_annotation', { p_id: id }).then(function (n) {
+      if (voted) delete AN.voted[id]; else AN.voted[id] = 1;
       try { localStorage.setItem(LA_VOTE_KEY, JSON.stringify(AN.voted)); } catch (e) {}
-      laApplyVote(id, n);
+      laApplyVote(id, n, !voted);
     }).catch(function () {
-      if (btn) btn.disabled = false;
-      laMsg('추천을 남기지 못했습니다. 잠시 뒤 다시 시도해 주세요.', true);
+      if (btn) { btn.disabled = false; btn.classList.remove('is-busy'); }
+      laMsg(voted ? '추천을 취소하지 못했습니다. 잠시 뒤 다시 시도해 주세요.'
+        : '추천을 남기지 못했습니다. 잠시 뒤 다시 시도해 주세요.', true);
     });
   }
-  function laApplyVote(id, n) {
+  function laApplyVote(id, n, voted) {
     (AN.list || []).forEach(function (a) { if (a.id === id) a.upvotes = n; });
-    var sig;
     for (var k in AN.cache) {
       AN.cache[k].forEach(function (a) { if (a.id === id) a.upvotes = n; });
     }
@@ -2305,8 +2307,11 @@
       var b = btns[i];
       var bb = b.querySelector('b');
       if (bb) bb.textContent = n;
-      b.classList.add('is-voted');
-      b.disabled = true;
+      b.classList.toggle('is-voted', !!voted);
+      b.classList.remove('is-busy');
+      b.disabled = false;
+      b.setAttribute('aria-pressed', voted ? 'true' : 'false');
+      b.setAttribute('aria-label', voted ? '추천 취소' : '이 해석 추천');
     }
   }
 

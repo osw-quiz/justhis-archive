@@ -2515,3 +2515,16 @@ body[data-view="mobile"] .ly-albs {
   column-gap: 4px;
 }
 body[data-view="mobile"] .ly-albs .ly-albbtn { overflow: hidden; }
+
+/* ── v257p (#22950) — 추천은 다시 눌러 취소할 수 있다 ─────── */
+.la-up { cursor: pointer; }
+.la-up.is-voted {
+  border-color: transparent; border-bottom-color: var(--accent);
+  color: var(--accent-ink); opacity: 1;
+}
+.la-up.is-voted b { color: var(--accent-ink); }
+.la-up.is-voted:hover, .la-up.is-voted:focus-visible {
+  border-bottom-color: var(--ink); color: var(--ink); opacity: 1;
+}
+.la-up.is-busy { opacity: .55; cursor: default; }
+.la-up.is-busy:hover { border-bottom-color: var(--accent); }
