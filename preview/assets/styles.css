@@ -5,26 +5,20 @@
    색은 결정적인 곳에만: 듀얼 슬리브 표식 · 수상(오렌지) · 음악(코발트).
    ────────────────────────────────────────────────────────────── */
 
-/* ── 글꼴 조합 v245p (preview 전용) ──────────────────────────────
-   한글·영문 본문  IBM Plex Sans KR (400·500·600·700) — 인쇄물 같은
-                    유사휴먼 화면 서체. 획이 조금 좁으며 ‘0’에 점·생흼이 없다.
-   한글 디스플레이 나눔스퀘어 네오 ExtraBold — 직선을 그대로 살린 각진 네모꼴.
-                    획 끝이 칼로 벤 듯 각지고 카운터가 좁아 제목에서 가장 예리하다.
-                    섹션 타이틀 전용. v244p 의 Paperlogy 700 은 둥글고 무른 결이라 걷어냈다.
+/* ── 글꼴 조합 v246p (preview 전용) ──────────────────────────────
+   한글·영문 본문·제목  IBM Plex Sans KR (400·500·600·700) — 인쇄물 같은
+                    유사휴먼 화면 서체. 획이 조금 좁으며 ‘0’에 점·빗금이 없다.
+                    섹션 제목도 같은 패밀리 600(SemiBold) — 두께를 낮추고
+                    크기(46px)·타이트한 자간(-.045em)으로 차갑게 세운다.
+                    v245p 의 나눔스퀘어 네오 ExtraBold 는 800 대의 둔탁함이
+                    장식처럼 보여 걷어냈다(별도 파일 없음 — 용량 118KB 감소).
    숫자·라벨·모노 Azeret Mono (variable 100—900) — 네모반듯한 모노,
-                    ‘0’이 비어 있다(점·생뼕 없음).
+                    ‘0’이 비어 있다(점·빗금 없음).
    마스트헤드 HOME  MVLD Display (Poppins Black 서브셋) — 그대로.
    디스코그래피 앨범명  Wanted Sans — 그대로.
    어느 글꼴에도 없는 기호만 WTHP Symbols 서브셋으로 받아 온다.
-   모두 한글 상용 2,350자 + 실제 쓰는 글자만 서브셋했다. 합계 약 1.1MB.
+   모두 한글 상용 2,350자 + 실제 쓰는 글자만 서브셋했다. 합계 약 1.0MB.
    ────────────────────────────────────────────────────────────────── */
-@font-face {
-  font-family: 'NanumSquare Neo';
-  src: url('../fonts/NanumSquareNeo-ExtraBold.woff2') format('woff2');
-  font-weight: 700;
-  font-style: normal;
-  font-display: block;
-}
 @font-face {
   font-family: 'IBM Plex Sans KR';
   src: url('../fonts/IBMPlexSansKR-Regular.woff2') format('woff2');
@@ -115,7 +109,7 @@
 
   --sans: 'IBM Plex Sans KR', 'WTHP Symbols', 'Apple SD Gothic Neo', 'Malgun Gothic', -apple-system, system-ui, sans-serif;
   --mono: 'Azeret Mono', 'IBM Plex Sans KR', 'WTHP Symbols', ui-monospace, SFMono-Regular, Menlo, monospace;
-  --display: 'NanumSquare Neo', 'IBM Plex Sans KR', 'WTHP Symbols', 'Apple SD Gothic Neo', sans-serif;
+  --display: 'IBM Plex Sans KR', 'WTHP Symbols', 'Apple SD Gothic Neo', sans-serif;
 
   --gut: 72px;
   --maxw: 1240px;
@@ -938,12 +932,20 @@ body[data-view="mobile"] #discography { scroll-margin-top: 24px; }
 .sec-title {
   grid-area: title;
   font-family: var(--display);
-  font-size: 42px; line-height: 1.05; letter-spacing: -.025em;
-  font-weight: 700;   /* v245p — NanumSquare Neo ExtraBold. v244p 의 Paperlogy 700 은 둥글고 무뎌 걷어냈다 */
+  /* v246p — 힘 뺀 제목: 두께 600, 크기를 한 단 올리고 자간을 조여 차갑게.
+     획을 굵혀 날카로움을 만들던 v245p(ExtraBold)와 반대 방향 — 예민함은
+     두께가 아니라 크기·자간·옆말과의 대비에서 나온다. */
+  font-size: 46px; line-height: 1.03; letter-spacing: -.045em;
+  font-weight: 600;
   display: flex; align-items: baseline; gap: 18px; flex-wrap: wrap;
 }
-.t-num { font-family: var(--mono); font-size: 24px; font-weight: 500; letter-spacing: .02em; }
-.t-ko { font-weight: 700; }   /* v245p — 섹션 제목 한글 굵기 (NanumSquare Neo ExtraBold) */
+/* 옆말(음반·기록·링크…) — 제목 안의 메타데이터. 작게, 400, 자간을 열고 dim 으로
+   물러나 제목과의 대비를 만든다. */
+.t-num {
+  font-family: var(--mono); font-size: 19px; font-weight: 400;
+  letter-spacing: .1em; color: var(--dim);
+}
+.t-ko { font-weight: 600; }   /* v246p — 섹션 제목 한글 굵기 (IBM Plex Sans KR 600) */
 .sec-sub {
   grid-area: sub;
   font-size: 14px; line-height: 1.85; color: var(--ink-2);
@@ -2329,8 +2331,8 @@ body[data-view="mobile"] .sec-meta {
 }
 body[data-view="mobile"] .sec-no { font-size: 8.5px; padding-bottom: 14px; }
 body[data-view="mobile"] .sec-no::after { width: 20px; }
-body[data-view="mobile"] .sec-title { font-size: 28px; gap: 10px; }
-body[data-view="mobile"] .t-num { font-size: 17px; }
+body[data-view="mobile"] .sec-title { font-size: 29px; letter-spacing: -.038em; line-height: 1.06; gap: 10px; }
+body[data-view="mobile"] .t-num { font-size: 15px; letter-spacing: .08em; }
 .sub-mb { display: none; }
 body[data-view="mobile"] .sub-pc { display: none; }
 body[data-view="mobile"] .sub-mb { display: inline; }

@@ -1,16 +1,17 @@
 /* Hallmark v2.0.0 · stamp
    ════════════════════════════════════════════════════════════════════════
-   case      preview/ v245p — 라이브 v240 레이아웃을 그대로 두고, v242p·v243p 에서
+   case      preview/ v246p — 라이브 v240 레이아웃을 그대로 두고, v242p·v243p 에서
              좋았던 것만 옮긴 판. 구조·간격·색은 라이브가 기준이고 이 파일은
              글꼴·타이포·컨트롤 표현·운영자 패널만 덮는다.
    genre     atmospheric (dark, music, archive)
    theme     custom — 사이트의 잉크·LIT 오렌지·코발트 그대로.
-   type      본문 IBM Plex Sans KR · 제목 NanumSquare Neo ExtraBold · 숫자 Azeret Mono.
+   type      본문·제목 IBM Plex Sans KR (제목은 600) · 숫자 Azeret Mono.
              SUIT / Space Grotesk / Space Mono(AI 기본값) · Gasoek One(너무 두꺼움) ·
-             Paperlogy 700(둥글고 무름) 걷어냄.
+             Paperlogy 700(둥글고 무름) · 나눔스퀘어 네오 ExtraBold(800대의 둔탁함) 걷어냄.
    floor     숫자 0 에 점·빗금 없음 · 라벨은 본문 서체 · 박스 대신 밑줄 ·
              호버 하나에 신호 하나 · focus-visible 유지.
-   waive     37 — 다섯 얼굴이 각자 한 가지 일만 한다(본문·제목·숫자·워드마크·앨범명).
+   waive     37 — 얼굴이 각자 한 가지 일만 한다(본문·제목 Plex / 숫자 Azeret Mono /
+             워드마크 MVLD / 앨범명 Wanted Sans). v246p 로 제목이 본문과 같은 얼굴이 됐다.
    ════════════════════════════════════════════════════════════════════════ */
 
 /* ────────────────────────────────────────────────────────────────────────
@@ -233,10 +234,8 @@ body[data-view="mobile"] .sec-meta { justify-self: end; }
 body[data-view="pc"] .dg-ms-mid { grid-template-columns: minmax(0, 1fr); }
 
 /* ────────────────────────────────────────────────────────────────────────
-   6. 글꼴 교체에 따른 자리 보정
-   NanumSquare Neo ExtraBold 는 Paperlogy 700 보다 7%쯤 넓고 획이 각지다 —
-   자간을 살짝 조여 제목 폭을 v244p 와 비슷하게 맞춘다. Plex KR 은 SUIT 보다 살짝 넓다.
+   6. 제목 — 값은 styles.css .sec-title 한 곳에서만 정한다.
+   제목이 본문과 같은 패밀리(IBM Plex Sans KR 600)가 되어 폭 계산이 따로 필요 없다.
+   크기(46px · 모바일 29px)와 자간(-.045em · -.038em)은 styles.css 에 있다.
    ──────────────────────────────────────────────────────────────────────── */
-.sec-title { letter-spacing: -.026em; font-weight: 700; }
-.t-ko { font-weight: 700; }
 .sec-no, .sec-meta { letter-spacing: .1em; }
