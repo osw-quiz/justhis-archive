@@ -1940,6 +1940,26 @@
   }
   function laNum(n) { return String(n).padStart(2, '0'); }
   function laRange(a) { return a.line_start === a.line_end ? 'L.' + laNum(a.line_start) : 'L.' + laNum(a.line_start) + '–' + laNum(a.line_end); }
+
+  /* v257p (#23001) — `L.13` 대신 `이 앨범에서 해석이 쓰인 순서`(001·002…)로 센다.
+     순서는 수록곡 순서 → 그 곡의 줄 순서 → 작성 시각. 목록·카드·패널의 숫자가 같다. */
+  var LA_SEQ = {};
+  function laSeqMap() {
+    var r = lyRel(LYREL), out = {};
+    if (!r) return out;
+    var order = {};
+    r.tracks.forEach(function (t, i) { if (t._ly && order[t._ly] === undefined) order[t._ly] = i; });
+    var arr = (AN.list || []).filter(function (a) { return order[a.track_key] !== undefined; });
+    arr.sort(function (x, y) {
+      var tx = order[x.track_key], ty = order[y.track_key];
+      if (tx !== ty) return tx - ty;
+      if (x.line_start !== y.line_start) return x.line_start - y.line_start;
+      return String(x.created_at || '').localeCompare(String(y.created_at || ''));
+    });
+    arr.forEach(function (a, i) { out[a.id] = String(i + 1).padStart(2, '0'); });
+    return out;
+  }
+  function laSeq(id) { return LA_SEQ[id] || ''; }
   function laSelRange(s, e) { return s === e ? 'L.' + laNum(s) : 'L.' + laNum(s) + '–' + laNum(e); }
 
   function laTrackOf(key) {
@@ -2167,7 +2187,7 @@
     var voted = !!AN.voted[a.id];
     return '<article class="la-card" data-card="' + esc(a.id) + '">' +
       '<div class="la-cm"><span class="la-cat ' + laCatClass(a.category) + '">' + esc(a.category) + '</span>' +
-      '<span class="la-ln">' + laRange(a) + '</span></div>' +
+      '<span class="la-ln">' + laSeq(a.id) + '</span></div>' +
       '<p class="la-tx">' + esc(a.body) + '</p>' +
       '<div class="la-cf"><span class="la-nk">' + esc(a.nickname || '익명') + '</span>' +
       '<span class="la-dt">' + esc(laDate(a.created_at)) + '</span>' +
@@ -2191,7 +2211,7 @@
       out += '<div class="la-grp"><p class="la-grp-t">' + esc(t.title) + '</p>' +
         arr.map(function (a) {
           return '<button class="la-item" type="button" data-go-anno="' + esc(a.id) + '">' +
-            '<span class="la-ln">' + laRange(a) + '</span>' +
+            '<span class="la-ln">' + laSeq(a.id) + '</span>' +
             '<span class="la-cat ' + laCatClass(a.category) + '">' + esc(a.category) + '</span>' +
             '<span class="la-itx">' + esc(String(a.body).replace(/\s+/g, ' ').slice(0, 120)) + '</span>' +
             '</button>';
@@ -2237,11 +2257,10 @@
     var s = AN.sel;
     if (!s) return '';
     var hits = laHit(s.key, s.s, s.e);
-    /* v257p (#22881) — 곡명은 패널 머리(.la-ptt)에 이미 있다. 여기서는 구간과
-       고른 가사 한 줄만 — 같은 곡명을 두 번 보여 주지 않는다. */
+    /* v257p (#23001) — 구간 번호 대신 이 앨범에서의 해석 순서. 없으면 NEW. */
     var snip = laLineText(s.key, s.s, s.e);
     if (snip.length > 46) snip = snip.slice(0, 46).replace(/\s+$/, '') + '…';
-    var out = '<div class="la-vh"><span class="la-fk">' + laSelRange(s.s, s.e) + '</span>' +
+    var out = '<div class="la-vh"><span class="la-fk">' + (hits.length ? laSeq(hits[0].id) : 'NEW') + '</span>' +
       (snip ? '<span class="la-vt">' + esc(snip) + '</span>' : '') + '</div>';
     if (hits.length) {
       out += hits.map(laCard).join('');
@@ -2259,6 +2278,7 @@
   function laRender() {
     var p = laPanelEl(), b = laBodyEl();
     if (!p || !b) return;
+    LA_SEQ = laSeqMap();
     var ix = document.getElementById('la-pix'), tt = document.getElementById('la-ptt');
     if (AN.mode === 'list') {
       if (ix) ix.textContent = 'ANNOTATIONS';
