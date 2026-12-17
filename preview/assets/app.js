@@ -2159,7 +2159,7 @@
   revealWatch([$('.awards'), $('.bd-submit'), $('.foot-in')], 0, 0);
   revealWatch($$('#src-list li'), 22, 180);
   revealWatch($$('.bd-list li'), 26, 160);
-  revealWatch($$('#nt-list li'), 26, 160);
+  /* v251p (#22056) — 07 NOTES 섹션 제거로 #nt-list 는 더 이상 없다 */
 
   var portrait = document.getElementById('hero-portrait');
   if (portrait) {

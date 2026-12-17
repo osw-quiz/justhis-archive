@@ -335,43 +335,12 @@ if ('IntersectionObserver' in window && !(window.matchMedia && window.matchMedia
     </div>
   </section>
 
-  <!-- ── 05 / SOURCES ─────────────────────────────────────── -->
-  <section class="src" id="sources" aria-labelledby="src-h">
-    <div class="wrap">
-      <div class="sec-head">
-        <p class="sec-no"><span class="sec-idx">05</span><span class="slash">/</span>SOURCES</p>
-        <h2 class="sec-title" id="src-h"><span class="t-en">SOURCES</span></h2>
-        <p class="sec-sub">기록의 원문 및 출처.</p>
-      </div>
-      <div class="src-tools">
-        <label class="search src-search">
-          <span class="s-ico" aria-hidden="true">⌕</span>
-          <input id="src-q" type="search" autocomplete="off" placeholder="원문 검색 — 채널, 제목, 분류, 날짜">
-        </label>
-        <div class="sort src-sort" id="src-sort" role="group" aria-label="원문 정렬">
-          <button type="button" data-src-sort="desc" aria-pressed="true">최신 ↓</button>
-          <button type="button" data-src-sort="asc" aria-pressed="false">오래된 ↑</button>
-        </div>
-      </div>
-      <div class="ar-float-wrap" id="src-float-wrap" hidden>
-        <button class="ar-float-fold" id="src-float-fold" type="button">접기 ↑</button>
-      </div>
-      <div class="src-list" id="src-list"></div>
-      <p class="empty src-empty" id="src-empty" hidden>찾는 원문이 없습니다. 다른 낱말로 찾아보세요.</p>
-      <div class="more src-more" id="src-more">
-        <p class="more-n" id="src-more-n">—</p>
-        <div class="more-btns">
-          <button class="more-all" id="src-more-all" type="button">모두 보기</button>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ── 06 / SUBMISSIONS ────────────────────────────────── -->
+  <!-- ── 05 / SUBMISSIONS ────────────────────────────────── -->
+  <!-- v251p (#22056) — 사용자 지시로 07 NOTES 를 걷어내고 제보(SUBMISSIONS)를 5번으로 올렸다 -->
   <section class="bd" id="submit" aria-labelledby="bd-h">
     <div class="wrap">
       <div class="sec-head">
-        <p class="sec-no"><span class="sec-idx">06</span><span class="slash">/</span>SUBMISSIONS</p>
+        <p class="sec-no"><span class="sec-idx">05</span><span class="slash">/</span>SUBMISSIONS</p>
         <p class="sec-meta"><span class="op-tools"><button class="op-toggle" id="op-toggle" type="button" aria-haspopup="dialog" aria-expanded="false" aria-pressed="false">운영자</button><button class="op-logout" id="op-logout" type="button" hidden>로그아웃</button></span></p>
         <h2 class="sec-title" id="bd-h"><span class="t-en">SUBMISSIONS</span></h2>
         <p class="sec-sub">자료 제보 및 오류 수정.</p>
@@ -380,7 +349,7 @@ if ('IntersectionObserver' in window && !(window.matchMedia && window.matchMedia
       <div class="submit-in bd-submit">
         <div class="submit-top" aria-hidden="true"><i></i><i></i></div>
         <div class="submit-hd">
-          <p class="submit-en"><span class="se-ix">06</span>SUBMIT A RECORD</p>
+          <p class="submit-en"><span class="se-ix">05</span>SUBMIT A RECORD</p>
           <h3 id="submit-h">제보하기</h3>
           <p class="submit-note">빠진 라방·인터뷰 구간이나 잘못 적힌 내용, 사이트 오류(버그·재생/링크 오류·오탈자)도 알려 주세요. 출처와 타임코드를 함께 적어 주시면 확인 후 반영합니다.</p>
         </div>
@@ -443,20 +412,35 @@ if ('IntersectionObserver' in window && !(window.matchMedia && window.matchMedia
     </div>
   </section>
 
-  <!-- ── 07 / NOTES ───────────────────────────────────────── -->
-  <section class="nt" aria-labelledby="nt-h">
+  <!-- ── 06 / SOURCES ─────────────────────────────────────── -->
+  <section class="src" id="sources" aria-labelledby="src-h">
     <div class="wrap">
       <div class="sec-head">
-        <p class="sec-no"><span class="sec-idx">07</span><span class="slash">/</span>NOTES</p>
-        <h2 class="sec-title" id="nt-h"><span class="t-en">NOTES</span></h2>
-        <p class="sec-sub">자료 확인 기준과 미확인 항목.</p>
+        <p class="sec-no"><span class="sec-idx">06</span><span class="slash">/</span>SOURCES</p>
+        <h2 class="sec-title" id="src-h"><span class="t-en">SOURCES</span></h2>
+        <p class="sec-sub">기록의 원문 및 출처.</p>
       </div>
-      <ol class="nt-list" id="nt-list">
-        <li><b>음향장비 모델명</b> — 마이크·인터페이스·DAW·모니터의 구체 모델은 본인 발언에서 확인되지 않았습니다. 다른 아티스트 장비 값을 옮겨 적지 않습니다.</li>
-        <li><b>사주 사이트의 풀이</b> — 본인은 ‘정화(丁火)’ 일주까지만 말했습니다. 제3자의 대운·용신 풀이는 사실로 쓰지 않습니다.</li>
-        <li><b>나무위키 세부 연표</b> — 편집 가능 문서라 단독 근거로 쓰지 않고, 본인 발언·공식 크레딧과 대조한 것만 남겼습니다.</li>
-        <li><b>2차 기록</b> — 팬 요약본·블로그 발췌는 원본 라이브가 확인되지 않아 인용하지 않았습니다.</li>
-      </ol>
+      <div class="src-tools">
+        <label class="search src-search">
+          <span class="s-ico" aria-hidden="true">⌕</span>
+          <input id="src-q" type="search" autocomplete="off" placeholder="원문 검색 — 채널, 제목, 분류, 날짜">
+        </label>
+        <div class="sort src-sort" id="src-sort" role="group" aria-label="원문 정렬">
+          <button type="button" data-src-sort="desc" aria-pressed="true">최신 ↓</button>
+          <button type="button" data-src-sort="asc" aria-pressed="false">오래된 ↑</button>
+        </div>
+      </div>
+      <div class="ar-float-wrap" id="src-float-wrap" hidden>
+        <button class="ar-float-fold" id="src-float-fold" type="button">접기 ↑</button>
+      </div>
+      <div class="src-list" id="src-list"></div>
+      <p class="empty src-empty" id="src-empty" hidden>찾는 원문이 없습니다. 다른 낱말로 찾아보세요.</p>
+      <div class="more src-more" id="src-more">
+        <p class="more-n" id="src-more-n">—</p>
+        <div class="more-btns">
+          <button class="more-all" id="src-more-all" type="button">모두 보기</button>
+        </div>
+      </div>
     </div>
   </section>
 
