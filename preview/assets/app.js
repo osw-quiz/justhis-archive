@@ -19,7 +19,7 @@
 
   /* 시간축은 4개 핵심 트랙(생애·음악·수상·사상)만 — 나머지 기록은 아카이브 카드에 그대로 */
   var CORE_TL = (D.timeline || []).filter(function (e) { return !!trackMeta[e.track]; });
-  [['tl-scenes', CORE_TL.length], ['tlc-scenes', CORE_TL.length]].forEach(function (p) {
+  [['tl-scenes', CORE_TL.length]].forEach(function (p) {
     var el = document.getElementById(p[0]); if (el) el.textContent = CORE_TL.length;
   });
 

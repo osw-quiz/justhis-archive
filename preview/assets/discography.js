@@ -254,9 +254,9 @@
       /* 처음·끝으로 점프 — 한 덱(01…13)의 양 끝으로 바로 건너뛴다 */
       '<div class="dg-jumps">' +
         '<button class="dg-jump is-first" type="button" data-jump="first" aria-label="처음 앨범으로" title="처음 앨범(01)으로">' +
-          '<span class="dg-jump-g" aria-hidden="true">|←</span><em>처음으로</em></button>' +
+          '<span class="dg-jump-g" aria-hidden="true">|←</span><em>Earliest</em></button>' +
         '<button class="dg-jump is-last" type="button" data-jump="last" aria-label="마지막 앨범으로" title="마지막 앨범(13)으로">' +
-          '<em>끝으로</em><span class="dg-jump-g" aria-hidden="true">→|</span></button>' +
+          '<em>Latest</em><span class="dg-jump-g" aria-hidden="true">→|</span></button>' +
       '</div></div>' +
 
       '<div class="dg-view dg-grid" id="dg-grid"><div class="dg-grid-in">' +
