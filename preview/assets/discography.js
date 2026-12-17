@@ -1506,7 +1506,12 @@
         (t.yt ? '<a class="ly-trk-a" href="' + esc(t.yt) + '" target="_blank" rel="noopener noreferrer" aria-label="유튜브에서 듣기">↗</a>' : '') +
       '</header>';
     if (lines) {
-      out += '<div class="ly-tx">' + esc(lines.join('\n')) + '</div>';
+      /* v255p — 줄마다 스팬으로 나눠 해석 하이라이트·클릭·구간 선택의 단위로 쓴다.
+         빈 줄은 제로폭 문자로 높이를 지킨다(가사 줄 간격 그대로). */
+      out += '<div class="ly-tx" data-key="' + esc(t._ly || '') + '">' +
+        lines.map(function (ln, j) {
+          return '<span class="ly-l" data-l="' + (j + 1) + '">' + esc(ln || '\u200b') + '</span>';
+        }).join('') + '</div>';
     } else {
       out += '<p class="ly-none"><em>가사 없음</em><span>' +
         (/instrumental/i.test(t.title) ? '연주 트랙입니다.' : '이 트랙의 가사는 색인에 없습니다.') +
@@ -1539,6 +1544,7 @@
         }).join('');
       }
       if (box) box.innerHTML = r.tracks.map(lyTrackHTML).join('');
+      laAlbum(r);          /* v255p — 이 앨범 수록곡의 해석을 받아 줄에 표시 */
       LYCUR = -1;
       lySync(false);
       if (typeof trackIdx === 'number' && trackIdx >= 0) lyGo(trackIdx, false);
@@ -1607,7 +1613,12 @@
   }
 
   function lyKey(e) {
-    if (e.key === 'Escape' || e.keyCode === 27) { e.preventDefault(); lyClose(); return; }
+    if (e.key === 'Escape' || e.keyCode === 27) {
+      e.preventDefault();
+      if (LA_ON) { laClose(false); return; }   /* v255p — 해석 패널이 열려 있으면 그것만 닫는다 */
+      lyClose();
+      return;
+    }
     if (e.key === 'Tab') lyTrap(e);
   }
 
@@ -1672,6 +1683,8 @@
         if (go) { e.preventDefault(); lyOpen(state.focus, +go.getAttribute('data-lygo')); }
       });
     }
+    /* v255p — 해석 패널·줄 클릭 (한 번만 건다) */
+    if (!el._laBound) { el._laBound = true; laInitPanel(); laBindLines(); }
     /* 유휴 시간에 색인을 미리 받아 둔다 — 라이브러리와 같은 주소라 캐시를 함께 쓴다 */
     setTimeout(function () {
       lyLoad().then(function (L) {
@@ -1680,6 +1693,630 @@
         if (state.sheetOpen) renderSheet();
       });
     }, 1600);
+  }
+
+  /* ──────────────────────────────────────────────────────────────
+     v255p · 가사 줄별 팬 해석 (지니어스식 어노테이션)
+     가사 모달의 줄 하나하나를 `.ly-l` 스팬으로 나눠 두고, 해석이 달린 줄은
+     은은한 밑줄로 표시한다. 줄을 누르면 오른쪽(PC)·아래(모바일) 패널이 열려
+     그 구간의 해석을 읽고, `+ 해석 달기` 로 닉네임·분류·본문을 바로 올린다.
+     데이터는 제보 게시판과 같은 Supabase(dcrrtxtwanwfhltxertv) `lyric_annotations`.
+     anon 은 읽기·쓰기만 되고(추천은 RPC 로만 +1, 삭제는 운영자 PIN RPC),
+     추천수·작성시각 위조는 INSERT 트리거가 막는다.
+     ────────────────────────────────────────────────────────────── */
+  var LA_URL = 'https://dcrrtxtwanwfhltxertv.supabase.co';
+  var LA_KEY = 'sb_publishable_n-5KfL3kw81zzWgte3ipOQ_sY-diy_A';
+  var LA_COLS = 'id,track_key,line_start,line_end,selected_text,category,body,nickname,upvotes,source_url,created_at';
+  var LA_CATS = ['펀치라인', '샘플링·인용', '오마주', '비하인드'];
+  var LA_PIN_KEY = 'wthp_admin_pin';
+  var LA_VOTE_KEY = 'wthp_anno_votes';
+  var LA_ON = false;          /* 패널 열림 */
+  var AN = {
+    sig: '', keys: [], list: [], byKey: {}, cache: {}, counts: {},
+    sel: null,                 /* { key, s, e } */
+    mode: '',                  /* 'view' | 'form' | 'list' */
+    drag: null, skipClick: 0,
+    pin: '', adminOk: false, voted: {},
+    form: null,                /* { cat, nick, body, busy, msg } */
+    editingPin: false
+  };
+  try { AN.pin = localStorage.getItem(LA_PIN_KEY) || ''; } catch (e) {}
+  try { AN.voted = JSON.parse(localStorage.getItem(LA_VOTE_KEY) || '{}') || {}; } catch (e) {}
+
+  function laHeaders(extra) {
+    var h = { apikey: LA_KEY, Authorization: 'Bearer ' + LA_KEY, 'Content-Type': 'application/json' };
+    if (extra) for (var k in extra) h[k] = extra[k];
+    return h;
+  }
+  function laReadErr(r, t) {
+    var data = null;
+    try { data = t ? JSON.parse(t) : null; } catch (e) {}
+    var m = (data && (data.message || data.hint)) || t || ('HTTP ' + r.status);
+    var err = new Error(m);
+    if (data && data.code) err.code = data.code;
+    return err;
+  }
+  function laRpc(fn, payload) {
+    return fetch(LA_URL + '/rest/v1/rpc/' + fn, {
+      method: 'POST', headers: laHeaders(), body: JSON.stringify(payload || {})
+    }).then(function (r) {
+      return r.text().then(function (t) {
+        if (!r.ok) throw laReadErr(r, t);
+        return t ? JSON.parse(t) : null;
+      });
+    });
+  }
+  function laFetchAlbum(keys) {
+    var inList = 'in.(' + keys.map(function (k) { return '"' + String(k).replace(/[",()]/g, '') + '"'; }).join(',') + ')';
+    var url = LA_URL + '/rest/v1/lyric_annotations?select=' + encodeURIComponent(LA_COLS) +
+      '&track_key=' + encodeURIComponent(inList) + '&order=created_at.asc&limit=500';
+    return fetch(url, { headers: laHeaders(), cache: 'no-store' }).then(function (r) {
+      return r.text().then(function (t) {
+        if (!r.ok) throw laReadErr(r, t);
+        var rows = t ? JSON.parse(t) : [];
+        return Array.isArray(rows) ? rows : [];
+      });
+    });
+  }
+
+  function laIndexTranslations(list) {
+    var by = {}, counts = {};
+    list.forEach(function (a) {
+      (by[a.track_key] = by[a.track_key] || []).push(a);
+      for (var i = a.line_start; i <= a.line_end; i++) {
+        var k = a.track_key + ':' + i;
+        counts[k] = (counts[k] || 0) + 1;
+      }
+    });
+    for (var k2 in by) {
+      by[k2].sort(function (x, y) { return x.line_start - y.line_start || x.line_end - y.line_end || (x.created_at > y.created_at ? 1 : -1); });
+    }
+    AN.byKey = by; AN.counts = counts;
+  }
+
+  function laDate(iso) {
+    if (!iso) return '';
+    var d = new Date(iso);
+    if (isNaN(d.getTime())) return '';
+    var p = function (n) { return (n < 10 ? '0' : '') + n; };
+    return d.getFullYear() + '.' + p(d.getMonth() + 1) + '.' + p(d.getDate());
+  }
+  function laNum(n) { return String(n).padStart(2, '0'); }
+  function laRange(a) { return a.line_start === a.line_end ? 'L.' + laNum(a.line_start) : 'L.' + laNum(a.line_start) + '–' + laNum(a.line_end); }
+  function laSelRange(s, e) { return s === e ? 'L.' + laNum(s) : 'L.' + laNum(s) + '–' + laNum(e); }
+
+  function laTrackOf(key) {
+    var r = REL[LYREL];
+    if (!r) return '';
+    for (var i = 0; i < r.tracks.length; i++) if (r.tracks[i]._ly === key) return r.tracks[i].title;
+    return '';
+  }
+  function laLineText(key, s, e) {
+    var sec = LY && LY[key];
+    if (!sec || !sec.lines) return '';
+    var out = [];
+    for (var i = s; i <= e && i <= sec.lines.length; i++) {
+      var t = String(sec.lines[i - 1] || '').trim();
+      if (t) out.push(t);
+    }
+    return out.join(' / ').slice(0, 700);
+  }
+
+  /* 해석이 있는 줄에 표시를 단다 — 줄 자체는 그대로 두고 클래스만 얹는다 */
+  function laMark() {
+    var els = $$('.ly-tx .ly-l');
+    for (var i = 0; i < els.length; i++) {
+      var el = els[i];
+      var tx = el.parentNode;
+      var key = tx && tx.getAttribute ? tx.getAttribute('data-key') : '';
+      var n = AN.counts[key + ':' + el.getAttribute('data-l')] || 0;
+      el.classList.toggle('has-an', n > 0);
+      if (n > 0) {
+        if (!el.hasAttribute('tabindex')) {
+          el.setAttribute('tabindex', '0');
+          el.setAttribute('role', 'button');
+        }
+        el.setAttribute('aria-label', '해석 ' + n + '개 — 눌러서 보기');
+      } else if (el.hasAttribute('tabindex')) {
+        el.removeAttribute('tabindex'); el.removeAttribute('role'); el.removeAttribute('aria-label');
+      }
+    }
+    laSelPaint();
+  }
+
+  function laSelPaint() {
+    var els = $$('.ly-tx .ly-l');
+    for (var i = 0; i < els.length; i++) {
+      var el = els[i];
+      var tx = el.parentNode;
+      var key = tx && tx.getAttribute ? tx.getAttribute('data-key') : '';
+      var l = +el.getAttribute('data-l');
+      var on = !!AN.sel && key === AN.sel.key && l >= AN.sel.s && l <= AN.sel.e;
+      el.classList.toggle('is-sel', on);
+    }
+  }
+
+  function laCountUI() {
+    var btn = document.getElementById('ly-count');
+    if (!btn) return;
+    var n = AN.list.length;
+    btn.hidden = n === 0;
+    var b = btn.querySelector('b');
+    if (b) b.textContent = n;
+    btn.setAttribute('aria-label', '이 앨범의 해석 ' + n + '개 보기');
+  }
+
+  /* ── 앨범이 바뀔 때 그 앨범 수록곡들의 해석을 한 번에 받아 둔다 ── */
+  function laAlbum(r) {
+    var keys = [];
+    (r.tracks || []).forEach(function (t) { if (t._ly && keys.indexOf(t._ly) < 0) keys.push(t._ly); });
+    AN.keys = keys;
+    laClose(false);
+    laCountUI();
+    if (!keys.length) { AN.sig = ''; AN.list = []; laIndexTranslations([]); laMark(); laCountUI(); return; }
+    var sig = keys.join('|');
+    if (AN.sig === sig) { laMark(); laCountUI(); return; }
+    AN.sig = sig;
+    if (AN.cache[sig]) {
+      AN.list = AN.cache[sig];
+      laIndexTranslations(AN.list); laMark(); laCountUI();
+      return;
+    }
+    AN.list = []; laIndexTranslations([]); laMark(); laCountUI();
+    laFetchAlbum(keys).then(function (rows) {
+      if (AN.sig !== sig) return;
+      AN.list = rows; AN.cache[sig] = rows;
+      laIndexTranslations(rows); laMark(); laCountUI();
+      if (LA_ON && AN.mode) laRender();
+    }).catch(function () { /* 가사는 그대로 읽을 수 있다 — 표시만 비운다 */ });
+  }
+
+  /* ── 패널 ─────────────────────────────────────────────── */
+  function laPanelEl() { return document.getElementById('la-panel'); }
+  function laBodyEl() { return document.getElementById('la-pb'); }
+
+  function laOpen(mode) {
+    var p = laPanelEl();
+    if (!p) return;
+    LA_ON = true;
+    AN.mode = mode || 'view';
+    p.hidden = false;
+    document.body.classList.add('la-on');
+    laRender();
+    requestAnimationFrame(function () { p.classList.add('is-open'); });
+  }
+  function laClose(keepSel) {
+    var p = laPanelEl();
+    LA_ON = false;
+    AN.mode = '';
+    AN.form = null;
+    AN.editingPin = false;
+    if (p) { p.classList.remove('is-open'); p.hidden = true; }
+    document.body.classList.remove('la-on');
+    if (!keepSel) { AN.sel = null; laSelPaint(); }
+    var box = document.getElementById('ly-scroll');
+    if (box) box.classList.remove('la-sel-on');
+  }
+
+  function laSelect(key, s, e) {
+    if (!key) return;
+    AN.sel = { key: key, s: Math.max(1, Math.min(s, e)), e: Math.max(s, e) };
+    laSelPaint();
+    laOpen('view');
+    /* 패널(모바일 시트)이 자리를 잡은 뒤에 고른 줄이 가려지지 않게 다시 맞춘다 */
+    requestAnimationFrame(function () { laReveal(false); });
+    setTimeout(function () { laReveal(true); }, 90);
+  }
+
+  /* 고른 줄을 지금 보이는 가사 영역 안으로 — 모바일에서는 시트 위쪽까지만 유효 */
+  function laReveal(smooth) {
+    var s = AN.sel, box = document.getElementById('ly-scroll');
+    if (!s || !box) return;
+    var el = box.querySelector('.ly-tx[data-key="' + s.key.replace(/"/g, '\\"') + '"] .ly-l[data-l="' + s.s + '"]');
+    if (!el) return;
+    var boxR = box.getBoundingClientRect();
+    var limit = boxR.bottom;
+    var panel = laPanelEl();
+    if (LA_ON && panel && !panel.hidden && document.body.dataset.view === 'mobile') {
+      limit = Math.min(limit, panel.getBoundingClientRect().top);
+    }
+    var area = Math.max(120, limit - boxR.top);
+    var r = el.getBoundingClientRect();
+    var top = r.top - boxR.top;
+    /* 목표: 보이는 영역의 위에서 1/3. 이미 그 안에 있으면 건드리지 않는다 */
+    if (top > 24 && r.bottom - boxR.top < area - 24) return;
+    var delta = top - area / 3;
+    box.scrollTo({ top: Math.max(0, box.scrollTop + delta), behavior: smooth && !REDUCE ? 'smooth' : 'auto' });
+  }
+
+  function laHit(key, s, e) {
+    var arr = AN.byKey[key] || [];
+    var out = [];
+    for (var i = 0; i < arr.length; i++) if (arr[i].line_start <= e && arr[i].line_end >= s) out.push(arr[i]);
+    return out;
+  }
+
+  function laCatClass(cat) {
+    return cat === '펀치라인' ? 'c-punch' : cat === '샘플링·인용' ? 'c-sample' : cat === '오마주' ? 'c-homage' : 'c-behind';
+  }
+
+  function laCard(a) {
+    var voted = !!AN.voted[a.id];
+    return '<article class="la-card" data-card="' + esc(a.id) + '">' +
+      '<div class="la-cm"><span class="la-cat ' + laCatClass(a.category) + '">' + esc(a.category) + '</span>' +
+      '<span class="la-ln">' + laRange(a) + '</span></div>' +
+      '<p class="la-tx">' + esc(a.body) + '</p>' +
+      '<div class="la-cf"><span class="la-nk">' + esc(a.nickname || '익명') + '</span>' +
+      '<span class="la-dt">' + esc(laDate(a.created_at)) + '</span>' +
+      '<button class="la-up' + (voted ? ' is-voted' : '') + '" type="button" data-up="' + esc(a.id) + '"' +
+      (voted ? ' disabled' : '') + ' aria-label="이 해석 추천">▲ <b>' + (a.upvotes || 0) + '</b></button>' +
+      (a.source_url ? '<a class="la-src" href="' + esc(a.source_url) + '" target="_blank" rel="noopener noreferrer">출처 ↗</a>' : '') +
+      (AN.adminOk ? '<button class="la-del" type="button" data-del="' + esc(a.id) + '">삭제</button>' : '') +
+      '</div></article>';
+  }
+
+  function laListHTML() {
+    var r = REL[LYREL];
+    if (!r) return '';
+    var total = AN.list.length;
+    var out = '<div class="la-listhead"><span>이 앨범의 해석</span><b>' + total + '</b></div>';
+    var any = false;
+    r.tracks.forEach(function (t) {
+      var arr = t._ly ? (AN.byKey[t._ly] || []) : [];
+      if (!arr.length) return;
+      any = true;
+      out += '<div class="la-grp"><p class="la-grp-t">' + esc(t.title) + '</p>' +
+        arr.map(function (a) {
+          return '<button class="la-item" type="button" data-go-anno="' + esc(a.id) + '">' +
+            '<span class="la-ln">' + laRange(a) + '</span>' +
+            '<span class="la-cat ' + laCatClass(a.category) + '">' + esc(a.category) + '</span>' +
+            '<span class="la-itx">' + esc(String(a.body).replace(/\s+/g, ' ').slice(0, 120)) + '</span>' +
+            '</button>';
+        }).join('') + '</div>';
+    });
+    if (!any) out += '<p class="la-empty">아직 해석이 없습니다.<br>가사 줄을 눌러 첫 해석을 남겨 보세요.</p>';
+    return out;
+  }
+
+  function laFormHTML() {
+    var s = AN.sel;
+    if (!s) return '';
+    var f = AN.form || (AN.form = { cat: '비하인드', nick: '', body: '', busy: false, msg: '' });
+    return '<div class="la-form">' +
+      '<div class="la-fh"><span class="la-fk">LINE</span><b class="la-fr">' + laSelRange(s.s, s.e) + '</b>' +
+      '<span class="la-fstep"><button type="button" data-step="-1" aria-label="한 줄 줄이기">−</button>' +
+      '<button type="button" data-step="1" aria-label="한 줄 늘리기">+</button></span></div>' +
+      '<div class="la-cats">' + LA_CATS.map(function (c) {
+        return '<button type="button" class="la-chip ' + laCatClass(c) + (f.cat === c ? ' is-on' : '') + '" data-cat="' + esc(c) + '" aria-pressed="' + (f.cat === c) + '">' + esc(c) + '</button>';
+      }).join('') + '</div>' +
+      '<input class="la-nick" type="text" maxlength="24" placeholder="닉네임 (선택)" value="' + esc(f.nick) + '" aria-label="닉네임">' +
+      '<textarea class="la-body" maxlength="1200" rows="4" placeholder="이 줄에 대한 해석을 적어 주세요. (2~1,200자)" aria-label="해석 본문">' + esc(f.body) + '</textarea>' +
+      '<div class="la-fa"><span class="la-msg" role="status" aria-live="polite">' + esc(f.msg) + '</span>' +
+      '<button type="button" class="la-cancel" data-act="cancel">취소</button>' +
+      '<button type="button" class="la-save" data-act="save"' + (f.busy ? ' disabled' : '') + '>' + (f.busy ? '등록 중…' : '등록') + '</button>' +
+      '</div></div>';
+  }
+
+  function laPinHTML() {
+    if (AN.adminOk) {
+      return '<div class="la-op is-ok"><span class="la-fk">OPERATOR ON</span>' +
+        '<span class="la-msg">부적절한 해석을 삭제할 수 있습니다.</span></div>';
+    }
+    return '<div class="la-op"><span class="la-fk">OPERATOR</span>' +
+      '<input class="la-pin" type="password" autocomplete="off" placeholder="운영자 PIN" aria-label="운영자 PIN">' +
+      '<button type="button" class="la-pinok" data-act="pin">확인</button>' +
+      '<span class="la-msg" role="status"></span></div>';
+  }
+
+  function laViewHTML() {
+    var s = AN.sel;
+    if (!s) return '';
+    var hits = laHit(s.key, s.s, s.e);
+    var title = laTrackOf(s.key);
+    var out = '<div class="la-vh"><span class="la-fk">' + laSelRange(s.s, s.e) + '</span>' +
+      (title ? '<span class="la-vt">' + esc(title) + '</span>' : '') + '</div>';
+    if (hits.length) {
+      out += hits.map(laCard).join('');
+      out += '<button type="button" class="la-add" data-act="form">+ 해석 달기</button>';
+    } else {
+      out += '<p class="la-empty">이 ' + (s.s === s.e ? '줄' : '구간') + '에는 아직 해석이 없습니다.</p>' +
+        '<button type="button" class="la-add is-cta" data-act="form">+ 해석 달기</button>';
+    }
+    out += (AN.adminOk || AN.editingPin)
+      ? laPinHTML()
+      : '<div class="la-opline"><button type="button" class="la-optoggle" data-act="pin-open">운영자</button></div>';
+    return out;
+  }
+
+  function laRender() {
+    var p = laPanelEl(), b = laBodyEl();
+    if (!p || !b) return;
+    var ix = document.getElementById('la-pix'), tt = document.getElementById('la-ptt');
+    if (AN.mode === 'list') {
+      if (ix) ix.textContent = 'ANNOTATIONS';
+      if (tt) tt.textContent = (REL[LYREL] ? REL[LYREL].title : '') + ' · ' + AN.list.length;
+      b.innerHTML = laListHTML();
+    } else {
+      var key = AN.sel ? AN.sel.key : '';
+      if (ix) ix.textContent = AN.mode === 'form' ? 'NEW ANNOTATION' : 'ANNOTATION';
+      if (tt) tt.textContent = laTrackOf(key) || '';
+      b.innerHTML = AN.mode === 'form' ? laFormHTML() : laViewHTML();
+      var ta = b.querySelector ? b.querySelector('.la-body') : null;
+      if (ta) setTimeout(function () { try { ta.focus({ preventScroll: true }); } catch (e) {} }, 30);
+    }
+  }
+
+  function laMsg(m, bad) {
+    var el = laBodyEl() ? laBodyEl().querySelector('.la-msg') : null;
+    if (!el) return;
+    el.textContent = m;
+    el.classList.toggle('is-bad', !!bad);
+  }
+
+  function laVote(id) {
+    if (!id || AN.voted[id]) return;
+    var btn = laBodyEl() ? laBodyEl().querySelector('[data-up="' + id + '"]') : null;
+    if (btn) btn.disabled = true;
+    laRpc('upvote_annotation', { p_id: id }).then(function (n) {
+      AN.voted[id] = 1;
+      try { localStorage.setItem(LA_VOTE_KEY, JSON.stringify(AN.voted)); } catch (e) {}
+      laApplyVote(id, n);
+    }).catch(function () {
+      if (btn) btn.disabled = false;
+      laMsg('추천을 남기지 못했습니다. 잠시 뒤 다시 시도해 주세요.', true);
+    });
+  }
+  function laApplyVote(id, n) {
+    (AN.list || []).forEach(function (a) { if (a.id === id) a.upvotes = n; });
+    var sig;
+    for (var k in AN.cache) {
+      AN.cache[k].forEach(function (a) { if (a.id === id) a.upvotes = n; });
+    }
+    var btns = laBodyEl() ? laBodyEl().querySelectorAll('[data-up="' + id + '"]') : [];
+    for (var i = 0; i < btns.length; i++) {
+      var b = btns[i];
+      var bb = b.querySelector('b');
+      if (bb) bb.textContent = n;
+      b.classList.add('is-voted');
+      b.disabled = true;
+    }
+  }
+
+  function laSave() {
+    var s = AN.sel, f = AN.form;
+    if (!s || !f) return;
+    var body = String(f.body || '').trim();
+    var nick = String(f.nick || '').trim();
+    if (body.length < 2) { f.msg = '해석은 두 글자 이상 적어 주세요.'; laRender(); return; }
+    if (body.length > 1200) { f.msg = '해석은 1,200자까지 쓸 수 있습니다.'; laRender(); return; }
+    f.busy = true; f.msg = '등록 중…';
+    laRender();
+    var payload = {
+      track_key: s.key, line_start: s.s, line_end: s.e,
+      selected_text: laLineText(s.key, s.s, s.e),
+      category: f.cat, body: body, nickname: nick || null
+    };
+    fetch(LA_URL + '/rest/v1/lyric_annotations', {
+      method: 'POST',
+      headers: laHeaders({ Prefer: 'return=representation' }),
+      body: JSON.stringify([payload])
+    }).then(function (r) {
+      return r.text().then(function (t) {
+        if (!r.ok) throw laReadErr(r, t);
+        var rows = t ? JSON.parse(t) : [];
+        return rows[0];
+      });
+    }).then(function (row) {
+      if (!row) throw new Error('빈 응답');
+      AN.list = AN.list.concat([row]);
+      if (AN.sig) AN.cache[AN.sig] = AN.list;
+      laIndexTranslations(AN.list);
+      AN.form = null;
+      AN.mode = 'view';
+      laMark(); laCountUI(); laRender();
+      var card = laBodyEl().querySelector('[data-card="' + row.id + '"]');
+      if (card) card.classList.add('is-new');
+    }).catch(function (err) {
+      var m = err && err.message ? err.message : '';
+      f.busy = false;
+      if (err && (err.code === '45000' || /duplicate annotation/.test(m))) f.msg = '방금 같은 해석이 이미 올라갔습니다.';
+      else if (/body too short/.test(m)) f.msg = '해석은 두 글자 이상 적어 주세요.';
+      else if (/char_length|check constraint/i.test(m)) f.msg = '해석이 너무 깁니다. 조금 줄여 주세요.';
+      else f.msg = '등록하지 못했습니다. 잠시 뒤 다시 시도해 주세요.';
+      laRender();
+    });
+  }
+
+  function laVerifyPin(pin) {
+    if (!pin) return;
+    return laRpc('admin_verify_pin', { p_pin: pin }).then(function (ok) {
+      if (ok === true) {
+        AN.pin = pin; AN.adminOk = true; AN.editingPin = false;
+        try { localStorage.setItem(LA_PIN_KEY, pin); } catch (e) {}
+        laRender();
+        return true;
+      }
+      laMsg('PIN이 올바르지 않습니다.', true);
+      return false;
+    }).catch(function () { laMsg('PIN을 확인하지 못했습니다.', true); });
+  }
+
+  function laDelete(id) {
+    var btn = laBodyEl() ? laBodyEl().querySelector('[data-del="' + id + '"]') : null;
+    if (btn) { btn.disabled = true; btn.textContent = '삭제 중…'; }
+    function call() {
+      return laRpc('admin_delete_annotation', { p_pin: AN.pin, p_id: id }).then(function (res) {
+        if (!res || res.deleted !== true) throw new Error('빈 응답');
+        AN.list = AN.list.filter(function (a) { return a.id !== id; });
+        for (var k in AN.cache) AN.cache[k] = AN.cache[k].filter(function (a) { return a.id !== id; });
+        laIndexTranslations(AN.list);
+        laMark(); laCountUI();
+        if (hitsLeft()) laRender(); else laClose(true);
+        return true;
+      });
+    }
+    function hitsLeft() { var s = AN.sel; return !!s && laHit(s.key, s.s, s.e).some(function (a) { return a.id !== id; }); }
+    call().catch(function (err) {
+      var m = err && err.message ? err.message : '';
+      if (err && (err.code === '42501' || /invalid admin pin/i.test(m))) {
+        AN.adminOk = false;
+        var pin = AN.pin;
+        try { localStorage.removeItem(LA_PIN_KEY); } catch (e) {}
+        /* 저장돼 있던 PIN 이 만료됐다면 조용히 한 번 더 확인해 본다 */
+        if (pin) {
+          laRpc('admin_verify_pin', { p_pin: pin }).then(function (ok) {
+            if (ok === true) { AN.adminOk = true; laDelete(id); }
+            else { AN.pin = ''; laMsg('운영자 PIN을 다시 입력해 주세요.', true); laRender(); }
+          }).catch(function () { AN.pin = ''; laMsg('운영자 PIN을 다시 입력해 주세요.', true); laRender(); });
+          return;
+        }
+        laMsg('운영자 PIN을 다시 입력해 주세요.', true);
+        laRender();
+        return;
+      }
+      if (err && (err.code === 'P0002' || /annotation not found/i.test(m))) {
+        AN.list = AN.list.filter(function (a) { return a.id !== id; });
+        laIndexTranslations(AN.list); laMark(); laCountUI(); laRender();
+        return;
+      }
+      if (btn) { btn.disabled = false; btn.textContent = '삭제'; }
+      laMsg('삭제하지 못했습니다. 잠시 뒤 다시 시도해 주세요.', true);
+    });
+  }
+
+  function laInitPanel() {
+    var p = laPanelEl();
+    if (!p) return;
+    var px = document.getElementById('la-px');
+    if (px) px.addEventListener('click', function () { laClose(false); });
+    var cnt = document.getElementById('ly-count');
+    if (cnt) cnt.addEventListener('click', function () {
+      if (LA_ON && AN.mode === 'list') { laClose(false); return; }
+      AN.sel = AN.sel || null;
+      laOpen('list');
+    });
+
+    p.addEventListener('click', function (e) {
+      var t = e.target;
+      if (!t || !t.closest) return;
+      var step = t.closest('[data-step]');
+      if (step && AN.sel) {
+        var d = +step.getAttribute('data-step');
+        var e2 = Math.max(AN.sel.s, Math.min(AN.sel.e + d, AN.sel.s + 39));
+        if (e2 !== AN.sel.e) { AN.sel.e = e2; laSelPaint(); laRender(); }
+        return;
+      }
+      var cat = t.closest('[data-cat]');
+      if (cat && AN.form) { AN.form.cat = cat.getAttribute('data-cat'); laRender(); return; }
+      var up = t.closest('[data-up]');
+      if (up) { laVote(up.getAttribute('data-up')); return; }
+      var del = t.closest('[data-del]');
+      if (del) { laDelete(del.getAttribute('data-del')); return; }
+      var goA = t.closest('[data-go-anno]');
+      if (goA) {
+        var id = goA.getAttribute('data-go-anno');
+        var hit = null;
+        (AN.list || []).forEach(function (a) { if (a.id === id) hit = a; });
+        if (hit) { AN.mode = 'view'; AN.sel = { key: hit.track_key, s: hit.line_start, e: hit.line_end }; laSelPaint(); laRender(); laScrollToSel(); }
+        return;
+      }
+      var act = t.closest('[data-act]');
+      if (!act) return;
+      var kind = act.getAttribute('data-act');
+      if (kind === 'form') {
+        AN.form = { cat: '비하인드', nick: '', body: '', busy: false, msg: '' };
+        AN.mode = 'form'; laRender(); return;
+      }
+      if (kind === 'cancel') { AN.form = null; AN.mode = 'view'; laRender(); return; }
+      if (kind === 'save') { laSave(); return; }
+      if (kind === 'pin-open') {
+        if (AN.pin) { laVerifyPin(AN.pin); return; }
+        AN.editingPin = true; laRender();
+        var inp = p.querySelector('.la-pin');
+        if (inp) setTimeout(function () { try { inp.focus(); } catch (e2) {} }, 30);
+        return;
+      }
+      if (kind === 'pin') {
+        var pinEl = p.querySelector('.la-pin');
+        laVerifyPin(pinEl ? pinEl.value.trim() : '');
+        return;
+      }
+    });
+    p.addEventListener('input', function (e) {
+      var t = e.target;
+      if (!t || !AN.form) return;
+      if (t.classList.contains('la-body')) AN.form.body = t.value;
+      else if (t.classList.contains('la-nick')) AN.form.nick = t.value;
+    });
+    p.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' && (e.metaKey || e.ctrlKey)) {
+        if (AN.mode === 'form') { e.preventDefault(); laSave(); }
+      }
+    });
+  }
+
+  function laScrollToSel() { laReveal(true); }
+
+  /* 가사 본문 — 줄 클릭·드래그 선택·키보드 */
+  function laBindLines() {
+    var box = document.getElementById('ly-scroll');
+    if (!box) return;
+    box.addEventListener('keydown', function (e) {
+      var el = e.target;
+      if (!el || !el.classList || !el.classList.contains('ly-l')) return;
+      if (e.key !== 'Enter' && e.key !== ' ') return;
+      e.preventDefault();
+      var tx = el.parentNode, key = tx.getAttribute('data-key');
+      var i = +el.getAttribute('data-l');
+      laSelect(key, i, i);
+    });
+    box.addEventListener('pointerdown', function (e) {
+      if (e.pointerType !== 'mouse' || e.button !== 0) return;
+      var el = e.target && e.target.closest ? e.target.closest('.ly-l') : null;
+      if (!el) return;
+      var tx = el.parentNode;
+      AN.drag = { key: tx.getAttribute('data-key'), a: +el.getAttribute('data-l'), b: +el.getAttribute('data-l'), moved: false };
+    });
+    box.addEventListener('pointermove', function (e) {
+      var d = AN.drag;
+      if (!d || !(e.buttons & 1)) return;
+      var el = document.elementFromPoint(e.clientX, e.clientY);
+      el = el && el.closest ? el.closest('.ly-l') : null;
+      if (!el) return;
+      var tx = el.parentNode;
+      if (!tx || tx.getAttribute('data-key') !== d.key) return;
+      var i = +el.getAttribute('data-l');
+      if (i !== d.b) {
+        d.b = i; d.moved = true;
+        AN.sel = { key: d.key, s: Math.min(d.a, d.b), e: Math.max(d.a, d.b) };
+        laSelPaint();
+      }
+    });
+    box.addEventListener('pointerup', function () {
+      var d = AN.drag;
+      AN.drag = null;
+      if (!d) return;
+      if (d.moved) {
+        AN.skipClick = Date.now();
+        laSelect(d.key, Math.min(d.a, d.b), Math.max(d.a, d.b));
+        /* 드래그 중 생긴 브라우저 텍스트 선택(겹쳐 보이는 주황)은 지운다 — 구간 선택이 대신한다 */
+        try { var g = window.getSelection && window.getSelection(); if (g && g.removeAllRanges) g.removeAllRanges(); } catch (e) {}
+      }
+    });
+    box.addEventListener('click', function (e) {
+      var t = e.target;
+      if (!t || !t.closest) return;
+      if (t.closest('a, button, input, textarea, select, label, .la-panel')) return;
+      var el = t.closest('.ly-l');
+      if (!el) return;
+      if (Date.now() - AN.skipClick < 320) return;
+      var sel = window.getSelection ? window.getSelection() : null;
+      if (sel && String(sel).length > 2) return;    /* 글자를 긁어 복사하는 중이면 건드리지 않는다 */
+      var tx = el.parentNode, key = tx && tx.getAttribute ? tx.getAttribute('data-key') : '';
+      if (!key) return;
+      var i = +el.getAttribute('data-l');
+      laSelect(key, i, i);
+    });
   }
 
   /* ── 초기화 ──────────────────────────────────────────── */
