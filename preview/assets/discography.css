@@ -1321,7 +1321,10 @@ body[data-view="mobile"] .dg-navjump:focus-visible { outline: 1px solid var(--ac
 .dg-navb { display: none; }
 body[data-view="mobile"] .dg-navb {
   display: flex; align-items: center; justify-content: space-between; gap: 10px;
-  margin-top: 2px; padding: 6px 2px 8px;
+  /* v253p (#22423) — 앨범 커버와 `|← Earliest`/`Latest →|` 사이를 조금 좀힌다.
+     무대는 바닥 그림자 몫(아래 여유)을 갖고 있어 그만큼 빈 틈이 남는다. */
+  margin-top: -20px; padding: 6px 2px 8px;
+  position: relative; z-index: 2;
 }
 body[data-view="mobile"] .dg-navb[hidden] { display: none !important; }
 body[data-view="mobile"] .dg-navb .dg-navjump { padding: 4px 2px 4px; }

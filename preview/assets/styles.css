@@ -1587,14 +1587,22 @@ a.aw-row:not(.head):focus-visible { outline: 1px solid var(--accent); outline-of
   border-bottom: 1px solid var(--hair);
 }
 /* v252p (#22132) — 접힌 요약: 년도는 조금만(11→13px), 옆 설명은 확실히 크게(12.5→18px)
-   v253p — #22288 옆 설명 획을 두껍게(400→500), #22299 설명만 오른쪽 끝 정렬 */
+   v253p — #22288 옆 설명 획을 두껍게(400→600), #22299 설명만 오른쪽 끝 정렬
+   v253p (#22371·#22395) — 년도와 정보 사이에 짧은 가로 실선(PC 32px · 모바일 24px).
+   실선은 둘째 칸에 두고 연도·정보는 양 끝에 그대로 둔다. */
 .tlc-row {
-  display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 26px; align-items: baseline;
+  display: grid; grid-template-columns: auto 32px minmax(0, 1fr);
+  column-gap: 22px; row-gap: 0; align-items: baseline;
   padding: 26px 0; border-bottom: 1px solid var(--hair);
 }
+.tlc-row::before {
+  content: ''; grid-column: 2; grid-row: 1;
+  align-self: center; height: 1px; background: var(--hair-2);
+}
 .tlc-row:last-child { border-bottom: 0; }
-.tlc-y { font-family: var(--mono); font-size: 13px; line-height: 1.2; font-weight: 500; color: var(--ink); letter-spacing: .06em; white-space: nowrap; }
+.tlc-y { grid-column: 1; grid-row: 1; font-family: var(--mono); font-size: 13px; line-height: 1.2; font-weight: 500; color: var(--ink); letter-spacing: .06em; white-space: nowrap; }
 .tlc-l {
+  grid-column: 3; grid-row: 1;
   font-size: 18px; line-height: 1.5; color: var(--ink-2); letter-spacing: -.012em;
   font-weight: 600;
   text-align: right; word-break: keep-all; overflow-wrap: anywhere;
@@ -2401,20 +2409,17 @@ body[data-view="mobile"] .tl-toggle {
   width: 100%; margin-top: 0; padding: 20px 18px;
   font-size: 14px; letter-spacing: -.03em; min-width: 0;
 }
-/* v253p (#22371) — 모바일: 연도와 정보 사이에 짧은 가로 실선 한 칸을 둔다.
-   세 칸(연도 · 24px 선 · 정보)으로 나눠 정보는 오른쪽 끝에 그대로 붙이고,
-   글씨는 16 → 13.5px 로 한 단계 줄여 한 줄에 깔끔히 들어가게 한다. */
+/* v253p (#22371) — 모바일: 연도와 정보 사이에 짧은 가로 실선 한 칸을 둔다(위 기본 규칙과 같고,
+   칸 폭만 24px 로 줄인다). 글씨는 16 → 13.5px 로 한 단계 줄여 한 줄에 깔끔히 들어간다. */
 body[data-view="mobile"] .tlc-row {
   grid-template-columns: auto 24px minmax(0, 1fr);
-  column-gap: 10px; row-gap: 0;
+  column-gap: 10px;
   padding: 22px 0;
 }
-body[data-view="mobile"] .tlc-row::before {
-  content: ''; grid-column: 2; grid-row: 1;
-  align-self: center; height: 1px; background: var(--hair-2);
-}
-body[data-view="mobile"] .tlc-y { grid-column: 1; grid-row: 1; font-size: 12.5px; }
-body[data-view="mobile"] .tlc-l { grid-column: 3; grid-row: 1; font-size: 13.5px; line-height: 1.55; }
+body[data-view="mobile"] .tlc-y { font-size: 12.5px; }
+body[data-view="mobile"] .tlc-l { font-size: 13.5px; line-height: 1.55; }
+/* v253p (#22406) — PC 요약은 한 단계 더 두껍게 (SUIT Variable) */
+body[data-view="pc"] .tlc-l { font-weight: 650; }
 
 body[data-view="mobile"] .tl-axis { display: none; }
 body[data-view="mobile"] .tl-stage,
