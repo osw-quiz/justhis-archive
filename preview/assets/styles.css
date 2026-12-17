@@ -926,12 +926,11 @@ body[data-view="mobile"] #discography { scroll-margin-top: 24px; }
 .slash { color: var(--hair-2); margin: 0 3px; }
 .sec-title {
   grid-area: title;
-  font-family: var(--display);
-  /* v248p — 글꼴·크기·자간을 라이브 v240 그대로 되돌렸다(Space Grotesk → 한글은
-     SUIT Variable 900, 42px / 모바일 28px). v246p 의 46px·-.045em·600 과
-     v247p 의 flex 제거는 사용자 지시로 걷어냈다. */
+  /* v252p (#22143) — 01~06 큰 제목 글꼴을 디스코그래피 앨범 제목과 같은 'Wanted Sans'로.
+     크기(42px · 모바일 28px)·자간(-.025em)은 그대로. */
+  font-family: 'Wanted Sans', var(--sans);
   font-size: 42px; line-height: 1.05; letter-spacing: -.025em;
-  font-weight: 900;
+  font-weight: 800;
   /* v251p — 제목 오른쪽에 헤어라인을 같은 줄로 붙인다(flex). 낱말은 접지 않고,
      선만 남는 폭을 먹는다. */
   display: flex; align-items: center; gap: 22px;
@@ -944,7 +943,7 @@ body[data-view="mobile"] #discography { scroll-margin-top: 24px; }
    오른쪽 끝과 같은 자리에 선다(01 은 오른쪽 열에 인용문·버튼이 있어 1fr 칸 안에서 끝난다). */
 #discography .sec-title, #archive .sec-title, #library .sec-title,
 #sources .sec-title, #submit .sec-title { grid-column: 1 / -1; }
-.t-ko, .t-en { font-weight: 900; }   /* v240 그대로 — 섹션 제목 굵기 */
+.t-ko, .t-en { font-weight: 800; }   /* v252p (#22143) — Wanted Sans 굵기(앨범 제목 700~800) */
 /* v251p — 01~07 제목이 한글이서 영문(Space Grotesk 300—700 변수라 900은 700으로 떨어진다)으로
    바뀌었다. 긴 낱말(DISCOGRAPHY·SUBMISSIONS)이 모바일 390에서 접히지 않도록
    제목은 한 줄 고정·가로 넘침 없음으로 둔다. */
