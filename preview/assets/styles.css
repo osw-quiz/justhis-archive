@@ -5,45 +5,29 @@
    색은 결정적인 곳에만: 듀얼 슬리브 표식 · 수상(오렌지) · 음악(코발트).
    ────────────────────────────────────────────────────────────── */
 
-/* ── 글꼴 조합 v246p (preview 전용) ──────────────────────────────
-   한글·영문 본문·제목  IBM Plex Sans KR (400·500·600·700) — 인쇄물 같은
-                    유사휴먼 화면 서체. 획이 조금 좁으며 ‘0’에 점·빗금이 없다.
-                    섹션 제목도 같은 패밀리 600(SemiBold) — 두께를 낮추고
-                    크기(46px)·타이트한 자간(-.045em)으로 차갑게 세운다.
-                    v245p 의 나눔스퀘어 네오 ExtraBold 는 800 대의 둔탁함이
-                    장식처럼 보여 걷어냈다(별도 파일 없음 — 용량 118KB 감소).
+/* ── 글꼴 조합 v248p (preview 전용) — 라이브 v240 과 같은 세 얼굴 ──────
+   한글·영문 본문  SUIT Variable (variable 100—900) — geometric, 잡지 느낌.
+   영문 디스플레이  Space Grotesk (variable 300—700) — 섹션 제목·큰 숫자.
+                    한글 제목은 스택 두 번째(SUIT Variable)로 떨어진다.
    숫자·라벨·모노 Azeret Mono (variable 100—900) — 네모반듯한 모노,
-                    ‘0’이 비어 있다(점·빗금 없음).
+                    ‘0’이 비어 있다(점·빗금 없음). 사용자 요청(#21601)으로
+                    Space Mono 대신 이 얼굴을 그대로 유지한다.
    마스트헤드 HOME  MVLD Display (Poppins Black 서브셋) — 그대로.
    디스코그래피 앨범명  Wanted Sans — 그대로.
    어느 글꼴에도 없는 기호만 WTHP Symbols 서브셋으로 받아 온다.
-   모두 한글 상용 2,350자 + 실제 쓰는 글자만 서브셋했다. 합계 약 1.0MB.
+   v246p~v247p 의 IBM Plex Sans KR(본문·제목 600)은 사용자 지시로 걷어냈다.
    ────────────────────────────────────────────────────────────────── */
 @font-face {
-  font-family: 'IBM Plex Sans KR';
-  src: url('../fonts/IBMPlexSansKR-Regular.woff2') format('woff2');
-  font-weight: 400 499;
+  font-family: 'SUIT Variable';
+  src: url('../fonts/SUIT-Variable.woff2') format('woff2');
+  font-weight: 100 900;
   font-style: normal;
   font-display: block;
 }
 @font-face {
-  font-family: 'IBM Plex Sans KR';
-  src: url('../fonts/IBMPlexSansKR-Medium.woff2') format('woff2');
-  font-weight: 500 599;
-  font-style: normal;
-  font-display: block;
-}
-@font-face {
-  font-family: 'IBM Plex Sans KR';
-  src: url('../fonts/IBMPlexSansKR-SemiBold.woff2') format('woff2');
-  font-weight: 600 699;
-  font-style: normal;
-  font-display: block;
-}
-@font-face {
-  font-family: 'IBM Plex Sans KR';
-  src: url('../fonts/IBMPlexSansKR-Bold.woff2') format('woff2');
-  font-weight: 700 900;
+  font-family: 'Space Grotesk';
+  src: url('../fonts/SpaceGrotesk-Variable.woff2') format('woff2');
+  font-weight: 300 700;
   font-style: normal;
   font-display: block;
 }
@@ -107,9 +91,9 @@
   --tone-works: #E0A164;  --tint-works: rgba(224,161,100,.13);
   --tone-source: #929DA9; --tint-source: rgba(146,157,169,.10);
 
-  --sans: 'IBM Plex Sans KR', 'WTHP Symbols', 'Apple SD Gothic Neo', 'Malgun Gothic', -apple-system, system-ui, sans-serif;
-  --mono: 'Azeret Mono', 'IBM Plex Sans KR', 'WTHP Symbols', ui-monospace, SFMono-Regular, Menlo, monospace;
-  --display: 'IBM Plex Sans KR', 'WTHP Symbols', 'Apple SD Gothic Neo', sans-serif;
+  --sans: 'SUIT Variable', 'WTHP Symbols', 'Apple SD Gothic Neo', 'Malgun Gothic', -apple-system, system-ui, sans-serif;
+  --mono: 'Azeret Mono', 'SUIT Variable', 'WTHP Symbols', ui-monospace, SFMono-Regular, Menlo, monospace;
+  --display: 'Space Grotesk', 'SUIT Variable', 'WTHP Symbols', 'Apple SD Gothic Neo', sans-serif;
 
   --gut: 72px;
   --maxw: 1240px;
@@ -932,15 +916,13 @@ body[data-view="mobile"] #discography { scroll-margin-top: 24px; }
 .sec-title {
   grid-area: title;
   font-family: var(--display);
-  /* v246p — 힘 뺀 제목: 두께 600, 크기를 한 단 올리고 자간을 조여 차갑게.
-     획을 굵혀 날카로움을 만들던 v245p(ExtraBold)와 반대 방향 — 예민함은
-     두께가 아니라 크기·자간에서 나온다.
-     v247p — 제목 옆 옆말(.t-num — 음반·기록·링크…)을 전부 걷었다. 제목은
-     한 낱말만 남으므로 flex·gap 도 두지 않는다. */
-  font-size: 46px; line-height: 1.03; letter-spacing: -.045em;
-  font-weight: 600;
+  /* v248p — 글꼴·크기·자간을 라이브 v240 그대로 되돌렸다(Space Grotesk → 한글은
+     SUIT Variable 900, 42px / 모바일 28px). v246p 의 46px·-.045em·600 과
+     v247p 의 flex 제거는 사용자 지시로 걷어냈다. */
+  font-size: 42px; line-height: 1.05; letter-spacing: -.025em;
+  font-weight: 900;
 }
-.t-ko { font-weight: 600; }   /* v246p — 섹션 제목 한글 굵기 (IBM Plex Sans KR 600) */
+.t-ko { font-weight: 900; }   /* v240 그대로 — 섹션 제목 한글 굵기 */
 .sec-sub {
   grid-area: sub;
   font-size: 14px; line-height: 1.85; color: var(--ink-2);
@@ -951,6 +933,22 @@ body[data-view="mobile"] #discography { scroll-margin-top: 24px; }
    한 줄에 그대로 떨어지게 한다. 한 낱말만 다음 줄로 꺾이는 일이 없다.
    (모바일은 아래 data-view="mobile" 규칙대로 자연 줄바꿈 유지) */
 body:not([data-view="mobile"]) .sec-sub { max-width: none; }
+/* v248p — 02~07 부연설명은 오른쪽 정렬(사용자 지시 #21889 "오.정" = 오른쪽 정렬).
+   `01 / TIMELINE` 만 왼쪽 정렬로 둔다.
+   .sec-head 격자는 "no meta" / "title toggle" / "sub toggle" 세 줄이라
+   설명문이 첫 칸(1fr)에만 앉는다. 그대로 right 를 주면 오른쪽 칸 폭·56px gap
+   만큼 떨어져 끝이 맞지 않으므로, 격자 폭을 끝까지 펴고(1 / -1) 오른쪽에 붙인다.
+   이 여섯 섹션의 셋째 줄 둘째 칸(구 toggle 자리)은 비어 있어 겹치지 않는다. */
+#discography .sec-sub,
+#archive .sec-sub,
+#library .sec-sub,
+#sources .sec-sub,
+#submit .sec-sub,
+.nt .sec-sub {
+  grid-column: 1 / -1;
+  max-width: none;
+  text-align: right;
+}
 .preview-tag {
   font-weight: 300;
   font-family: var(--mono); font-size: 7.5px; letter-spacing: .2em;
@@ -2326,7 +2324,7 @@ body[data-view="mobile"] .sec-meta {
 }
 body[data-view="mobile"] .sec-no { font-size: 8.5px; padding-bottom: 14px; }
 body[data-view="mobile"] .sec-no::after { width: 20px; }
-body[data-view="mobile"] .sec-title { font-size: 29px; letter-spacing: -.038em; line-height: 1.06; gap: 10px; }
+body[data-view="mobile"] .sec-title { font-size: 28px; gap: 10px; }
 .sub-mb { display: none; }
 body[data-view="mobile"] .sub-pc { display: none; }
 body[data-view="mobile"] .sub-mb { display: inline; }
@@ -2344,6 +2342,21 @@ body[data-view="mobile"] #submit .sec-sub br { display: none; }
 body[data-view="mobile"] #sources .sec-sub,
 body[data-view="mobile"] #notes .sec-sub {
   text-align: left;
+  letter-spacing: -.01em;
+}
+/* v248p — 모바일에서도 02~07 은 오른쪽 정렬(위 기본 정렬·justify·01 예외 규칙을 덮어쓴다).
+   자간은 섹션별로 쓰던 값을 그대로 둔다 — 정렬만 바뀌고 글자 결은 같다. */
+body[data-view="mobile"] #discography .sec-sub,
+body[data-view="mobile"] #archive .sec-sub,
+body[data-view="mobile"] #library .sec-sub,
+body[data-view="mobile"] #submit .sec-sub {
+  text-align: right;
+  letter-spacing: -.02em;
+}
+body[data-view="mobile"] #sources .sec-sub,
+body[data-view="mobile"] #notes .sec-sub,
+body[data-view="mobile"] .nt .sec-sub {
+  text-align: right;
   letter-spacing: -.01em;
 }
 body[data-view="mobile"] .tl-lede {
