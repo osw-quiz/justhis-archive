@@ -2553,3 +2553,7 @@ body[data-view="mobile"] .la-grp-t { font-size: 13.5px; }
 .la-item .la-cat { grid-column: 3; justify-self: end; }
 .la-item .la-itx { grid-column: 1 / -1; }
 body[data-view="mobile"] .la-item { grid-template-columns: auto minmax(0, 1fr) auto; }
+
+/* ── v257p (#23035) — 작성 폼의 `−` `+` 는 선택한 줄 표시 바로 옆에 ── */
+.la-fh { align-items: baseline; gap: 8px; }
+.la-fstep { margin-left: 4px; gap: 10px; }
