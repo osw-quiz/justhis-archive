@@ -2086,8 +2086,9 @@
       toggleFrom(t);
     });
 
-    /* 해시로 들어오면 시간축 펼침 */
-    if (location.hash === '#timeline' && tlBtn) setOpen(true, true);
+    /* v253p (#22458) — 해시(#timeline)로 들어와도 핵심 타임라인은 접힌 채로 시작한다.
+       예전에는 새로고침할 때마다 저절로 펼쳐졌다(해시가 남아 있어서).
+       이제 펼치는 것은 `핵심 타임라인 펼치기 +` 버튼이나 연대기 행을 누를 때만. */
   }
 
   /* ── 시작 ───────────────────────────────────────────── */
@@ -2195,16 +2196,14 @@
 
   var tlBtn = document.getElementById('tl-toggle');
   if (tlBtn) {
-    /* v150 — PC·모바일 모두 처음에는 접힌 상태로 통일 (#timeline 해시 진입 시에만 펼침) */
-    var openByDefault = false;
-    if (location.hash === '#timeline') openByDefault = true;
-    tlBtn.setAttribute('aria-expanded', String(openByDefault));
-    document.getElementById('tl-body').hidden = !openByDefault;
-    document.getElementById('tl-collapsed').hidden = openByDefault;
-    document.getElementById('tt-tx').textContent =
-      '핵심 타임라인 ' + (openByDefault ? '접기' : '펼치기');
-    tlBtn.querySelector('.tt-glyph').textContent = openByDefault ? '−' : '+';
-    if (openByDefault) buildAxis();
+    /* v253p (#22458) — 처음엔 항상 접힌 상태로 시작한다.
+       예전에는 `#timeline` 해시로 들어오거나 새로고침하면 저절로 펼쳐졌다.
+       이제 펼치는 것은 `핵심 타임라인 펼치기 +` 버튼이나 연대기 행을 누를 때만. */
+    tlBtn.setAttribute('aria-expanded', 'false');
+    document.getElementById('tl-body').hidden = true;
+    document.getElementById('tl-collapsed').hidden = false;
+    document.getElementById('tt-tx').textContent = '핵심 타임라인 펼치기';
+    tlBtn.querySelector('.tt-glyph').textContent = '+';
   }
 
   /* ── 방문자 행동·인기 클릭 분석 수집 (abacus.jasoncameron.dev) ── */

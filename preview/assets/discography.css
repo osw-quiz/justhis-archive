@@ -1461,23 +1461,23 @@ body[data-theme="light"] .ly-sheet { box-shadow: 0 24px 60px rgba(0, 0, 0, .18);
 .ly-albs {
   flex: 0 0 auto;
   display: flex; align-items: center; gap: 8px;
-  padding: 4px 14px 0;
+  padding: 5px 14px 0;
   border-bottom: 1px solid var(--hair);
 }
 .ly-albbtn {
   flex: 0 0 auto; display: inline-flex; align-items: center; gap: 7px;
-  height: 32px; padding: 0 6px 2px;
+  height: 36px; padding: 0 6px 2px;
   border-bottom: 1px solid transparent;
   color: var(--dim);
-  font-family: var(--mono); font-size: 8.5px; letter-spacing: .14em; line-height: 1;
+  font-family: var(--mono); font-size: 9px; letter-spacing: .14em; line-height: 1;
   white-space: nowrap;
   transition: color .2s ease, border-color .2s ease;
 }
 .ly-albbtn em { font-style: normal; }
-.ly-albbtn .g { font-size: 11px; letter-spacing: 0; }
+.ly-albbtn .g { font-size: 11.5px; letter-spacing: 0; }
 .ly-albbtn .t {
   font-family: var(--sans); text-transform: none; letter-spacing: -.005em;
-  font-size: 11px; color: var(--dim);
+  font-size: 11.5px; color: var(--dim);
   max-width: 168px; overflow: hidden; text-overflow: ellipsis;
 }
 .ly-albbtn .t:empty { display: none; }
@@ -1489,24 +1489,25 @@ body[data-theme="light"] .ly-sheet { box-shadow: 0 24px 60px rgba(0, 0, 0, .18);
 .ly-albsel {
   flex: 1 1 0; min-width: 0;
   display: flex; align-items: center; justify-content: center; gap: 9px;
-  height: 32px;
+  height: 36px;
 }
 .ly-albsel .lab { flex: 0 0 auto; font-family: var(--mono); font-size: 7.5px; letter-spacing: .2em; color: var(--hair-2); }
 /* 앨범 제목은 길다 — 자리가 모자라면 줄지어 말줄임되는 칸 하나에 담는다 */
 .ly-albsel .selwrap { position: relative; flex: 0 1 auto; min-width: 0; max-width: min(100%, 380px); display: flex; }
+/* v253p (#22436-4) — 앨범 선택은 박스 없이, 누를 때(선택·포커스)만 밑줄 */
 .ly-albsel select {
   appearance: none; -webkit-appearance: none;
   width: 100%; min-width: 0;
   padding: 3px 20px 4px 2px;
-  border: 0; border-bottom: 1px solid var(--hair-2);
+  border: 0; border-bottom: 1px solid transparent;
   border-radius: 0;
   background: transparent; color: var(--ink);
-  font-family: var(--sans); font-size: 12.5px; letter-spacing: -.005em; line-height: 1.3;
+  font-family: var(--sans); font-size: 13.5px; letter-spacing: -.005em; line-height: 1.3;
   text-overflow: ellipsis; cursor: pointer;
-  transition: border-color .2s ease;
+  transition: border-color .2s ease, color .2s ease;
 }
-.ly-albsel select:hover, .ly-albsel select:focus-visible { border-bottom-color: var(--accent); }
-.ly-albsel select:focus-visible { outline: 1px solid var(--accent); outline-offset: 2px; }
+.ly-albsel select:hover, .ly-albsel select:focus, .ly-albsel select:focus-visible, .ly-albsel select:active { border-bottom-color: var(--accent); }
+.ly-albsel select:focus-visible { outline: 0; }
 .ly-albsel option { background: var(--bg); color: var(--ink); }
 /* 드롭다운 표시 — 네이티브 화살표를 지운 자리에 작은 ▾ */
 .ly-albsel .caret {
@@ -1518,7 +1519,7 @@ body[data-theme="light"] .ly-sheet { box-shadow: 0 24px 60px rgba(0, 0, 0, .18);
 .ly-albsel .ly-measure {
   position: absolute; left: 0; top: 0; visibility: hidden; pointer-events: none;
   white-space: pre; font-style: normal; letter-spacing: -.005em;
-  font-family: var(--sans); font-size: 12.5px;
+  font-family: var(--sans); font-size: 13.5px;
 }
 
 /* ── 머리 ─────────────────────────────────────────────── */
@@ -1576,8 +1577,9 @@ body[data-theme="light"] .ly-sheet { box-shadow: 0 24px 60px rgba(0, 0, 0, .18);
 .ly-nvi {
   flex: 0 0 auto;
   display: inline-flex; align-items: center; gap: 7px;
-  padding: 7px 10px;
-  border: 1px solid transparent;
+  padding: 7px 10px 6px;
+  /* v253p (#22436-5) — 곡 칩도 박스 없이 밑줄로만 강조 */
+  border: 0; border-bottom: 1px solid transparent;
   color: var(--dim); white-space: nowrap;
   text-align: left;
   transition: color .2s ease, border-color .2s ease, background .2s ease;
@@ -1586,8 +1588,8 @@ body[data-theme="light"] .ly-sheet { box-shadow: 0 24px 60px rgba(0, 0, 0, .18);
 .ly-nvi .t { font-size: 11.5px; letter-spacing: -.005em; max-width: 210px; overflow: hidden; text-overflow: ellipsis; }
 .ly-nvi .k { font-family: var(--mono); font-style: normal; font-size: 7px; letter-spacing: .12em; color: var(--dim); text-transform: uppercase; }
 .ly-nvi.is-none .k { opacity: .6; }
-.ly-nvi:hover { color: var(--ink); }
-.ly-nvi.is-on { color: var(--ink); border-color: var(--hair-2); }
+.ly-nvi:hover { color: var(--ink); border-bottom-color: var(--hair-2); }
+.ly-nvi.is-on { color: var(--ink); border-bottom-color: var(--accent); }
 .ly-nvi.is-on .n { color: var(--accent-ink); }
 
 .ly-scroll {
@@ -1670,11 +1672,11 @@ body[data-view="pc"] .ly-nav::-webkit-scrollbar-thumb { background: var(--hair-2
 body[data-view="pc"] .ly-main { display: grid; grid-template-columns: 250px minmax(0, 1fr); }
 body[data-view="pc"] .ly-nvi {
   display: grid; grid-template-columns: 24px minmax(0, 1fr) auto; gap: 9px;
-  width: 100%; padding: 7px 16px 7px 14px;
-  border: 0; border-left: 2px solid transparent;
+  width: 100%; padding: 8px 16px 7px 14px;
+  border: 0; border-bottom: 1px solid transparent;
 }
 body[data-view="pc"] .ly-nvi .t { max-width: none; font-size: 12px; }
-body[data-view="pc"] .ly-nvi.is-on { border-left-color: var(--accent); background: var(--bg-2); border-color: transparent; border-left-color: var(--accent); }
+body[data-view="pc"] .ly-nvi.is-on { border-bottom-color: var(--accent); background: none; }
 body[data-view="pc"] .ly-scroll { padding: 0 40px 64px; }
 /* 오른쪽 단은 넓다 — 가사 블록을 그 안에서 광학적으로 가운데 두어 오른쪽 빈 자리가
    한쪽으로 쏠려 보이지 않게 한다(경계선·트랙 머리도 같은 폭을 쓴다) */
@@ -1690,13 +1692,14 @@ body[data-view="mobile"] .ly-sheet {
 }
 body[data-view="mobile"] .ly-head { padding: 14px 16px 11px; gap: 12px; }
 /* v253p — 모바일 앨범 전환 바: 이웃 앨범 제목은 접고(폭 절약) 화살표·라벨만 */
-body[data-view="mobile"] .ly-albs { padding: 2px 10px 0; gap: 4px; }
-body[data-view="mobile"] .ly-albbtn { height: 30px; padding: 0 2px 2px; gap: 5px; font-size: 8px; letter-spacing: .1em; }
+body[data-view="mobile"] .ly-albs { padding: 3px 10px 0; gap: 4px; }
+body[data-view="mobile"] .ly-albbtn { height: 34px; padding: 0 2px 2px; gap: 5px; font-size: 8px; letter-spacing: .1em; }
 body[data-view="mobile"] .ly-albbtn .t { display: none; }
-body[data-view="mobile"] .ly-albsel { height: 30px; gap: 6px; justify-content: flex-start; }
+/* v253p (#22436-3) — 앨범 선택은 가운데 정렬 (좌우 이전·다음 버튼 사이 한가운데) */
+body[data-view="mobile"] .ly-albsel { height: 34px; gap: 6px; justify-content: center; }
 body[data-view="mobile"] .ly-albsel .selwrap { max-width: 100%; }
-body[data-view="mobile"] .ly-albsel select { font-size: 11.5px; padding: 2px 16px 3px 1px; }
-body[data-view="mobile"] .ly-albsel .ly-measure { font-size: 11.5px; }
+body[data-view="mobile"] .ly-albsel select { font-size: 12.5px; padding: 2px 16px 3px 1px; text-align: center; }
+body[data-view="mobile"] .ly-albsel .ly-measure { font-size: 12.5px; }
 body[data-view="mobile"] .ly-albsel .lab { display: none; }
 body[data-view="mobile"] .ly-ix { font-size: 7.5px; letter-spacing: .2em; gap: 8px; }
 body[data-view="mobile"] .ly-ix span { display: none; }
