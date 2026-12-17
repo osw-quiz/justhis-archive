@@ -239,4 +239,7 @@ body[data-view="pc"] .dg-ms-mid { grid-template-columns: minmax(0, 1fr); }
    글꼴은 --display(Space Grotesk → 한글은 SUIT Variable) 900,
    크기(42px · 모바일 28px)와 자간(-.025em)은 styles.css 에 있다.
    ──────────────────────────────────────────────────────────────────────── */
-.sec-no, .sec-meta { letter-spacing: .1em; }
+/* v250p — 번호 옆 영어 라벨 자간을 넓혀(index .1em → .32em) 에디토리얼하게. 숫자·슬래시는 그대로 */
+.sec-no { letter-spacing: .32em; }
+.sec-no .sec-idx, .sec-no .slash { letter-spacing: 0; }
+.sec-meta { letter-spacing: .1em; }

@@ -38,6 +38,18 @@
   font-style: normal;
   font-display: block;
 }
+/* v250p — 히어로 .page(.m-tag)만 라이브(v240)와 똑같이 Space Mono 로 렌더하기 위한 글꼴.
+   숫자·라벨의 --mono 는 Azeret Mono 그대로 두고 .m-tag 에서만 이 글꼴을 먼저 쓴다. */
+@font-face {
+  font-family: 'Space Mono';
+  src: url('../fonts/SpaceMono-400.woff2') format('woff2');
+  font-weight: 300 500; font-style: normal; font-display: block;
+}
+@font-face {
+  font-family: 'Space Mono';
+  src: url('../fonts/SpaceMono-700.woff2') format('woff2');
+  font-weight: 600 700; font-style: normal; font-display: block;
+}
 /* ── 마스트헤드 레터링 v227 ──────────────────────────────
    MVLD. 10 YEAR ANNIVERSARY SHOW 포스터의 레터링을 옮긴 헤드라인 전용 글꼴.
    Poppins Black(900)에서 H O M E . 5자만 서브셋 (728B). 두껍고 단단한 지오메트릭,
@@ -435,7 +447,7 @@ body[data-view="pc"] .hero-top--lead {
   letter-spacing: -.055em;
 }
 .m-tag {
-  font-family: var(--mono); font-weight: 400;
+  font-family: 'Space Mono', 'SUIT Variable', 'WTHP Symbols', ui-monospace, SFMono-Regular, Menlo, monospace; font-weight: 400;
   font-size: calc(var(--word) * .23);
   line-height: .96;
   letter-spacing: .06em;
