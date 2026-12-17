@@ -1927,8 +1927,9 @@
   var LA_KEY = 'sb_publishable_n-5KfL3kw81zzWgte3ipOQ_sY-diy_A';
   var LA_COLS = 'id,track_key,line_start,line_end,selected_text,category,body,nickname,upvotes,source_url,created_at';
   /* v257p (#22837) — `펀치라인` → `워드플레이`. DB 트리거 허용 목록도 같은 이름으로 바뀐다. */
-  var LA_CATS = ['워드플레이', '샘플링', '오마주', '비하인드'];
-  var LA_FREE_SRC = '워드플레이';   /* 이 분류만 출처가 선택 — 나머지는 필수 */
+  /* v257p (#23145) — `뇌피셜` 추가(5종). 출처 없이도 되는 건 워드플레이·뇌피셜 둘. */
+  var LA_CATS = ['워드플레이', '샘플링', '오마주', '비하인드', '뇌피셜'];
+  var LA_FREE_SRC = { '워드플레이': 1, '뇌피셜': 1 };   /* 이 둘만 출처 선택 */
   var LA_PIN_KEY = 'wthp_admin_pin';
   var LA_VOTE_KEY = 'wthp_anno_votes';
   var LA_ON = false;          /* 패널 열림 */
@@ -2228,11 +2229,12 @@
   function laCatClass(cat) {
     /* `펀치라인` 은 개명 전 이름 — 혹시 남아 있어도 같은 색으로 그린다 */
     return (cat === '워드플레이' || cat === '펀치라인') ? 'c-punch'
-      : (cat === '샘플링' || cat === '샘플링·인용') ? 'c-sample' : cat === '오마주' ? 'c-homage' : 'c-behind';
+      : (cat === '샘플링' || cat === '샘플링·인용') ? 'c-sample'
+      : cat === '오마주' ? 'c-homage' : cat === '뇌피셜' ? 'c-guess' : 'c-behind';
   }
 
   /* v257p (#22837) — 분류에 따라 출처가 필수/선택으로 갈린다 */
-  function laSrcNeeded(cat) { return cat !== LA_FREE_SRC; }
+  function laSrcNeeded(cat) { return !LA_FREE_SRC[cat]; }
   function laSrcLabel(cat) { return laSrcNeeded(cat) ? '출처 — URL 또는 근거 (필수)' : '출처 — URL 또는 근거 (선택)'; }
 
   /* v256p (#22780) — 출처는 URL 이 아니어도 된다(인터뷰·라방 같은 텍스트 근거).

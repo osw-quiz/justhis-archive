@@ -2593,3 +2593,11 @@ body[data-view="mobile"] .feat-sort button { font-size: 11.5px; }
 body[data-view="mobile"] .ly-head { flex-wrap: wrap; }
 body[data-view="mobile"] .ly-fsort { order: 9; width: 100%; margin: 9px 0 0; gap: 16px; }
 body[data-view="mobile"] .ly-fsort button { font-size: 11px; }
+
+/* ── v257p (#23145) — 다섯 번째 분류 `뇌피셜` ─────────────── */
+body { --guess-ink: #C6A6FF; }
+body[data-theme="light"] { --guess-ink: #6B46C1; }
+.la-cat.c-guess { color: var(--guess-ink); }
+.la-chip.c-guess { color: var(--dim); }
+.la-chip.c-guess.is-on { color: var(--guess-ink); border-bottom-color: var(--guess-ink); }
+.la-cats { gap: 12px; flex-wrap: wrap; }
