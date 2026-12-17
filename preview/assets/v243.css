@@ -220,6 +220,9 @@ body.admin-on .bd-row[data-id] .bd-d,
 body.admin-on .bd-row[data-id] .bd-cat { cursor: pointer; }
 body.admin-on .bd-row[data-id].is-op-open { background: linear-gradient(180deg, rgba(255,255,255,.022), transparent); }
 
+/* 06 머리 — FILE 줄을 걷은 자리에 운영자 버튼만 남았다. 모바일에서는 오른쪽 끝에 조용히 */
+body[data-view="mobile"] .sec-meta { justify-self: end; }
+
 /* ────────────────────────────────────────────────────────────────────────
    5. 02 / DISCOGRAPHY — 앨범 설명 문단을 걷은 자리 정리
    ──────────────────────────────────────────────────────────────────────── */
