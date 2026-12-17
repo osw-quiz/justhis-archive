@@ -189,11 +189,12 @@ body[data-view="mobile"] .dg-mode[aria-pressed="true"] { border-bottom-color: va
    ──────────────────────────────────────────────────────────────────────── */
 #archive .search input { font-size: 17px; padding: 9px 0; letter-spacing: -.015em; }
 #archive .search .s-ico { font-size: 16px; }
-.lib-search input { font-size: 20px; padding: 10px 0; letter-spacing: -.02em; }
+.lib-search input { font-size: 22px; padding: 10px 0; letter-spacing: -.02em; }
 .lib-search input::placeholder { font-size: 15px; }
 body[data-view="pc"] #archive .toolbar .tools .search input { font-size: 20px; padding: 12px 0; }
 body[data-view="pc"] #archive .toolbar .tools .search .s-ico { font-size: 18px; }
-body[data-view="mobile"] #archive .search input { font-size: 15.5px; padding: 8px 0; }
+body[data-view="mobile"] #archive .search input,
+body[data-view="mobile"] #archive .toolbar .search input { font-size: 15.5px; padding: 8px 0; }
 body[data-view="mobile"] .lib-search input { font-size: 18px; padding: 9px 0; }
 body[data-view="mobile"] .lib-search input::placeholder { font-size: 13px; }
 body[data-os="win"] #archive .search input { font-size: 17.5px; }
