@@ -1783,7 +1783,9 @@
   var LA_URL = 'https://dcrrtxtwanwfhltxertv.supabase.co';
   var LA_KEY = 'sb_publishable_n-5KfL3kw81zzWgte3ipOQ_sY-diy_A';
   var LA_COLS = 'id,track_key,line_start,line_end,selected_text,category,body,nickname,upvotes,source_url,created_at';
-  var LA_CATS = ['펀치라인', '샘플링·인용', '오마주', '비하인드'];
+  /* v257p (#22837) — `펀치라인` → `워드플레이`. DB 트리거 허용 목록도 같은 이름으로 바뀐다. */
+  var LA_CATS = ['워드플레이', '샘플링·인용', '오마주', '비하인드'];
+  var LA_FREE_SRC = '워드플레이';   /* 이 분류만 출처가 선택 — 나머지는 필수 */
   var LA_PIN_KEY = 'wthp_admin_pin';
   var LA_VOTE_KEY = 'wthp_anno_votes';
   var LA_ON = false;          /* 패널 열림 */
@@ -2061,8 +2063,14 @@
   }
 
   function laCatClass(cat) {
-    return cat === '펀치라인' ? 'c-punch' : cat === '샘플링·인용' ? 'c-sample' : cat === '오마주' ? 'c-homage' : 'c-behind';
+    /* `펀치라인` 은 개명 전 이름 — 혹시 남아 있어도 같은 색으로 그린다 */
+    return (cat === '워드플레이' || cat === '펀치라인') ? 'c-punch'
+      : cat === '샘플링·인용' ? 'c-sample' : cat === '오마주' ? 'c-homage' : 'c-behind';
   }
+
+  /* v257p (#22837) — 분류에 따라 출처가 필수/선택으로 갈린다 */
+  function laSrcNeeded(cat) { return cat !== LA_FREE_SRC; }
+  function laSrcLabel(cat) { return laSrcNeeded(cat) ? '출처 — URL 또는 근거 (필수)' : '출처 — URL 또는 근거 (선택)'; }
 
   /* v256p (#22780) — 출처는 URL 이 아니어도 된다(인터뷰·라방 같은 텍스트 근거).
      URL 이면 링크로, 아니면 짧게 줄인 텍스트로 보여 준다. */
@@ -2118,6 +2126,7 @@
     var s = AN.sel;
     if (!s) return '';
     var f = AN.form || (AN.form = { cat: '비하인드', nick: '', src: '', body: '', busy: false, msg: '' });
+    var needSrc = laSrcNeeded(f.cat);
     return '<div class="la-form">' +
       '<div class="la-fh"><span class="la-fk">LINE</span><b class="la-fr">' + laSelRange(s.s, s.e) + '</b>' +
       '<span class="la-fstep"><button type="button" data-step="-1" aria-label="한 줄 줄이기">−</button>' +
@@ -2126,7 +2135,7 @@
         return '<button type="button" class="la-chip ' + laCatClass(c) + (f.cat === c ? ' is-on' : '') + '" data-cat="' + esc(c) + '" aria-pressed="' + (f.cat === c) + '">' + esc(c) + '</button>';
       }).join('') + '</div>' +
       '<input class="la-nick" type="text" maxlength="24" placeholder="닉네임 (선택)" value="' + esc(f.nick) + '" aria-label="닉네임">' +
-      '<input class="la-src-in" type="text" maxlength="400" placeholder="출처 — URL 또는 근거 (필수)" value="' + esc(f.src || '') + '" aria-label="출처 (필수)" required>' +
+      '<input class="la-src-in" type="text" maxlength="400" placeholder="' + laSrcLabel(f.cat) + '" value="' + esc(f.src || '') + '" aria-label="출처 (' + (needSrc ? '필수' : '선택') + ')"' + (needSrc ? ' required' : '') + '>' +
       '<textarea class="la-body" maxlength="1200" rows="4" placeholder="이 줄에 대한 해석을 적어 주세요. (2~1,200자)" aria-label="해석 본문">' + esc(f.body) + '</textarea>' +
       '<div class="la-fa"><span class="la-msg" role="status" aria-live="polite">' + esc(f.msg) + '</span>' +
       '<button type="button" class="la-cancel" data-act="cancel">취소</button>' +
@@ -2227,8 +2236,9 @@
     var src = String(f.src || '').trim();
     if (body.length < 2) { f.msg = '해석은 두 글자 이상 적어 주세요.'; laRender(); return; }
     if (body.length > 1200) { f.msg = '해석은 1,200자까지 쓸 수 있습니다.'; laRender(); return; }
-    if (src.length < 2) {
-      f.msg = '출처(URL 또는 근거)를 적어 주세요 — 확인할 수 없는 해석은 올릴 수 없습니다.';
+    /* v257p (#22837) — `워드플레이` 는 출처를 비워도 되고, 나머지 셋은 필수 */
+    if (laSrcNeeded(f.cat) && src.length < 2) {
+      f.msg = '출처(URL 또는 근거)를 적어 주세요 — ' + f.cat + ' 해석은 근거 없이 올릴 수 없습니다.';
       laRender();
       var si = laBodyEl() ? laBodyEl().querySelector('.la-src-in') : null;
       if (si) setTimeout(function () { try { si.focus({ preventScroll: true }); } catch (e) { } }, 30);
@@ -2241,7 +2251,7 @@
       track_key: s.key, line_start: s.s, line_end: s.e,
       selected_text: laLineText(s.key, s.s, s.e),
       category: f.cat, body: body, nickname: nick || null,
-      source_url: src
+      source_url: src || null
     };
     fetch(LA_URL + '/rest/v1/lyric_annotations', {
       method: 'POST',
