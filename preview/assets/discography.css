@@ -2528,3 +2528,6 @@ body[data-view="mobile"] .ly-albs .ly-albbtn { overflow: hidden; }
 }
 .la-up.is-busy { opacity: .55; cursor: default; }
 .la-up.is-busy:hover { border-bottom-color: var(--accent); }
+
+/* ── v257p (#22961) — 원곡자·발매일은 제목 아래 왼쪽으로 ──── */
+.ly-sub { text-align: left; }
