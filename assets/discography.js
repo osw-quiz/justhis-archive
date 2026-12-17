@@ -117,6 +117,56 @@
   var FEAT_ROWS = 5;          /* 접힌 상태에서 남기는 줄 수 */
   var featOpen = false;
 
+  /* v257p (#23057) — 피처링 정렬: 오래된 순(기본) · 최신 순 · 가나다순.
+     탭 목록과 가사 모달이 같은 상태를 보고, 둘 중 어디서 눌러도 함께 따른다.
+     FEAT 자체는 발매일 오름차순이므로 `최신 순`은 뒤집기만 하면 된다. */
+  var featSort = 'asc';
+  var FEAT_SORTS = [['asc', '오래된 순'], ['desc', '최신 순'], ['az', '가나다순']];
+  function featIdx() {
+    var idx = FEAT.map(function (f, i) { return i; });
+    if (featSort === 'desc') return idx.reverse();
+    if (featSort === 'az') {
+      idx.sort(function (a, b) {
+        return String(FEAT[a].title).localeCompare(String(FEAT[b].title), 'ko');
+      });
+    }
+    return idx;
+  }
+  function featAt(pos) { var o = featIdx(); return FEAT[o[pos]]; }
+  function featPosOf(idx) { var p = featIdx().indexOf(idx); return p < 0 ? 0 : p; }
+
+  function featSortHTML() {
+    return '<div class="feat-sort" id="dg-feat-sort" role="group" aria-label="피처링 정렬">' +
+      FEAT_SORTS.map(function (s) {
+        return '<button type="button" data-feat-sort="' + s[0] + '" aria-pressed="' +
+          (featSort === s[0]) + '">' + s[1] + '</button>';
+      }).join('') + '</div>';
+  }
+  function featPaintList() {
+    var gin = document.getElementById('dg-feat-in');
+    if (gin && FEAT.length) gin.innerHTML = featIdx().map(function (i) { return featRow(FEAT[i], i); }).join('');
+    document.querySelectorAll('[data-feat-sort]').forEach(function (b) {
+      b.setAttribute('aria-pressed', String(b.getAttribute('data-feat-sort') === featSort));
+    });
+  }
+  /* 정렬을 바꾼다 — 탭 목록을 다시 그리고, 열려 있는 가사 창의 순서도 따른다 */
+  function featSetSort(key, keepInModal) {
+    if (!FEAT_SORTS.some(function (s) { return s[0] === key; })) return;
+    var cur = (typeof LYFEAT !== 'undefined' && LYFEAT && FEATI >= 0) ? featAt(FEATI) : null;
+    featSort = key;
+    featPaintList();
+    if (!keepInModal) return;
+    if (LYREL < 0 && document.body.classList.contains('ly-feat')) {
+      var sel = document.getElementById('ly-alb-sel');
+      if (sel) sel.innerHTML = '';
+      if (cur) {
+        FEATI = featPosOf(FEAT.indexOf(cur));
+        LYFEAT = featRelAt(FEATI);
+      }
+      lyPaint(-1, 0);
+    }
+  }
+
   function featHalf() { return Math.max(1, Math.ceil(FEAT.length / 2)); }
   function featShown() {
     if (featOpen) return FEAT.length;
@@ -286,8 +336,9 @@
       '<div class="dg-feat-fl" id="dg-feat-fl" hidden><div class="dg-feat-fl-in">' +
         '<button class="ar-float-fold" id="dg-feat-fold" type="button">접기 ↑</button>' +
       '</div></div>' +
+      featSortHTML() +
       '<div class="dg-feat-in" id="dg-feat-in">' +
-        (FEAT.length ? FEAT.map(featRow).join('') : '<p class="dg-feat-empty">피처링 목록을 불러오지 못했습니다.</p>') +
+        (FEAT.length ? featIdx().map(function (i) { return featRow(FEAT[i], i); }).join('') : '<p class="dg-feat-empty">피처링 목록을 불러오지 못했습니다.</p>') +
       '</div>' +
       '<div class="dg-feat-morewrap" id="dg-feat-morewrap">' +
         '<div class="more" id="dg-feat-more-box">' +
@@ -1465,9 +1516,10 @@
     /* v257p (#22917) — 피처링 모드에서는 145곡(발매순)이 이 드롭다운에 들어간다 */
     if (LYREL < 0) {
       if (sel.options.length !== FEAT.length) {
-        sel.innerHTML = FEAT.map(function (f, i) {
-          return '<option value="' + i + '">' +
-            String(i + 1).padStart(3, '0') + ' / ' + FEAT.length + ' · ' +
+        sel.innerHTML = featIdx().map(function (i, pos) {
+          var f = FEAT[i];
+          return '<option value="' + pos + '">' +
+            String(pos + 1).padStart(3, '0') + ' / ' + FEAT.length + ' · ' +
             esc(f.title) + ' (' + esc(f.artist) + ')</option>';
         }).join('');
       }
@@ -1502,12 +1554,21 @@
     if (feat) {
       var last = FEAT.length - 1;
       if (sel) { sel.value = String(FEATI); lyFitSel(sel); }
-      if (ptx) ptx.textContent = FEATI > 0 ? FEAT[FEATI - 1].title : '';
-      if (ntx) ntx.textContent = FEATI < last ? FEAT[FEATI + 1].title : '';
+      if (ptx) ptx.textContent = FEATI > 0 ? featAt(FEATI - 1).title : '';
+      if (ntx) ntx.textContent = FEATI < last ? featAt(FEATI + 1).title : '';
       if (pb) { pb.classList.toggle('is-edge', FEATI <= 0); pb.setAttribute('aria-disabled', String(FEATI <= 0)); }
       if (nb) { nb.classList.toggle('is-edge', FEATI >= last); nb.setAttribute('aria-disabled', String(FEATI >= last)); }
+      var fs = document.getElementById('ly-fsort');
+      if (fs) {
+        fs.hidden = false;
+        fs.querySelectorAll('[data-feat-sort]').forEach(function (b) {
+          b.setAttribute('aria-pressed', String(b.getAttribute('data-feat-sort') === featSort));
+        });
+      }
       return;
     }
+    var fs2 = document.getElementById('ly-fsort');
+    if (fs2) fs2.hidden = true;
     if (sel) {
       sel.value = String(i);
       lyFitSel(sel);
@@ -1542,9 +1603,10 @@
     lyPaint(i, -1);
   }
 
-  /* v257p (#22917) — 피처링 곡 하나를 가상 릴리스로(가사가 없으면 `가사 없음`) */
-  function featRelAt(i) {
-    var f = FEAT[i];
+  /* v257p (#22917) — 피처링 곡 하나를 가상 릴리스로(가사가 없으면 `가사 없음`).
+     숫자는 지금 정렬(오래된 순·최신 순·가나다순)에서의 순서다. */
+  function featRelAt(pos) {
+    var f = featAt(pos);
     if (!f) return null;
     return {
       title: f.title, artist: f.artist,
@@ -1793,7 +1855,7 @@
     if (!f) return;
     function open() {
       var idx = FEAT.indexOf(f);
-      FEATI = idx >= 0 ? idx : 0;
+      FEATI = idx >= 0 ? featPosOf(idx) : 0;
       var rel = featRelAt(FEATI);
       if (!rel) return;
       LYFEAT = rel;
@@ -1812,6 +1874,8 @@
       if (!t || !t.closest) return;
       if (t.closest('#ly-close') || t.closest('.ly-back')) { lyClose(); return; }
       if (t.closest('#ly-mode')) { lyModeSwitch(); return; }
+      var fsort = t.closest('#ly-fsort [data-feat-sort]');
+      if (fsort) { featSetSort(fsort.getAttribute('data-feat-sort'), true); return; }
       if (t.closest('#ly-prev-alb')) { if (LYREL >= 0) lyAlbumGo(LYREL - 1); else lyFeatGo(FEATI - 1); return; }
       if (t.closest('#ly-next-alb')) { if (LYREL >= 0) lyAlbumGo(LYREL + 1); else lyFeatGo(FEATI + 1); return; }
       var addBtn = t.closest('[data-la-add]');
@@ -2660,9 +2724,13 @@
         var t = e.target;
         if (!t || !t.closest) return;
         var ly = t.closest('[data-feat-ly]');
-        if (!ly) return;
-        e.preventDefault(); e.stopPropagation();
-        lyOpenFeat(FEAT[+ly.getAttribute('data-feat-ly')]);
+        if (ly) {
+          e.preventDefault(); e.stopPropagation();
+          lyOpenFeat(FEAT[+ly.getAttribute('data-feat-ly')]);
+          return;
+        }
+        var sb = t.closest('[data-feat-sort]');
+        if (sb) { featSetSort(sb.getAttribute('data-feat-sort'), true); return; }
       });
     }
     var featMoreBtn = document.getElementById('dg-feat-more');

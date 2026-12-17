@@ -517,6 +517,11 @@ if ('IntersectionObserver' in window && !(window.matchMedia && window.matchMedia
       <!-- v255p — 이 앨범의 해석 수. 수록곡 목록은 건드리지 않고 여기서만 센다 -->
       <button class="ly-count" id="ly-count" type="button" hidden aria-label="이 앨범의 해석 목록"><span class="lct">해석 <b>0</b>개</span></button>
       <!-- v257p (#22928) — 앨범 가사 ↔ 피처링 가사 창을 서로 오간다 -->
+      <span class="ly-fsort" id="ly-fsort" role="group" aria-label="피처링 정렬" hidden>
+        <button type="button" data-feat-sort="asc" aria-pressed="true">오래된 순</button>
+        <button type="button" data-feat-sort="desc" aria-pressed="false">최신 순</button>
+        <button type="button" data-feat-sort="az" aria-pressed="false">가나다순</button>
+      </span>
       <button class="ly-mode" id="ly-mode" type="button" aria-label="피처링 가사로 전환"><span id="ly-mode-tx">FEATURING →</span></button>
       <button class="ly-close" id="ly-close" type="button" aria-label="가사 닫기"><span aria-hidden="true">✕</span><em>ESC</em></button>
     </header>
