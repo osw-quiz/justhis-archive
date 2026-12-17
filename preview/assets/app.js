@@ -1144,9 +1144,9 @@
     if (tlBtn) tlBtn.addEventListener('click', function () {
       setOpen(tlBtn.getAttribute('aria-expanded') !== 'true');
     });
-    $$('a[href="#timeline"]').forEach(function (a) {
-      a.addEventListener('click', function () { setOpen(true); });
-    });
+    /* v253p — 사용자 지시(#22277): 상단 바·모바일 하단 바의 `시간축` 링크로 들어오면
+       섹션으로 스크롤만 하고 핵심 타임라인을 저절로 페지지 않는다. 펼치는 것은
+       `핵심 타임라인 펼치기 +` 버튼(#tl-toggle)이나 연대기 행을 누를 때만. */
 
     /* ── 제보 게시판 실시간 연동 (Supabase archive_submissions) ── */
     var SB_URL = 'https://dcrrtxtwanwfhltxertv.supabase.co';
@@ -2099,7 +2099,7 @@
   wire();
 
   /* 자동 버전 체크 — 새 버전 배포 시 스크롤 위치 유지하며 자동 새로고침 */
-  var SITE_VER = '252p';
+  var SITE_VER = '253p';
   (function restoreScrollAfterReload() {
     try {
       var savedY = sessionStorage.getItem('wthp_scroll_y');

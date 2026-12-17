@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" id="viewport-meta">
-<title>Welcome to My HOME.page, 미리보기 v252</title>
+<title>Welcome to My HOME.page, 미리보기 v253</title>
 <meta name="description" content="1991년 출생부터 2026년까지 — 저스디스 발언·인터뷰·생애 446건(샘플링 61곡 포함)과 연도별 시간축을 원문 링크·타임코드와 함께 정리한 팬 아카이브.">
 <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0C0A09" media="(prefers-color-scheme: dark)">
@@ -28,9 +28,9 @@
 <link rel="preload" href="fonts/SUIT-Variable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/SpaceGrotesk-Variable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/SpaceMono-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/styles.css?v=252p">
-<link rel="stylesheet" href="assets/discography.css?v=252p">
-<link rel="stylesheet" href="assets/v243.css?v=252p">
+<link rel="stylesheet" href="assets/styles.css?v=253p">
+<link rel="stylesheet" href="assets/discography.css?v=253p">
+<link rel="stylesheet" href="assets/v243.css?v=253p">
 </head>
 <body data-view="pc" data-theme="dark">
 <script>
@@ -235,6 +235,9 @@ if ('IntersectionObserver' in window && !(window.matchMedia && window.matchMedia
     </div>
 
     <div class="wrap">
+      <!-- v253p — 모바일 SHELF 에서만 `|← Earliest` · `Latest →|` 두 버튼이
+           이 줄로 내려온다(앨범 무대 아래·상세 실선 바로 위). PC 는 위 .dg-nav 그대로. -->
+      <div class="dg-navb" id="dg-navb" hidden></div>
       <div class="dg-detail" id="dg-detail"></div>
       <div class="dg-tracks" id="dg-tracks" hidden></div>
     </div>
@@ -488,6 +491,23 @@ if ('IntersectionObserver' in window && !(window.matchMedia && window.matchMedia
 <div class="ly" id="ly" hidden>
   <div class="ly-back" aria-hidden="true"></div>
   <div class="ly-sheet" role="dialog" aria-modal="true" aria-labelledby="ly-tt">
+    <!-- v253p — 상자 맨 위 앨범 전환 바(#22218): 닫지 않고 다른 앨범으로 오간다 -->
+    <div class="ly-albs">
+      <button class="ly-albbtn is-prev" id="ly-prev-alb" type="button" aria-label="이전 앨범 가사">
+        <span class="g" aria-hidden="true">←</span><em>이전 앨범</em><span class="t" id="ly-prev-t"></span>
+      </button>
+      <div class="ly-albsel">
+        <span class="lab" aria-hidden="true">ALBUM</span>
+        <span class="selwrap">
+          <select id="ly-alb-sel" aria-label="가사를 볼 앨범 선택"></select>
+          <i class="caret" aria-hidden="true">▾</i>
+          <i class="ly-measure" id="ly-alb-measure" aria-hidden="true"></i>
+        </span>
+      </div>
+      <button class="ly-albbtn is-next" id="ly-next-alb" type="button" aria-label="다음 앨범 가사">
+        <span class="t" id="ly-next-t"></span><em>다음 앨범</em><span class="g" aria-hidden="true">→</span>
+      </button>
+    </div>
     <header class="ly-head">
       <div class="ly-headtx">
         <p class="ly-ix"><b>LYRICS</b><span id="ly-ix">02 / DISCOGRAPHY</span></p>
@@ -503,11 +523,11 @@ if ('IntersectionObserver' in window && !(window.matchMedia && window.matchMedia
   </div>
 </div>
 
-<script src="assets/data.js?v=252p"></script>
-<script src="assets/media.js?v=252p"></script>
-<script src="assets/discography-data.js?v=252p"></script>
-<script src="assets/featuring-data.js?v=252p"></script>
-<script src="assets/discography.js?v=252p"></script>
-<script src="assets/app.js?v=252p"></script>
+<script src="assets/data.js?v=253p"></script>
+<script src="assets/media.js?v=253p"></script>
+<script src="assets/discography-data.js?v=253p"></script>
+<script src="assets/featuring-data.js?v=253p"></script>
+<script src="assets/discography.js?v=253p"></script>
+<script src="assets/app.js?v=253p"></script>
 </body>
 </html>

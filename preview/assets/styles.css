@@ -886,6 +886,9 @@ body[data-view="mobile"] #discography { scroll-margin-top: 24px; }
   align-self: end;
 }
 .tl-lede b { color: var(--ink); font-weight: 700; }
+/* v253p (#22312) — 인용문의 세로 중앙을 왼쪽 `TIMELINE` 옆 가로 실선(.sec-rule)의 y 에
+   맞춘다. 격자 행 높이와 아래 버튼·실선 자리는 그대로 두고 글자만 살짝 내린다. */
+body[data-view="pc"] .tl-lede { position: relative; top: 6px; }
 .tl-lede-song {
   display: block;
   margin-top: 6px;
@@ -1583,14 +1586,19 @@ a.aw-row:not(.head):focus-visible { outline: 1px solid var(--accent); outline-of
   border-top: 1px solid var(--ink);
   border-bottom: 1px solid var(--hair);
 }
-/* v252p (#22132) — 접힌 요약 4행: 년도는 조금만(11→13px), 옆 설명은 확실히 크게(12.5→18px) */
+/* v252p (#22132) — 접힌 요약: 년도는 조금만(11→13px), 옆 설명은 확실히 크게(12.5→18px)
+   v253p — #22288 옆 설명 획을 두껍게(400→500), #22299 설명만 오른쪽 끝 정렬 */
 .tlc-row {
-  display: grid; grid-template-columns: 72px 1fr; gap: 26px; align-items: baseline;
+  display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 26px; align-items: baseline;
   padding: 26px 0; border-bottom: 1px solid var(--hair);
 }
 .tlc-row:last-child { border-bottom: 0; }
-.tlc-y { font-family: var(--mono); font-size: 13px; line-height: 1.2; font-weight: 500; color: var(--ink); letter-spacing: .06em; }
-.tlc-l { font-size: 18px; line-height: 1.5; color: var(--ink-2); letter-spacing: -.012em; }
+.tlc-y { font-family: var(--mono); font-size: 13px; line-height: 1.2; font-weight: 500; color: var(--ink); letter-spacing: .06em; white-space: nowrap; }
+.tlc-l {
+  font-size: 18px; line-height: 1.5; color: var(--ink-2); letter-spacing: -.012em;
+  font-weight: 600;
+  text-align: right; word-break: keep-all; overflow-wrap: anywhere;
+}
 
 /* ── 아카이브 ───────────────────────────────────────────── */
 .ar { padding-bottom: 80px; }
@@ -2393,9 +2401,20 @@ body[data-view="mobile"] .tl-toggle {
   width: 100%; margin-top: 0; padding: 20px 18px;
   font-size: 14px; letter-spacing: -.03em; min-width: 0;
 }
-body[data-view="mobile"] .tlc-row { grid-template-columns: 56px 1fr; gap: 20px; padding: 22px 0; }
-body[data-view="mobile"] .tlc-y { font-size: 12.5px; }
-body[data-view="mobile"] .tlc-l { font-size: 16px; line-height: 1.5; }
+/* v253p (#22371) — 모바일: 연도와 정보 사이에 짧은 가로 실선 한 칸을 둔다.
+   세 칸(연도 · 24px 선 · 정보)으로 나눠 정보는 오른쪽 끝에 그대로 붙이고,
+   글씨는 16 → 13.5px 로 한 단계 줄여 한 줄에 깔끔히 들어가게 한다. */
+body[data-view="mobile"] .tlc-row {
+  grid-template-columns: auto 24px minmax(0, 1fr);
+  column-gap: 10px; row-gap: 0;
+  padding: 22px 0;
+}
+body[data-view="mobile"] .tlc-row::before {
+  content: ''; grid-column: 2; grid-row: 1;
+  align-self: center; height: 1px; background: var(--hair-2);
+}
+body[data-view="mobile"] .tlc-y { grid-column: 1; grid-row: 1; font-size: 12.5px; }
+body[data-view="mobile"] .tlc-l { grid-column: 3; grid-row: 1; font-size: 13.5px; line-height: 1.55; }
 
 body[data-view="mobile"] .tl-axis { display: none; }
 body[data-view="mobile"] .tl-stage,
