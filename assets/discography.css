@@ -1529,7 +1529,7 @@ body[data-theme="light"] .ly-sheet { box-shadow: 0 24px 60px rgba(0, 0, 0, .18);
   padding: 18px 26px 14px;
   border-bottom: 1px solid var(--ink);
 }
-.ly-headtx { min-width: 0; }
+.ly-headtx { flex: 1 1 auto; min-width: 0; }
 .ly-ix {
   display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap;
   font-family: var(--mono); font-size: 8px; letter-spacing: .24em; color: var(--dim);
@@ -1548,6 +1548,8 @@ body[data-theme="light"] .ly-sheet { box-shadow: 0 24px 60px rgba(0, 0, 0, .18);
   margin-top: 5px;
   font-family: var(--mono); font-size: 8.5px; letter-spacing: .14em; color: var(--dim);
   text-transform: uppercase; word-break: keep-all;
+  /* v254 (#22566) — `수록 N곡 중 N곡 가사` 제거, 아티스트·발매일만 오른쪽 정렬 */
+  text-align: right;
 }
 .ly-close {
   flex: 0 0 auto;

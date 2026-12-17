@@ -1372,7 +1372,7 @@
   /* ──────────────────────────────────────────────────────────────
      v237 · 수록곡 가사 전체보기
      앨범 상세(SHELF 하단)·GRID 시트의 `가사 전체보기`, 또는 트랙 행을 고르면
-     라이브러리 가사 색인(assets/lyrics.json, 271곡)과 맞춘 그 앨범 전 트랙의
+     라이브러리 가사 색인(assets/lyrics.json, 274곡)과 맞춘 그 앨범 전 트랙의
      가사를 한 창에서 이어 읽는다. 연주·인터미션처럼 가사가 없는 트랙은 `가사 없음`.
      ────────────────────────────────────────────────────────────── */
   var LY = null, LYWAIT = null, LYREL = -1, LYBACK = null;
@@ -1398,7 +1398,7 @@
   function lyLoad() {
     if (LY) return Promise.resolve(LY);
     if (LYWAIT) return LYWAIT;
-    LYWAIT = fetch('assets/lyrics.json?v=215', { cache: 'force-cache' })
+    LYWAIT = fetch('assets/lyrics.json?v=254', { cache: 'force-cache' })
       .then(function (r) { return r.ok ? r.json() : null; })
       .then(function (d) { LYWAIT = null; if (d && d.songs) LY = d.songs; return LY; })
       .catch(function () { LYWAIT = null; return null; });
@@ -1527,16 +1527,15 @@
 
     function paint() {
       lyData(r);
-      var withLy = 0;
-      r.tracks.forEach(function (t) { if (t._ly) withLy++; });
-      if (sub) sub.textContent = r.artist + ' · ' + r.date.replace(/-/g, '.') +
-        ' · 수록 ' + r.tracks.length + '곡 중 ' + withLy + '곡 가사';
+      /* v254 (#22566) — 머리 줄은 아티스트·발매일만(오른쪽 정렬), `수록 N곡 중 N곡 가사` 제거 */
+      if (sub) sub.textContent = r.artist + ' · ' + r.date.replace(/-/g, '.');
       if (nav) {
+        /* v254 (#22592) — 곡명 옆 `가사` 라벨 제거. 가사가 없는 트랙만 흐리게 `—`. */
         nav.innerHTML = r.tracks.map(function (t, i) {
           return '<button class="ly-nvi' + (t._ly ? '' : ' is-none') + '" type="button" data-ly-go="' + i + '">' +
             '<span class="n">' + String(i + 1).padStart(2, '0') + '</span>' +
             '<span class="t">' + esc(t.title) + '</span>' +
-            '<em class="k">' + (t._ly ? '가사' : '—') + '</em></button>';
+            (t._ly ? '' : '<em class="k">—</em>') + '</button>';
         }).join('');
       }
       if (box) box.innerHTML = r.tracks.map(lyTrackHTML).join('');

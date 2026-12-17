@@ -2100,7 +2100,7 @@
   wire();
 
   /* 자동 버전 체크 — 새 버전 배포 시 스크롤 위치 유지하며 자동 새로고침 */
-  var SITE_VER = '253p';
+  var SITE_VER = '254p';
   (function restoreScrollAfterReload() {
     try {
       var savedY = sessionStorage.getItem('wthp_scroll_y');
@@ -2358,7 +2358,7 @@
     if (!T || !L) setState('색인을 불러오는 중…');
     Promise.all([
       T ? Promise.resolve(T) : getJSON('assets/transcripts.json?v=239'),
-      L ? Promise.resolve(L) : getJSON('assets/lyrics.json?v=215')
+      L ? Promise.resolve(L) : getJSON('assets/lyrics.json?v=254p')
     ]).then(function (res) {
       BUSY = false;
       if (res[0] && res[0].videos) T = res[0];
