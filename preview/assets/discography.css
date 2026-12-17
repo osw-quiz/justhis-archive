@@ -2531,3 +2531,25 @@ body[data-view="mobile"] .ly-albs .ly-albbtn { overflow: hidden; }
 
 /* ── v257p (#22961) — 원곡자·발매일은 제목 아래 왼쪽으로 ──── */
 .ly-sub { text-align: left; }
+
+/* ── v257p (#22985) — `해석 N개` 버튼과 앨범 해석 목록 ─────── */
+.ly-count { font-size: 10px; letter-spacing: .12em; height: 38px; }
+.ly-count b { font-size: 14px; padding: 0 3px; }
+body[data-view="mobile"] .ly-count { font-size: 9px; height: 32px; }
+body[data-view="mobile"] .ly-count b { font-size: 13px; }
+
+/* 곡 제목 — 한 단계 키우고 또렷하게 */
+.la-grp-t {
+  margin-bottom: 6px;
+  font-family: var(--sans); font-size: 14px; font-weight: 600;
+  letter-spacing: -.015em; color: #FFFFFF; text-transform: none;
+}
+body[data-theme="light"] .la-grp-t { color: var(--ink); }
+body[data-view="mobile"] .la-grp-t { font-size: 13.5px; }
+
+/* 행 — 구간 왼쪽, 분류 오른쪽 끝 */
+.la-item { grid-template-columns: auto minmax(0, 1fr) auto; column-gap: 6px; }
+.la-item .la-ln { grid-column: 1; }
+.la-item .la-cat { grid-column: 3; justify-self: end; }
+.la-item .la-itx { grid-column: 1 / -1; }
+body[data-view="mobile"] .la-item { grid-template-columns: auto minmax(0, 1fr) auto; }

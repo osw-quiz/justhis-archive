@@ -28,9 +28,9 @@
 <link rel="preload" href="fonts/SUIT-Variable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/SpaceGrotesk-Variable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/SpaceMono-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/styles.css?v=254">
-<link rel="stylesheet" href="assets/discography.css?v=254">
-<link rel="stylesheet" href="assets/v243.css?v=254">
+<link rel="stylesheet" href="assets/styles.css?v=257">
+<link rel="stylesheet" href="assets/discography.css?v=257">
+<link rel="stylesheet" href="assets/v243.css?v=257">
 </head>
 <body data-view="pc" data-theme="dark">
 <script>
@@ -514,20 +514,35 @@ if ('IntersectionObserver' in window && !(window.matchMedia && window.matchMedia
         <h2 class="ly-tt" id="ly-tt">—</h2>
         <p class="ly-sub" id="ly-sub">—</p>
       </div>
+      <!-- v255p — 이 앨범의 해석 수. 수록곡 목록은 건드리지 않고 여기서만 센다 -->
+      <button class="ly-count" id="ly-count" type="button" hidden aria-label="이 앨범의 해석 목록"><span class="lct">해석 <b>0</b>개</span></button>
+      <!-- v257p (#22928) — 앨범 가사 ↔ 피처링 가사 창을 서로 오간다 -->
+      <button class="ly-mode" id="ly-mode" type="button" aria-label="피처링 가사로 전환"><span id="ly-mode-tx">FEATURING →</span></button>
       <button class="ly-close" id="ly-close" type="button" aria-label="가사 닫기"><span aria-hidden="true">✕</span><em>ESC</em></button>
     </header>
     <div class="ly-main">
       <nav class="ly-nav" id="ly-nav" aria-label="수록곡 목록"></nav>
       <div class="ly-scroll" id="ly-scroll"></div>
+    <!-- v255p — 줄별 팬 해석 패널: PC 는 세 번째 단, 모바일은 아래 시트 -->
+    <aside class="la-panel" id="la-panel" hidden aria-label="가사 해석">
+      <header class="la-ph">
+        <div class="la-phtx">
+          <span class="la-pix" id="la-pix">ANNOTATION</span>
+          <span class="la-ptt" id="la-ptt">—</span>
+        </div>
+        <button class="la-px" id="la-px" type="button" aria-label="해석 패널 닫기"><span aria-hidden="true">✕</span></button>
+      </header>
+      <div class="la-pb" id="la-pb"></div>
+    </aside>
     </div>
   </div>
 </div>
 
-<script src="assets/data.js?v=254"></script>
-<script src="assets/media.js?v=254"></script>
-<script src="assets/discography-data.js?v=254"></script>
-<script src="assets/featuring-data.js?v=254"></script>
-<script src="assets/discography.js?v=254"></script>
-<script src="assets/app.js?v=254"></script>
+<script src="assets/data.js?v=257"></script>
+<script src="assets/media.js?v=257"></script>
+<script src="assets/discography-data.js?v=257"></script>
+<script src="assets/featuring-data.js?v=257"></script>
+<script src="assets/discography.js?v=257"></script>
+<script src="assets/app.js?v=257"></script>
 </body>
 </html>

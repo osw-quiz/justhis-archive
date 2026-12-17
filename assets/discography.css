@@ -654,8 +654,9 @@ body[data-view="mobile"] .dg-feat[data-collapsed="true"] .dg-frow:nth-child(n+6)
 body[data-view="mobile"] .dg-feat-fl { top: calc(100vh - 84px); }
 body[data-view="mobile"] .dg-feat-fl-in { padding: 0 var(--gut); }
 .dg-frow {
+  position: relative;
   display: grid;
-  grid-template-columns: 44px minmax(0, 1fr) auto 14px;
+  grid-template-columns: 44px minmax(0, 1fr) auto auto 14px;
   align-items: center;
   gap: 12px;
   padding: 8px 2px;
@@ -1353,7 +1354,7 @@ body[data-view="mobile"] .dg-feat-morewrap { padding: 0 var(--gut); }
 body[data-view="mobile"] .dg-feat-morewrap .more { padding: 16px 0 22px; }
 /* 모바일은 버튼이 하나뿐 — 두 칸 그리드를 그대로 두면 반쪽 폭에 갇힌다 */
 body[data-view="mobile"] .dg-feat-morewrap .more-btns { grid-template-columns: minmax(0, 1fr); }
-body[data-view="mobile"] .dg-frow { grid-template-columns: 40px minmax(0, 1fr) auto 12px; gap: 10px; padding: 7px 0; }
+body[data-view="mobile"] .dg-frow { grid-template-columns: 40px minmax(0, 1fr) auto auto 12px; gap: 10px; padding: 7px 0; }
 body[data-view="mobile"] .dg-frow-art { width: 40px; height: 40px; }
 body[data-view="mobile"] .dg-frow-t { font-size: 12.5px; }
 body[data-view="mobile"] .dg-frow-a { font-size: 10px; }
@@ -1766,3 +1767,789 @@ body[data-view="pc"] .dg-ms-tr .dg-tr-ly { font-size: 9px; padding: 4px 8px 3px;
   .ly-sheet, .ly-back, .ly-nvi, .dg-tr-ly { transition-duration: .01ms !important; }
   .ly-scroll { scroll-behavior: auto; }
 }
+/* ══════════════════════════════════════════════════════════════
+   v255p · 가사 줄별 팬 해석 (지니어스식 어노테이션)
+   가사 모달의 줄(.ly-l)에 은은한 밑줄로 해석을 표시하고, 줄을 누르면
+   PC 는 오른쪽 세 번째 단, 모바일은 아래 시트로 해석 패널이 열린다.
+   상자·둥근 모서리 없이 헤어라인·모노 라벨·#FF6B13 포인트만 — 기존 톤 유지.
+   ══════════════════════════════════════════════════════════════ */
+body {
+  --la-line: rgba(255, 107, 19, .42);      /* 해석이 달린 줄 밑줄 */
+  --la-sel: rgba(255, 107, 19, .10);       /* 고른 구간 바탕 */
+  --la-card: rgba(255, 255, 255, .02);
+}
+body[data-theme="light"] {
+  --la-line: rgba(194, 64, 10, .38);
+  --la-sel: rgba(194, 64, 10, .07);
+  --la-card: rgba(5, 5, 5, .015);
+}
+
+/* ── 가사 본문 — 한 줄 한 줄이 클릭·선택 단위 ───────────────── */
+.ly-tx { white-space: normal; }
+.ly-l {
+  display: block;
+  white-space: pre-wrap;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+  border-bottom: 1px solid transparent;
+  transition: background .16s ease, border-color .16s ease, color .16s ease;
+  cursor: pointer;
+}
+.ly-l:hover { background: var(--la-card); }
+.ly-l.has-an {
+  border-bottom-color: var(--la-line);
+  color: var(--ink);
+}
+.ly-l.has-an:hover { background: var(--la-sel); }
+.ly-l.is-sel {
+  background: var(--la-sel);
+  border-bottom-color: var(--accent);
+}
+.ly-l:focus-visible {
+  outline: 1px solid var(--accent);
+  outline-offset: 1px;
+}
+body[data-view="mobile"] .ly-l { padding: 1px 0; }
+
+/* ── 머리 줄의 `해석 N` — 수록곡 목록은 건드리지 않고 여기서만 센다 ── */
+.ly-count {
+  flex: 0 0 auto;
+  display: inline-flex; align-items: center; gap: 0;
+  height: 34px; padding: 0 2px;
+  border: 0; border-bottom: 1px solid transparent;
+  background: none; color: var(--dim);
+  font-family: var(--mono); font-size: 8.5px; letter-spacing: .14em;
+  transition: color .18s ease, border-color .18s ease;
+}
+.ly-count .lct { white-space: nowrap; }
+.ly-count b { font-size: 11px; color: var(--accent-ink); font-weight: 700; padding: 0 2px; }
+.ly-count:hover, .ly-count:focus-visible { color: var(--ink); border-bottom-color: var(--accent); }
+.ly-count:focus-visible { outline: 1px solid var(--accent); outline-offset: 2px; }
+.ly-count[hidden] { display: none !important; }
+body[data-view="mobile"] .ly-count { height: 30px; font-size: 8px; }
+
+/* ── 패널 ─────────────────────────────────────────────── */
+.la-panel {
+  display: flex; flex-direction: column; min-height: 0;
+  background: var(--bg);
+  border-left: 1px solid var(--hair);
+  opacity: 0;
+  transition: opacity .22s ease;
+}
+.la-panel[hidden] { display: none !important; }
+.la-panel.is-open { opacity: 1; }
+.la-ph {
+  flex: 0 0 auto;
+  display: flex; align-items: flex-start; justify-content: space-between; gap: 12px;
+  padding: 16px 18px 12px;
+  border-bottom: 1px solid var(--hair);
+}
+.la-phtx { min-width: 0; display: flex; flex-direction: column; gap: 5px; }
+.la-pix { font-family: var(--mono); font-size: 7.5px; letter-spacing: .22em; color: var(--accent-ink); }
+.la-ptt {
+  font-size: 12.5px; line-height: 1.3; letter-spacing: -.01em; color: var(--ink);
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.la-px {
+  flex: 0 0 auto; width: 26px; height: 26px;
+  display: inline-flex; align-items: center; justify-content: center;
+  border: 1px solid var(--hair-2); color: var(--dim); background: none;
+  font-size: 10px; line-height: 1;
+}
+.la-px:hover, .la-px:focus-visible { background: var(--ink); border-color: var(--ink); color: var(--bg); }
+.la-pb {
+  flex: 1 1 auto; min-height: 0;
+  overflow-y: auto; overscroll-behavior: contain;
+  padding: 14px 18px 26px;
+  scrollbar-width: thin; scrollbar-color: var(--hair-2) transparent;
+}
+.la-pb::-webkit-scrollbar { width: 3px; }
+.la-pb::-webkit-scrollbar-thumb { background: var(--hair-2); }
+
+/* PC — 가사 단 오른쪽 세 번째 열 */
+body[data-view="pc"].la-on .ly-main { grid-template-columns: 250px minmax(0, 1fr) 360px; }
+body[data-view="pc"].la-on .ly-scroll { padding-right: 28px; }
+
+/* 모바일 — 화면 아래 시트 */
+body[data-view="mobile"].la-on .ly-scroll { padding-bottom: calc(58vh + 20px); }
+body[data-view="mobile"] .la-panel {
+  position: fixed; left: 0; right: 0; bottom: var(--la-kb, 0px); z-index: 80;
+  max-height: min(58vh, calc(100% - 96px));
+  border-left: 0; border-top: 1px solid var(--ink);
+  box-shadow: 0 -18px 40px rgba(0, 0, 0, .34);
+  transform: translateY(14px);
+  transition: opacity .22s ease, transform .28s cubic-bezier(.22, 1, .36, 1);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+body[data-view="mobile"][data-theme="light"] .la-panel { box-shadow: 0 -14px 34px rgba(0, 0, 0, .16); }
+body[data-view="mobile"] .la-panel.is-open { transform: none; }
+body[data-view="mobile"] .la-ph { padding: 12px 14px 9px; }
+body[data-view="mobile"] .la-pb { padding: 12px 14px 20px; }
+
+/* ── 카드 ─────────────────────────────────────────────── */
+.la-vh {
+  display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap;
+  padding-bottom: 10px; margin-bottom: 12px;
+  border-bottom: 1px solid var(--hair);
+}
+.la-fk { font-family: var(--mono); font-size: 7.5px; letter-spacing: .2em; color: var(--hair-2); text-transform: uppercase; }
+.la-vt { font-size: 11px; color: var(--dim); letter-spacing: -.005em; }
+.la-card {
+  padding: 12px 0 13px;
+  border-bottom: 1px solid var(--hair);
+  animation: laIn .26s ease both;
+}
+.la-card:first-of-type { padding-top: 2px; }
+@keyframes laIn { from { opacity: 0; } to { opacity: 1; } }
+.la-card.is-new { background: var(--la-sel); }
+.la-cm { display: flex; align-items: center; gap: 8px; }
+.la-ln {
+  font-family: var(--mono); font-size: 8px; letter-spacing: .12em; color: var(--hair-2);
+  text-transform: uppercase;
+}
+.la-cat {
+  font-family: var(--mono); font-size: 7.5px; letter-spacing: .1em;
+  padding: 2px 5px 1px; text-transform: uppercase;
+  border: 1px solid transparent;
+}
+.la-cat.c-punch { color: var(--accent-ink); background: rgba(255, 107, 19, .12); }
+.la-cat.c-sample { color: var(--blue-ink); background: rgba(1, 88, 185, .14); }
+.la-cat.c-homage { color: var(--tone-life); background: var(--tint-life); }
+.la-cat.c-behind { color: var(--dim); background: var(--tint-source); }
+body[data-theme="light"] .la-cat.c-punch { background: rgba(255, 107, 19, .14); }
+.la-tx {
+  margin-top: 8px;
+  font-size: 12.5px; line-height: 1.72; letter-spacing: -.002em; color: var(--ink-2);
+  word-break: keep-all; overflow-wrap: anywhere;
+}
+.la-cf {
+  margin-top: 10px;
+  display: flex; align-items: center; gap: 9px; flex-wrap: wrap;
+  font-family: var(--mono); font-size: 8px; letter-spacing: .06em; color: var(--hair-2);
+}
+.la-nk { color: var(--dim); }
+.la-dt { color: var(--hair-2); }
+.la-up {
+  margin-left: auto;
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 3px 6px 2px;
+  border: 1px solid var(--hair-2); background: none;
+  font-family: var(--mono); font-size: 8px; letter-spacing: .04em; color: var(--dim);
+  transition: color .16s ease, border-color .16s ease, background .16s ease;
+}
+.la-up b { font-weight: 700; font-size: 9px; }
+.la-up:hover, .la-up:focus-visible { border-color: var(--accent); color: var(--accent-ink); }
+.la-up.is-voted { border-color: var(--accent); color: var(--accent-ink); opacity: .75; cursor: default; }
+.la-src { color: var(--dim); border-bottom: 1px solid var(--hair-2); padding-bottom: 1px; }
+.la-src:hover, .la-src:focus-visible { color: var(--ink); border-bottom-color: var(--accent); }
+.la-del {
+  border: 0; background: none; padding: 0;
+  font-family: var(--mono); font-size: 8px; letter-spacing: .06em; color: var(--tone-orange, #FF4800);
+  border-bottom: 1px solid transparent;
+}
+.la-del:hover, .la-del:focus-visible { border-bottom-color: currentColor; }
+
+.la-empty {
+  margin: 6px 0 14px;
+  font-size: 12px; line-height: 1.7; color: var(--dim);
+}
+.la-add {
+  width: 100%; margin-top: 12px;
+  padding: 9px 10px;
+  border: 1px solid var(--hair-2); background: none; color: var(--dim);
+  font-family: var(--mono); font-size: 8.5px; letter-spacing: .12em;
+  transition: color .18s ease, border-color .18s ease, background .18s ease;
+}
+.la-add:hover, .la-add:focus-visible { border-color: var(--accent); color: var(--accent-ink); }
+.la-add.is-cta { border-color: var(--accent); color: var(--accent-ink); }
+.la-add.is-cta:hover, .la-add.is-cta:focus-visible { background: var(--accent); color: #050505; }
+
+/* ── 해석 작성 폼 ─────────────────────────────────────── */
+.la-form { display: flex; flex-direction: column; gap: 10px; }
+.la-fh { display: flex; align-items: baseline; gap: 8px; padding-bottom: 8px; border-bottom: 1px solid var(--hair); }
+.la-fr { font-family: var(--mono); font-size: 11px; letter-spacing: .08em; color: var(--accent-ink); }
+.la-fstep { margin-left: auto; display: inline-flex; gap: 4px; }
+.la-fstep button {
+  width: 22px; height: 22px;
+  border: 1px solid var(--hair-2); background: none; color: var(--dim);
+  font-family: var(--mono); font-size: 11px; line-height: 1;
+}
+.la-fstep button:hover, .la-fstep button:focus-visible { border-color: var(--accent); color: var(--accent-ink); }
+.la-cats { display: flex; flex-wrap: wrap; gap: 5px; }
+.la-chip {
+  padding: 4px 7px 3px;
+  border: 1px solid var(--hair-2); background: none;
+  font-family: var(--mono); font-size: 7.5px; letter-spacing: .06em; color: var(--dim);
+  transition: color .16s ease, border-color .16s ease, background .16s ease;
+}
+.la-chip:hover, .la-chip:focus-visible { color: var(--ink); border-color: var(--ink); }
+.la-chip.is-on { border-color: var(--accent); color: var(--accent-ink); background: rgba(255, 107, 19, .10); }
+.la-nick, .la-body, .la-pin {
+  width: 100%;
+  border: 1px solid var(--hair-2); background: var(--bg-2); color: var(--ink);
+  font-family: var(--sans); font-size: 12.5px; line-height: 1.6;
+  padding: 8px 9px;
+}
+.la-nick::placeholder, .la-body::placeholder, .la-pin::placeholder { color: var(--hair-2); }
+.la-nick:focus, .la-body:focus, .la-pin:focus { outline: 0; border-color: var(--accent); }
+.la-body { resize: vertical; min-height: 84px; }
+.la-fa { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.la-msg {
+  flex: 1 1 auto; min-width: 0;
+  font-size: 10.5px; line-height: 1.5; color: var(--dim);
+}
+.la-msg.is-bad { color: var(--tone-orange, #FF4800); }
+.la-cancel, .la-save, .la-pinok {
+  padding: 7px 11px 6px;
+  border: 1px solid var(--hair-2); background: none; color: var(--dim);
+  font-family: var(--mono); font-size: 8.5px; letter-spacing: .1em;
+}
+.la-cancel:hover, .la-cancel:focus-visible { color: var(--ink); border-color: var(--ink); }
+.la-save { border-color: var(--accent); color: var(--accent-ink); }
+.la-save:hover, .la-save:focus-visible { background: var(--accent); color: #050505; }
+.la-save[disabled] { opacity: .55; cursor: default; }
+
+/* ── 운영자 PIN ───────────────────────────────────────── */
+.la-opline { margin-top: 16px; padding-top: 10px; border-top: 1px solid var(--hair); }
+.la-optoggle {
+  border: 0; background: none; padding: 0;
+  font-family: var(--mono); font-size: 7.5px; letter-spacing: .16em; color: var(--hair-2);
+  text-transform: uppercase;
+}
+.la-optoggle:hover, .la-optoggle:focus-visible { color: var(--dim); }
+.la-op { margin-top: 16px; padding-top: 10px; border-top: 1px solid var(--hair); display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.la-op .la-pin { flex: 1 1 120px; width: auto; font-size: 11.5px; padding: 6px 8px; }
+.la-op .la-msg { flex: 1 1 100%; font-size: 10px; }
+.la-op.is-ok { justify-content: flex-start; }
+
+/* ── 해석 목록 ─────────────────────────────────────────── */
+.la-listhead {
+  display: flex; align-items: baseline; justify-content: space-between;
+  padding-bottom: 10px; margin-bottom: 12px;
+  border-bottom: 1px solid var(--ink);
+  font-family: var(--mono); font-size: 8px; letter-spacing: .16em; color: var(--dim);
+  text-transform: uppercase;
+}
+.la-listhead b { font-size: 12px; color: var(--accent-ink); letter-spacing: .02em; }
+.la-grp { margin-bottom: 14px; }
+.la-grp-t {
+  margin-bottom: 4px;
+  font-family: var(--mono); font-size: 8px; letter-spacing: .12em; color: var(--hair-2);
+  text-transform: uppercase;
+}
+.la-item {
+  display: grid; grid-template-columns: auto auto; align-items: baseline; gap: 5px 7px;
+  width: 100%; padding: 8px 0 7px;
+  border: 0; border-bottom: 1px solid var(--hair); background: none;
+  text-align: left;
+}
+.la-item:hover, .la-item:focus-visible { background: var(--la-card); }
+.la-item:focus-visible { outline: 1px solid var(--accent); outline-offset: 1px; }
+.la-itx {
+  grid-column: 1 / -1;
+  font-size: 11.5px; line-height: 1.5; color: var(--dim);
+  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+.la-item:hover .la-itx { color: var(--ink-2); }
+
+body[data-view="mobile"] .la-tx { font-size: 12px; line-height: 1.68; }
+body[data-view="mobile"] .la-item { grid-template-columns: auto auto; }
+
+/* ══════════════════════════════════════════════════════════════
+   v256p (#22727) · 해석을 달 수 있다는 걸 처음부터 보이게
+   해석이 하나도 없는 곡에서도 ① 트랙 머리에 `+ 해석 달기` 상시 버튼,
+   ② 가사 본문 맨 위 얇은 안내 1줄, ③ PC 줄 hover 끝의 은은한 `+`.
+   기존 톤(모서리 0·헤어라인·모노 라벨·#FF6B13 포인트)만 쓴다.
+   ══════════════════════════════════════════════════════════════ */
+
+/* ── ① 트랙 머리 — 제목·시간·↗ 옆 상시 버튼 ─────────────── */
+.ly-trkh .ly-trk-add {
+  flex: 0 0 auto; align-self: center;
+  display: inline-flex; align-items: center; gap: 3px;
+  height: 22px; padding: 0 7px 1px;
+  margin-left: 2px;
+  border: 1px solid var(--hair-2); background: none;
+  font-family: var(--mono); font-size: 8.5px; letter-spacing: .02em;
+  color: var(--dim); white-space: nowrap;
+  transition: background .18s ease, color .18s ease, border-color .18s ease;
+}
+.ly-trk-add > span { font-size: 10px; line-height: 1; margin-top: -1px; color: var(--accent-ink); transition: color .18s ease; }
+.ly-trk-add:hover, .ly-trk-add:focus-visible { background: var(--accent); border-color: var(--accent); color: #050505; }
+.ly-trk-add:hover > span, .ly-trk-add:focus-visible > span { color: #050505; }
+.ly-trk-add:focus-visible { outline: 1px solid var(--accent); outline-offset: 2px; }
+body[data-view="mobile"] .ly-trk-add { height: 21px; padding: 0 5px 1px; font-size: 8px; letter-spacing: 0; }
+
+/* ── ② 가사 본문 맨 위 안내 1줄 ─────────────────────────── */
+.ly-tx.has-hint { padding-top: 10px; }
+.ly-hint {
+  display: flex; align-items: center; gap: 7px;
+  margin: 0 0 13px;
+  font-family: var(--mono); font-size: 9px; letter-spacing: -.01em; line-height: 1.7;
+  color: var(--dim);
+}
+.ly-hint::before { content: ''; flex: 0 0 auto; width: 14px; height: 1px; background: var(--accent); opacity: .55; }
+.ly-hint-mb { display: none; }
+body[data-view="mobile"] .ly-tx.has-hint { padding-top: 9px; }
+body[data-view="mobile"] .ly-hint { margin-bottom: 11px; font-size: 8.5px; letter-spacing: -.01em; }
+body[data-view="mobile"] .ly-hint-pc { display: none; }
+body[data-view="mobile"] .ly-hint-mb { display: inline; }
+
+/* ── ③ PC — 줄 hover 끝의 `+` ──────────────────────────── */
+body[data-view="pc"] .ly-l { position: relative; }
+body[data-view="pc"] .ly-l::after {
+  content: '+';
+  position: absolute; top: 1px; right: -14px;
+  font-family: var(--mono); font-size: 10px; line-height: 1.9;
+  color: var(--accent-ink); opacity: 0;
+  transition: opacity .16s ease; pointer-events: none;
+}
+body[data-view="pc"] .ly-l:hover::after { opacity: .62; }
+@media (hover: none) { body[data-view="pc"] .ly-l::after { display: none; } }
+
+/* ══════════════════════════════════════════════════════════════
+   v256p (#22754) · 피처링 행에서 바로 가사·해석 열기
+   행 전체 링크는 투명한 a(.dg-frow-hit)가 덮고, `가사` 칩만 그 위에 선다.
+   기존 행 디자인(커버 44px·곡명·아티스트·연도·↗)은 그대로 둔다.
+   ══════════════════════════════════════════════════════════════ */
+.dg-frow-hit {
+  position: absolute; inset: 0; z-index: 1;
+  text-decoration: none; color: inherit;
+  -webkit-tap-highlight-color: transparent;
+}
+.dg-frow-hit:focus-visible { outline: 1px solid var(--accent); outline-offset: 2px; }
+.dg-frow-ly {
+  position: relative; z-index: 2;
+  flex: 0 0 auto;
+  padding: 3px 6px 2px;
+  border: 1px solid var(--hair-2); background: none;
+  font-family: var(--mono); font-size: 8px; letter-spacing: .08em;
+  color: var(--dim); white-space: nowrap;
+  transition: background .18s ease, color .18s ease, border-color .18s ease;
+}
+.dg-frow-ly:hover, .dg-frow-ly:focus-visible { background: var(--accent); border-color: var(--accent); color: #050505; }
+.dg-frow-ly:focus-visible { outline: 1px solid var(--accent); outline-offset: 2px; }
+.dg-frow-ly.is-off { border-color: transparent; color: var(--hair-2); cursor: default; }
+body[data-view="mobile"] .dg-frow-ly { padding: 3px 5px 2px; font-size: 7.5px; letter-spacing: .04em; }
+
+/* ── 가사 모달 — 피처링 한 곡 모드 ─────────────────────────── */
+/* v257p (#22917) — 피처링 모드도 앨범 모달과 같은 상단 전환 바를 쓴다(145곡 사이 이동).
+   수록곡 목록만 한 곡짜리라 숨긴다. */
+body.ly-feat .ly-albs { display: flex !important; }
+body[data-view="pc"].ly-feat .ly-main { grid-template-columns: minmax(0, 1fr); }
+body[data-view="pc"].ly-feat.la-on .ly-main { grid-template-columns: minmax(0, 1fr) 360px; }
+body.ly-feat .ly-nav { display: none !important; }
+
+/* ══════════════════════════════════════════════════════════════
+   v256p (#22780 · #22791) · 해석 패널 — 분류는 밑줄로, 글씨는 크게
+   ① 분류 칩·카드 라벨의 사각 박스 테두리를 없애고 밑줄만 남긴다
+      (선택된 칩 = 오렌지 밑줄). 02/03/04 섹션의 밑줄 톤과 같다.
+   ② 출처 입력칸(.la-src-in)을 폼에 필수로 둔다.
+   ③ 해석 본문 15px · 라벨/메타 12~13.5px · 입력/버튼 15px 안팎으로 올린다.
+   ══════════════════════════════════════════════════════════════ */
+
+/* ── ① 분류 — 박스 없이 밑줄 ─────────────────────────────── */
+.la-cat {
+  padding: 0 0 2px;
+  border: 0; border-bottom: 1px solid currentColor;
+  background: none !important;
+  font-size: 10px; letter-spacing: .04em;
+  opacity: .95;
+}
+.la-cat.c-punch { color: var(--accent-ink); }
+.la-cat.c-sample { color: var(--blue-ink); }
+.la-cat.c-homage { color: var(--tone-life); }
+.la-cat.c-behind { color: var(--dim); }
+.la-cats { gap: 14px; padding: 2px 0 4px; }
+.la-chip {
+  padding: 4px 1px 3px;
+  border: 0; border-bottom: 1px solid var(--hair-2);
+  background: none;
+  font-size: 10.5px; letter-spacing: .02em;
+}
+.la-chip:hover, .la-chip:focus-visible { color: var(--ink); border-bottom-color: var(--ink); }
+.la-chip.is-on { border-bottom-color: var(--accent); color: var(--accent-ink); background: none; }
+.la-chip:focus-visible { outline: 1px solid var(--accent); outline-offset: 3px; }
+
+/* ── ② 출처 입력 (URL 또는 텍스트 근거, 필수) ─────────────── */
+.la-src-in {
+  width: 100%;
+  border: 1px solid var(--hair-2); background: var(--bg-2); color: var(--ink);
+  font-family: var(--sans); font-size: 15px; line-height: 1.6;
+  padding: 10px 11px;
+}
+.la-src-in::placeholder { color: var(--hair-2); font-size: 13px; }
+.la-src-in:focus { outline: 0; border-color: var(--accent); }
+.la-src.is-text { cursor: default; border-bottom-style: dotted; }
+.la-src.is-text:hover { color: var(--dim); border-bottom-color: var(--hair-2); }
+
+/* ── ③ 글씨 크기 — PC 패널 ───────────────────────────────── */
+.la-pix { font-size: 9px; letter-spacing: .2em; }
+.la-ptt { font-size: 14.5px; }
+.la-px { width: 30px; height: 30px; font-size: 12px; }
+.la-ph { padding: 18px 18px 14px; }
+.la-pb { padding: 16px 18px 28px; }
+.la-vh { padding-bottom: 12px; margin-bottom: 14px; }
+.la-fk { font-size: 9.5px; letter-spacing: .16em; }
+.la-vt { font-size: 12.5px; }
+.la-ln { font-size: 10px; letter-spacing: .1em; }
+.la-tx { font-size: 15px; line-height: 1.7; margin-top: 10px; }
+.la-cf { font-size: 11.5px; gap: 10px; margin-top: 12px; }
+.la-src { font-size: 11px; }
+.la-up { font-size: 11px; padding: 4px 8px 3px; }
+.la-up b { font-size: 12px; }
+.la-del { font-size: 11px; }
+.la-card { padding: 14px 0 15px; }
+.la-empty { font-size: 14px; line-height: 1.7; }
+.la-add { font-size: 11.5px; letter-spacing: .1em; padding: 12px 10px; }
+.la-form { gap: 12px; }
+.la-fh { padding-bottom: 10px; }
+.la-fr { font-size: 13px; }
+.la-fstep button { width: 26px; height: 26px; font-size: 13px; }
+.la-nick, .la-body, .la-pin { font-size: 15px; padding: 10px 11px; }
+.la-nick::placeholder, .la-body::placeholder, .la-pin::placeholder { font-size: 13px; }
+.la-body { min-height: 104px; line-height: 1.65; }
+.la-msg { font-size: 12.5px; line-height: 1.55; }
+.la-cancel, .la-save, .la-pinok { font-size: 11.5px; letter-spacing: .08em; padding: 9px 13px 8px; }
+.la-op .la-pin { font-size: 14px; padding: 8px 9px; }
+.la-op .la-msg { font-size: 11.5px; }
+.la-optoggle { font-size: 11px; }
+.la-listhead { font-size: 9.5px; }
+.la-listhead b { font-size: 13.5px; }
+.la-grp-t { font-size: 9.5px; letter-spacing: .1em; }
+.la-itx { font-size: 13px; line-height: 1.55; }
+.la-item { padding: 10px 0 9px; }
+
+/* ── ③ 모바일 시트 — 더 답답하지 않게 ───────────────────── */
+body[data-view="mobile"] .la-tx { font-size: 15px; line-height: 1.7; }
+body[data-view="mobile"] .la-item .la-itx { font-size: 13px; }
+body[data-view="mobile"] .la-cat { font-size: 10px; }
+body[data-view="mobile"] .la-ln { font-size: 10px; }
+body[data-view="mobile"] .la-ph { padding: 13px 15px 10px; }
+body[data-view="mobile"] .la-ptt { font-size: 14.5px; }
+body[data-view="mobile"] .la-pb { padding: 14px 15px 22px; }
+body[data-view="mobile"] .la-empty { font-size: 14px; }
+body[data-view="mobile"] .la-add { font-size: 12px; padding: 12px 10px; }
+body[data-view="mobile"] .la-chip { font-size: 11px; }
+body[data-view="mobile"] .la-nick, body[data-view="mobile"] .la-body,
+body[data-view="mobile"] .la-src-in, body[data-view="mobile"] .la-pin { font-size: 15px; }
+body[data-view="mobile"] .la-cancel, body[data-view="mobile"] .la-save { font-size: 12px; padding: 10px 14px 9px; }
+body[data-view="mobile"] .la-msg { font-size: 12.5px; }
+body[data-view="mobile"] .la-cf { font-size: 11.5px; }
+body[data-view="mobile"] .la-up { font-size: 11px; }
+
+/* ══════════════════════════════════════════════════════════════
+   v257p (#22820 · #22859 · #22870) · 버튼·칩의 사각 박스를 걷는다
+   02 DISCOGRAPHY 의 SHELF / GRID / FEATURING 탭(v243)과 같은 문법 —
+   배경·테두리 없이 글자만 두고, 밑줄 하나로 상태를 말한다.
+   · 기본: 투명 밑줄 / hover: 헤어라인 밑줄 / 선택·주요 동작: 잉크·오렌지 밑줄
+   손대지 않은 것: `핵심 타임라인 펼치기`(01 큰 CTA) · `MOBILE | PC` 토글 ·
+   `접기 ↑` 플로팅 · 앨범 상세의 `가사 전체보기`/`트랙 보기`/`← 이전`·`다음 →`
+   (섹션의 주 동작 버튼) · 입력칸(input/textarea/select) · 모달 외곽 프레임.
+   ══════════════════════════════════════════════════════════════ */
+
+/* ── 가사 모달 머리 — `✕ ESC` 닫기 ───────────────────────── */
+.ly-close {
+  height: auto; padding: 0 0 5px; gap: 7px;
+  border: 0; border-bottom: 1px solid transparent; background: none;
+  color: var(--dim);
+  transition: color .18s ease, border-color .18s ease;
+}
+.ly-close:hover, .ly-close:focus-visible {
+  background: none; color: var(--ink); border-color: transparent;
+  border-bottom-color: var(--ink);
+}
+.ly-close em { opacity: .62; }
+
+/* ── 트랙 머리 — `↗` 유튜브 · `+ 해석 달기` ───────────────── */
+.ly-trk-a {
+  width: auto; height: auto;
+  display: inline-flex; align-items: center;
+  padding: 0 1px 2px;
+  border: 0; border-bottom: 1px solid transparent; background: none;
+  color: var(--dim); font-size: 11px; line-height: 1.2;
+  transition: color .18s ease, border-color .18s ease;
+}
+.ly-trk-a:hover, .ly-trk-a:focus-visible {
+  background: none; border-color: transparent;
+  border-bottom-color: var(--accent); color: var(--accent-ink);
+}
+.ly-trk-a:focus-visible { outline: 1px solid var(--accent); outline-offset: 2px; }
+
+.ly-trkh .ly-trk-add {
+  height: auto; padding: 0 0 2px; margin-left: 4px;
+  border: 0; border-bottom: 1px solid transparent; background: none;
+  font-family: var(--sans); font-size: 11px; letter-spacing: -.01em;
+  color: var(--dim);
+  transition: color .18s ease, border-color .18s ease;
+}
+.ly-trk-add > span { font-size: 12.5px; margin-top: 0; color: var(--accent-ink); }
+.ly-trk-add:hover, .ly-trk-add:focus-visible {
+  background: none; border-color: transparent;
+  border-bottom-color: var(--accent); color: var(--ink);
+}
+.ly-trk-add:hover > span, .ly-trk-add:focus-visible > span { color: var(--accent-ink); }
+.ly-trk-add:focus-visible { outline: 1px solid var(--accent); outline-offset: 2px; }
+
+/* ── 해석 패널 — `✕` 닫기 · `▲ N` 추천 ──────────────────── */
+.la-px {
+  width: auto; height: auto;
+  display: inline-flex; align-items: center;
+  padding: 0 1px 3px;
+  border: 0; border-bottom: 1px solid transparent; background: none;
+  color: var(--dim); font-size: 12px; line-height: 1.2;
+  transition: color .18s ease, border-color .18s ease;
+}
+.la-px:hover, .la-px:focus-visible {
+  background: none; border-color: transparent;
+  border-bottom-color: var(--ink); color: var(--ink);
+}
+.la-px:focus-visible { outline: 1px solid var(--accent); outline-offset: 2px; }
+
+.la-up {
+  padding: 0 0 2px;
+  border: 0; border-bottom: 1px solid transparent; background: none;
+  color: var(--dim);
+  transition: color .16s ease, border-color .16s ease;
+}
+.la-up:hover, .la-up:focus-visible {
+  border-color: transparent; border-bottom-color: var(--accent); color: var(--accent-ink);
+}
+.la-up.is-voted {
+  border-color: transparent; border-bottom-color: var(--accent);
+  color: var(--accent-ink); opacity: .7;
+}
+.la-up:focus-visible { outline: 1px solid var(--accent); outline-offset: 2px; }
+
+/* ── 패널 아래 큰 `+ 해석 달기` ───────────────────────────── */
+.la-add {
+  width: auto; display: inline-flex; align-items: baseline; gap: 6px;
+  margin-top: 14px; padding: 0 0 3px;
+  border: 0; border-bottom: 1px solid var(--hair-2); background: none;
+  font-family: var(--sans); font-size: 12.5px; letter-spacing: -.01em;
+  color: var(--ink-2);
+  transition: color .18s ease, border-color .18s ease;
+}
+.la-add:hover, .la-add:focus-visible {
+  background: none; border-color: transparent;
+  border-bottom-color: var(--accent); color: var(--accent-ink);
+}
+.la-add:focus-visible { outline: 1px solid var(--accent); outline-offset: 3px; }
+.la-add.is-cta { border-color: transparent; border-bottom-color: var(--accent); color: var(--accent-ink); }
+.la-add.is-cta:hover, .la-add.is-cta:focus-visible {
+  background: none; border-color: transparent; border-bottom-color: var(--accent);
+  color: var(--accent-ink);
+}
+
+/* ── 작성 폼 — `−`/`+` 줄 조절 · `취소` · `등록` ──────────── */
+.la-fstep { gap: 12px; }
+.la-fstep button {
+  width: auto; height: auto;
+  display: inline-flex; align-items: center; justify-content: center;
+  padding: 0 2px 2px;
+  border: 0; border-bottom: 1px solid transparent; background: none;
+  font-size: 12px; line-height: 1.2; color: var(--dim);
+  transition: color .16s ease, border-color .16s ease;
+}
+.la-fstep button:hover, .la-fstep button:focus-visible {
+  border-color: transparent; border-bottom-color: var(--accent); color: var(--accent-ink);
+}
+.la-fstep button:focus-visible { outline: 1px solid var(--accent); outline-offset: 2px; }
+
+.la-cancel, .la-save, .la-pinok {
+  padding: 0 0 3px;
+  border: 0; border-bottom: 1px solid transparent; background: none;
+  font-family: var(--sans); font-size: 12.5px; font-weight: 400; letter-spacing: -.01em;
+  color: var(--dim);
+  transition: color .16s ease, border-color .16s ease;
+}
+.la-cancel:hover, .la-cancel:focus-visible { color: var(--ink); border-bottom-color: var(--ink); }
+.la-save, .la-pinok {
+  color: var(--accent-ink); font-weight: 600; border-bottom-color: var(--accent);
+}
+.la-save:hover, .la-save:focus-visible,
+.la-pinok:hover, .la-pinok:focus-visible {
+  background: none; color: var(--accent-ink); border-color: transparent;
+  border-bottom-color: var(--accent);
+}
+.la-save[disabled] { opacity: .5; }
+.la-cancel:focus-visible, .la-save:focus-visible, .la-pinok:focus-visible {
+  outline: 1px solid var(--accent); outline-offset: 2px;
+}
+
+/* ── 수록곡 행의 `가사` 칩 · `↗` 원문 ─────────────────────── */
+.dg-tr-ly {
+  padding: 0 0 2px;
+  border: 0; border-bottom: 1px solid transparent; background: none;
+  font-family: var(--sans); font-size: 11px; letter-spacing: -.01em; text-transform: none;
+  color: var(--dim);
+  transition: color .18s ease, border-color .18s ease;
+}
+.dg-tr-ly:hover, .dg-tr-ly:focus-visible {
+  background: none; border-color: transparent;
+  border-bottom-color: var(--accent); color: var(--accent-ink);
+}
+.dg-tr-ly.is-off { border-color: transparent; color: var(--hair-2); }
+.dg-tr-a {
+  width: auto; height: auto;
+  display: inline-flex; align-items: center; justify-content: center;
+  padding: 0 1px 2px;
+  border: 0; border-bottom: 1px solid transparent; background: none;
+  font-size: 10px; color: var(--dim);
+  transition: color .18s ease, border-color .18s ease;
+}
+.dg-tr-a:hover {
+  background: none; border-color: transparent;
+  border-bottom-color: var(--accent); color: var(--accent-ink);
+}
+.dg-tr-a.is-off, .dg-tr-a.is-off:hover {
+  background: none; border-color: transparent; color: var(--hair-2);
+}
+body[data-view="pc"] .dg-ms-tr .dg-tr-ly { padding: 0 0 3px; font-size: 12px; }
+body[data-view="pc"] .dg-ms-tr .dg-tr-a { width: auto; height: auto; font-size: 12px; }
+
+/* ── FEATURING 행의 `가사` 칩 ─────────────────────────────── */
+.dg-frow-ly {
+  padding: 0 0 2px;
+  border: 0; border-bottom: 1px solid transparent; background: none;
+  font-family: var(--sans); font-size: 10.5px; letter-spacing: -.01em;
+  color: var(--dim);
+  transition: color .18s ease, border-color .18s ease;
+}
+.dg-frow-ly:hover, .dg-frow-ly:focus-visible {
+  background: none; border-color: transparent;
+  border-bottom-color: var(--accent); color: var(--accent-ink);
+}
+.dg-frow-ly.is-off { border-color: transparent; color: var(--hair-2); }
+.dg-frow-ly:focus-visible { outline: 1px solid var(--accent); outline-offset: 3px; }
+
+/* ── 모바일 — 같은 밑줄 문법, 크기만 손바닥에 맞게 ─────────── */
+body[data-view="mobile"] .ly-close { height: auto; padding: 0 0 4px; }
+body[data-view="mobile"] .ly-trk-add { height: auto; padding: 0 0 2px; font-size: 10.5px; letter-spacing: -.01em; }
+body[data-view="mobile"] .ly-trk-add > span { font-size: 12px; }
+body[data-view="mobile"] .la-add { font-size: 12.5px; padding: 0 0 3px; }
+body[data-view="mobile"] .la-cancel, body[data-view="mobile"] .la-save { font-size: 13px; padding: 0 0 3px; }
+body[data-view="mobile"] .la-up { font-size: 11px; padding: 0 0 2px; }
+body[data-view="mobile"] .dg-frow-ly { padding: 0 0 2px; font-size: 10px; letter-spacing: -.01em; }
+body[data-view="mobile"] .dg-tr-ly { font-size: 10.5px; }
+
+/* ── `×` 닫기 · 모드 전환 (#22928) ─────────────────────────── */
+.ly-mode {
+  flex: 0 0 auto; align-self: flex-start;
+  display: inline-flex; align-items: center;
+  padding: 0 0 4px; margin-right: 6px;
+  border: 0; border-bottom: 1px solid transparent; background: none;
+  font-family: var(--mono); font-size: 8.5px; letter-spacing: .14em;
+  color: var(--dim); white-space: nowrap;
+  transition: color .18s ease, border-color .18s ease;
+}
+.ly-mode:hover, .ly-mode:focus-visible {
+  color: var(--accent-ink); border-bottom-color: var(--accent);
+}
+.ly-mode:focus-visible { outline: 1px solid var(--accent); outline-offset: 2px; }
+
+/* 닫기 `✕ ESC` — 박스 없이, 글자만 크게 */
+.ly-close span { font-size: 17px; line-height: 1; }
+.ly-close { font-size: 10.5px; letter-spacing: .14em; }
+.ly-close em { font-size: 8.5px; }
+
+body[data-view="mobile"] .ly-mode { font-size: 8px; letter-spacing: .1em; padding: 0 0 3px; margin-right: 2px; }
+body[data-view="mobile"] .ly-close span { font-size: 19px; }
+body[data-view="mobile"] .la-px { font-size: 17px; padding: 0 2px 4px; }
+.la-px { font-size: 15px; padding: 0 2px 4px; }
+
+/* ── v257p (#22870) — PC 가사 줄 hover `+` 를 한 뼘 키운다 ──── */
+@media (hover: hover) {
+  body[data-view="pc"] .ly-l::after {
+    top: 3px; right: -20px;
+    font-size: 17px; font-weight: 600; line-height: 1.1;
+    opacity: 0;
+  }
+  body[data-view="pc"] .ly-l:hover::after { opacity: .82; }
+}
+
+/* ══════════════════════════════════════════════════════════════
+   v257p (#22901) · 벌스·코러스 사이를 띄운다
+   `[Verse 1]`·`[Hook]` 처럼 대괄호로만 된 줄은 구간 머리로 보고 위를 넉넉히
+   띄우고 모노 라벨로 죽인다. 빈 줄(.is-gap)도 높이를 조금 더 준다.
+   ══════════════════════════════════════════════════════════════ */
+.ly-l.is-sec {
+  margin-top: 28px; margin-bottom: 3px;
+  font-family: var(--mono); font-size: 10.5px; letter-spacing: .16em;
+  color: var(--dim); text-transform: uppercase;
+  line-height: 1.5;
+}
+.ly-l.is-sec:first-child { margin-top: 2px; }
+.ly-l.is-sec.has-an { color: var(--ink-2); }
+.ly-l.is-gap { margin: 6px 0; }
+body[data-view="mobile"] .ly-l.is-sec { margin-top: 22px; font-size: 9.5px; letter-spacing: .12em; }
+body[data-view="mobile"] .ly-l.is-gap { margin: 5px 0; }
+
+/* ══════════════════════════════════════════════════════════════
+   v257p (#22939) · 전환 바의 드롭다운은 움직이지 않는다
+   이전/다음 제목 길이가 달라질 때마다 가운데가 좌우로 흔들리던 것을
+   `minmax(0,1fr) auto minmax(0,1fr)` 세 칸 그리드로 고정한다.
+   ══════════════════════════════════════════════════════════════ */
+.ly-albs {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  column-gap: 10px;
+}
+.ly-albs .ly-albbtn { min-width: 0; }
+.ly-albs .ly-albbtn.is-prev { justify-self: start; overflow: hidden; }
+.ly-albs .ly-albbtn.is-next { justify-self: end; overflow: hidden; }
+.ly-albs .ly-albbtn .t { flex: 0 1 auto; min-width: 0; max-width: 168px; }
+.ly-albs .ly-albsel {
+  flex: 0 0 auto;
+  justify-self: center;
+  justify-content: center;
+  width: auto;
+  max-width: 100%;
+}
+.ly-albs .ly-albsel .selwrap { max-width: min(100%, 380px); }
+
+body[data-view="mobile"] .ly-albs {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  column-gap: 4px;
+}
+body[data-view="mobile"] .ly-albs .ly-albbtn { overflow: hidden; }
+
+/* ── v257p (#22950) — 추천은 다시 눌러 취소할 수 있다 ─────── */
+.la-up { cursor: pointer; }
+.la-up.is-voted {
+  border-color: transparent; border-bottom-color: var(--accent);
+  color: var(--accent-ink); opacity: 1;
+}
+.la-up.is-voted b { color: var(--accent-ink); }
+.la-up.is-voted:hover, .la-up.is-voted:focus-visible {
+  border-bottom-color: var(--ink); color: var(--ink); opacity: 1;
+}
+.la-up.is-busy { opacity: .55; cursor: default; }
+.la-up.is-busy:hover { border-bottom-color: var(--accent); }
+
+/* ── v257p (#22961) — 원곡자·발매일은 제목 아래 왼쪽으로 ──── */
+.ly-sub { text-align: left; }
+
+/* ── v257p (#22985) — `해석 N개` 버튼과 앨범 해석 목록 ─────── */
+.ly-count { font-size: 10px; letter-spacing: .12em; height: 38px; }
+.ly-count b { font-size: 14px; padding: 0 3px; }
+body[data-view="mobile"] .ly-count { font-size: 9px; height: 32px; }
+body[data-view="mobile"] .ly-count b { font-size: 13px; }
+
+/* 곡 제목 — 한 단계 키우고 또렷하게 */
+.la-grp-t {
+  margin-bottom: 6px;
+  font-family: var(--sans); font-size: 14px; font-weight: 600;
+  letter-spacing: -.015em; color: #FFFFFF; text-transform: none;
+}
+body[data-theme="light"] .la-grp-t { color: var(--ink); }
+body[data-view="mobile"] .la-grp-t { font-size: 13.5px; }
+
+/* 행 — 구간 왼쪽, 분류 오른쪽 끝 */
+.la-item { grid-template-columns: auto minmax(0, 1fr) auto; column-gap: 6px; }
+.la-item .la-ln { grid-column: 1; }
+.la-item .la-cat { grid-column: 3; justify-self: end; }
+.la-item .la-itx { grid-column: 1 / -1; }
+body[data-view="mobile"] .la-item { grid-template-columns: auto minmax(0, 1fr) auto; }
