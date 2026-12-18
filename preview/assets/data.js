@@ -6573,40 +6573,6 @@ window.ARCHIVE = {
       "isSource": true
     },
     {
-      "id": "L145",
-      "cat": "performance",
-      "catKo": "공연·라이브",
-      "catEn": "STAGE",
-      "title": "20230405 저스디스 (JUSTHIS) | 망포고등학교 미니축제 (11:00)",
-      "quote": "",
-      "summary": "2023 망포고 프리페스티벌 무대. 사담 · SUN GOES DOWN · 찢어졌다 붙었다 다시 · 너의 모든 순간 · 빡 · VVS.",
-      "channel": "JUSTHIS Archive",
-      "date": "2023-04-05",
-      "ts": "",
-      "url": "https://www.youtube.com/watch?v=jsVhvGF5XeE",
-      "type": "live_performance",
-      "ev": "원문 출처",
-      "n": "358",
-      "isSource": true
-    },
-    {
-      "id": "L146",
-      "cat": "performance",
-      "catKo": "공연·라이브",
-      "catEn": "STAGE",
-      "title": "저스디스 (JUSTHIS) - Re: Tired. (2022 LIVE Ver.) (8:21)",
-      "quote": "",
-      "summary": "Gone · Omen 2곡 라이브.",
-      "channel": "JUSTHIS Archive",
-      "date": "2022-12-22",
-      "ts": "",
-      "url": "https://www.youtube.com/watch?v=oEnscUzs1dg",
-      "type": "live_performance",
-      "ev": "원문 출처",
-      "n": "359",
-      "isSource": true
-    },
-    {
       "id": "L147",
       "cat": "performance",
       "catKo": "공연·라이브",
@@ -6620,7 +6586,7 @@ window.ARCHIVE = {
       "url": "https://www.youtube.com/watch?v=KngcWF3uHos",
       "type": "live_performance",
       "ev": "원문 출처",
-      "n": "360",
+      "n": "358",
       "isSource": true
     },
     {
@@ -6637,7 +6603,7 @@ window.ARCHIVE = {
       "url": "https://www.youtube.com/watch?v=MMgUzQYH8pA",
       "type": "",
       "ev": "원문 출처",
-      "n": "361",
+      "n": "359",
       "isSource": true
     },
     {
@@ -6654,7 +6620,7 @@ window.ARCHIVE = {
       "url": "https://www.youtube.com/watch?v=xjyaZlo66ls",
       "type": "",
       "ev": "원문 출처",
-      "n": "362",
+      "n": "360",
       "isSource": true
     },
     {
@@ -6671,24 +6637,7 @@ window.ARCHIVE = {
       "url": "https://www.youtube.com/watch?v=lLmNCOEilGE",
       "type": "show",
       "ev": "원문 출처",
-      "n": "363",
-      "isSource": true
-    },
-    {
-      "id": "L151",
-      "cat": "interview",
-      "catKo": "인터뷰",
-      "catEn": "INTERVIEW",
-      "title": "\"한국 힙합씬은 '괴랄한 시점'에 와있어요.\" | [NEWSLETTER] 저스디스 (9:10)",
-      "quote": "",
-      "summary": "그루블린 전속계약 이후 첫 인터뷰. 인디고뮤직과의 이별, 변화, 《L.I.T.》 소문, NEXT.",
-      "channel": "엘이맥 / LEmag",
-      "date": "2022-09-27",
-      "ts": "",
-      "url": "https://www.youtube.com/watch?v=XLkvMxuBE0A",
-      "type": "interview",
-      "ev": "원문 출처",
-      "n": "364",
+      "n": "361",
       "isSource": true
     },
     {
@@ -6705,7 +6654,7 @@ window.ARCHIVE = {
       "url": "https://www.youtube.com/watch?v=KWMa2usOyow",
       "type": "interview",
       "ev": "원문 출처",
-      "n": "365",
+      "n": "362",
       "isSource": true
     },
     {
@@ -6722,7 +6671,7 @@ window.ARCHIVE = {
       "url": "https://www.youtube.com/watch?v=KJJRXBRUatQ",
       "type": "show",
       "ev": "원문 출처",
-      "n": "366",
+      "n": "363",
       "isSource": true
     },
     {
@@ -6739,7 +6688,7 @@ window.ARCHIVE = {
       "url": "https://www.youtube.com/watch?v=F100MwXC6oY",
       "type": "show",
       "ev": "원문 출처",
-      "n": "367",
+      "n": "364",
       "isSource": true
     },
     {
@@ -6756,7 +6705,7 @@ window.ARCHIVE = {
       "url": "https://www.youtube.com/watch?v=cCd291mjuw0",
       "type": "show",
       "ev": "원문 출처",
-      "n": "368",
+      "n": "365",
       "isSource": true
     },
     {
@@ -6773,7 +6722,7 @@ window.ARCHIVE = {
       "url": "https://www.youtube.com/watch?v=KIxgXpXErbM",
       "type": "live_performance",
       "ev": "원문 출처",
-      "n": "369",
+      "n": "366",
       "isSource": true
     },
     {
@@ -6790,7 +6739,7 @@ window.ARCHIVE = {
       "url": "https://www.youtube.com/watch?v=DsPeHYKGOpI&t=15s",
       "type": "",
       "ev": "자막 확인",
-      "n": "370"
+      "n": "367"
     },
     {
       "id": "Q53",
@@ -6806,7 +6755,7 @@ window.ARCHIVE = {
       "url": "https://www.youtube.com/watch?v=qF7eRFlUZUM&t=27s",
       "type": "",
       "ev": "자막 확인",
-      "n": "371"
+      "n": "368"
     },
     {
       "id": "Q54",
@@ -6822,7 +6771,7 @@ window.ARCHIVE = {
       "url": "https://www.youtube.com/watch?v=qF7eRFlUZUM&t=53s",
       "type": "",
       "ev": "자막 확인",
-      "n": "372"
+      "n": "369"
     },
     {
       "id": "OA12",
@@ -6838,7 +6787,7 @@ window.ARCHIVE = {
       "url": "https://www.youtube.com/watch?v=dt4YDkOxv8U&t=17s",
       "type": "",
       "ev": "자막 확인",
-      "n": "373"
+      "n": "370"
     },
     {
       "id": "OA13",
@@ -6854,7 +6803,7 @@ window.ARCHIVE = {
       "url": "https://www.youtube.com/watch?v=ixevAvmzhHA&t=20s",
       "type": "",
       "ev": "자막 확인",
-      "n": "374"
+      "n": "371"
     },
     {
       "id": "OA14",
@@ -6870,7 +6819,7 @@ window.ARCHIVE = {
       "url": "https://www.youtube.com/watch?v=vRBlokIBzgU",
       "type": "",
       "ev": "설명·자막 확인",
-      "n": "375"
+      "n": "372"
     },
     {
       "id": "L157",
@@ -6886,7 +6835,7 @@ window.ARCHIVE = {
       "url": "https://www.youtube.com/watch?v=Gx_NGxF-r58&t=54s",
       "type": "live_performance",
       "ev": "자막·설명 확인",
-      "n": "376"
+      "n": "373"
     },
     {
       "id": "L158",
@@ -6902,7 +6851,7 @@ window.ARCHIVE = {
       "url": "https://www.youtube.com/watch?v=GY_BDblq43I&t=608s",
       "type": "live_performance",
       "ev": "설명·챕터 확인",
-      "n": "377"
+      "n": "374"
     },
     {
       "id": "L159",
@@ -6918,7 +6867,7 @@ window.ARCHIVE = {
       "url": "https://www.youtube.com/watch?v=DsPeHYKGOpI",
       "type": "live_performance",
       "ev": "원문 출처",
-      "n": "378",
+      "n": "375",
       "isSource": true
     },
     {
@@ -6935,7 +6884,7 @@ window.ARCHIVE = {
       "url": "https://www.youtube.com/watch?v=qF7eRFlUZUM",
       "type": "",
       "ev": "원문 출처",
-      "n": "379",
+      "n": "376",
       "isSource": true
     },
     {
@@ -6952,7 +6901,7 @@ window.ARCHIVE = {
       "url": "https://www.youtube.com/watch?v=dt4YDkOxv8U",
       "type": "",
       "ev": "원문 출처",
-      "n": "380",
+      "n": "377",
       "isSource": true
     },
     {
@@ -6969,41 +6918,7 @@ window.ARCHIVE = {
       "url": "https://www.youtube.com/watch?v=ixevAvmzhHA",
       "type": "",
       "ev": "원문 출처",
-      "n": "381",
-      "isSource": true
-    },
-    {
-      "id": "L163",
-      "cat": "offair",
-      "catKo": "비공식·여담",
-      "catEn": "OFF-AIR",
-      "title": "퇴근길에 사인해주는 대허승 (0:37)",
-      "quote": "",
-      "summary": "힙플페 퇴근길 팬 사인 클립.",
-      "channel": "JUSTHIS Archive",
-      "date": "2026-05-02",
-      "ts": "",
-      "url": "https://www.youtube.com/watch?v=vRBlokIBzgU",
-      "type": "",
-      "ev": "원문 출처",
-      "n": "382",
-      "isSource": true
-    },
-    {
-      "id": "L164",
-      "cat": "performance",
-      "catKo": "공연·라이브",
-      "catEn": "STAGE",
-      "title": "Everybody Say Moon Swings (1:12)",
-      "quote": "",
-      "summary": "힙플페 무대 'Everybody Say Moon Swings' 구호 클립.",
-      "channel": "JUSTHIS Archive",
-      "date": "2026-05-02",
-      "ts": "",
-      "url": "https://www.youtube.com/watch?v=Gx_NGxF-r58",
-      "type": "live_performance",
-      "ev": "원문 출처",
-      "n": "383",
+      "n": "378",
       "isSource": true
     },
     {
@@ -7020,7 +6935,7 @@ window.ARCHIVE = {
       "url": "https://www.youtube.com/watch?v=GY_BDblq43I",
       "type": "live_performance",
       "ev": "원문 출처",
-      "n": "384",
+      "n": "379",
       "isSource": true
     },
     {
@@ -7037,7 +6952,7 @@ window.ARCHIVE = {
       "url": "https://www.youtube.com/watch?v=parref7i0mI",
       "type": "",
       "ev": "원문 출처",
-      "n": "385",
+      "n": "380",
       "isSource": true
     },
     {
@@ -7054,7 +6969,7 @@ window.ARCHIVE = {
       "url": "https://www.youtube.com/watch?v=pY2hR1sUc0Q",
       "type": "concert",
       "ev": "원문 출처",
-      "n": "386",
+      "n": "381",
       "isSource": true
     },
     {
@@ -7071,7 +6986,7 @@ window.ARCHIVE = {
       "url": "https://www.youtube.com/watch?v=i1SNdd3zVns&t=213s",
       "type": "show",
       "ev": "자막 확인",
-      "n": "387"
+      "n": "382"
     },
     {
       "id": "L169",
@@ -7087,7 +7002,7 @@ window.ARCHIVE = {
       "url": "https://www.youtube.com/watch?v=i1SNdd3zVns&t=252s",
       "type": "show",
       "ev": "자막 확인",
-      "n": "388"
+      "n": "383"
     },
     {
       "id": "L170",
@@ -7103,7 +7018,7 @@ window.ARCHIVE = {
       "url": "https://www.youtube.com/watch?v=i1SNdd3zVns&t=377s",
       "type": "show",
       "ev": "자막 확인",
-      "n": "389"
+      "n": "384"
     },
     {
       "id": "L171",
@@ -7119,7 +7034,7 @@ window.ARCHIVE = {
       "url": "https://www.youtube.com/watch?v=i1SNdd3zVns&t=489s",
       "type": "show",
       "ev": "자막 확인",
-      "n": "390"
+      "n": "385"
     },
     {
       "id": "L172",
@@ -7135,7 +7050,7 @@ window.ARCHIVE = {
       "url": "https://www.youtube.com/watch?v=i1SNdd3zVns&t=626s",
       "type": "show",
       "ev": "자막 확인",
-      "n": "391"
+      "n": "386"
     },
     {
       "id": "L173",
@@ -7151,7 +7066,7 @@ window.ARCHIVE = {
       "url": "https://www.youtube.com/watch?v=i1SNdd3zVns&t=884s",
       "type": "show",
       "ev": "자막 확인",
-      "n": "392"
+      "n": "387"
     },
     {
       "id": "L174",
@@ -7167,7 +7082,7 @@ window.ARCHIVE = {
       "url": "https://www.youtube.com/watch?v=i1SNdd3zVns&t=1172s",
       "type": "show",
       "ev": "자막 확인",
-      "n": "393"
+      "n": "388"
     },
     {
       "id": "L175",
@@ -7183,7 +7098,7 @@ window.ARCHIVE = {
       "url": "https://www.youtube.com/watch?v=i1SNdd3zVns&t=1254s",
       "type": "show",
       "ev": "자막 확인",
-      "n": "394"
+      "n": "389"
     },
     {
       "id": "L176",
@@ -7199,7 +7114,7 @@ window.ARCHIVE = {
       "url": "https://www.youtube.com/watch?v=3ED3eewEscc&t=197s",
       "type": "show",
       "ev": "자막 확인",
-      "n": "395"
+      "n": "390"
     },
     {
       "id": "L177",
@@ -7215,7 +7130,7 @@ window.ARCHIVE = {
       "url": "https://www.youtube.com/watch?v=3ED3eewEscc&t=273s",
       "type": "show",
       "ev": "자막 확인",
-      "n": "396"
+      "n": "391"
     },
     {
       "id": "L178",
@@ -7231,7 +7146,7 @@ window.ARCHIVE = {
       "url": "https://www.youtube.com/watch?v=3ED3eewEscc&t=591s",
       "type": "show",
       "ev": "자막 확인",
-      "n": "397"
+      "n": "392"
     },
     {
       "id": "L179",
@@ -7247,7 +7162,7 @@ window.ARCHIVE = {
       "url": "https://www.youtube.com/watch?v=FqcKZMpHofo&t=210s",
       "type": "show",
       "ev": "자막 확인",
-      "n": "398"
+      "n": "393"
     },
     {
       "id": "L180",
@@ -7263,7 +7178,7 @@ window.ARCHIVE = {
       "url": "https://www.youtube.com/watch?v=FqcKZMpHofo&t=785s",
       "type": "show",
       "ev": "자막 확인",
-      "n": "399"
+      "n": "394"
     },
     {
       "id": "L181",
@@ -7279,7 +7194,7 @@ window.ARCHIVE = {
       "url": "https://www.youtube.com/watch?v=FqcKZMpHofo&t=1160s",
       "type": "show",
       "ev": "자막 확인",
-      "n": "400"
+      "n": "395"
     },
     {
       "id": "L182",
@@ -7295,7 +7210,7 @@ window.ARCHIVE = {
       "url": "https://www.youtube.com/watch?v=RfRq5R85CFs&t=2273s",
       "type": "show",
       "ev": "자막 확인",
-      "n": "401"
+      "n": "396"
     },
     {
       "id": "L183",
@@ -7311,7 +7226,7 @@ window.ARCHIVE = {
       "url": "https://www.youtube.com/watch?v=RfRq5R85CFs&t=2321s",
       "type": "show",
       "ev": "자막 확인",
-      "n": "402"
+      "n": "397"
     },
     {
       "id": "L184",
@@ -7327,7 +7242,7 @@ window.ARCHIVE = {
       "url": "https://www.youtube.com/watch?v=0K2XMJ8gnBs&t=284s",
       "type": "interview",
       "ev": "자막 확인",
-      "n": "403"
+      "n": "398"
     },
     {
       "id": "L185",
@@ -7343,7 +7258,7 @@ window.ARCHIVE = {
       "url": "https://www.youtube.com/watch?v=0K2XMJ8gnBs&t=370s",
       "type": "interview",
       "ev": "자막 확인",
-      "n": "404"
+      "n": "399"
     },
     {
       "id": "L186",
@@ -7359,7 +7274,7 @@ window.ARCHIVE = {
       "url": "https://www.youtube.com/watch?v=0K2XMJ8gnBs&t=464s",
       "type": "interview",
       "ev": "자막 확인",
-      "n": "405"
+      "n": "400"
     },
     {
       "id": "L187",
@@ -7375,7 +7290,7 @@ window.ARCHIVE = {
       "url": "https://www.youtube.com/watch?v=0K2XMJ8gnBs&t=1565s",
       "type": "interview",
       "ev": "자막 확인",
-      "n": "406"
+      "n": "401"
     },
     {
       "id": "L188",
@@ -7391,7 +7306,7 @@ window.ARCHIVE = {
       "url": "https://www.youtube.com/watch?v=0K2XMJ8gnBs&t=2832s",
       "type": "interview",
       "ev": "자막 확인",
-      "n": "407"
+      "n": "402"
     },
     {
       "id": "L189",
@@ -7407,7 +7322,7 @@ window.ARCHIVE = {
       "url": "https://www.youtube.com/watch?v=0K2XMJ8gnBs&t=3073s",
       "type": "interview",
       "ev": "자막 확인",
-      "n": "408"
+      "n": "403"
     },
     {
       "id": "L190",
@@ -7423,7 +7338,7 @@ window.ARCHIVE = {
       "url": "https://www.youtube.com/watch?v=0K2XMJ8gnBs&t=3233s",
       "type": "interview",
       "ev": "자막 확인",
-      "n": "409"
+      "n": "404"
     },
     {
       "id": "L191",
@@ -7439,7 +7354,7 @@ window.ARCHIVE = {
       "url": "https://www.youtube.com/watch?v=XLkvMxuBE0A&t=158s",
       "type": "interview",
       "ev": "자막 확인",
-      "n": "410"
+      "n": "405"
     },
     {
       "id": "L192",
@@ -7455,7 +7370,7 @@ window.ARCHIVE = {
       "url": "https://www.youtube.com/watch?v=XLkvMxuBE0A&t=229s",
       "type": "interview",
       "ev": "자막 확인",
-      "n": "411"
+      "n": "406"
     },
     {
       "id": "L193",
@@ -7471,7 +7386,7 @@ window.ARCHIVE = {
       "url": "https://www.youtube.com/watch?v=XLkvMxuBE0A&t=373s",
       "type": "interview",
       "ev": "자막 확인",
-      "n": "412"
+      "n": "407"
     },
     {
       "id": "L194",
@@ -7487,7 +7402,7 @@ window.ARCHIVE = {
       "url": "https://www.youtube.com/watch?v=XLkvMxuBE0A&t=527s",
       "type": "interview",
       "ev": "자막 확인",
-      "n": "413"
+      "n": "408"
     },
     {
       "id": "L195",
@@ -7503,7 +7418,7 @@ window.ARCHIVE = {
       "url": "https://www.youtube.com/watch?v=xfhS4bBz9pA&t=438s",
       "type": "interview",
       "ev": "자막 확인",
-      "n": "414"
+      "n": "409"
     },
     {
       "id": "L196",
@@ -7519,7 +7434,7 @@ window.ARCHIVE = {
       "url": "https://www.youtube.com/watch?v=xfhS4bBz9pA&t=453s",
       "type": "interview",
       "ev": "자막 확인",
-      "n": "415"
+      "n": "410"
     },
     {
       "id": "L197",
@@ -7535,7 +7450,7 @@ window.ARCHIVE = {
       "url": "https://www.youtube.com/watch?v=xfhS4bBz9pA&t=903s",
       "type": "interview",
       "ev": "자막 확인",
-      "n": "416"
+      "n": "411"
     },
     {
       "id": "L198",
@@ -7551,7 +7466,7 @@ window.ARCHIVE = {
       "url": "https://www.youtube.com/watch?v=xfhS4bBz9pA&t=1381s",
       "type": "interview",
       "ev": "자막 확인",
-      "n": "417"
+      "n": "412"
     },
     {
       "id": "L199",
@@ -7567,7 +7482,7 @@ window.ARCHIVE = {
       "url": "https://www.youtube.com/watch?v=xfhS4bBz9pA&t=1514s",
       "type": "interview",
       "ev": "자막 확인",
-      "n": "418"
+      "n": "413"
     },
     {
       "id": "L200",
@@ -7583,7 +7498,7 @@ window.ARCHIVE = {
       "url": "https://www.youtube.com/watch?v=xfhS4bBz9pA&t=1680s",
       "type": "interview",
       "ev": "자막 확인",
-      "n": "419"
+      "n": "414"
     },
     {
       "id": "L201",
@@ -7599,7 +7514,7 @@ window.ARCHIVE = {
       "url": "https://www.youtube.com/watch?v=xfhS4bBz9pA&t=2518s",
       "type": "interview",
       "ev": "자막 확인",
-      "n": "420"
+      "n": "415"
     },
     {
       "id": "L202",
@@ -7615,7 +7530,7 @@ window.ARCHIVE = {
       "url": "https://www.youtube.com/watch?v=xfhS4bBz9pA&t=3935s",
       "type": "interview",
       "ev": "자막 확인",
-      "n": "421"
+      "n": "416"
     },
     {
       "id": "L203",
@@ -7631,7 +7546,7 @@ window.ARCHIVE = {
       "url": "https://www.youtube.com/watch?v=xfhS4bBz9pA&t=4128s",
       "type": "interview",
       "ev": "자막 확인",
-      "n": "422"
+      "n": "417"
     },
     {
       "id": "L204",
@@ -7647,7 +7562,7 @@ window.ARCHIVE = {
       "url": "https://www.youtube.com/watch?v=xfhS4bBz9pA&t=4373s",
       "type": "interview",
       "ev": "자막 확인",
-      "n": "423"
+      "n": "418"
     },
     {
       "id": "L205",
@@ -7663,7 +7578,7 @@ window.ARCHIVE = {
       "url": "https://www.youtube.com/watch?v=VrVDYH5qSW4&t=154s",
       "type": "interview",
       "ev": "자막 확인",
-      "n": "424"
+      "n": "419"
     },
     {
       "id": "L206",
@@ -7679,7 +7594,7 @@ window.ARCHIVE = {
       "url": "https://www.youtube.com/watch?v=VrVDYH5qSW4&t=210s",
       "type": "interview",
       "ev": "자막 확인",
-      "n": "425"
+      "n": "420"
     },
     {
       "id": "L207",
@@ -7695,7 +7610,7 @@ window.ARCHIVE = {
       "url": "https://www.youtube.com/watch?v=VrVDYH5qSW4&t=262s",
       "type": "interview",
       "ev": "자막 확인",
-      "n": "426"
+      "n": "421"
     },
     {
       "id": "L208",
@@ -7711,7 +7626,7 @@ window.ARCHIVE = {
       "url": "https://www.youtube.com/watch?v=aEpmtFwL_no&t=18s",
       "type": "interview",
       "ev": "자막 확인",
-      "n": "427"
+      "n": "422"
     },
     {
       "id": "L209",
@@ -7727,7 +7642,7 @@ window.ARCHIVE = {
       "url": "https://www.youtube.com/watch?v=aEpmtFwL_no&t=111s",
       "type": "interview",
       "ev": "자막 확인",
-      "n": "428"
+      "n": "423"
     },
     {
       "id": "L210",
@@ -7743,7 +7658,7 @@ window.ARCHIVE = {
       "url": "https://www.youtube.com/watch?v=sywft3BVVM0&t=134s",
       "type": "interview",
       "ev": "자막 확인",
-      "n": "429"
+      "n": "424"
     },
     {
       "id": "L211",
@@ -7759,7 +7674,7 @@ window.ARCHIVE = {
       "url": "https://www.youtube.com/watch?v=K6vc1WmqxMI&t=149s",
       "type": "interview",
       "ev": "자막 확인",
-      "n": "430"
+      "n": "425"
     },
     {
       "id": "L212",
@@ -7775,7 +7690,7 @@ window.ARCHIVE = {
       "url": "https://www.youtube.com/watch?v=K6vc1WmqxMI&t=475s",
       "type": "interview",
       "ev": "자막 확인",
-      "n": "431"
+      "n": "426"
     },
     {
       "id": "L213",
@@ -7791,7 +7706,7 @@ window.ARCHIVE = {
       "url": "https://www.youtube.com/watch?v=K6vc1WmqxMI&t=585s",
       "type": "interview",
       "ev": "자막 확인",
-      "n": "432"
+      "n": "427"
     },
     {
       "id": "L214",
@@ -7807,7 +7722,7 @@ window.ARCHIVE = {
       "url": "https://www.youtube.com/watch?v=tcuHzojqJ04&t=169s",
       "type": "interview",
       "ev": "자막 확인",
-      "n": "433"
+      "n": "428"
     },
     {
       "id": "L215",
@@ -7823,7 +7738,7 @@ window.ARCHIVE = {
       "url": "https://www.youtube.com/watch?v=tcuHzojqJ04&t=215s",
       "type": "interview",
       "ev": "자막 확인",
-      "n": "434"
+      "n": "429"
     },
     {
       "id": "L216",
@@ -7839,7 +7754,7 @@ window.ARCHIVE = {
       "url": "https://www.youtube.com/watch?v=NVkcH8XuG64&t=191s",
       "type": "interview",
       "ev": "자막 확인",
-      "n": "435"
+      "n": "430"
     },
     {
       "id": "L217",
@@ -7855,7 +7770,7 @@ window.ARCHIVE = {
       "url": "https://www.youtube.com/watch?v=RiLpBTaTNJ4&t=93s",
       "type": "documentary",
       "ev": "자막 확인",
-      "n": "436"
+      "n": "431"
     },
     {
       "id": "L218",
@@ -7871,7 +7786,7 @@ window.ARCHIVE = {
       "url": "https://www.youtube.com/watch?v=iY9yF__KhUo&t=209s",
       "type": "interview",
       "ev": "자막 확인",
-      "n": "437"
+      "n": "432"
     },
     {
       "id": "L219",
@@ -7887,7 +7802,7 @@ window.ARCHIVE = {
       "url": "https://www.youtube.com/watch?v=Wq74rLCnX8A&t=2608s",
       "type": "podcast",
       "ev": "자막 확인",
-      "n": "438"
+      "n": "433"
     },
     {
       "id": "L220",
@@ -7903,7 +7818,7 @@ window.ARCHIVE = {
       "url": "https://www.youtube.com/watch?v=Wq74rLCnX8A&t=2759s",
       "type": "podcast",
       "ev": "자막 확인",
-      "n": "439"
+      "n": "434"
     },
     {
       "id": "L221",
@@ -7919,7 +7834,7 @@ window.ARCHIVE = {
       "url": "https://www.youtube.com/watch?v=Wq74rLCnX8A&t=3187s",
       "type": "podcast",
       "ev": "자막 확인",
-      "n": "440"
+      "n": "435"
     },
     {
       "id": "S29",
@@ -7935,7 +7850,7 @@ window.ARCHIVE = {
       "url": "https://www.youtube.com/watch?v=Wq74rLCnX8A&t=1925s",
       "type": "podcast",
       "ev": "자막 확인",
-      "n": "441"
+      "n": "436"
     },
     {
       "id": "G22",
@@ -7951,7 +7866,7 @@ window.ARCHIVE = {
       "url": "https://www.youtube.com/watch?v=X-LlY6cKDk8&t=1026s",
       "type": "interview",
       "ev": "자막 확인",
-      "n": "442"
+      "n": "437"
     },
     {
       "id": "G23",
@@ -7967,7 +7882,7 @@ window.ARCHIVE = {
       "url": "https://www.youtube.com/watch?v=X-LlY6cKDk8&t=1081s",
       "type": "interview",
       "ev": "자막 확인",
-      "n": "443"
+      "n": "438"
     },
     {
       "id": "S30",
@@ -7983,7 +7898,7 @@ window.ARCHIVE = {
       "url": "https://www.youtube.com/watch?v=X-LlY6cKDk8&t=1388s",
       "type": "interview",
       "ev": "자막 확인",
-      "n": "444"
+      "n": "439"
     },
     {
       "id": "B18",
@@ -7999,7 +7914,7 @@ window.ARCHIVE = {
       "url": "https://www.youtube.com/watch?v=X-LlY6cKDk8&t=1532s",
       "type": "interview",
       "ev": "자막 확인",
-      "n": "445"
+      "n": "440"
     },
     {
       "id": "L222",
@@ -8015,7 +7930,7 @@ window.ARCHIVE = {
       "url": "https://www.youtube.com/watch?v=X-LlY6cKDk8&t=1580s",
       "type": "interview",
       "ev": "자막 확인",
-      "n": "446"
+      "n": "441"
     },
     {
       "id": "S31",
@@ -8031,7 +7946,7 @@ window.ARCHIVE = {
       "url": "https://www.youtube.com/watch?v=fXwNtgjjWls&t=2050s",
       "type": "",
       "ev": "자막 확인",
-      "n": "447"
+      "n": "442"
     },
     {
       "id": "S32",
@@ -8047,7 +7962,7 @@ window.ARCHIVE = {
       "url": "https://www.youtube.com/watch?v=AEDwYSa4oYo&t=2625s",
       "type": "",
       "ev": "자막 확인",
-      "n": "448"
+      "n": "443"
     },
     {
       "id": "S33",
@@ -8063,7 +7978,7 @@ window.ARCHIVE = {
       "url": "https://www.youtube.com/watch?v=c_f6VvCsits&t=13512s",
       "type": "",
       "ev": "자막 확인",
-      "n": "449"
+      "n": "444"
     },
     {
       "id": "Q55",
@@ -8079,7 +7994,7 @@ window.ARCHIVE = {
       "url": "https://www.youtube.com/watch?v=AEDwYSa4oYo&t=1360s",
       "type": "",
       "ev": "자막 확인",
-      "n": "450"
+      "n": "445"
     },
     {
       "id": "Q56",
@@ -8095,7 +8010,7 @@ window.ARCHIVE = {
       "url": "https://www.youtube.com/watch?v=LTFu_zq79dk&t=586s",
       "type": "",
       "ev": "자막 확인",
-      "n": "451"
+      "n": "446"
     },
     {
       "id": "Q57",
@@ -8111,7 +8026,7 @@ window.ARCHIVE = {
       "url": "https://www.youtube.com/watch?v=LTFu_zq79dk&t=764s",
       "type": "",
       "ev": "자막 확인",
-      "n": "452"
+      "n": "447"
     },
     {
       "id": "G24",
@@ -8127,7 +8042,7 @@ window.ARCHIVE = {
       "url": "https://www.youtube.com/watch?v=fXwNtgjjWls&t=4126s",
       "type": "",
       "ev": "자막 확인",
-      "n": "453"
+      "n": "448"
     },
     {
       "id": "Q58",
@@ -8143,7 +8058,7 @@ window.ARCHIVE = {
       "url": "https://www.youtube.com/watch?v=GhgF4BuxsVQ&t=852s",
       "type": "",
       "ev": "자막 확인",
-      "n": "454"
+      "n": "449"
     },
     {
       "id": "G25",
@@ -8159,7 +8074,7 @@ window.ARCHIVE = {
       "url": "https://www.youtube.com/watch?v=GhgF4BuxsVQ&t=1075s",
       "type": "",
       "ev": "자막 확인",
-      "n": "455"
+      "n": "450"
     },
     {
       "id": "Q59",
@@ -8175,7 +8090,7 @@ window.ARCHIVE = {
       "url": "https://www.youtube.com/watch?v=GhgF4BuxsVQ&t=1935s",
       "type": "",
       "ev": "자막 확인",
-      "n": "456"
+      "n": "451"
     },
     {
       "id": "Q60",
@@ -8191,7 +8106,7 @@ window.ARCHIVE = {
       "url": "https://www.youtube.com/watch?v=W7oCawm7LKU&t=1419s",
       "type": "",
       "ev": "자막 확인",
-      "n": "457"
+      "n": "452"
     },
     {
       "id": "B19",
@@ -8207,7 +8122,7 @@ window.ARCHIVE = {
       "url": "https://www.youtube.com/watch?v=W7oCawm7LKU&t=1726s",
       "type": "",
       "ev": "자막 확인",
-      "n": "458"
+      "n": "453"
     },
     {
       "id": "S34",
@@ -8223,7 +8138,7 @@ window.ARCHIVE = {
       "url": "https://www.youtube.com/watch?v=8GCpBSAErS4&t=1937s",
       "type": "",
       "ev": "자막 확인",
-      "n": "459"
+      "n": "454"
     },
     {
       "id": "Q61",
@@ -8239,7 +8154,7 @@ window.ARCHIVE = {
       "url": "https://www.youtube.com/watch?v=8GCpBSAErS4&t=2824s",
       "type": "",
       "ev": "자막 확인",
-      "n": "460"
+      "n": "455"
     },
     {
       "id": "Q62",
@@ -8255,7 +8170,7 @@ window.ARCHIVE = {
       "url": "https://www.youtube.com/watch?v=8GCpBSAErS4&t=3269s",
       "type": "",
       "ev": "자막 확인",
-      "n": "461"
+      "n": "456"
     }
   ],
   "timeline": [
@@ -8730,25 +8645,25 @@ window.ARCHIVE = {
     }
   ],
   "counts": {
-    "all": 461,
+    "all": 456,
     "life": 20,
     "studio": 25,
     "style": 23,
     "saju": 34,
     "works": 64,
-    "interview": 78,
-    "performance": 54,
+    "interview": 77,
+    "performance": 51,
     "live": 14,
     "show": 56,
     "article": 12,
     "sampling": 61,
-    "offair": 20
+    "offair": 19
   },
   "meta": {
-    "compiled": "2026-12-18T12:10:00+09:00",
+    "compiled": "2026-12-18T12:40:00+09:00",
     "liveCount": 21,
     "sourceCount": 160,
     "tsCount": 145,
-    "itemCount": 461
+    "itemCount": 456
   }
 };

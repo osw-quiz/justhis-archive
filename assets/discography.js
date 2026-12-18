@@ -104,9 +104,6 @@
       '<span class="dg-frow-tx"><span class="dg-frow-t">' + esc(f.title) + '</span>' +
         '<span class="dg-frow-a">' + esc(f.artist) + '</span></span>' +
       '<span class="dg-frow-y">' + esc(f.year) + '</span>' +
-      (f.ly
-        ? '<button class="dg-frow-ly" type="button" data-feat-ly="' + i + '" aria-label="' + esc(f.title) + ' 가사·해석 보기">가사</button>'
-        : '<span class="dg-frow-ly is-off" aria-hidden="true">가사</span>') +
       '<span class="dg-frow-o" aria-hidden="true">' + (yt ? '▶' : '↗') + '</span>' +
     '</div>';
   }
@@ -344,6 +341,8 @@
         '<div class="more" id="dg-feat-more-box">' +
           '<p class="more-n" id="dg-feat-n">—</p>' +
           '<div class="more-btns">' +
+            /* v261 (#23556) — 곡 행마다 붙던 `가사` 칩을 걷고, 여기 하단 한 곳에서 전체 가사 모달을 연다 */
+            '<button class="dg-feat-lybtn" id="dg-feat-ly" type="button">가사 보기</button>' +
             '<button class="more-more" id="dg-feat-more" type="button">나머지 곡 더 보기 <span aria-hidden="true">+</span></button>' +
             '<button class="more-all" id="dg-feat-fold2" type="button" hidden>접기 ↑</button>' +
           '</div>' +
@@ -2731,6 +2730,7 @@
           lyOpenFeat(FEAT[+ly.getAttribute('data-feat-ly')]);
           return;
         }
+        if (t.closest('#dg-feat-ly')) { lyOpenFeat(featAt(0)); return; }
         var sb = t.closest('[data-feat-sort]');
         if (sb) { featSetSort(sb.getAttribute('data-feat-sort'), true); return; }
       });
