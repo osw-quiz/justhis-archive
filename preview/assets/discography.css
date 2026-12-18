@@ -656,7 +656,7 @@ body[data-view="mobile"] .dg-feat-fl-in { padding: 0 var(--gut); }
 .dg-frow {
   position: relative;
   display: grid;
-  grid-template-columns: 44px minmax(0, 1fr) auto 14px;
+  grid-template-columns: 44px minmax(0, 1fr) auto auto 14px;
   align-items: center;
   gap: 12px;
   padding: 8px 2px;
@@ -1354,7 +1354,7 @@ body[data-view="mobile"] .dg-feat-morewrap { padding: 0 var(--gut); }
 body[data-view="mobile"] .dg-feat-morewrap .more { padding: 16px 0 22px; }
 /* 모바일은 버튼이 하나뿐 — 두 칸 그리드를 그대로 두면 반쪽 폭에 갇힌다 */
 body[data-view="mobile"] .dg-feat-morewrap .more-btns { grid-template-columns: minmax(0, 1fr); }
-body[data-view="mobile"] .dg-frow { grid-template-columns: 40px minmax(0, 1fr) auto 12px; gap: 10px; padding: 7px 0; }
+body[data-view="mobile"] .dg-frow { grid-template-columns: 40px minmax(0, 1fr) auto auto 12px; gap: 10px; padding: 7px 0; }
 body[data-view="mobile"] .dg-frow-art { width: 40px; height: 40px; }
 body[data-view="mobile"] .dg-frow-t { font-size: 12.5px; }
 body[data-view="mobile"] .dg-frow-a { font-size: 10px; }
@@ -2108,10 +2108,9 @@ body[data-view="pc"] .ly-l:hover::after { opacity: .62; }
 @media (hover: none) { body[data-view="pc"] .ly-l::after { display: none; } }
 
 /* ══════════════════════════════════════════════════════════════
-   v256p (#22754) · 피처링 행 원문 링크
-   행 전체 링크는 투명한 a(.dg-frow-hit)가 덮는다.
+   v256p (#22754) · 피처링 행에서 바로 가사·해석 열기
+   행 전체 링크는 투명한 a(.dg-frow-hit)가 덮고, `가사` 칩만 그 위에 선다.
    기존 행 디자인(커버 44px·곡명·아티스트·연도·↗)은 그대로 둔다.
-   v261 (#23556) — 행마다 붙던 `가사` 칩은 걷고, 목록 하단 `가사 보기` 한 곳으로 모았다.
    ══════════════════════════════════════════════════════════════ */
 .dg-frow-hit {
   position: absolute; inset: 0; z-index: 1;
@@ -2119,6 +2118,19 @@ body[data-view="pc"] .ly-l:hover::after { opacity: .62; }
   -webkit-tap-highlight-color: transparent;
 }
 .dg-frow-hit:focus-visible { outline: 1px solid var(--accent); outline-offset: 2px; }
+.dg-frow-ly {
+  position: relative; z-index: 2;
+  flex: 0 0 auto;
+  padding: 3px 6px 2px;
+  border: 1px solid var(--hair-2); background: none;
+  font-family: var(--mono); font-size: 8px; letter-spacing: .08em;
+  color: var(--dim); white-space: nowrap;
+  transition: background .18s ease, color .18s ease, border-color .18s ease;
+}
+.dg-frow-ly:hover, .dg-frow-ly:focus-visible { background: var(--accent); border-color: var(--accent); color: #050505; }
+.dg-frow-ly:focus-visible { outline: 1px solid var(--accent); outline-offset: 2px; }
+.dg-frow-ly.is-off { border-color: transparent; color: var(--hair-2); cursor: default; }
+body[data-view="mobile"] .dg-frow-ly { padding: 3px 5px 2px; font-size: 7.5px; letter-spacing: .04em; }
 
 /* ── 가사 모달 — 피처링 한 곡 모드 ─────────────────────────── */
 /* v257p (#22917) — 피처링 모드도 앨범 모달과 같은 상단 전환 바를 쓴다(145곡 사이 이동).
@@ -2396,21 +2408,20 @@ body[data-view="mobile"] .la-up { font-size: 11px; }
 body[data-view="pc"] .dg-ms-tr .dg-tr-ly { padding: 0 0 3px; font-size: 12px; }
 body[data-view="pc"] .dg-ms-tr .dg-tr-a { width: auto; height: auto; font-size: 12px; }
 
-/* ── FEATURING 하단 `가사 보기` 버튼 (v261 #23556) ───────────
-   아래 `더 보기` 버튼과 같은 밑줄 문법 — 박스 없이 밑줄만으로 강조한다.
-   피처링 145곡 전체를 한 가사 모달 안에서 드롭다운·이전/다음으로 오간다. */
-.dg-feat-lybtn {
-  padding: 0 0 4px;
-  border: 0; border-bottom: 1px solid var(--hair-2); background: transparent;
-  font-family: var(--sans); font-size: 12.5px; font-weight: 500; letter-spacing: -.01em;
-  color: var(--ink-2);
+/* ── FEATURING 행의 `가사` 칩 ─────────────────────────────── */
+.dg-frow-ly {
+  padding: 0 0 2px;
+  border: 0; border-bottom: 1px solid transparent; background: none;
+  font-family: var(--sans); font-size: 10.5px; letter-spacing: -.01em;
+  color: var(--dim);
   transition: color .18s ease, border-color .18s ease;
 }
-.dg-feat-lybtn:hover, .dg-feat-lybtn:focus-visible {
-  background: transparent; border-color: transparent;
-  border-bottom-color: var(--ink); color: var(--ink);
+.dg-frow-ly:hover, .dg-frow-ly:focus-visible {
+  background: none; border-color: transparent;
+  border-bottom-color: var(--accent); color: var(--accent-ink);
 }
-.dg-feat-lybtn:focus-visible { outline: 1px solid var(--accent); outline-offset: 3px; }
+.dg-frow-ly.is-off { border-color: transparent; color: var(--hair-2); }
+.dg-frow-ly:focus-visible { outline: 1px solid var(--accent); outline-offset: 3px; }
 
 /* ── 모바일 — 같은 밑줄 문법, 크기만 손바닥에 맞게 ─────────── */
 body[data-view="mobile"] .ly-close { height: auto; padding: 0 0 4px; }
@@ -2419,7 +2430,7 @@ body[data-view="mobile"] .ly-trk-add > span { font-size: 12px; }
 body[data-view="mobile"] .la-add { font-size: 12.5px; padding: 0 0 3px; }
 body[data-view="mobile"] .la-cancel, body[data-view="mobile"] .la-save { font-size: 13px; padding: 0 0 3px; }
 body[data-view="mobile"] .la-up { font-size: 11px; padding: 0 0 2px; }
-body[data-view="mobile"] .dg-feat-lybtn { justify-self: center; font-size: 11.5px; }
+body[data-view="mobile"] .dg-frow-ly { padding: 0 0 2px; font-size: 10px; letter-spacing: -.01em; }
 body[data-view="mobile"] .dg-tr-ly { font-size: 10.5px; }
 
 /* ── `×` 닫기 · 모드 전환 (#22928) ─────────────────────────── */
