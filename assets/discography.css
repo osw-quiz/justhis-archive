@@ -2397,18 +2397,18 @@ body[data-view="pc"] .dg-ms-tr .dg-tr-ly { padding: 0 0 3px; font-size: 12px; }
 body[data-view="pc"] .dg-ms-tr .dg-tr-a { width: auto; height: auto; font-size: 12px; }
 
 /* ── FEATURING 하단 `가사 보기` 버튼 (v261 #23556) ───────────
-   수록곡 행 `가사` 칩과 같은 밑줄 문법 — 박스 없이 밑줄만으로 강조한다.
+   아래 `더 보기` 버튼과 같은 밑줄 문법 — 박스 없이 밑줄만으로 강조한다.
    피처링 145곡 전체를 한 가사 모달 안에서 드롭다운·이전/다음으로 오간다. */
 .dg-feat-lybtn {
-  padding: 0 0 3px;
-  border: 0; border-bottom: 1px solid transparent; background: none;
-  font-family: var(--sans); font-size: 12px; letter-spacing: -.01em;
-  color: var(--dim);
+  padding: 0 0 4px;
+  border: 0; border-bottom: 1px solid var(--hair-2); background: transparent;
+  font-family: var(--sans); font-size: 12.5px; font-weight: 500; letter-spacing: -.01em;
+  color: var(--ink-2);
   transition: color .18s ease, border-color .18s ease;
 }
 .dg-feat-lybtn:hover, .dg-feat-lybtn:focus-visible {
-  background: none; border-color: transparent;
-  border-bottom-color: var(--accent); color: var(--accent-ink);
+  background: transparent; border-color: transparent;
+  border-bottom-color: var(--ink); color: var(--ink);
 }
 .dg-feat-lybtn:focus-visible { outline: 1px solid var(--accent); outline-offset: 3px; }
 
@@ -2612,23 +2612,23 @@ body[data-theme="light"] { --guess-ink: #C92A2A; }
    테두리 없이 면의 명도 차이로만 나눈다. 다크·라이트 각각 한 벌.
    ══════════════════════════════════════════════════════════════ */
 .ly-sheet {
-  --ly-bg: #09090B;        /* 본문 바닥 */
-  --ly-top-1: #17171B;     /* 맨 위 앨범 전환 바 */
-  --ly-top-2: #131316;     /* 헤더 · 트랙 탭 */
-  --ly-trkh: #151519;      /* 트랙 헤더 (붙는 머리) */
-  --ly-alt: #0D0D10;       /* 짝수 트랙 바탕 */
-  --ly-text: #F2F2F5;      /* 가사 줄 */
-  --ly-sec: #9A9AA6;       /* [CHORUS] 같은 구간 머리 — 가사보다 한 단계 낮게 */
+  --ly-bg: #0A0A0D;        /* 본문 바닥 */
+  --ly-top-1: #202026;     /* 맨 위 앨범 전환 바 */
+  --ly-top-2: #17171C;     /* 헤더 · 트랙 탭 */
+  --ly-trkh: #1D1D23;      /* 트랙 헤더 (붙는 머리) */
+  --ly-alt: #111115;       /* 짝수 트랙 바탕 */
+  --ly-text: #F3F3F6;      /* 가사 줄 */
+  --ly-sec: #90909C;       /* [CHORUS] 같은 구간 머리 — 가사보다 한 단계 낮게 */
   background: var(--ly-bg);
 }
 body[data-theme="light"] .ly-sheet {
   --ly-bg: #FFFFFF;
-  --ly-top-1: #ECEBE7;
-  --ly-top-2: #F3F2EE;
-  --ly-trkh: #F1F0EC;
-  --ly-alt: #F8F7F4;
+  --ly-top-1: #E5E3DC;
+  --ly-top-2: #F2F1EB;
+  --ly-trkh: #EDEBE4;
+  --ly-alt: #F6F5F1;
   --ly-text: #111111;
-  --ly-sec: #6E6A63;
+  --ly-sec: #6B675F;
 }
 .ly-albs { background: var(--ly-top-1); }
 .ly-head { background: var(--ly-top-2); }
