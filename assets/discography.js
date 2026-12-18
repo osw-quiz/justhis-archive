@@ -104,7 +104,6 @@
       '<span class="dg-frow-tx"><span class="dg-frow-t">' + esc(f.title) + '</span>' +
         '<span class="dg-frow-a">' + esc(f.artist) + '</span></span>' +
       '<span class="dg-frow-y">' + esc(f.year) + '</span>' +
-      '<span class="dg-frow-o" aria-hidden="true">' + (yt ? '▶' : '↗') + '</span>' +
       (f.ly
         ? '<button class="dg-frow-ly" type="button" data-feat-ly="' + i + '" aria-label="' + esc(f.title) + ' 가사·해석 보기">가사</button>'
         : '<span class="dg-frow-ly is-off" aria-hidden="true">가사</span>') +

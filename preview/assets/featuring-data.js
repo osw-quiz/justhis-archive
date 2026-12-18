@@ -61,8 +61,8 @@ window.FEATURING = [
   "date": "2015-01-09",
   "ly": "populationcontrol",
   "cover": "assets/covers/feat/population-control-mad-clown.jpg",
-  "url": "https://music.apple.com/us/album/population-control-feat-paloalto-justhis-g2/956704532?i=956704544&uo=4",
-  "src": "am"
+  "url": "https://www.youtube.com/watch?v=FHhLGLFqZ0s",
+  "src": "yt"
  },
  {
   "id": "flowers-mad-clown",
@@ -361,8 +361,8 @@ window.FEATURING = [
   "date": "2017-03-16",
   "ly": "나쁜피commoncoldremix",
   "cover": "assets/covers/feat/bad-blood-mad-clown.jpg",
-  "url": "https://vibe.naver.com/track/16660124",
-  "src": "vibe"
+  "url": "https://www.youtube.com/watch?v=uBcgFejamo0",
+  "src": "yt"
  },
  {
   "id": "changed-doplamingo",
@@ -493,8 +493,8 @@ window.FEATURING = [
   "date": "2017-11-24",
   "ly": "savage",
   "cover": "assets/covers/feat/savage-changstarr.jpg",
-  "url": "https://www.melon.com/song/detail.htm?songId=30747265",
-  "src": "melon"
+  "url": "https://www.youtube.com/watch?v=-zDYHT6boX4",
+  "src": "yt"
  },
  {
   "id": "sm58-basick",
@@ -685,8 +685,8 @@ window.FEATURING = [
   "date": "2019-03-09",
   "ly": "icoulddodead",
   "cover": "assets/covers/feat/i-could-do-dead-dbo.jpg",
-  "url": "https://vibe.naver.com/track/26099977",
-  "src": "vibe"
+  "url": "https://www.youtube.com/watch?v=iUlEDFpNxhA",
+  "src": "yt"
  },
  {
   "id": "sex-money-power-kid-milli",
@@ -937,8 +937,8 @@ window.FEATURING = [
   "date": "2020-03-04",
   "ly": "몰라",
   "cover": "assets/covers/feat/molla-swings.jpg",
-  "url": "https://vibe.naver.com/track/39886016",
-  "src": "vibe"
+  "url": "https://www.youtube.com/watch?v=_WbuRw_0qTw",
+  "src": "yt"
  },
  {
   "id": "mirror-superbee",
@@ -1332,8 +1332,8 @@ window.FEATURING = [
   "date": "2021-12-05",
   "ly": "멀리안나갈게연락줄게",
   "cover": "assets/covers/feat/far-doplamingo.jpg",
-  "url": "https://vibe.naver.com/track/51938424",
-  "src": "vibe"
+  "url": "https://www.youtube.com/watch?v=PG008AVZfR8",
+  "src": "yt"
  },
  {
   "id": "ice-cold-wave-remix-dirty-diggs",
